@@ -21,6 +21,15 @@ rev = "v4.36.0"
 # `challenge.lean` states the model and the two theorems on top of Mathlib alone (with `sorry`), and
 # `solution.lean` proves them, and every other module of the project is in its import closure.
 # Run `lake comparator` to judge the pair.
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
+[[require]]
+name = "«doc-gen4»"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "main"
 [[lean_lib]]
 name = "EllipsoidFitting"
 roots = ["challenge", "solution"]
