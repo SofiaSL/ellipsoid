@@ -1,0 +1,10 @@
+{
+    "challenge_module": "challenge",
+    "solution_module": "solution",
+    "theorem_names": [
+        "EllipsoidFittingChallenge.threshold_positive",
+        "EllipsoidFittingChallenge.threshold_negative"
+    ],
+    "definition_names": [],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

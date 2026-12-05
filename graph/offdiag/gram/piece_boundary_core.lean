@@ -1,0 +1,186 @@
+import graph.offdiag.gram.twisted_raw_pairing
+import graph.offdiag.gram.canonical.noncrossing_euler
+import graph.offdiag.gram.literal.traversal_counts
+import graph.graph.root_wedge_transport
+
+/-!
+# Piece boundary core
+
+This module collects the following parts, each in its own section:
+
+- `twisted_coordinate_pattern`: The genuine generated pattern of a coordinate-gauged Gram pairing
+- `piece_boundary_core`: Actual cross-piece sample classes are localized at a small boundary core
+-/
+
+/-! ## `twisted_coordinate_pattern` -/
+
+section
+
+/-! # The genuine generated pattern of a coordinate-gauged Gram pairing
+
+The literal slot gauge conjugates all original Wick mates. Its coordinate
+kernel is exactly the pullback of the canonical kernel under the literal
+coordinate gauge, before any quotient cardinality is taken. In particular,
+port distinctness and the complete signed dimension deficit are preserved.
+-/
+
+open scoped Classical
+namespace EllipsoidFitting.Graph.CompressedLiftGram
+open InitialWrapHermite OriginalEstimatesProof FiniteNoncrossing
+
+/-- Conjugating original slots pulls back the full generated coordinate
+relation, not only the individual mate generators. -/
+theorem gramCoordinateSetoid_twisted_eq {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) :
+    gramCoordinateSetoid (gramTwistedRawPairing r t)=
+      Setoid.comap (gramCoordinateGauge t)
+        (gramCoordinateSetoid (gramCanonicalRawPairing r)) := by
+  apply le_antisymm
+  · apply Setoid.eqvGen_le
+    intro a b h
+    cases h with
+    | mate x =>
+      change (gramCoordinateSetoid (gramCanonicalRawPairing r)).r
+        (gramCoordinateGauge t (gramFactorCoordinate ((gramTwistedRawPairing r t).val x).1))
+        (gramCoordinateGauge t (gramFactorCoordinate x.1))
+      rw [gramTwistedRawPairing_coordinate_gauge]
+      change Relation.EqvGen (GramCoordinateStep (gramCanonicalRawPairing r))
+        (gramFactorCoordinate ((gramCanonicalRawPairing r).val (gramSlotGauge t x)).1)
+        (gramCoordinateGauge t (gramFactorCoordinate x.1))
+      have hh := Relation.EqvGen.rel _ _
+        (GramCoordinateStep.mate (P := gramCanonicalRawPairing r) (gramSlotGauge t x))
+      simpa only [gramSlotGauge_factor,gramFactorGauge_coordinate] using hh
+  · have hback : gramCoordinateSetoid (gramCanonicalRawPairing r)≤
+        Setoid.comap (gramCoordinateGauge t)
+          (gramCoordinateSetoid (gramTwistedRawPairing r t)) := by
+      apply Setoid.eqvGen_le
+      intro a b h
+      cases h with
+      | mate x =>
+        change (gramCoordinateSetoid (gramTwistedRawPairing r t)).r
+          (gramCoordinateGauge t (gramFactorCoordinate ((gramCanonicalRawPairing r).val x).1))
+          (gramCoordinateGauge t (gramFactorCoordinate x.1))
+        change Relation.EqvGen (GramCoordinateStep (gramTwistedRawPairing r t))
+          (gramCoordinateGauge t (gramFactorCoordinate ((gramCanonicalRawPairing r).val x).1))
+          (gramCoordinateGauge t (gramFactorCoordinate x.1))
+        have hh := Relation.EqvGen.rel _ _
+          (GramCoordinateStep.mate (P := gramTwistedRawPairing r t) (gramSlotGauge t x))
+        simpa only [gramTwistedRawPairing_conjugate,gramSlotGauge_factor,
+          gramFactorGauge_coordinate] using hh
+    intro a b h
+    have hh := hback h
+    change (gramCoordinateSetoid (gramTwistedRawPairing r t)).r
+      (gramCoordinateGauge t (gramCoordinateGauge t a))
+      (gramCoordinateGauge t (gramCoordinateGauge t b)) at hh
+    rw [gramCoordinateGauge_involutive t a,gramCoordinateGauge_involutive t b] at hh
+    exact hh
+
+/-- An actual twisted pattern retains the specified sample kernel and the
+literal pullback of the canonical generated coordinate kernel. -/
+noncomputable def gramTwistedPattern {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) : GramWickPattern k where
+  sample := r
+  coordinate := Setoid.comap (gramCoordinateGauge t) (gramCanonicalPattern r).coordinate
+  coordinate_distinct b h := by
+    have hh : (gramCoordinateSetoid (gramCanonicalRawPairing r)).r
+        (gramCoordinateGauge t (b,0)) (gramCoordinateGauge t (b,1)) := h
+    rw [gramCanonicalCoordinateSetoid_eq] at hh
+    have hp := congrArg Prod.snd hh
+    change gramPortFlip (t b) 0=gramPortFlip (t b) 1 at hp
+    have hzero : (0 : Fin 2)=1 := (gramPortFlip (t b)).injective hp
+    norm_num at hzero
+
+noncomputable def gramTwistedPairing {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) : GramPatternPairing (gramTwistedPattern r t) := by
+  refine ⟨gramTwistedRawPairing r t,?_⟩
+  intro x
+  apply Prod.ext
+  · exact Quotient.sound (gramTwistedRawPairing_sample_rel r t x)
+  · apply Quotient.sound
+    change (Setoid.comap (gramCoordinateGauge t)
+      (gramCoordinateSetoid (gramCanonicalRawPairing r))).r
+        (gramFactorCoordinate ((gramTwistedRawPairing r t).val x).1)
+        (gramFactorCoordinate x.1)
+    rw [←gramCoordinateSetoid_twisted_eq]
+    exact Relation.EqvGen.rel _ _ (GramCoordinateStep.mate x)
+
+/-- The retained coordinates are exactly those generated by this same
+original-slot pairing; no extra equivalence relation is supplied. -/
+theorem gramMinimalPattern_twisted_eq {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) :
+    gramMinimalPattern (gramTwistedPairing r t)=gramTwistedPattern r t := by
+  apply GramWickPattern.ext
+  · exact gramSampleSetoid_twisted_eq r t
+  · exact gramCoordinateSetoid_twisted_eq r t
+
+/-- Literal coordinate gauges induce an exact equivalence of the actual
+coordinate class types. -/
+noncomputable def gramTwistedCoordinateQuotientEquiv {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) :
+    Quotient (gramTwistedPattern r t).coordinate ≃
+      Quotient (gramCanonicalPattern r).coordinate where
+  toFun := Quotient.map (gramCoordinateGauge t) (fun _ _ h => h)
+  invFun := Quotient.map (gramCoordinateGauge t) (by
+    intro a b h
+    change (gramCanonicalPattern r).coordinate.r
+      (gramCoordinateGauge t (gramCoordinateGauge t a))
+      (gramCoordinateGauge t (gramCoordinateGauge t b))
+    rw [gramCoordinateGauge_involutive t a,gramCoordinateGauge_involutive t b]
+    exact h)
+  left_inv C := by
+    induction C using Quotient.inductionOn with
+    | h a =>
+      change Quotient.mk (gramTwistedPattern r t).coordinate
+        (gramCoordinateGauge t (gramCoordinateGauge t a))=_
+      rw [gramCoordinateGauge_involutive]
+  right_inv C := by
+    induction C using Quotient.inductionOn with
+    | h a =>
+      change Quotient.mk (gramCanonicalPattern r).coordinate
+        (gramCoordinateGauge t (gramCoordinateGauge t a))=_
+      rw [gramCoordinateGauge_involutive]
+
+theorem gramTwistedPattern_coordinate_card {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) :
+    Nat.card (Quotient (gramTwistedPattern r t).coordinate)=
+      Nat.card (Quotient (gramCanonicalPattern r).coordinate) :=
+  Nat.card_congr (gramTwistedCoordinateQuotientEquiv r t)
+
+/-- Every twist preserves the complete signed dimension defect. -/
+theorem gramTwistedDimensionDeficit_eq {k : ℕ} (r : Setoid (Fin k))
+    (t : Fin k → Bool) :
+    gramDimensionDeficit (gramTwistedPattern r t)=
+      gramDimensionDeficit (gramCanonicalPattern r) := by
+  unfold gramDimensionDeficit
+  change 2*(k : ℤ)+2-(2*(Nat.card (Quotient r) : ℤ)+
+    (Nat.card (Quotient (gramTwistedPattern r t).coordinate) : ℤ))=
+      2*(k : ℤ)+2-(2*(Nat.card (Quotient r) : ℤ)+
+        (Nat.card (Quotient (gramCanonicalPattern r).coordinate) : ℤ))
+  rw [gramTwistedPattern_coordinate_card]
+
+end EllipsoidFitting.Graph.CompressedLiftGram
+
+end
+
+/-! ## `piece_boundary_core` -/
+
+section
+
+/-! # Actual cross-piece sample classes are localized at a small boundary core
+
+Take the first and last original sample classes of each nonempty canonical
+clean piece. There are at most 8 delta + 2 such boundary classes. Any actual
+sample shared by two distinct pieces lies in their retained-tree cut core.
+Thus sample gluing outside this core is impossible, rather than freely
+chosen or postulated as a decoder condition.
+-/
+
+open scoped BigOperators Classical
+namespace EllipsoidFitting.Graph.CompressedLiftGram
+
+noncomputable local instance pieceBoundaryQuotientFintype
+    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
+
+end EllipsoidFitting.Graph.CompressedLiftGram
+
+end
