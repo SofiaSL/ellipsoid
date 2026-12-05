@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Supporting material</title>
+<link rel="prev" href="chap-truncation.html" title="Truncation of the graph expansion" />
+<link rel="up" href="index.html" title="ellipsoid" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">ellipsoid</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-overview.html"><span class="toc_ref">1</span> <span class="toc_entry">The theorem and the shape of its proof</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-overview.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000005"><span class="toc_ref">1.2</span> <span class="toc_entry">Outline of the proof</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000006"><span class="toc_ref">1.3</span> <span class="toc_entry">Assembly</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-estimates.html"><span class="toc_ref">2</span> <span class="toc_entry">The two analytic estimates</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-estimates.html#a0000000009"><span class="toc_ref">2.1</span> <span class="toc_entry">The horizontal estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-estimates.html#a0000000010"><span class="toc_ref">2.2</span> <span class="toc_entry">The vertical estimate</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="chap-estimates.html#a0000000011"><span class="toc_ref">2.2.1</span> <span class="toc_entry">Ingredients of the vertical estimate</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-projected-identity.html"><span class="toc_ref">3</span> <span class="toc_entry">The projected identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-projected-identity.html#a0000000012"><span class="toc_ref">3.1</span> <span class="toc_entry">Proof of the operator bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-activation.html"><span class="toc_ref">4</span> <span class="toc_entry">The activation gap</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html"><span class="toc_ref">5</span> <span class="toc_entry">Certificates and the witness split</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-certificates.html#a0000000013"><span class="toc_ref">5.1</span> <span class="toc_entry">Certificates</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html#a0000000014"><span class="toc_ref">5.2</span> <span class="toc_entry">Constructions at the calibrated sample sizes</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-truncation.html"><span class="toc_ref">6</span> <span class="toc_entry">Truncation of the graph expansion</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-truncation.html#a0000000015"><span class="toc_ref">6.1</span> <span class="toc_entry">From graphs to scalars</span></a>
+ </li>
+<li class="">
+  <a href="chap-truncation.html#a0000000016"><span class="toc_ref">6.2</span> <span class="toc_entry">Branching bounds</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Parameters</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:supporting">A Supporting material</h1>
+
+<p>This appendix collects the definitions and routine facts that the main chapters use. These include the model, linear algebra, semicircle analysis, graph-matrix bookkeeping and the parameter schedule. </p>
+<h1 id="a0000000017">A.1 The model</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:model">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">51</span>
+    <span class="definition_thmtitle">Fit and Gaussian model</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:model">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.IsFittingEllipsoid" class="lean_decl">EllipsoidFitting.IsFittingEllipsoid</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.HasEllipsoidFit" class="lean_decl">EllipsoidFitting.HasEllipsoidFit</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gaussianPoint" class="lean_decl">EllipsoidFitting.gaussianPoint</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gaussianSample" class="lean_decl">EllipsoidFitting.gaussianSample</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.fitProb" class="lean_decl">EllipsoidFitting.fitProb</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A matrix \(\Lambda \) fits \(v_1, \dots , v_m\) if \(\Lambda \succeq 0\), possibly singular, and \(v_i^\top \Lambda v_i = 1\) for all \(i\). The sample consists of \(m\) independent points with law \(\mathcal{N}(0, I_d/d)\), each a product of \(d\) centered Gaussians of variance \(1/d\). \(\operatorname {fitProb}(d, m)\) is the probability that some \(\Lambda \) fits the sample. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:model-facts">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">52</span>
+    <span class="lemma_thmtitle">Basic facts about the model</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:model-facts">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gaussianPoint_eq_map_smul" class="lean_decl">EllipsoidFitting.gaussianPoint_eq_map_smul</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.measurableSet_hasEllipsoidFit" class="lean_decl">EllipsoidFitting.measurableSet_hasEllipsoidFit</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.noFitProb_eq" class="lean_decl">EllipsoidFitting.noFitProb_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.tendsto_zero_of_subset_iUnion" class="lean_decl">EllipsoidFitting.tendsto_zero_of_subset_iUnion</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p>\(\mathcal{N}(0, I_d/d)\) is the image of \(\mathcal{N}(0, I_d)\) under \(x \mapsto x/\sqrt{d}\). </p>
+</li>
+  <li><p>The fit event is Borel, so the no-fit probability is \(1 - \operatorname {fitProb}\). </p>
+</li>
+  <li><p>The union bound holds for outer measures, so failure events need not be measurable. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The fit event is the projection of a closed set in a \(\sigma \)-compact space. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:monotone">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">53</span>
+    <span class="lemma_thmtitle">Monotonicity in \(m\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:monotone">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.HasEllipsoidFit.comp" class="lean_decl">EllipsoidFitting.HasEllipsoidFit.comp</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gaussianSample_map_comp_injective" class="lean_decl">EllipsoidFitting.gaussianSample_map_comp_injective</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.measurePreserving_comp_castLE" class="lean_decl">EllipsoidFitting.measurePreserving_comp_castLE</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.fitProb_antitone" class="lean_decl">EllipsoidFitting.fitProb_antitone</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.tendsto_one_of_antitone_single" class="lean_decl">EllipsoidFitting.tendsto_one_of_antitone_single</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.negative_of_calibrated" class="lean_decl">EllipsoidFitting.Window.negative_of_calibrated</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   \(m \mapsto \operatorname {fitProb}(d, m)\) is non-increasing. Hence a limit \(1\) at one calibrated sequence below \(d^2/4\) transfers to every smaller sequence, and a limit \(0\) at one calibrated sequence above it transfers to every larger sequence. The paper does not state this step, and the refutation side needs it. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> A fitting ellipsoid fits every sub-tuple, and restricting the sample to its first \(n\) points is measure preserving. </p>
+
+  </div>
+</div>
+<h1 id="a0000000018">A.2 Linear algebra</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:operators">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">54</span>
+    <span class="definition_thmtitle">SDP operators</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:operators">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.constraintMap" class="lean_decl">EllipsoidFitting.constraintMap</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.liftMap" class="lean_decl">EllipsoidFitting.liftMap</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gramMatrix" class="lean_decl">EllipsoidFitting.gramMatrix</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.frobInner" class="lean_decl">EllipsoidFitting.frobInner</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.calR" class="lean_decl">EllipsoidFitting.calR</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.projS" class="lean_decl">EllipsoidFitting.projS</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.projPerp" class="lean_decl">EllipsoidFitting.projPerp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The operators are: </p>
+<ul class="itemize">
+  <li><p>\(\mathcal{L}(X) = (v_i^\top X v_i)_i\) and \(\mathcal{L}^*(w) = \sum _i w_i v_i v_i^\top \); </p>
+</li>
+  <li><p>the Gram matrix \(M = \mathcal{L}\mathcal{L}^*\), with \(M_{ij} = \langle v_i, v_j\rangle ^2\); </p>
+</li>
+  <li><p>\(\Pi = \mathcal{L}^* M^{-1}\mathcal{L}\) and \(\Pi ^\perp = \mathrm{id} - \Pi \); </p>
+</li>
+  <li><p>\(\mathcal{R} = \mathcal{L}^* M^{-1}\eta \), where \(\eta _i = \| v_i\| ^2 - 1\). </p>
+</li>
+</ul>
+<p> When \(M\) is singular, Lean’s convention \(M^{-1} = 0\) gives junk values. Section&#160;2.1 of the paper writes \(\mathcal{L}M^{-1}\eta \) for \(\mathcal{R}\); it should be \(\mathcal{L}^*\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:linear-algebra">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">55</span>
+    <span class="lemma_thmtitle">Operator and projection identities</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:linear-algebra">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:operators">Definition 54</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.constraintMap_liftMap" class="lean_decl">EllipsoidFitting.constraintMap_liftMap</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.frobInner_liftMap_left" class="lean_decl">EllipsoidFitting.frobInner_liftMap_left</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.range_liftMap" class="lean_decl">EllipsoidFitting.range_liftMap</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gramMatrix_isSymm" class="lean_decl">EllipsoidFitting.gramMatrix_isSymm</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.projS_projS" class="lean_decl">EllipsoidFitting.projS_projS</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.projS_mem" class="lean_decl">EllipsoidFitting.projS_mem</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.projS_of_mem" class="lean_decl">EllipsoidFitting.projS_of_mem</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.frobInner_projS_comm" class="lean_decl">EllipsoidFitting.frobInner_projS_comm</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.frobInner_pythagoras" class="lean_decl">EllipsoidFitting.frobInner_pythagoras</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.constraintMap_projS" class="lean_decl">EllipsoidFitting.constraintMap_projS</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.constraintMap_projPerp" class="lean_decl">EllipsoidFitting.constraintMap_projPerp</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.constraintMap_one_sub_calR" class="lean_decl">EllipsoidFitting.constraintMap_one_sub_calR</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    \(\mathcal{L}^*\) is the Frobenius adjoint of \(\mathcal{L}\), with range \(\mathcal{S}\). If \(M\) is invertible, \(\Pi \) is the orthogonal projection onto \(\mathcal{S}\), \(\mathcal{L}\Pi ^\perp = 0\), and \(\mathcal{L}(I - \mathcal{R}) = \mathbb {1}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Direct computation. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:gram-invertible">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">56</span>
+    <span class="lemma_thmtitle">\(M\) is invertible; Lemma 2.18, Corollary 4.15</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:gram-invertible">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.gaussianSample_gram_singular" class="lean_decl">EllipsoidFitting.gaussianSample_gram_singular</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.tendsto_gaussianSample_gram_singular_of_le" class="lean_decl">EllipsoidFitting.tendsto_gaussianSample_gram_singular_of_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/MvPolynomial.measure_pi_zeroSet_eq_zero" class="lean_decl">MvPolynomial.measure_pi_zeroSet_eq_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For \(m \le d(d+1)/2\), \(M\) is invertible almost surely. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\det M\) is a nonzero polynomial in the sample coordinates, and the zero set of a nonzero polynomial is null. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:spectral">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">57</span>
+    <span class="lemma_thmtitle">Spectral facts; Claim B.10</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:spectral">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.loewnerLB_aeval" class="lean_decl">EllipsoidFitting.loewnerLB_aeval</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.LoewnerLB.sub_QFBound" class="lean_decl">EllipsoidFitting.LoewnerLB.sub_QFBound</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.spectrum_subset_Icc_of_QFBound" class="lean_decl">EllipsoidFitting.spectrum_subset_Icc_of_QFBound</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.posSemidef_iff_real" class="lean_decl">EllipsoidFitting.posSemidef_iff_real</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.pow_lt_trace_of_not_QFBound" class="lean_decl">EllipsoidFitting.pow_lt_trace_of_not_QFBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p><em>Weyl step:</em> if \(Q \in \operatorname {QF}(r)\) and \(p \ge \kappa \) on \([-r, r]\), then \(p(Q) \succeq \kappa \). </p>
+</li>
+  <li><p>Lower bounds survive perturbations in \(\operatorname {QF}(e)\), at a loss of \(e\). </p>
+</li>
+  <li><p><em>Trace dominates the norm:</em> if \(Y\) is symmetric and \(Y \notin \operatorname {QF}(r)\), then \(r^{2q} {\lt} \operatorname {Tr} Y^{2q}\). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Spectral theorem for real symmetric matrices. </p>
+
+  </div>
+</div>
+<h1 id="a0000000019">A.3 Semicircle and Chebyshev analysis</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:semicircle">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">58</span>
+    <span class="definition_thmtitle">Semicircle functionals; Definition 2.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:semicircle">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.semicircleDensity" class="lean_decl">EllipsoidFitting.semicircleDensity</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.outerF" class="lean_decl">EllipsoidFitting.outerF</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.chebCoeff" class="lean_decl">EllipsoidFitting.chebCoeff</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.activationMass" class="lean_decl">EllipsoidFitting.Quantitative.activationMass</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.activationSquaredError" class="lean_decl">EllipsoidFitting.Quantitative.activationSquaredError</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.activationLeakage" class="lean_decl">EllipsoidFitting.Quantitative.activationLeakage</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The semicircle density is \((2\pi )^{-1}\sqrt{4 - x^2}\) on \([-2, 2]\), and \(F(x) = 2\max (x, 0)\). The Chebyshev coefficients are \(b_j(f) = \mathbb {E}_{\mathrm{sc}}[f(x)U_j(x/2)]\). For an activation \(p\): </p>
+<ul class="itemize">
+  <li><p>the coefficient mass is \(A(p) = \mathbb {E}_{\mathrm{sc}}[p^2] - 1\); </p>
+</li>
+  <li><p>the squared error is \(\mathbb {E}_{\mathrm{sc}}[(p-F)^2]\); </p>
+</li>
+  <li><p>the leakage is \(\mathbb {E}_{\mathrm{sc}}[\max (-x,0)\, p]\). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:semicircle">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">59</span>
+    <span class="lemma_thmtitle">Semicircle identities</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:semicircle">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:semicircle">Definition 58</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.integral_chebyshevU_mul_chebyshevU" class="lean_decl">EllipsoidFitting.integral_chebyshevU_mul_chebyshevU</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.integral_outerF" class="lean_decl">EllipsoidFitting.integral_outerF</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.chebCoeff_outerF_zero" class="lean_decl">EllipsoidFitting.chebCoeff_outerF_zero</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.integral_outerF_sq" class="lean_decl">EllipsoidFitting.integral_outerF_sq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.chebCoeff_outerF_even" class="lean_decl">EllipsoidFitting.Quantitative.chebCoeff_outerF_even</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.reluBranchingMean_le" class="lean_decl">EllipsoidFitting.Quantitative.reluBranchingMean_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.activation_gap_identity" class="lean_decl">EllipsoidFitting.Quantitative.activation_gap_identity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p>The polynomials \(U_j(x/2)\) are orthonormal. </p>
+</li>
+  <li><p>\(\mathbb {E}[F] = 8/(3\pi )\) and \(\mathbb {E}[F^2] = 2\). </p>
+</li>
+  <li><p>\(b_{2k+2}(F) = (-1)^k\,  8/(\pi (2k+1)(2k+5))\), and the branching mean of \(F\) is at most \(8/\pi ^2 {\lt} 1\). </p>
+</li>
+  <li><p><em>Gap identity:</em> if \(p\) is continuous with \(b_1(p) = 1\), then \(A(p) - 1 = \mathbb {E}[(p-F)^2] + 4\, \mathbb {E}[\max (-x,0)\, p]\). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Trigonometric integrals. For the gap identity, use \(F(x) = 2x + 2\max (-x, 0)\) and \(U_1(x/2) = x\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:variance-chebyshev">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">60</span>
+    <span class="lemma_thmtitle">Three-term propagation; Lemma 2.21, Theorem 5.21</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:variance-chebyshev">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.three_term_propagation" class="lean_decl">EllipsoidFitting.Quantitative.three_term_propagation</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.varianceChebyshev" class="lean_decl">EllipsoidFitting.Quantitative.varianceChebyshev</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(P_0 = 1\), \(P_1 = X\) and \(P_{t+2} = XP_{t+1} - P_t\). If \(X_0 = 1\), \(X_1 = K\) and \(KX_{t+1} = X_{t+2} + X_t + E_{t+1}\) in any real algebra, then \(X_t = P_t(K) - \sum _{1 \le s {\lt} t} P_{t-1-s}(K)E_s\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induction on \(t\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:outer-floor">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">61</span>
+    <span class="lemma_thmtitle">Chebyshev growth</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:outer-floor">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.chebRatio" class="lean_decl">EllipsoidFitting.chebRatio</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.abs_chebyshevU_eval_le_chebRatio" class="lean_decl">EllipsoidFitting.abs_chebyshevU_eval_le_chebRatio</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If \(R \ge 1\) and \(|\xi | \le R\), then \(|U_t(\xi )| \le (t+1)\, (R + \sqrt{R^2 - 1})^t\). This extends the positivity floor slightly beyond \([-2, 2]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Write \(2\xi = z + w\) with \(zw = 1\) and \(|w| \le 1\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:mp-inverse">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">62</span>
+    <span class="lemma_thmtitle">Uniform MP inverse tails</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:mp-inverse">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_uniform_eval_error" class="lean_decl">EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_uniform_eval_error</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_matrix_error" class="lean_decl">EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_matrix_error</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.MPInverse.eventually_mp_inverse_tail_le_dimension_tenth" class="lean_decl">EllipsoidFitting.Graph.MPInverse.eventually_mp_inverse_tail_le_dimension_tenth</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.MPInverse.finite_mp_window_implies" class="lean_decl">EllipsoidFitting.Graph.MPInverse.finite_mp_window_implies</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(1/4 \le \gamma \le 3/4\), an explicit polynomial of degree \(L\) approximates the inverse on the Marchenko–Pastur window, uniformly in matrix size, with error \(200(L+2)(15/16)^L\). Above a logarithmic cutoff the error is at most \(d^{-10}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Three-term recurrence and Chebyshev growth. </p>
+
+  </div>
+</div>
+<h1 id="a0000000020">A.4 Graph matrices</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:graph-matrix">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">63</span>
+    <span class="definition_thmtitle">Graph matrices and the cactus encoding; Definitions 2.4–2.6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:graph-matrix">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BipartiteShape" class="lean_decl">EllipsoidFitting.Graph.BipartiteShape</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BipartiteShape.matrix" class="lean_decl">EllipsoidFitting.Graph.BipartiteShape.matrix</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.Proper" class="lean_decl">EllipsoidFitting.Graph.Cactus.Proper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A bipartite shape has square vertices (samples) and circle vertices (coordinates), with a Hermite index on each incidence. Its graph matrix sums products of Hermite polynomials over vertex-injective labelings. A derivation tree is encoded as the graph built by the proper recursive rules. It is <em>proper</em> if it has no unary terminal attachments. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:encoding">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmtitle">Encoding facts</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:encoding">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BipartiteShape.Iso.matrix_eq" class="lean_decl">EllipsoidFitting.Graph.BipartiteShape.Iso.matrix_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BipartiteShape.matrix_isPolyFn" class="lean_decl">EllipsoidFitting.Graph.BipartiteShape.matrix_isPolyFn</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_squares" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_squares</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_circles" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_circles</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_matrix_isSymm" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_matrix_isSymm</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_indexTwoCount" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_indexTwoCount</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_rootedBoundary" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_rootedBoundary</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.encode_parentPairs" class="lean_decl">EllipsoidFitting.Graph.Cactus.encode_parentPairs</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.expand_compress" class="lean_decl">EllipsoidFitting.Graph.SquareTree.expand_compress</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.compress_expand" class="lean_decl">EllipsoidFitting.Graph.SquareTree.compress_expand</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.encode_compress" class="lean_decl">EllipsoidFitting.Graph.SquareTree.encode_compress</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p>Graph matrices are isomorphism invariant, with polynomial entries. </p>
+</li>
+  <li><p>An encoded derivation of cost \(s\) has \(s\) squares, \(2s + 1\) circles and one Hermite-two edge per leaf. </p>
+</li>
+  <li><p>Proper derivations correspond bijectively to ordered square trees under MP-path compression. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induction on derivations. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:vertical-records">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">65</span>
+    <span class="definition_thmtitle">Vertical records and step errors</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:vertical-records">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          
+          <li><a href="chap-certificates.html#def:witnesses">Definition 34</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.properHorizontalChain" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.properHorizontalChain</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.properHorizontalPolynomial" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.properHorizontalPolynomial</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.properVerticalLift" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.properVerticalLift</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.verticalSeed" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.verticalSeed</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.VerticalRawEvaluation.rawVerticalLeading" class="lean_decl">EllipsoidFitting.Graph.VerticalRawEvaluation.rawVerticalLeading</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.VerticalRawEvaluation.rawSeedLeading" class="lean_decl">EllipsoidFitting.Graph.VerticalRawEvaluation.rawSeedLeading</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.seedError" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.seedError</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.verticalError" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.verticalError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The proper horizontal polynomial combines concatenated copies of the expansion with the activation coefficients. The vertical lift adds the terminal square and the alternating MP stems. The seed and vertical errors measure how far the proper seed and the proper vertical map are from the affine base and the exact correction. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:vertical-records">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">66</span>
+    <span class="lemma_thmtitle">Record identities</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:vertical-records">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+          <li><a href="chap-certificates.html#prop:invariants">Proposition 35</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.VerticalRawEvaluation.sum_multiplier" class="lean_decl">EllipsoidFitting.Graph.VerticalRawEvaluation.sum_multiplier</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.VerticalRawEvaluation.rawPathCut_sum" class="lean_decl">EllipsoidFitting.Graph.VerticalRawEvaluation.rawPathCut_sum</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.VerticalTailVariance.sum_pathLevel_apply" class="lean_decl">EllipsoidFitting.Graph.VerticalTailVariance.sum_pathLevel_apply</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.evaluate_step_eq_lifted_polynomial" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.evaluate_step_eq_lifted_polynomial</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.primalStepError_eq_seed_vertical" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.primalStepError_eq_seed_vertical</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.dualStepError_eq_seed_vertical" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.dualStepError_eq_seed_vertical</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    A raw path cap \(L + 2\) recovers the proper cap \(L\) up to two explicit boundary outputs. The primal and dual step errors are exactly the seed error plus one application of the vertical error. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Linearity of the vertical lift. </p>
+
+  </div>
+</div>
+<h1 id="a0000000021">A.5 Parameters</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:parameters">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">67</span>
+    <span class="definition_thmtitle">Schedule and trace order</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#def:parameters">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-activation.html#def:calibration">Definition 31</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.momentMargin" class="lean_decl">EllipsoidFitting.Quantitative.momentMargin</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.degreeAdjustedMargin" class="lean_decl">EllipsoidFitting.Quantitative.degreeAdjustedMargin</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.degreeAdjustedOrder" class="lean_decl">EllipsoidFitting.Quantitative.degreeAdjustedOrder</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.sharpenedTraceOrder" class="lean_decl">EllipsoidFitting.sharpenedTraceOrder</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.witness" class="lean_decl">EllipsoidFitting.Window.witness</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.witnessCutoff" class="lean_decl">EllipsoidFitting.Window.witnessCutoff</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.IsCalibratedHorizontalFamily" class="lean_decl">EllipsoidFitting.Window.IsCalibratedHorizontalFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    At internal slack \(\varepsilon \): </p>
+<ul class="itemize">
+  <li><p>the degree is \(K = \lceil d^{1/6 - \varepsilon /3}\rceil \) and the slack is \(K^{-3}\); </p>
+</li>
+  <li><p>the calibrated witness has samples \(m_\mp \) and cutoff constant \(16128\cdot 617\); </p>
+</li>
+  <li><p>the trace order is \(q = 4\lceil 2\log d/\tau \rceil \), where \(\tau \) is the degree-adjusted spectral margin. </p>
+</li>
+</ul>
+<p> A calibrated family is either pair (sample size, coefficients). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:parameters">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">68</span>
+    <span class="lemma_thmtitle">Parameter bounds</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-supporting.html#lem:parameters">#</a>
+    
+    <a class="icon proof" href="chap-supporting.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+          <li><a href="chap-supporting.html#def:parameters">Definition 67</a></li>
+          
+          <li><a href="chap-activation.html#def:activation">Definition 27</a></li>
+          
+          <li><a href="chap-activation.html#def:cR">Definition 29</a></li>
+          
+          <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
+          
+          <li><a href="chap-supporting.html#def:semicircle">Definition 58</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.sharpenedTraceOrder_isLittleO_log_cube" class="lean_decl">EllipsoidFitting.Quantitative.sharpenedTraceOrder_isLittleO_log_cube</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.IsPolyFn.integrable" class="lean_decl">EllipsoidFitting.IsPolyFn.integrable</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.slack_theta" class="lean_decl">EllipsoidFitting.Window.slack_theta</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.slack_bounds" class="lean_decl">EllipsoidFitting.Window.slack_bounds</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.samplePlus_le" class="lean_decl">EllipsoidFitting.Window.samplePlus_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.witness_width" class="lean_decl">EllipsoidFitting.Window.witness_width</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p>\(d^{-(1/2-\varepsilon )}/8 \le K^{-3} \le d^{-(1/2-\varepsilon )}\), and \(m_+ \le d^2/4 + Cd^{3/2+\varepsilon }\). </p>
+</li>
+  <li><p>\(q = o(\log ^3 d)\). </p>
+</li>
+  <li><p>Polynomial statistics of the sample are integrable. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000073">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Rounding estimates; Gaussians have all moments. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-truncation.html" title="Truncation of the graph expansion"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -23,7 +23,9 @@ The proof is complete and machine-checked: Lean `v4.36.0`, Mathlib `v4.36.0`, no
 apart from the two `sorry` placeholders of the challenge statement.
 
 An informal account of the result and how it was formalized is in the
-[accompanying blog post](https://sofia.lc/blog/ellipsoid_sharpened).
+[accompanying blog post](https://sofia.lc/blog/ellipsoid_sharpened). The
+[blueprint](https://sofia.lc/blog/ellipsoid_blueprint/) states the main steps of the proof with
+their dependency graph, each linked to its Lean declarations; its source is in `blueprint/src/`.
 
 ```bash
 lake exe cache get && lake build          # build
@@ -371,6 +373,7 @@ These parts of the construction are not in the paper. They are all proved.
 | `proof/` | horizontal and vertical estimates for the actual witnesses |
 | `window/` | the estimates and assembly at half-width `d^(31/16)` ([The 31/16 window](#the-3116-window)) |
 | `scripts/` | build, axiom audit, Lake setup-file pruner |
+| `blueprint/` | the [blueprint](https://sofia.lc/blog/ellipsoid_blueprint/): LaTeX source in `blueprint/src/`, built site in `blueprint/web/` |
 
 `graph/` and `proof/` are organized by topic directories (`graph/offdiag/` off-diagonal Gram and
 Schur estimates, `graph/vertical/` vertical-correction walks, `graph/polynomial/` horizontal and

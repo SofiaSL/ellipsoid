@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The theorem and the shape of its proof</title>
+<link rel="next" href="chap-estimates.html" title="The two analytic estimates" />
+<link rel="prev" href="index.html" title="ellipsoid" />
+<link rel="up" href="index.html" title="ellipsoid" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">ellipsoid</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="chap-overview.html"><span class="toc_ref">1</span> <span class="toc_entry">The theorem and the shape of its proof</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-overview.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000005"><span class="toc_ref">1.2</span> <span class="toc_entry">Outline of the proof</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000006"><span class="toc_ref">1.3</span> <span class="toc_entry">Assembly</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-estimates.html"><span class="toc_ref">2</span> <span class="toc_entry">The two analytic estimates</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-estimates.html#a0000000009"><span class="toc_ref">2.1</span> <span class="toc_entry">The horizontal estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-estimates.html#a0000000010"><span class="toc_ref">2.2</span> <span class="toc_entry">The vertical estimate</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="chap-estimates.html#a0000000011"><span class="toc_ref">2.2.1</span> <span class="toc_entry">Ingredients of the vertical estimate</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-projected-identity.html"><span class="toc_ref">3</span> <span class="toc_entry">The projected identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-projected-identity.html#a0000000012"><span class="toc_ref">3.1</span> <span class="toc_entry">Proof of the operator bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-activation.html"><span class="toc_ref">4</span> <span class="toc_entry">The activation gap</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html"><span class="toc_ref">5</span> <span class="toc_entry">Certificates and the witness split</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-certificates.html#a0000000013"><span class="toc_ref">5.1</span> <span class="toc_entry">Certificates</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html#a0000000014"><span class="toc_ref">5.2</span> <span class="toc_entry">Constructions at the calibrated sample sizes</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-truncation.html"><span class="toc_ref">6</span> <span class="toc_entry">Truncation of the graph expansion</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-truncation.html#a0000000015"><span class="toc_ref">6.1</span> <span class="toc_entry">From graphs to scalars</span></a>
+ </li>
+<li class="">
+  <a href="chap-truncation.html#a0000000016"><span class="toc_ref">6.2</span> <span class="toc_entry">Branching bounds</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Parameters</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:overview">1 The theorem and the shape of its proof</h1>
+
+<p>This blueprint maps the Lean proof in this repository onto the paper S.&#160;de la Cerda, A.&#160;Potechin, M.&#160;Tulsiani, J.&#160;Xu, <em>Sharp Phase Transition for Ellipsoid Fitting</em> (STOC&#160;2027, paper #193; arXiv:2608.12415). Theorem, section and equation numbers refer to the STOC&#160;2027 version. Every node is fully formalized, with no <span class="ttfamily">sorry</span> and only the axioms <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span> and <span class="ttfamily">Quot.sound</span>. The dependency edges were computed from the Lean proof terms. </p>
+<p>The chapters are ordered by importance. This chapter states the result and outlines the proof. Chapters&#160;<a href="chap-estimates.html">2</a>–<a href="chap-activation.html">4</a> contain the new mathematics. Chapters&#160;<a href="chap-certificates.html">5</a> and&#160;<a href="chap-truncation.html">6</a> contain the framework from the paper in the form the proof uses it. Routine facts are collected in the appendix. </p>
+<h1 id="a0000000002">1.1 The result</h1>
+<p>Let \(v_1, \dots , v_m\) be independent \(\mathcal{N}(0, I_d/d)\) points of \(\mathbb {R}^d\), and let \(\operatorname {fitProb}(d, m)\) be the probability that some \(\Lambda \succeq 0\) satisfies \(v_i^\top \Lambda v_i = 1\) for all \(i\), that is, that an origin-centered ellipsoid passes through all the points (Definition&#160;<a href="chap-supporting.html#def:model">51</a>). De la Cerda, Potechin, Tulsiani and Xu showed that the answer changes at \(m = d^2/4\), with a window of relative width \(o(1)\). The theorem below has a window of half-width \(d^{31/16}\) with prefactor one, a power saving over \(o(d^2)\). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:main">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1</span>
+    <span class="theorem_thmtitle">Main theorem</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-overview.html#thm:main">#</a>
+    
+    <a class="icon proof" href="chap-overview.html#a0000000003"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFittingChallenge.threshold_positive" class="lean_decl">EllipsoidFittingChallenge.threshold_positive</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFittingChallenge.threshold_negative" class="lean_decl">EllipsoidFittingChallenge.threshold_negative</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For every \(m : \mathbb {N} \to \mathbb {N}\): </p>
+<ul class="itemize">
+  <li><p>if \(m(d) \le d^2/4 - d^{31/16}\) for all large \(d\), then \(\operatorname {fitProb}(d, m(d)) \to 1\); </p>
+</li>
+  <li><p>if \(m(d) \ge d^2/4 + d^{31/16}\) for all large \(d\), then \(\operatorname {fitProb}(d, m(d)) \to 0\). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000003">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> This is Theorem&#160;<a href="chap-overview.html#thm:window">3</a> at \(\varepsilon = 7/16\), since \(3/2 + 7/16 = 31/16\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:critical-window">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2</span>
+    <span class="definition_thmtitle">Unit-prefactor window</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-overview.html#def:critical-window">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.CriticalWindow" class="lean_decl">EllipsoidFitting.Window.CriticalWindow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(\operatorname {CriticalWindow}(\varepsilon )\) states the two limits of Theorem&#160;<a href="chap-overview.html#thm:main">1</a> with half-width \(d^{3/2+\varepsilon }\) in place of \(d^{31/16}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:window">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3</span>
+    <span class="theorem_thmtitle">Every window exponent above \(29/15\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-overview.html#thm:window">#</a>
+    
+    <a class="icon proof" href="chap-overview.html#a0000000004"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths" class="lean_decl">EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.thirty_one_sixteenths" class="lean_decl">EllipsoidFitting.Window.thirty_one_sixteenths</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \(\operatorname {CriticalWindow}(\varepsilon )\) holds for every \(\varepsilon {\gt} 13/30\), that is, for every half-width exponent above \(29/15\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000004">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply Theorem&#160;<a href="chap-overview.html#thm:assembly">4</a> at internal slack \(\tau = 13/30\), where the degree exponent is \(1/6 - \tau /3 = 1/45\), with stem exponent \(a = 3/44\). The positive stems have mean square \(O(d^{-61/440})\) (Theorem&#160;<a href="chap-estimates.html#thm:positive-stems">12</a>), and \(2a = 60/440 {\lt} 61/440\). </p>
+
+  </div>
+</div>
+<h1 id="a0000000005">1.2 Outline of the proof</h1>
+<p><b class="bfseries">Certificates.</b> Fitting is shown by an explicit primal witness \(\Lambda \succeq 0\) with \(\mathcal{L}(\Lambda ) = \mathbb {1}\). A fit is refuted by weak duality with an explicit dual witness (Proposition&#160;<a href="chap-certificates.html#prop:weak-duality">33</a>). Both witnesses apply one polynomial activation \(p\) to a matrix \(Q\) whose spectrum approaches the semicircle law, followed by an exact correction that restores the linear constraints (Definition&#160;<a href="chap-certificates.html#def:witnesses">34</a>). </p>
+<p><b class="bfseries">Size of the window.</b> With \(A = \mathbb {E}_{\mathrm{sc}}[p^2] - 1\), the ideal primal and dual sample sizes are \(d^2/[2(1+A)]\) and \(Ad^2/[2(1+A)]\). Both are at distance \(d^2(A-1)/[4(1+A)]\) from \(d^2/4\), so the window is the activation gap \(A - 1\) times \(d^2\). An explicit activation of degree \(12K + 2\) has gap \(O(K^{-3})\) (Theorem&#160;<a href="chap-activation.html#thm:activation">28</a>). With \(K = \lceil d^{1/45}\rceil \) the half-width is \(O(d^{29/15})\), and the gap \(31/16 - 29/15 = 1/240\) absorbs the constant. </p>
+<p><b class="bfseries">What has to be proved.</b> \(Q\) is a truncated expansion in Hermite graph matrices. Its first-exit truncation writes each witness as a retained part plus one small residual (Theorems&#160;<a href="chap-truncation.html#thm:sharpened-truncation">42</a> and&#160;<a href="chap-certificates.html#thm:witness-split">36</a>). Positivity then needs three estimates at degree \(K = \lceil d^{1/45}\rceil \), each with probability tending to one and each smaller than the slack \(K^{-3}\): </p>
+<ol class="enumerate">
+  <li><p>the <b class="bfseries">horizontal estimate</b> (Theorem&#160;<a href="chap-estimates.html#thm:horizontal">7</a>): the collision of the retained expansion with one step of the recurrence; </p>
+</li>
+  <li><p>the <b class="bfseries">vertical estimate</b> (Theorem&#160;<a href="chap-estimates.html#thm:vertical">10</a>): the correction coming from the inverse of the Gram operator, the longest part of the proof; </p>
+</li>
+  <li><p>the <b class="bfseries">projected identity</b> (Theorem&#160;<a href="chap-projected-identity.html#thm:projected-identity">21</a>): \(\| \Pi ^\perp I\| _{\mathrm{op}} = O(d^{-1/2+\eta })\), which the dual side subtracts. The paper bounds it only in Frobenius norm. </p>
+</li>
+</ol>
+<p> The new estimates of this development are the fourth moments behind items&#160;1 and&#160;2. They keep the Gaussian weights of the actual witness, and the vertical correction is controlled at polynomial degree. </p>
+<h1 id="a0000000006">1.3 Assembly</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:assembly">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4</span>
+    <span class="theorem_thmtitle">Window from the estimates</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-overview.html#thm:assembly">#</a>
+    
+    <a class="icon proof" href="chap-overview.html#a0000000007"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.criticalWindow_of_positive_stems_at" class="lean_decl">EllipsoidFitting.Window.criticalWindow_of_positive_stems_at</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(0 {\lt} \tau {\lt} 1/2\) and \(\tau {\lt} \varepsilon \). Let the degree exponent \(\kappa = 1/6 - \tau /3\) satisfy \(1 \le 300\kappa \) and \(\kappa \le 1/45\), and let \(a {\gt} 1/2 - \tau \). If the positive stems of both calibrated families are bounded by \(d^{-a}\) (Definition&#160;<a href="chap-estimates.html#def:receiver-tasks">9</a>), then \(\operatorname {CriticalWindow}(\varepsilon )\) holds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000007">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+<ul class="itemize">
+  <li><p>Horizontal control is Theorem&#160;<a href="chap-estimates.html#thm:horizontal">7</a>. </p>
+</li>
+  <li><p>The vertical estimate is Theorem&#160;<a href="chap-estimates.html#thm:vertical">10</a>, whose remaining input comes from the positive stems via Lemma&#160;<a href="chap-estimates.html#lem:jacobi">13</a>. </p>
+</li>
+  <li><p>These give the primal and dual constructions (Theorem&#160;<a href="chap-certificates.html#thm:constructions">37</a>). </p>
+</li>
+  <li><p>The empirical energies of the refutation follow from Theorem&#160;<a href="chap-estimates.html#thm:gram">8</a>. </p>
+</li>
+  <li><p>Theorems&#160;<a href="chap-certificates.html#thm:dual-refutation">38</a> and&#160;<a href="chap-overview.html#thm:fixed-certificates">5</a> conclude. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:fixed-certificates">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5</span>
+    <span class="theorem_thmtitle">Window from fixed certificates</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-overview.html#thm:fixed-certificates">#</a>
+    
+    <a class="icon proof" href="chap-overview.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-estimates.html#def:controls">Definition 6</a></li>
+          
+          <li><a href="chap-overview.html#def:critical-window">Definition 2</a></li>
+          
+          <li><a href="chap-activation.html#lem:calibration">Lemma 32</a></li>
+          
+          <li><a href="chap-truncation.html#lem:dual-laws">Lemma 50</a></li>
+          
+          <li><a href="chap-supporting.html#lem:gram-invertible">Lemma 56</a></li>
+          
+          <li><a href="chap-supporting.html#lem:monotone">Lemma 53</a></li>
+          
+          <li><a href="chap-supporting.html#lem:parameters">Lemma 68</a></li>
+          
+          <li><a href="chap-supporting.html#lem:vertical-records">Lemma 66</a></li>
+          
+          <li><a href="chap-activation.html#thm:activation">Theorem 28</a></li>
+          
+          <li><a href="chap-certificates.html#thm:witness-split">Theorem 36</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.criticalWindow_of_fixed_certificates" class="lean_decl">EllipsoidFitting.Window.criticalWindow_of_fixed_certificates</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(0 {\lt} \tau {\lt} 1/2\) and \(\tau {\lt} \varepsilon \). A primal construction control at the lower calibrated sample size \(m_-\) and a refutation at the upper one \(m_+\), both at internal slack \(\tau \), imply \(\operatorname {CriticalWindow}(\varepsilon )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> At \(m_-\) the primal witness fits (Theorem&#160;<a href="chap-certificates.html#thm:witness-split">36</a>). Both calibrated sizes are within \(O(d^{3/2+\tau })\) of \(d^2/4\), and the gap \(\varepsilon - \tau \) absorbs the constant. Monotonicity in \(m\) (Lemma&#160;<a href="chap-supporting.html#lem:monotone">53</a>) transfers both limits to every sequence. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-estimates.html" title="The two analytic estimates"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

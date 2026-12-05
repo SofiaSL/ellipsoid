@@ -1,0 +1,163 @@
+\chapter{The theorem and the shape of its proof}
+\label{chap:overview}
+
+This blueprint maps the Lean proof in this repository onto the paper
+S.~de la Cerda, A.~Potechin, M.~Tulsiani, J.~Xu, \emph{Sharp Phase Transition
+for Ellipsoid Fitting} (STOC~2027, paper \#193; arXiv:2608.12415). Theorem,
+section and equation numbers refer to the STOC~2027 version. Every node is
+fully formalized, with no \texttt{sorry} and only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The dependency edges were
+computed from the Lean proof terms.
+
+The chapters are ordered by importance. This chapter states the result and
+outlines the proof. Chapters~\ref{chap:estimates}--\ref{chap:activation} contain
+the new mathematics. Chapters~\ref{chap:certificates}
+and~\ref{chap:truncation} contain the framework from the paper in the form the
+proof uses it. Routine facts are collected in the appendix.
+
+\section{The result}
+
+Let $v_1, \dots, v_m$ be independent $\mathcal{N}(0, I_d/d)$ points of
+$\mathbb{R}^d$, and let $\operatorname{fitProb}(d, m)$ be the probability that
+some $\Lambda \succeq 0$ satisfies $v_i^\top \Lambda v_i = 1$ for all $i$, that
+is, that an origin-centered ellipsoid passes through all the points
+(Definition~\ref{def:model}). De la Cerda, Potechin, Tulsiani and Xu showed
+that the answer changes at $m = d^2/4$, with a window of relative width $o(1)$.
+The theorem below has a window of half-width $d^{31/16}$ with prefactor one, a
+power saving over $o(d^2)$.
+
+\begin{theorem}[Main theorem]
+  \label{thm:main}
+  \lean{EllipsoidFittingChallenge.threshold_positive,
+    EllipsoidFittingChallenge.threshold_negative}
+  \leanok
+  For every $m : \mathbb{N} \to \mathbb{N}$:
+  \begin{itemize}
+    \item if $m(d) \le d^2/4 - d^{31/16}$ for all large $d$, then
+      $\operatorname{fitProb}(d, m(d)) \to 1$;
+    \item if $m(d) \ge d^2/4 + d^{31/16}$ for all large $d$, then
+      $\operatorname{fitProb}(d, m(d)) \to 0$.
+  \end{itemize}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:window}
+  This is Theorem~\ref{thm:window} at $\varepsilon = 7/16$, since
+  $3/2 + 7/16 = 31/16$.
+\end{proof}
+
+\begin{definition}[Unit-prefactor window]
+  \label{def:critical-window}
+  \lean{EllipsoidFitting.Window.CriticalWindow}
+  \leanok
+  \uses{def:model}
+  $\operatorname{CriticalWindow}(\varepsilon)$ states the two limits of
+  Theorem~\ref{thm:main} with half-width $d^{3/2+\varepsilon}$ in place of
+  $d^{31/16}$.
+\end{definition}
+
+\begin{theorem}[Every window exponent above $29/15$]
+  \label{thm:window}
+  \lean{EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths,
+    EllipsoidFitting.Window.thirty_one_sixteenths}
+  \leanok
+  $\operatorname{CriticalWindow}(\varepsilon)$ holds for every
+  $\varepsilon > 13/30$, that is, for every half-width exponent above $29/15$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assembly, thm:positive-stems}
+  Apply Theorem~\ref{thm:assembly} at internal slack $\tau = 13/30$, where the
+  degree exponent is $1/6 - \tau/3 = 1/45$, with stem exponent $a = 3/44$. The
+  positive stems have mean square $O(d^{-61/440})$
+  (Theorem~\ref{thm:positive-stems}), and $2a = 60/440 < 61/440$.
+\end{proof}
+
+\section{Outline of the proof}
+
+\textbf{Certificates.} Fitting is shown by an explicit primal witness
+$\Lambda \succeq 0$ with $\mathcal{L}(\Lambda) = \mathbb{1}$. A fit is refuted
+by weak duality with an explicit dual witness
+(Proposition~\ref{prop:weak-duality}). Both witnesses apply one polynomial
+activation $p$ to a matrix $Q$ whose spectrum approaches the semicircle law,
+followed by an exact correction that restores the linear constraints
+(Definition~\ref{def:witnesses}).
+
+\textbf{Size of the window.} With $A = \mathbb{E}_{\mathrm{sc}}[p^2] - 1$,
+the ideal primal and dual sample sizes are $d^2/[2(1+A)]$ and
+$Ad^2/[2(1+A)]$. Both are at distance $d^2(A-1)/[4(1+A)]$ from $d^2/4$, so the
+window is the activation gap $A - 1$ times $d^2$. An explicit activation of
+degree $12K + 2$ has gap $O(K^{-3})$ (Theorem~\ref{thm:activation}). With
+$K = \lceil d^{1/45}\rceil$ the half-width is $O(d^{29/15})$, and the gap
+$31/16 - 29/15 = 1/240$ absorbs the constant.
+
+\textbf{What has to be proved.} $Q$ is a truncated expansion in Hermite
+graph matrices. Its first-exit truncation writes each witness as a retained
+part plus one small residual (Theorems~\ref{thm:sharpened-truncation}
+and~\ref{thm:witness-split}). Positivity then needs three estimates at degree
+$K = \lceil d^{1/45}\rceil$, each with probability tending to one and each
+smaller than the slack $K^{-3}$:
+\begin{enumerate}
+  \item the \textbf{horizontal estimate} (Theorem~\ref{thm:horizontal}): the
+    collision of the retained expansion with one step of the recurrence;
+  \item the \textbf{vertical estimate} (Theorem~\ref{thm:vertical}): the
+    correction coming from the inverse of the Gram operator, the longest part
+    of the proof;
+  \item the \textbf{projected identity} (Theorem~\ref{thm:projected-identity}):
+    $\|\Pi^\perp I\|_{\mathrm{op}} = O(d^{-1/2+\eta})$, which the dual side
+    subtracts. The paper bounds it only in Frobenius norm.
+\end{enumerate}
+The new estimates of this development are the fourth moments behind items~1
+and~2. They keep the Gaussian weights of the actual witness, and the vertical
+correction is controlled at polynomial degree.
+
+\section{Assembly}
+
+\begin{theorem}[Window from the estimates]
+  \label{thm:assembly}
+  \lean{EllipsoidFitting.Window.criticalWindow_of_positive_stems_at}
+  \leanok
+  Let $0 < \tau < 1/2$ and $\tau < \varepsilon$. Let the degree exponent
+  $\kappa = 1/6 - \tau/3$ satisfy $1 \le 300\kappa$ and $\kappa \le 1/45$, and
+  let $a > 1/2 - \tau$. If the positive stems of both calibrated families are
+  bounded by $d^{-a}$ (Definition~\ref{def:receiver-tasks}), then
+  $\operatorname{CriticalWindow}(\varepsilon)$ holds.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:jacobi, thm:constructions, thm:dual-refutation, thm:fixed-certificates, thm:gram, thm:vertical}
+  \begin{itemize}
+    \item Horizontal control is Theorem~\ref{thm:horizontal}.
+    \item The vertical estimate is Theorem~\ref{thm:vertical}, whose remaining
+      input comes from the positive stems via Lemma~\ref{lem:jacobi}.
+    \item These give the primal and dual constructions
+      (Theorem~\ref{thm:constructions}).
+    \item The empirical energies of the refutation follow from
+      Theorem~\ref{thm:gram}.
+    \item Theorems~\ref{thm:dual-refutation} and~\ref{thm:fixed-certificates}
+      conclude.
+  \end{itemize}
+\end{proof}
+
+\begin{theorem}[Window from fixed certificates]
+  \label{thm:fixed-certificates}
+  \lean{EllipsoidFitting.Window.criticalWindow_of_fixed_certificates}
+  \leanok
+  \uses{def:controls, def:critical-window}
+  Let $0 < \tau < 1/2$ and $\tau < \varepsilon$. A primal construction control
+  at the lower calibrated sample size $m_-$ and a refutation at the upper one
+  $m_+$, both at internal slack $\tau$, imply
+  $\operatorname{CriticalWindow}(\varepsilon)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:calibration, lem:dual-laws, lem:gram-invertible, lem:monotone, lem:parameters, lem:vertical-records, thm:activation, thm:witness-split}
+  At $m_-$ the primal witness fits (Theorem~\ref{thm:witness-split}). Both
+  calibrated sizes are within $O(d^{3/2+\tau})$ of $d^2/4$, and the gap
+  $\varepsilon - \tau$ absorbs the constant. Monotonicity in $m$
+  (Lemma~\ref{lem:monotone}) transfers both limits to every sequence.
+\end{proof}

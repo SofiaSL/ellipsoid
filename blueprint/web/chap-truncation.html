@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Truncation of the graph expansion</title>
+<link rel="next" href="chap-supporting.html" title="Supporting material" />
+<link rel="prev" href="chap-certificates.html" title="Certificates and the witness split" />
+<link rel="up" href="index.html" title="ellipsoid" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">ellipsoid</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-overview.html"><span class="toc_ref">1</span> <span class="toc_entry">The theorem and the shape of its proof</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-overview.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000005"><span class="toc_ref">1.2</span> <span class="toc_entry">Outline of the proof</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000006"><span class="toc_ref">1.3</span> <span class="toc_entry">Assembly</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-estimates.html"><span class="toc_ref">2</span> <span class="toc_entry">The two analytic estimates</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-estimates.html#a0000000009"><span class="toc_ref">2.1</span> <span class="toc_entry">The horizontal estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-estimates.html#a0000000010"><span class="toc_ref">2.2</span> <span class="toc_entry">The vertical estimate</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="chap-estimates.html#a0000000011"><span class="toc_ref">2.2.1</span> <span class="toc_entry">Ingredients of the vertical estimate</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-projected-identity.html"><span class="toc_ref">3</span> <span class="toc_entry">The projected identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-projected-identity.html#a0000000012"><span class="toc_ref">3.1</span> <span class="toc_entry">Proof of the operator bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-activation.html"><span class="toc_ref">4</span> <span class="toc_entry">The activation gap</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html"><span class="toc_ref">5</span> <span class="toc_entry">Certificates and the witness split</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-certificates.html#a0000000013"><span class="toc_ref">5.1</span> <span class="toc_entry">Certificates</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html#a0000000014"><span class="toc_ref">5.2</span> <span class="toc_entry">Constructions at the calibrated sample sizes</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-truncation.html"><span class="toc_ref">6</span> <span class="toc_entry">Truncation of the graph expansion</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-truncation.html#a0000000015"><span class="toc_ref">6.1</span> <span class="toc_entry">From graphs to scalars</span></a>
+ </li>
+<li class="">
+  <a href="chap-truncation.html#a0000000016"><span class="toc_ref">6.2</span> <span class="toc_entry">Branching bounds</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Parameters</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:truncation">6 Truncation of the graph expansion</h1>
+
+<p>The matrix to which the activation is applied is a signed combination of Hermite graph matrices indexed by proper derivation trees (Definition&#160;<a href="chap-supporting.html#def:graph-matrix">63</a>). The expansion is truncated hereditarily: a tree is dropped once it first leaves a size budget. First-exit cancellation writes each witness as a retained part plus one residual, and a single linear cutoff serves both witnesses. The squared coefficient mass is the law of a subcritical branching process, which controls what is omitted. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:first-exit">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">41</span>
+    <span class="definition_thmtitle">First-exit truncation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#def:first-exit">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.step" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.step</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.SharpenedTruncation" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.SharpenedTruncation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The retained expansion is the signed graph combination of the derivations within the size budget, with no height parameter. The step applies the proper recursion once to it. The residual is the step minus the retained expansion. The truncation certificate records the retained and omitted masses for the primal and dual laws at one cutoff \(\lceil CK\rceil \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:sharpened-truncation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">42</span>
+    <span class="theorem_thmtitle">Common truncation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#thm:sharpened-truncation">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual_leadingVariance_le_omitted" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual_leadingVariance_le_omitted</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual_squared_mass_le_omitted" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual_squared_mass_le_omitted</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.sharpened_hereditary_truncation_explicit" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.sharpened_hereditary_truncation_explicit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The leading variance of the first-exit residual is at most the universal omitted squared mass. At aspect ratio at most \(3/4\) and offspring mean at most \(8/9\), the cutoff factor \(16128(M+1)\) makes the omitted mass \(O(K^{-M})\). The bound holds for every path cap and every admissible aspect ratio, simultaneously for the primal and dual laws. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The scalar tail of Lemma&#160;<a href="chap-truncation.html#lem:branching-tail">48</a>, with the moment bounds of Lemma&#160;<a href="chap-truncation.html#lem:quadratic-coefficients">49</a>, transferred to graphs by Lemma&#160;<a href="chap-truncation.html#lem:leading-variance">45</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:first-exit">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">43</span>
+    <span class="lemma_thmtitle">First-exit cancellation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#lem:first-exit">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
+          
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.step_eq_full_of_children" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.step_eq_full_of_children</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual_support_firstExit" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual_support_firstExit</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.evaluate_residual" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.evaluate_residual</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    One proper recursion step agrees with the full coefficient whenever all immediate children are retained, even when the parent is omitted. Hence the residual is supported on first exits, and the matrix identity holds after collecting all duplicate graphs. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Heredity of the truncation. </p>
+
+  </div>
+</div>
+<h1 id="a0000000015">6.1 From graphs to scalars</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:leading-variance">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">44</span>
+    <span class="definition_thmtitle">Leading variance</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#def:leading-variance">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.leadingCovariance" class="lean_decl">EllipsoidFitting.Graph.Cactus.leadingCovariance</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.leadingVariance" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.leadingVariance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The leading covariance of two encoded derivations is the number of boundary-preserving graph isomorphisms between them, times \(2^{\text{leaves}}\) and \((\gamma /2)^{\text{cost}}\). The leading variance of a signed combination is the corresponding quadratic form. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:leading-variance">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">45</span>
+    <span class="lemma_thmtitle">Leading variance and branching mass</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#lem:leading-variance">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-truncation.html#def:leading-variance">Definition 44</a></li>
+          
+          <li><a href="chap-truncation.html#lem:branching-tail">Lemma 48</a></li>
+          
+          <li><a href="chap-activation.html#lem:calibration">Lemma 32</a></li>
+          
+          <li><a href="chap-truncation.html#lem:dual-laws">Lemma 50</a></li>
+          
+          <li><a href="chap-truncation.html#lem:first-exit">Lemma 43</a></li>
+          
+          <li><a href="chap-supporting.html#lem:parameters">Lemma 68</a></li>
+          
+          <li><a href="chap-activation.html#thm:activation">Theorem 28</a></li>
+          
+          <li><a href="chap-truncation.html#thm:orbits">Theorem 46</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BoundedTree.retained_sum_weight" class="lean_decl">EllipsoidFitting.Graph.BoundedTree.retained_sum_weight</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BoundedTree.omitted_sum_weight" class="lean_decl">EllipsoidFitting.Graph.BoundedTree.omitted_sum_weight</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.BoundedTree.weight_eq_squared_amplitude" class="lean_decl">EllipsoidFitting.Graph.BoundedTree.weight_eq_squared_amplitude</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_eq" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual_apply_of_firstExit" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual_apply_of_firstExit</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.omitted_full_squared_mass_le" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.omitted_full_squared_mass_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.finite_full_squared_mass_le_one" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.finite_full_squared_mass_le_one</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_le_one" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_le_one</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.leadingVariance_le" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.leadingVariance_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained_support_proper" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained_support_proper</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.residual_support_proper" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.residual_support_proper</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.leadingVariance_eq_of_iso_invariant" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.leadingVariance_eq_of_iso_invariant</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq_pgf" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq_pgf</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.joint_retained_leadingVariance_of_uniform" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.joint_retained_leadingVariance_of_uniform</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.primal_retained_mass_rounding_defect" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.primal_retained_mass_rounding_defect</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_eq_sum_class_squares" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_eq_sum_class_squares</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_le_leadingVariance" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_le_leadingVariance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<ul class="itemize">
+  <li><p>The Gaussian second moment of a signed graph combination is at most its leading variance. </p>
+</li>
+  <li><p>The leading variance is at most the ordered squared mass, with equality for isomorphism-invariant vectors. </p>
+</li>
+  <li><p>The retained ordered squared mass equals the scalar retained-size mass. It is at most one below criticality, and at criticality it equals the scalar total-size generating function. </p>
+</li>
+  <li><p>The retained variance lies in \([1 - 3K^{-M}, 1]\) on the dual side, and in \([1 - 3K^{-M} - \lceil CK\rceil \cdot 2(1+A)/d^2,\  1]\) at the integer-calibrated primal sample size. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The orbit equality (Theorem&#160;<a href="chap-truncation.html#thm:orbits">46</a>) turns isomorphism counts into ordered tree counts, and the squared amplitude of an ordered decorated tree is its branching weight. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:orbits">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">46</span>
+    <span class="theorem_thmtitle">Automorphisms and derivation fibers</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#thm:orbits">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.Realization.firstPorts_injective" class="lean_decl">EllipsoidFitting.Graph.SquareTree.Realization.firstPorts_injective</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.card_outgoingProfile_mul_leaf_factor" class="lean_decl">EllipsoidFitting.Graph.Cactus.card_outgoingProfile_mul_leaf_factor</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_bound" class="lean_decl">EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_bound</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.exists_singleFlip" class="lean_decl">EllipsoidFitting.Graph.SquareTree.exists_singleFlip</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.Realization.profile_surjective_reoriented" class="lean_decl">EllipsoidFitting.Graph.SquareTree.Realization.profile_surjective_reoriented</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.Realization.reoriented_of_same_graph" class="lean_decl">EllipsoidFitting.Graph.SquareTree.Realization.reoriented_of_same_graph</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_eq" class="lean_decl">EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.Cactus.retainedCoefficient_eq_of_iso" class="lean_decl">EllipsoidFitting.Graph.Cactus.retainedCoefficient_eq_of_iso</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.Reoriented.compress_cost_eq" class="lean_decl">EllipsoidFitting.Graph.SquareTree.Reoriented.compress_cost_eq</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.SquareTree.Reoriented.retainedCoefficient_eq" class="lean_decl">EllipsoidFitting.Graph.SquareTree.Reoriented.retainedCoefficient_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   A rooted graph and one outgoing port per square determine the ordered tree, and the number of orientation profiles times \(2^{\text{leaves}}\) is \(2^{\text{cost}}\). Every graph-isomorphism fiber is exactly one local-reorientation class, so the orbit bound is an equality on complete proper fibers. Cost and retained coefficients are constant on fibers. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000058">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Local reversals at single squares generate the reorientation class. Every profile is realized within the class of a given realization, and two realizations with the same graph are reorientations of each other. </p>
+
+  </div>
+</div>
+<h1 id="a0000000016">6.2 Branching bounds</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:offspring">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">47</span>
+    <span class="definition_thmtitle">Offspring law</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#def:offspring">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.totalProgenyPolynomial" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.totalProgenyPolynomial</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   An offspring law of degree \(D\) is a probability distribution on \(\{ 0, \dots , D\} \) with generating function \(\varphi \). The total progeny polynomial iterates \(T(z) = z\, \varphi (T(z))\) from \(0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:branching-tail">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">48</span>
+    <span class="lemma_thmtitle">Linear size cutoff; Corollary 5.3, coefficient form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#lem:branching-tail">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-truncation.html#def:offspring">Definition 47</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.barrier_of_moments" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.barrier_of_moments</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.decoratedProgeny_tail_of_moments" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.decoratedProgeny_tail_of_moments</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.geometricCost" class="lean_decl">EllipsoidFitting.Quantitative.geometricCost</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.geometricDecorated_polynomial_tail" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.geometricDecorated_polynomial_tail</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.eventually_geometricDecorated_linear_cutoff" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.eventually_geometricDecorated_linear_cutoff</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.OffspringLaw.retainedSize_mass_defect" class="lean_decl">EllipsoidFitting.Quantitative.OffspringLaw.retainedSize_mass_defect</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Take offspring laws of degree at most \(cK\) with mean at most \(\rho {\lt} 1\) and second moment at most \(V\), decorated by geometric MP paths. For every \(M\) there is a linear cutoff \(S = O(K)\) beyond which the decorated total size has mass at most \(K^{-M}\). The bound is uniform in the depth, the path cap and the path ratio \(r \le r_0 {\lt} 1\). The retained-mass loss splits into depth, path and size losses. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Under the hypotheses, \((1 + (1-\rho )t/4)\, \varphi (1+t) \le 1 + t\) for \(t \asymp \log K/K\). This barrier bounds the generating function at \(1 + t\), and hence its coefficients beyond \(S\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:quadratic-coefficients">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">49</span>
+    <span class="lemma_thmtitle">Quadratic coefficient bounds</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#lem:quadratic-coefficients">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_tendsto" class="lean_decl">EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_tendsto</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_derivative_bound" class="lean_decl">EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_derivative_bound</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.positiveLocalizedOffspringCoefficients_quadratic_bound" class="lean_decl">EllipsoidFitting.Quantitative.positiveLocalizedOffspringCoefficients_quadratic_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If \(|p'| \le D\) on \([-2, 2]\), then \(\sum _j (j+2)^2\,  b_{j+2}(p)^2 \le 4D^2\). In particular the nonlinear offspring coefficients of the positive activation satisfy this bound with constant \(16\), independently of \(K\), so its offspring laws have bounded second moment. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The derivative bound of Theorem&#160;<a href="chap-activation.html#thm:activation">28</a>, expanded in the Chebyshev basis. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:dual-laws">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">50</span>
+    <span class="lemma_thmtitle">Dual offspring laws</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-truncation.html#lem:dual-laws">#</a>
+    
+    <a class="icon proof" href="chap-truncation.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-truncation.html#def:offspring">Definition 47</a></li>
+          
+          <li><a href="chap-activation.html#def:cR">Definition 29</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.dualOffspringLaw" class="lean_decl">EllipsoidFitting.Quantitative.dualOffspringLaw</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.dualOffspringCoefficients_mass" class="lean_decl">EllipsoidFitting.Quantitative.dualOffspringCoefficients_mass</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.dualOffspringLaw_mean_le" class="lean_decl">EllipsoidFitting.Quantitative.dualOffspringLaw_mean_le</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Quantitative.dualOffspringLaw_secondMoment_le" class="lean_decl">EllipsoidFitting.Quantitative.dualOffspringLaw_secondMoment_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Scale the positive arities by \(\rho \) and replace the constant coefficient by \(c_R b_0\). The squared mass of the result is exactly \(\rho \), and its mean and second moment are at most those of the primal law. So one cutoff serves both sides. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000061">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The choice of \(c_R\) (Definition&#160;<a href="chap-activation.html#def:cR">29</a>) fixes the squared mass; the moment bounds compare the two normalized laws directly. </p>
+
+  </div>
+</div>
+
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-certificates.html" title="Certificates and the witness split"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-supporting.html" title="Supporting material"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

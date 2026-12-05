@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The two analytic estimates</title>
+<link rel="next" href="chap-projected-identity.html" title="The projected identity" />
+<link rel="prev" href="chap-overview.html" title="The theorem and the shape of its proof" />
+<link rel="up" href="index.html" title="ellipsoid" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">ellipsoid</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-overview.html"><span class="toc_ref">1</span> <span class="toc_entry">The theorem and the shape of its proof</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-overview.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000005"><span class="toc_ref">1.2</span> <span class="toc_entry">Outline of the proof</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000006"><span class="toc_ref">1.3</span> <span class="toc_entry">Assembly</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-estimates.html"><span class="toc_ref">2</span> <span class="toc_entry">The two analytic estimates</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-estimates.html#a0000000009"><span class="toc_ref">2.1</span> <span class="toc_entry">The horizontal estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-estimates.html#a0000000010"><span class="toc_ref">2.2</span> <span class="toc_entry">The vertical estimate</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="chap-estimates.html#a0000000011"><span class="toc_ref">2.2.1</span> <span class="toc_entry">Ingredients of the vertical estimate</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-projected-identity.html"><span class="toc_ref">3</span> <span class="toc_entry">The projected identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-projected-identity.html#a0000000012"><span class="toc_ref">3.1</span> <span class="toc_entry">Proof of the operator bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-activation.html"><span class="toc_ref">4</span> <span class="toc_entry">The activation gap</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html"><span class="toc_ref">5</span> <span class="toc_entry">Certificates and the witness split</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-certificates.html#a0000000013"><span class="toc_ref">5.1</span> <span class="toc_entry">Certificates</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html#a0000000014"><span class="toc_ref">5.2</span> <span class="toc_entry">Constructions at the calibrated sample sizes</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-truncation.html"><span class="toc_ref">6</span> <span class="toc_entry">Truncation of the graph expansion</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-truncation.html#a0000000015"><span class="toc_ref">6.1</span> <span class="toc_entry">From graphs to scalars</span></a>
+ </li>
+<li class="">
+  <a href="chap-truncation.html#a0000000016"><span class="toc_ref">6.2</span> <span class="toc_entry">Branching bounds</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Parameters</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:estimates">2 The two analytic estimates</h1>
+
+<p>Both witnesses are positive once two errors are smaller than the slack \(\delta = K^{-3}\), with probability tending to one, at the two calibrated sample sizes. Here \(K = \lceil d^{\kappa }\rceil \) is the degree scale, with \(\kappa = 1/45\) in the main theorem, so \(\delta = d^{-1/15}\). Both estimates are proved for the actual witnesses: the fourth-moment calculations keep the Gaussian weights of the actual retained expansion rather than bounding a model. </p>
+<h1 id="a0000000009">2.1 The horizontal estimate</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:controls">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6</span>
+    <span class="definition_thmtitle">Horizontal and construction controls</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#def:controls">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-activation.html#def:activation">Definition 27</a></li>
+          
+          <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+          <li><a href="chap-supporting.html#def:parameters">Definition 67</a></li>
+          
+          <li><a href="chap-supporting.html#def:semicircle">Definition 58</a></li>
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.HorizontalWitnessControl" class="lean_decl">EllipsoidFitting.Window.HorizontalWitnessControl</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.ProperRecursion.ConstructionControl" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.ConstructionControl</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    <em>Horizontal control</em> of a calibrated family means that, with probability tending to one: </p>
+<ul class="itemize">
+  <li><p>the retained matrix lies in \(\operatorname {QF}(2 + \mu )\), where \(\mu = 1/(2(12K+2)^2)\); </p>
+</li>
+  <li><p>the horizon error of the activation lies in \(\operatorname {QF}(r)\) for some \(r = o(K^{-3})\). </p>
+</li>
+</ul>
+<p> Here \(Q \in \operatorname {QF}(r)\) means that \(Q\) is symmetric with \(|x^\top Q x| \le r\| x\| ^2\). A <em>construction control</em> collects horizon, seed, vertical and boundary radii, all \(o(\delta )\), with the spectral bound on the retained matrix. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:horizontal">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">7</span>
+    <span class="theorem_thmtitle">Horizontal estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:horizontal">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000022"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-estimates.html#def:controls">Definition 6</a></li>
+          
+          <li><a href="chap-supporting.html#lem:outer-floor">Lemma 61</a></li>
+          
+          <li><a href="chap-supporting.html#lem:spectral">Lemma 57</a></li>
+          
+          <li><a href="chap-supporting.html#lem:variance-chebyshev">Lemma 60</a></li>
+          
+          <li><a href="chap-truncation.html#thm:sharpened-truncation">Theorem 42</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.ProfileEscape.calibrated_horizontal_of_level_rate" class="lean_decl">EllipsoidFitting.Window.ProfileEscape.calibrated_horizontal_of_level_rate</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.ProfileEscape.calibrated_backtrack_energy_of_degree" class="lean_decl">EllipsoidFitting.Window.ProfileEscape.calibrated_backtrack_energy_of_degree</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(1 {\lt} 616\kappa \) and \(\kappa {\lt} 1/36\), both calibrated families have horizontal control through the full activation horizon. The collision of the retained expansion with one step of the recurrence has operator norm at most \(K^{-5}/2\) at every level simultaneously. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000022">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> A fourth-moment calculation that keeps the Gaussian weights of the actual witness. A shrinking random-collision radius handles the random collisions, and a weighted bound handles the finite backtracks. Norms come from traces. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:gram">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">8</span>
+    <span class="theorem_thmtitle">Collision energy at the upper sample</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:gram">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000023"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.ProfileEscape.calibrated_collision_energy_below_one_fortieth" class="lean_decl">EllipsoidFitting.Window.ProfileEscape.calibrated_collision_energy_below_one_fortieth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\kappa {\lt} 1/40\) and \(1 {\lt} 616\kappa \), the unrestricted collision energy, including the finite backtrack, fits the one-fifth power budget uniformly through twice the activation horizon. This feeds the empirical energies of the refutation (Lemma&#160;<a href="chap-certificates.html#lem:dual-energies">39</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000023">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The fourth-moment estimates of Theorem&#160;<a href="chap-estimates.html#thm:horizontal">7</a>, at the upper sample. </p>
+
+  </div>
+</div>
+<h1 id="a0000000010">2.2 The vertical estimate</h1>
+<p>The vertical correction comes from the inverse of the Gram operator \(G = \mathcal{L}\circ \mathcal{A}\), where \(\mathcal{A}\) is the off-diagonal lift. It splits into four parts: </p>
+<ul class="itemize">
+  <li><p>a centered collision (Theorem&#160;<a href="chap-estimates.html#thm:centered-collision">14</a>); </p>
+</li>
+  <li><p>a signed creation field (Theorem&#160;<a href="chap-estimates.html#thm:creation">11</a>); </p>
+</li>
+  <li><p>a Schur-complement diagonal (Lemmas&#160;<a href="chap-estimates.html#lem:direct-pin">18</a> and&#160;<a href="chap-estimates.html#lem:projected-creation">19</a>); </p>
+</li>
+  <li><p>the projected identity (Chapter&#160;<a href="chap-projected-identity.html">3</a>). </p>
+</li>
+</ul>
+<p> What remains is the inverse transport of two boundary roots, which reduces to the positive stems (Theorem&#160;<a href="chap-estimates.html#thm:positive-stems">12</a>). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:receiver-tasks">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">9</span>
+    <span class="definition_thmtitle">Receiver tasks</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#def:receiver-tasks">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.LeadingReceiverTask" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.LeadingReceiverTask</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.PositiveStemBound" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.PositiveStemBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The leading receiver task is the inverse transport of the two old boundary roots. A positive stem bound with exponent \(a\) bounds the positive stems of the two boundary-root fields by \(d^{-a}\), simultaneously over all stem lengths up to the logarithmic inverse horizon. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:vertical">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">10</span>
+    <span class="theorem_thmtitle">Vertical estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:vertical">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-estimates.html#def:receiver-tasks">Definition 9</a></li>
+          
+          <li><a href="chap-estimates.html#lem:direct-pin">Lemma 18</a></li>
+          
+          <li><a href="chap-estimates.html#lem:projected-creation">Lemma 19</a></li>
+          
+          <li><a href="chap-estimates.html#thm:centered-collision">Theorem 14</a></li>
+          
+          <li><a href="chap-projected-identity.html#thm:projected-identity">Theorem 21</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.vertical_of_leading_receiver" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.vertical_of_leading_receiver</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(\kappa \le 1/45\), the leading receiver task implies that the full inverse correction of a calibrated family has quadratic-form radius \(o(K^{-3})\). After projection the inverse diagonal has radius \(O(d^{-67/1000})\), below the budget \(d^{-1/15}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Combine: </p>
+<ul class="itemize">
+  <li><p>the centered collision (Theorem&#160;<a href="chap-estimates.html#thm:centered-collision">14</a>); </p>
+</li>
+  <li><p>the projected creation (Lemma&#160;<a href="chap-estimates.html#lem:projected-creation">19</a>); </p>
+</li>
+  <li><p>the restored diagonal pin (Lemma&#160;<a href="chap-estimates.html#lem:direct-pin">18</a>); </p>
+</li>
+  <li><p>the projected identity (Theorem&#160;<a href="chap-projected-identity.html#thm:projected-identity">21</a>). </p>
+</li>
+</ul>
+<p> Only the inverse transport of the two boundary roots is left, and that is the hypothesis. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:creation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">11</span>
+    <span class="theorem_thmtitle">Signed creation field</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:creation">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+          <li><a href="chap-truncation.html#lem:leading-variance">Lemma 45</a></li>
+          
+          <li><a href="chap-estimates.html#lem:pinned-counts">Lemma 15</a></li>
+          
+          <li><a href="chap-truncation.html#lem:quadratic-coefficients">Lemma 49</a></li>
+          
+          <li><a href="chap-supporting.html#lem:spectral">Lemma 57</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.calibrated_signed_created_good" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.calibrated_signed_created_good</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.activation_nonlinear_abs_sum" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.activation_nonlinear_abs_sum</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(\kappa \le 1/45\), the complete signed creation field, over every calibrated arity and every retained tree, has operator radius \(d^{-3/40}\) with probability tending to one. The nonlinear activation coefficients have absolute sum at most \(4\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000025">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> At the full stem horizon \(L\), the operator fourth moment is \(O((L+1)^4 d^{-7/22})\). The worst case is deficit two. Its four copies use at most thirty pinned row and column incidences (Lemma&#160;<a href="chap-estimates.html#lem:pinned-counts">15</a>), so the coefficient sum costs at most fifteen powers of the source volume \(N \le d^{1/22}\). Summing over the activation coefficients costs a constant. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:positive-stems">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">12</span>
+    <span class="theorem_thmtitle">Positive stems</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:positive-stems">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000026"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.calibrated_positive_stem_energy" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.calibrated_positive_stem_energy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\kappa \le 1/45\), each positive stem of the two boundary roots has mean square \(O(d^{4/40 - 21/88}) = O(d^{-61/440})\), uniformly in the stem depth through the inverse horizon. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000026">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Split the horizontal words at total cost \(d^{1/40}\) (Lemma&#160;<a href="chap-estimates.html#lem:cost-split">16</a>). Above the cutoff, exponential tilting gives arbitrarily large inverse powers. Below it, the mixed fourth moment is \(O(d^{-21/44})\), and keeping both active columns in the off-diagonal mask costs four powers of the cutoff (Lemma&#160;<a href="chap-estimates.html#lem:masked-wrap">17</a>). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:jacobi">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">13</span>
+    <span class="lemma_thmtitle">Jacobi transfer</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:jacobi">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-estimates.html#def:receiver-tasks">Definition 9</a></li>
+          
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          
+          <li><a href="chap-supporting.html#lem:mp-inverse">Lemma 62</a></li>
+          
+          <li><a href="chap-estimates.html#thm:creation">Theorem 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.positive_stems_of_energy" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.positive_stems_of_energy</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.leading_receiver_of_positive_stems" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.leading_receiver_of_positive_stems</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    If \(2a {\lt} s\) and every positive stem of length at most \(\lceil 1280\log d\rceil + 2\) has mean square at most \(Cd^{-s}\), then the positive stem bound with exponent \(a\) holds. If \(a {\gt} 1/2 - \varepsilon \), the positive stem bound implies the leading receiver task. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000027">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> A union bound over logarithmically many lengths gives the simultaneous radius. The logarithmic Jacobi inverse then preserves the strict saving: at the main schedule, \(d^{-3/44}\) beats \(d^{-1/15}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:centered-collision">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14</span>
+    <span class="theorem_thmtitle">Centered collision</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#thm:centered-collision">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.intermediate_centered_collision_good" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.intermediate_centered_collision_good</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\kappa \le 1/45\), the centered collision, including the signed newest-root term and the exact derivative receiver, has quadratic-form radius \(o(K^{-3})\) on both samples. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Sum the components of Lemma&#160;<a href="chap-estimates.html#lem:collision-components">20</a>. </p>
+
+  </div>
+</div>
+<h2 id="a0000000011">2.2.1 Ingredients of the vertical estimate</h2>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:pinned-counts">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">15</span>
+    <span class="lemma_thmtitle">Pinned counts</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:pinned-counts">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.InitialRootedWick.SourcePins.mixed_record_with_incidence" class="lean_decl">EllipsoidFitting.Graph.InitialRootedWick.SourcePins.mixed_record_with_incidence</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Graph.InitialRootedWick.SourcePins.fresh_record_with_incidence" class="lean_decl">EllipsoidFitting.Graph.InitialRootedWick.SourcePins.fresh_record_with_incidence</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   A nonzero term of any Hermite sector of an actual horizontal word admits a covering record with at most \(6z + 62\) weighted source incidences. A nonzero fresh four-copy term admits a record with both the weighted and the unweighted incidence bounds of its original pattern. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Combinatorics of the encoded shapes. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:cost-split">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">16</span>
+    <span class="lemma_thmtitle">Cost split</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:cost-split">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+          <li><a href="chap-truncation.html#lem:leading-variance">Lemma 45</a></li>
+          
+          <li><a href="chap-estimates.html#lem:pinned-counts">Lemma 15</a></li>
+          
+          <li><a href="chap-truncation.html#lem:quadratic-coefficients">Lemma 49</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.calibrated_absolute_cost_frob" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.calibrated_absolute_cost_frob</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    At cutoff \(d^{1/40}\), each filtered chain obeys the corresponding Frobenius bound uniformly over all nonlinear arities. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Fourth moments with the pinned counts of Lemma&#160;<a href="chap-estimates.html#lem:pinned-counts">15</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:masked-wrap">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">17</span>
+    <span class="lemma_thmtitle">Masked wrap</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:masked-wrap">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:operators">Definition 54</a></li>
+          
+          <li><a href="chap-supporting.html#lem:encoding">Lemma 64</a></li>
+          
+          <li><a href="chap-supporting.html#lem:model-facts">Lemma 52</a></li>
+          
+          <li><a href="chap-supporting.html#lem:parameters">Lemma 68</a></li>
+          
+          <li><a href="chap-supporting.html#lem:spectral">Lemma 57</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.stem_operator_two_column_energy" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.stem_operator_two_column_energy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Each positive outer stem costs only four powers of the vertex cap in squared norm, because its two output endpoints are distinct. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Keep both active columns in the off-diagonal mask. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:direct-pin">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">18</span>
+    <span class="lemma_thmtitle">Full-column pin</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:direct-pin">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          
+          <li><a href="chap-truncation.html#lem:leading-variance">Lemma 45</a></li>
+          
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          
+          <li><a href="chap-supporting.html#lem:mp-inverse">Lemma 62</a></li>
+          
+          <li><a href="chap-truncation.html#lem:quadratic-coefficients">Lemma 49</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.calibrated_direct_trial_pin" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.calibrated_direct_trial_pin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    The pin of the long polynomial diagonal trial is uniformly \(O(d^{-5/72})\) on both samples, strictly smaller than the slack \(d^{-1/15}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000032">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Restore the deleted column and bound the centered trial directly. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:projected-creation">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">19</span>
+    <span class="lemma_thmtitle">Projected creation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:projected-creation">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.intermediate_projected_created_good" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.intermediate_projected_created_good</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   The sample-dependent inverse Gram projection of the entire signed creation field has radius \(O(d^{-3/40})\), within the inverse-cube budget. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000033">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Theorem&#160;<a href="chap-estimates.html#thm:creation">11</a> and the MP inverse tails of Lemma&#160;<a href="chap-supporting.html#lem:mp-inverse">62</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:collision-components">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">20</span>
+    <span class="lemma_thmtitle">Components of the centered collision</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-estimates.html#lem:collision-components">#</a>
+    
+    <a class="icon proof" href="chap-estimates.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.intermediate_trial_sub_shared" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.intermediate_trial_sub_shared</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.calibrated_shared_sub_kernel_good" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.calibrated_shared_sub_kernel_good</a></li>
+          
+          <li><a href="https://SofiaSL.github.io/ellipsoid/docs/find/#doc/EllipsoidFitting.Window.VerticalPolynomial.intermediate_signed_root_good" class="lean_decl">EllipsoidFitting.Window.VerticalPolynomial.intermediate_signed_root_good</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(\kappa \le 1/45\): </p>
+<ul class="itemize">
+  <li><p>the three propagated responses have Frobenius norm \(O(d^{-3/40})\); </p>
+</li>
+  <li><p>the single-coordinate image, the kernel endpoint and the finite defect have operator norm \(O(d^{-3/8})\); </p>
+</li>
+  <li><p>the full newest-root response, including the radial term, has radius \(d^{-3/40} + K^{-4}\). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000034">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Exact algebra of the inverse expansion with MP inverse tails. Replacing the finite derivative by its exact receiver costs at most \(2/d^9\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-overview.html" title="The theorem and the shape of its proof"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-projected-identity.html" title="The projected identity"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

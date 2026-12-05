@@ -1,0 +1,369 @@
+\appendix
+
+\chapter{Supporting material}
+\label{chap:supporting}
+
+This appendix collects the definitions and routine facts that the main
+chapters use. These include the model, linear algebra, semicircle analysis,
+graph-matrix bookkeeping and the parameter schedule.
+
+\section{The model}
+
+\begin{definition}[Fit and Gaussian model]
+  \label{def:model}
+  \lean{EllipsoidFitting.IsFittingEllipsoid, EllipsoidFitting.HasEllipsoidFit,
+    EllipsoidFitting.gaussianPoint, EllipsoidFitting.gaussianSample,
+    EllipsoidFitting.fitProb}
+  \leanok
+  A matrix $\Lambda$ fits $v_1, \dots, v_m$ if $\Lambda \succeq 0$, possibly
+  singular, and $v_i^\top \Lambda v_i = 1$ for all $i$. The sample consists of
+  $m$ independent points with law $\mathcal{N}(0, I_d/d)$, each a product of
+  $d$ centered Gaussians of variance $1/d$. $\operatorname{fitProb}(d, m)$ is
+  the probability that some $\Lambda$ fits the sample.
+\end{definition}
+
+\begin{lemma}[Basic facts about the model]
+  \label{lem:model-facts}
+  \lean{EllipsoidFitting.gaussianPoint_eq_map_smul,
+    EllipsoidFitting.measurableSet_hasEllipsoidFit, EllipsoidFitting.noFitProb_eq,
+    EllipsoidFitting.tendsto_zero_of_subset_iUnion}
+  \leanok
+  \uses{def:model}
+  \begin{itemize}
+    \item $\mathcal{N}(0, I_d/d)$ is the image of $\mathcal{N}(0, I_d)$ under
+      $x \mapsto x/\sqrt{d}$.
+    \item The fit event is Borel, so the no-fit probability is
+      $1 - \operatorname{fitProb}$.
+    \item The union bound holds for outer measures, so failure events need not
+      be measurable.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The fit event is the projection of a closed set in a $\sigma$-compact space.
+\end{proof}
+
+\begin{lemma}[Monotonicity in $m$]
+  \label{lem:monotone}
+  \lean{EllipsoidFitting.HasEllipsoidFit.comp,
+    EllipsoidFitting.gaussianSample_map_comp_injective,
+    EllipsoidFitting.measurePreserving_comp_castLE, EllipsoidFitting.fitProb_antitone,
+    EllipsoidFitting.tendsto_one_of_antitone_single,
+    EllipsoidFitting.Window.negative_of_calibrated}
+  \leanok
+  $m \mapsto \operatorname{fitProb}(d, m)$ is non-increasing. Hence a limit $1$
+  at one calibrated sequence below $d^2/4$ transfers to every smaller
+  sequence, and a limit $0$ at one calibrated sequence above it transfers to
+  every larger sequence. The paper does not state this step, and the
+  refutation side needs it.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:model-facts}
+  A fitting ellipsoid fits every sub-tuple, and restricting the sample to its
+  first $n$ points is measure preserving.
+\end{proof}
+
+\section{Linear algebra}
+
+\begin{definition}[SDP operators]
+  \label{def:operators}
+  \lean{EllipsoidFitting.constraintMap, EllipsoidFitting.liftMap,
+    EllipsoidFitting.gramMatrix, EllipsoidFitting.frobInner, EllipsoidFitting.calR,
+    EllipsoidFitting.projS, EllipsoidFitting.projPerp}
+  \leanok
+  The operators are:
+  \begin{itemize}
+    \item $\mathcal{L}(X) = (v_i^\top X v_i)_i$ and
+      $\mathcal{L}^*(w) = \sum_i w_i v_i v_i^\top$;
+    \item the Gram matrix $M = \mathcal{L}\mathcal{L}^*$, with
+      $M_{ij} = \langle v_i, v_j\rangle^2$;
+    \item $\Pi = \mathcal{L}^* M^{-1}\mathcal{L}$ and $\Pi^\perp = \mathrm{id} - \Pi$;
+    \item $\mathcal{R} = \mathcal{L}^* M^{-1}\eta$, where $\eta_i = \|v_i\|^2 - 1$.
+  \end{itemize}
+  When $M$ is singular, Lean's convention $M^{-1} = 0$ gives junk values.
+  Section~2.1 of the paper writes $\mathcal{L}M^{-1}\eta$ for $\mathcal{R}$;
+  it should be $\mathcal{L}^*$.
+\end{definition}
+
+\begin{lemma}[Operator and projection identities]
+  \label{lem:linear-algebra}
+  \lean{EllipsoidFitting.constraintMap_liftMap, EllipsoidFitting.frobInner_liftMap_left,
+    EllipsoidFitting.range_liftMap, EllipsoidFitting.gramMatrix_isSymm,
+    EllipsoidFitting.projS_projS, EllipsoidFitting.projS_mem,
+    EllipsoidFitting.projS_of_mem, EllipsoidFitting.frobInner_projS_comm,
+    EllipsoidFitting.frobInner_pythagoras, EllipsoidFitting.constraintMap_projS,
+    EllipsoidFitting.constraintMap_projPerp, EllipsoidFitting.constraintMap_one_sub_calR}
+  \leanok
+  \uses{def:operators}
+  $\mathcal{L}^*$ is the Frobenius adjoint of $\mathcal{L}$, with range
+  $\mathcal{S}$. If $M$ is invertible, $\Pi$ is the orthogonal projection onto
+  $\mathcal{S}$, $\mathcal{L}\Pi^\perp = 0$, and
+  $\mathcal{L}(I - \mathcal{R}) = \mathbb{1}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Direct computation.
+\end{proof}
+
+\begin{lemma}[$M$ is invertible; Lemma 2.18, Corollary 4.15]
+  \label{lem:gram-invertible}
+  \lean{EllipsoidFitting.gaussianSample_gram_singular,
+    EllipsoidFitting.tendsto_gaussianSample_gram_singular_of_le,
+    MvPolynomial.measure_pi_zeroSet_eq_zero}
+  \leanok
+  \uses{def:model}
+  For $m \le d(d+1)/2$, $M$ is invertible almost surely.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:linear-algebra}
+  $\det M$ is a nonzero polynomial in the sample coordinates, and the zero set
+  of a nonzero polynomial is null.
+\end{proof}
+
+\begin{lemma}[Spectral facts; Claim B.10]
+  \label{lem:spectral}
+  \lean{EllipsoidFitting.loewnerLB_aeval, EllipsoidFitting.LoewnerLB.sub_QFBound,
+    EllipsoidFitting.spectrum_subset_Icc_of_QFBound, EllipsoidFitting.posSemidef_iff_real,
+    EllipsoidFitting.pow_lt_trace_of_not_QFBound}
+  \leanok
+  \begin{itemize}
+    \item \emph{Weyl step:} if $Q \in \operatorname{QF}(r)$ and $p \ge \kappa$
+      on $[-r, r]$, then $p(Q) \succeq \kappa$.
+    \item Lower bounds survive perturbations in $\operatorname{QF}(e)$, at a
+      loss of $e$.
+    \item \emph{Trace dominates the norm:} if $Y$ is symmetric and
+      $Y \notin \operatorname{QF}(r)$, then
+      $r^{2q} < \operatorname{Tr} Y^{2q}$.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Spectral theorem for real symmetric matrices.
+\end{proof}
+
+\section{Semicircle and Chebyshev analysis}
+
+\begin{definition}[Semicircle functionals; Definition 2.1]
+  \label{def:semicircle}
+  \lean{EllipsoidFitting.semicircleDensity, EllipsoidFitting.outerF,
+    EllipsoidFitting.chebCoeff, EllipsoidFitting.Quantitative.activationMass,
+    EllipsoidFitting.Quantitative.activationSquaredError,
+    EllipsoidFitting.Quantitative.activationLeakage}
+  \leanok
+  The semicircle density is $(2\pi)^{-1}\sqrt{4 - x^2}$ on $[-2, 2]$, and
+  $F(x) = 2\max(x, 0)$. The Chebyshev coefficients are
+  $b_j(f) = \mathbb{E}_{\mathrm{sc}}[f(x)U_j(x/2)]$. For an activation $p$:
+  \begin{itemize}
+    \item the coefficient mass is $A(p) = \mathbb{E}_{\mathrm{sc}}[p^2] - 1$;
+    \item the squared error is $\mathbb{E}_{\mathrm{sc}}[(p-F)^2]$;
+    \item the leakage is $\mathbb{E}_{\mathrm{sc}}[\max(-x,0)\,p]$.
+  \end{itemize}
+\end{definition}
+
+\begin{lemma}[Semicircle identities]
+  \label{lem:semicircle}
+  \lean{EllipsoidFitting.integral_chebyshevU_mul_chebyshevU,
+    EllipsoidFitting.integral_outerF, EllipsoidFitting.chebCoeff_outerF_zero,
+    EllipsoidFitting.integral_outerF_sq, EllipsoidFitting.Quantitative.chebCoeff_outerF_even,
+    EllipsoidFitting.Quantitative.reluBranchingMean_le,
+    EllipsoidFitting.Quantitative.activation_gap_identity}
+  \leanok
+  \uses{def:semicircle}
+  \begin{itemize}
+    \item The polynomials $U_j(x/2)$ are orthonormal.
+    \item $\mathbb{E}[F] = 8/(3\pi)$ and $\mathbb{E}[F^2] = 2$.
+    \item $b_{2k+2}(F) = (-1)^k\, 8/(\pi(2k+1)(2k+5))$, and the branching mean
+      of $F$ is at most $8/\pi^2 < 1$.
+    \item \emph{Gap identity:} if $p$ is continuous with $b_1(p) = 1$, then
+      $A(p) - 1 = \mathbb{E}[(p-F)^2] + 4\,\mathbb{E}[\max(-x,0)\,p]$.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Trigonometric integrals. For the gap identity, use
+  $F(x) = 2x + 2\max(-x, 0)$ and $U_1(x/2) = x$.
+\end{proof}
+
+\begin{lemma}[Three-term propagation; Lemma 2.21, Theorem 5.21]
+  \label{lem:variance-chebyshev}
+  \lean{EllipsoidFitting.Quantitative.three_term_propagation,
+    EllipsoidFitting.Quantitative.varianceChebyshev}
+  \leanok
+  Let $P_0 = 1$, $P_1 = X$ and $P_{t+2} = XP_{t+1} - P_t$. If $X_0 = 1$,
+  $X_1 = K$ and $KX_{t+1} = X_{t+2} + X_t + E_{t+1}$ in any real algebra, then
+  $X_t = P_t(K) - \sum_{1 \le s < t} P_{t-1-s}(K)E_s$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Induction on $t$.
+\end{proof}
+
+\begin{lemma}[Chebyshev growth]
+  \label{lem:outer-floor}
+  \lean{EllipsoidFitting.chebRatio, EllipsoidFitting.abs_chebyshevU_eval_le_chebRatio}
+  \leanok
+  If $R \ge 1$ and $|\xi| \le R$, then
+  $|U_t(\xi)| \le (t+1)\,(R + \sqrt{R^2 - 1})^t$. This extends the positivity
+  floor slightly beyond $[-2, 2]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Write $2\xi = z + w$ with $zw = 1$ and $|w| \le 1$.
+\end{proof}
+
+\begin{lemma}[Uniform MP inverse tails]
+  \label{lem:mp-inverse}
+  \lean{EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_uniform_eval_error,
+    EllipsoidFitting.Graph.MPInverse.mpInversePolynomial_matrix_error,
+    EllipsoidFitting.Graph.MPInverse.eventually_mp_inverse_tail_le_dimension_tenth,
+    EllipsoidFitting.Graph.MPInverse.finite_mp_window_implies}
+  \leanok
+  For $1/4 \le \gamma \le 3/4$, an explicit polynomial of degree $L$
+  approximates the inverse on the Marchenko--Pastur window, uniformly in
+  matrix size, with error $200(L+2)(15/16)^L$. Above a logarithmic cutoff the
+  error is at most $d^{-10}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:outer-floor, lem:spectral, lem:variance-chebyshev}
+  Three-term recurrence and Chebyshev growth.
+\end{proof}
+
+\section{Graph matrices}
+
+\begin{definition}[Graph matrices and the cactus encoding; Definitions 2.4--2.6]
+  \label{def:graph-matrix}
+  \lean{EllipsoidFitting.Graph.BipartiteShape, EllipsoidFitting.Graph.BipartiteShape.matrix,
+    EllipsoidFitting.Graph.Cactus.encode, EllipsoidFitting.Graph.Cactus.Proper}
+  \leanok
+  A bipartite shape has square vertices (samples) and circle vertices
+  (coordinates), with a Hermite index on each incidence. Its graph matrix sums
+  products of Hermite polynomials over vertex-injective labelings. A
+  derivation tree is encoded as the graph built by the proper recursive rules.
+  It is \emph{proper} if it has no unary terminal attachments.
+\end{definition}
+
+\begin{lemma}[Encoding facts]
+  \label{lem:encoding}
+  \lean{EllipsoidFitting.Graph.BipartiteShape.Iso.matrix_eq,
+    EllipsoidFitting.Graph.BipartiteShape.matrix_isPolyFn,
+    EllipsoidFitting.Graph.Cactus.encode_squares,
+    EllipsoidFitting.Graph.Cactus.encode_circles,
+    EllipsoidFitting.Graph.Cactus.encode_matrix_isSymm,
+    EllipsoidFitting.Graph.Cactus.encode_indexTwoCount,
+    EllipsoidFitting.Graph.Cactus.encode_rootedBoundary,
+    EllipsoidFitting.Graph.Cactus.encode_parentPairs,
+    EllipsoidFitting.Graph.SquareTree.expand_compress,
+    EllipsoidFitting.Graph.SquareTree.compress_expand,
+    EllipsoidFitting.Graph.SquareTree.encode_compress}
+  \leanok
+  \uses{def:graph-matrix}
+  \begin{itemize}
+    \item Graph matrices are isomorphism invariant, with polynomial entries.
+    \item An encoded derivation of cost $s$ has $s$ squares, $2s + 1$ circles
+      and one Hermite-two edge per leaf.
+    \item Proper derivations correspond bijectively to ordered square trees
+      under MP-path compression.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Induction on derivations.
+\end{proof}
+
+\begin{definition}[Vertical records and step errors]
+  \label{def:vertical-records}
+  \lean{EllipsoidFitting.Graph.ProperRecursion.properHorizontalChain,
+    EllipsoidFitting.Graph.ProperRecursion.properHorizontalPolynomial,
+    EllipsoidFitting.Graph.ProperRecursion.properVerticalLift,
+    EllipsoidFitting.Graph.ProperRecursion.verticalSeed,
+    EllipsoidFitting.Graph.VerticalRawEvaluation.rawVerticalLeading,
+    EllipsoidFitting.Graph.VerticalRawEvaluation.rawSeedLeading,
+    EllipsoidFitting.Graph.ProperRecursion.seedError,
+    EllipsoidFitting.Graph.ProperRecursion.verticalError}
+  \leanok
+  \uses{def:graph-matrix, def:witnesses}
+  The proper horizontal polynomial combines concatenated copies of the
+  expansion with the activation coefficients. The vertical lift adds the
+  terminal square and the alternating MP stems. The seed and vertical errors
+  measure how far the proper seed and the proper vertical map are from the
+  affine base and the exact correction.
+\end{definition}
+
+\begin{lemma}[Record identities]
+  \label{lem:vertical-records}
+  \lean{EllipsoidFitting.Graph.VerticalRawEvaluation.sum_multiplier,
+    EllipsoidFitting.Graph.VerticalRawEvaluation.rawPathCut_sum,
+    EllipsoidFitting.Graph.VerticalTailVariance.sum_pathLevel_apply,
+    EllipsoidFitting.Graph.ProperRecursion.evaluate_step_eq_lifted_polynomial,
+    EllipsoidFitting.Graph.ProperRecursion.primalStepError_eq_seed_vertical,
+    EllipsoidFitting.Graph.ProperRecursion.dualStepError_eq_seed_vertical}
+  \leanok
+  \uses{def:first-exit, def:vertical-records}
+  A raw path cap $L + 2$ recovers the proper cap $L$ up to two explicit
+  boundary outputs. The primal and dual step errors are exactly the seed error
+  plus one application of the vertical error.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:invariants}
+  Linearity of the vertical lift.
+\end{proof}
+
+\section{Parameters}
+
+\begin{definition}[Schedule and trace order]
+  \label{def:parameters}
+  \lean{EllipsoidFitting.Quantitative.momentMargin,
+    EllipsoidFitting.Quantitative.degreeAdjustedMargin,
+    EllipsoidFitting.Quantitative.degreeAdjustedOrder, EllipsoidFitting.sharpenedTraceOrder,
+    EllipsoidFitting.Window.witness, EllipsoidFitting.Window.witnessCutoff,
+    EllipsoidFitting.Window.IsCalibratedHorizontalFamily}
+  \leanok
+  \uses{def:calibration}
+  At internal slack $\varepsilon$:
+  \begin{itemize}
+    \item the degree is $K = \lceil d^{1/6 - \varepsilon/3}\rceil$ and the
+      slack is $K^{-3}$;
+    \item the calibrated witness has samples $m_\mp$ and cutoff constant
+      $16128\cdot 617$;
+    \item the trace order is $q = 4\lceil 2\log d/\tau\rceil$, where $\tau$ is
+      the degree-adjusted spectral margin.
+  \end{itemize}
+  A calibrated family is either pair (sample size, coefficients).
+\end{definition}
+
+\begin{lemma}[Parameter bounds]
+  \label{lem:parameters}
+  \lean{EllipsoidFitting.Quantitative.sharpenedTraceOrder_isLittleO_log_cube,
+    EllipsoidFitting.IsPolyFn.integrable, EllipsoidFitting.Window.slack_theta,
+    EllipsoidFitting.Window.slack_bounds, EllipsoidFitting.Window.samplePlus_le,
+    EllipsoidFitting.Window.witness_width}
+  \leanok
+  \uses{def:model, def:parameters}
+  \begin{itemize}
+    \item $d^{-(1/2-\varepsilon)}/8 \le K^{-3} \le d^{-(1/2-\varepsilon)}$, and
+      $m_+ \le d^2/4 + Cd^{3/2+\varepsilon}$.
+    \item $q = o(\log^3 d)$.
+    \item Polynomial statistics of the sample are integrable.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:activation, def:cR, def:first-exit, def:semicircle}
+  Rounding estimates; Gaussians have all moments.
+\end{proof}

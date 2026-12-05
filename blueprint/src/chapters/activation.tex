@@ -1,0 +1,123 @@
+\chapter{The activation gap}
+\label{chap:activation}
+
+The width of the window is $d^2$ times the activation gap $A - 1$, where
+$A = \mathbb{E}_{\mathrm{sc}}[p^2] - 1$ (Chapter~\ref{chap:overview}). The
+activation must have Chebyshev coefficient $1$ on $U_1$ and must stay positive
+on the spectrum. This chapter gives an explicit activation of degree $12K + 2$
+with gap $O(K^{-3})$, and calibrates the two integer sample sizes. The explicit
+activation is new here.
+
+\begin{definition}[Explicit activation]
+  \label{def:activation}
+  \lean{EllipsoidFitting.Quantitative.localizedKernel,
+    EllipsoidFitting.Quantitative.localizedActivation,
+    EllipsoidFitting.Quantitative.localizedFloor,
+    EllipsoidFitting.Quantitative.positiveLocalizedActivation}
+  \leanok
+  \begin{itemize}
+    \item The kernel is the sixth power of a centered Dirichlet kernel of
+      order $K$, a nonnegative polynomial of degree at most $12K$.
+    \item The slope is its normalized primitive from $-2$.
+    \item The activation $p_K$ is the primitive of the slope that vanishes at
+      $-2$.
+    \item The positive activation is $p_K + \kappa_K$, with floor
+      $\kappa_K = (2K+1)^{-3}$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[Activation gap]
+  \label{thm:activation}
+  \lean{EllipsoidFitting.Quantitative.localizedActivation_natDegree_le,
+    EllipsoidFitting.Quantitative.localizedActivation_chebCoeff_one,
+    EllipsoidFitting.Quantitative.localizedSlope_nonneg,
+    EllipsoidFitting.Quantitative.localizedSlope_le_two,
+    EllipsoidFitting.Quantitative.localizedActivation_squaredError_le,
+    EllipsoidFitting.Quantitative.localizedActivation_leakage_le,
+    EllipsoidFitting.Quantitative.localizedActivation_gap_le,
+    EllipsoidFitting.Quantitative.positiveLocalizedActivation_natDegree_le,
+    EllipsoidFitting.Quantitative.positiveLocalizedActivation_floor,
+    EllipsoidFitting.Quantitative.positiveLocalizedActivation_derivative_bound,
+    EllipsoidFitting.Quantitative.positiveLocalizedActivation_gap_le,
+    EllipsoidFitting.Quantitative.activationMass_add_const}
+  \leanok
+  \uses{def:activation}
+  The positive activation has degree at most $12K + 2$ and Chebyshev
+  coefficient exactly $1$ on $U_1$. It is at least $(2K+1)^{-3}$ on
+  $[-2, \infty)$, and its derivative is in $[0, 2]$ on $[-2, 2]$. Its gap
+  satisfies
+  \[
+    A - 1 \le \frac{4c_0^2 + 8c_0 + 9}{(2K+1)^3}, \qquad c_0 = 16386 .
+  \]
+  So the gap and the positivity floor are both of order $K^{-3}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:semicircle}
+  By the gap identity (Lemma~\ref{lem:semicircle}), $A - 1$ is the squared
+  error $\mathbb{E}_{\mathrm{sc}}[(p-F)^2]$ against $F(x) = 2\max(x,0)$, plus
+  four times the leakage $\mathbb{E}_{\mathrm{sc}}[\max(-x,0)\,p]$.
+  \begin{itemize}
+    \item Estimates for the Dirichlet kernel bound the squared error by
+      $4c_0^2/(2K+1)^3$ and the leakage by $2c_0/(2K+1)^3$.
+    \item The floor holds because the slope is nonnegative from $-2$ and
+      $p_K(-2) = 0$.
+    \item Adding the constant changes $A$ by
+      $2\kappa\,\mathbb{E}_{\mathrm{sc}}[p] + \kappa^2$.
+  \end{itemize}
+\end{proof}
+
+\begin{definition}[Refutation coefficient; Claim 3.6]
+  \label{def:cR}
+  \lean{EllipsoidFitting.cR}
+  \leanok
+  $c_R(\rho, C, A) = \sqrt{\rho\,(1 - \rho(A - C^2))/C^2}$, where
+  $\rho = (1 - \gamma)/\gamma$ is the dual ratio at aspect ratio
+  $\gamma = 2m/d^2$.
+\end{definition}
+
+\begin{lemma}[$c_R > \rho$; Claim 3.6]
+  \label{lem:cR}
+  \lean{EllipsoidFitting.cR_sq_sub_sq, EllipsoidFitting.dualRatio_lt_one_iff,
+    EllipsoidFitting.Quantitative.cR_relative_margin, EllipsoidFitting.Quantitative.cR_le_two}
+  \leanok
+  \uses{def:cR}
+  If $0 \le \rho$, $\rho A \le 1$ and $C \ne 0$, then
+  $c_R^2 - \rho^2 = \rho(1 - \rho A)/C^2$. For $\gamma > 0$, $\rho < 1$ if and
+  only if $\gamma > 1/2$. If $0 \le \rho \le 1$, $C^2 \le 25$,
+  $0 \le \varepsilon \le 1$ and $\varepsilon/4 \le 1 - \rho A$, then
+  $\rho(1 + \varepsilon/400) \le c_R$, for any activation. Finally $c_R \le 2$
+  when $1/2 \le C$ and $C^2 \le A$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Algebra.
+\end{proof}
+
+\begin{definition}[Calibrated sample sizes]
+  \label{def:calibration}
+  \lean{EllipsoidFitting.Quantitative.calibratedSampleSize,
+    EllipsoidFitting.Quantitative.dualCalibratedSampleSize}
+  \leanok
+  $m_-(d) = \lfloor d^2/(2(1+A)) \rfloor$ and
+  $m_+(d) = \lceil (1 + \varepsilon/2)\, d^2/4 \rceil$.
+\end{definition}
+
+\begin{lemma}[Calibration]
+  \label{lem:calibration}
+  \lean{EllipsoidFitting.Quantitative.calibratedSampleSize_subcritical,
+    EllipsoidFitting.Quantitative.dualCalibratedSampleSize_gap}
+  \leanok
+  \uses{def:calibration}
+  The aspect ratio $\gamma_-$ of $m_-$ satisfies $\gamma_- A \le 1 - \gamma_-$,
+  so the primal side is exactly subcritical. If $0 < \varepsilon \le 1/2$,
+  $8 \le \varepsilon d^2$ and $A \le 1 + \varepsilon/4$, the aspect ratio
+  $\gamma_+$ of $m_+$ satisfies $\varepsilon/4 \le 1 - \rho(\gamma_+) A$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Floor and ceiling estimates; no intermediate-value calibration is used.
+\end{proof}

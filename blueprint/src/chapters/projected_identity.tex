@@ -1,0 +1,126 @@
+\chapter{The projected identity}
+\label{chap:projected-identity}
+
+The dual witness subtracts $\Pi^\perp I$, so positivity needs
+$\|\Pi^\perp I\|_{\mathrm{op}} = o(\delta)$, where $\delta$ is the activation
+slack. The paper bounds $\Pi^\perp I$ only in Frobenius norm; this chapter proves the
+operator bound at the sharp rate $O(d^{-1/2+\eta})$. Here $T$ is the Gram
+matrix of the trace-free sample features, $u_i = \|v_i\|^2$, and $Z$ is the
+trace-free lift of $T^{-1}u$.
+
+\begin{theorem}[Projected identity]
+  \label{thm:projected-identity}
+  \lean{EllipsoidFitting.Window.AngularProjection.angular_projection_rate,
+    EllipsoidFitting.Window.AngularProjection.centeredPath_failure_le}
+  \leanok
+  \uses{lem:angular-moments}
+  For every fixed $\eta > 0$,
+  $\|\Pi^\perp I\|_{\mathrm{op}} = O(d^{-1/2+\eta})$ with probability tending
+  to one, at every admissible sample ratio. The failure probability is smaller
+  than any fixed inverse power of $d$, by choosing the trace order.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  By the rank-one identity (Lemma~\ref{lem:rank-one}), $\Pi^\perp I$ is
+  $(I - Z)/(1 + u^\top T^{-1}u/d)$, and the denominator is at least $d/4096$ on
+  the Wishart event. Markov's inequality on the trace moments of
+  Lemma~\ref{lem:angular-moments}, with the moment order chosen after the
+  desired failure exponent, bounds $Z$.
+\end{proof}
+
+\begin{corollary}[Projection gap at the schedule; Corollary B.4]
+  \label{cor:projection-gap}
+  \lean{EllipsoidFitting.Window.projection_gap_near_optimal}
+  \leanok
+  For $0 < \varepsilon < 1/2$ there is $R(d) = o(K^{-3})$ such that, at the
+  upper calibrated sample size, $\Pi^\perp I \in \operatorname{QF}(R(d))$ with
+  probability tending to one. One can take $R(d) = 270336\, d^{-1/2+\varepsilon/2}$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{lem:calibration, lem:dual-laws, thm:activation, thm:projected-identity}
+  Theorem~\ref{thm:projected-identity} with $\eta = \varepsilon/2$, since
+  $K^{-3} \asymp d^{-(1/2 - \varepsilon)}$.
+\end{proof}
+
+\section{Proof of the operator bound}
+
+\begin{lemma}[Rank-one identity]
+  \label{lem:rank-one}
+  \lean{EllipsoidFitting.Window.AngularProjection.angularResponse,
+    EllipsoidFitting.Window.AngularProjection.projectedIdentity_eq,
+    EllipsoidFitting.Window.AngularProjection.projectedIdentity_bound}
+  \leanok
+  If $d \ne 0$ and $T$ is invertible, then
+  \[
+    \Pi^\perp I = \frac{I - Z}{1 + u^\top T^{-1} u / d}.
+  \]
+  On the Wishart event, where the Wishart statistic is at most $4096$, a bound
+  $Z \in \operatorname{QF}(R)$ with $R \ge 0$ gives
+  $\Pi^\perp I \in \operatorname{QF}(4096(1 + R)/d)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{prop:objective}
+  Sherman--Morrison separates the scalar identity direction from the
+  trace-free response.
+\end{proof}
+
+\begin{lemma}[Ridge extrapolation]
+  \label{lem:ridge-extrapolation}
+  \lean{EllipsoidFitting.Window.RidgeExtrapolation.projected_matrix_error,
+    EllipsoidFitting.Window.RidgeExtrapolation.projected_error}
+  \leanok
+  \uses{def:operators}
+  Suppose $M \succeq 1/100$. Lagrange extrapolation of the inverse at $n$
+  positive ridge shifts approximates the projection of any symmetric matrix of
+  quadratic-form radius one with error $O_n(\lambda^n)$. In particular this
+  applies to the projected identity.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The extrapolation error is an $n$-th order divided difference of the
+  resolvent.
+\end{proof}
+
+\begin{lemma}[Ridge residual moments]
+  \label{lem:ridge-moments}
+  \lean{EllipsoidFitting.Window.RidgeMoment.scaled_even_of_rows,
+    EllipsoidFitting.Window.RidgeMoment.integral_scaled_even}
+  \leanok
+  For every fixed $p > 0$ there is $C_p$ such that the rescaled ridge residual
+  $Z_\lambda = \lambda\sqrt{d}\,\hat Y_\lambda$ satisfies
+  $\mathbb{E}\operatorname{tr}(Z_\lambda^{2p}) \le C_p\, d$, uniformly for
+  $m \le d^2$ and $0 < \lambda \le 1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:linear-algebra, lem:model-facts}
+  Efron--Stein applied to $Z^p$, by induction on the trace order: deleting one
+  row costs $O_p(d^{-2})$ times one plus the preceding even moment.
+\end{proof}
+
+\begin{lemma}[Angular path moments]
+  \label{lem:angular-moments}
+  \lean{EllipsoidFitting.Window.AngularProjection.centeredPath,
+    EllipsoidFitting.Window.AngularProjection.clippedPath_all_even_moments}
+  \leanok
+  Let $X$ be the clipped centered path, the trace-free lift of the
+  Marchenko--Pastur inverse polynomial applied to the sample squared norms. At
+  every admissible sample ratio, for every fixed $p$ and every $\xi > 0$,
+  eventually $\mathbb{E}\operatorname{tr}(X^{2p}) \le d\,(d^{1/2+\xi})^{2p}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:mp-inverse, lem:parameters, lem:rank-one, lem:ridge-extrapolation, lem:ridge-moments}
+  Replace the inverse by its MP polynomial at depth $\lceil 1280\log d\rceil$,
+  at cost at most $64/d^2$ (Lemma~\ref{lem:mp-inverse}). Then use
+  extrapolation (Lemma~\ref{lem:ridge-extrapolation}) and the shifted residual
+  moments (Lemma~\ref{lem:ridge-moments}).
+\end{proof}

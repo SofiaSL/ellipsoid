@@ -1,0 +1,227 @@
+\chapter{Truncation of the graph expansion}
+\label{chap:truncation}
+
+The matrix to which the activation is applied is a signed combination of
+Hermite graph matrices indexed by proper derivation trees
+(Definition~\ref{def:graph-matrix}). The expansion is truncated hereditarily: a
+tree is dropped once it first leaves a size budget. First-exit cancellation
+writes each witness as a retained part plus one residual, and a single linear
+cutoff serves both witnesses. The squared coefficient mass is the law of a
+subcritical branching process, which controls what is omitted.
+
+\begin{definition}[First-exit truncation]
+  \label{def:first-exit}
+  \lean{EllipsoidFitting.Graph.ProperRecursion.retained,
+    EllipsoidFitting.Graph.ProperRecursion.step,
+    EllipsoidFitting.Graph.ProperRecursion.residual,
+    EllipsoidFitting.Graph.ProperRecursion.SharpenedTruncation}
+  \leanok
+  The retained expansion is the signed graph combination of the derivations
+  within the size budget, with no height parameter. The step applies the
+  proper recursion once to it. The residual is the step minus the retained
+  expansion. The truncation certificate records the retained and omitted
+  masses for the primal and dual laws at one cutoff $\lceil CK\rceil$.
+\end{definition}
+
+\begin{theorem}[Common truncation]
+  \label{thm:sharpened-truncation}
+  \lean{EllipsoidFitting.Graph.ProperRecursion.residual_leadingVariance_le_omitted,
+    EllipsoidFitting.Graph.ProperRecursion.residual_squared_mass_le_omitted,
+    EllipsoidFitting.Graph.ProperRecursion.sharpened_hereditary_truncation_explicit}
+  \leanok
+  The leading variance of the first-exit residual is at most the universal
+  omitted squared mass. At aspect ratio at most $3/4$ and offspring mean at
+  most $8/9$, the cutoff factor $16128(M+1)$ makes the omitted mass
+  $O(K^{-M})$. The bound holds for every path cap and every admissible aspect
+  ratio, simultaneously for the primal and dual laws.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:leading-variance, lem:quadratic-coefficients}
+  The scalar tail of Lemma~\ref{lem:branching-tail}, with the moment bounds of
+  Lemma~\ref{lem:quadratic-coefficients}, transferred to graphs by
+  Lemma~\ref{lem:leading-variance}.
+\end{proof}
+
+\begin{lemma}[First-exit cancellation]
+  \label{lem:first-exit}
+  \lean{EllipsoidFitting.Graph.ProperRecursion.step_eq_full_of_children,
+    EllipsoidFitting.Graph.ProperRecursion.residual_support_firstExit,
+    EllipsoidFitting.Graph.ProperRecursion.evaluate_residual}
+  \leanok
+  \uses{def:first-exit, def:graph-matrix}
+  One proper recursion step agrees with the full coefficient whenever all
+  immediate children are retained, even when the parent is omitted. Hence the
+  residual is supported on first exits, and the matrix identity holds after
+  collecting all duplicate graphs.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Heredity of the truncation.
+\end{proof}
+
+\section{From graphs to scalars}
+
+\begin{definition}[Leading variance]
+  \label{def:leading-variance}
+  \lean{EllipsoidFitting.Graph.Cactus.leadingCovariance,
+    EllipsoidFitting.Graph.ProperRecursion.leadingVariance}
+  \leanok
+  \uses{def:graph-matrix}
+  The leading covariance of two encoded derivations is the number of
+  boundary-preserving graph isomorphisms between them, times
+  $2^{\text{leaves}}$ and $(\gamma/2)^{\text{cost}}$. The leading variance of a
+  signed combination is the corresponding quadratic form.
+\end{definition}
+
+\begin{lemma}[Leading variance and branching mass]
+  \label{lem:leading-variance}
+  \lean{EllipsoidFitting.Graph.BoundedTree.retained_sum_weight,
+    EllipsoidFitting.Graph.BoundedTree.omitted_sum_weight,
+    EllipsoidFitting.Graph.BoundedTree.weight_eq_squared_amplitude,
+    EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_eq,
+    EllipsoidFitting.Graph.ProperRecursion.residual_apply_of_firstExit,
+    EllipsoidFitting.Graph.ProperRecursion.omitted_full_squared_mass_le,
+    EllipsoidFitting.Graph.ProperRecursion.finite_full_squared_mass_le_one,
+    EllipsoidFitting.Graph.ProperRecursion.retained_squared_mass_le_one,
+    EllipsoidFitting.Graph.ProperRecursion.leadingVariance_le,
+    EllipsoidFitting.Graph.ProperRecursion.retained_support_proper,
+    EllipsoidFitting.Graph.ProperRecursion.residual_support_proper,
+    EllipsoidFitting.Graph.ProperRecursion.leadingVariance_eq_of_iso_invariant,
+    EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq,
+    EllipsoidFitting.Graph.ProperRecursion.retained_leadingVariance_eq_pgf,
+    EllipsoidFitting.Graph.ProperRecursion.joint_retained_leadingVariance_of_uniform,
+    EllipsoidFitting.Graph.ProperRecursion.primal_retained_mass_rounding_defect,
+    EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_eq_sum_class_squares,
+    EllipsoidFitting.Graph.ProperRecursion.evaluate_second_moment_le_leadingVariance}
+  \leanok
+  \uses{def:leading-variance, lem:branching-tail}
+  \begin{itemize}
+    \item The Gaussian second moment of a signed graph combination is at most
+      its leading variance.
+    \item The leading variance is at most the ordered squared mass, with
+      equality for isomorphism-invariant vectors.
+    \item The retained ordered squared mass equals the scalar retained-size
+      mass. It is at most one below criticality, and at criticality it equals
+      the scalar total-size generating function.
+    \item The retained variance lies in $[1 - 3K^{-M}, 1]$ on the dual side,
+      and in $[1 - 3K^{-M} - \lceil CK\rceil\cdot 2(1+A)/d^2,\ 1]$ at the
+      integer-calibrated primal sample size.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:calibration, lem:dual-laws, lem:first-exit, lem:parameters, thm:activation, thm:orbits}
+  The orbit equality (Theorem~\ref{thm:orbits}) turns isomorphism counts into
+  ordered tree counts, and the squared amplitude of an ordered decorated tree is
+  its branching weight.
+\end{proof}
+
+\begin{theorem}[Automorphisms and derivation fibers]
+  \label{thm:orbits}
+  \lean{EllipsoidFitting.Graph.SquareTree.Realization.firstPorts_injective,
+    EllipsoidFitting.Graph.Cactus.card_outgoingProfile_mul_leaf_factor,
+    EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_bound,
+    EllipsoidFitting.Graph.SquareTree.exists_singleFlip,
+    EllipsoidFitting.Graph.SquareTree.Realization.profile_surjective_reoriented,
+    EllipsoidFitting.Graph.SquareTree.Realization.reoriented_of_same_graph,
+    EllipsoidFitting.Graph.Cactus.proper_finset_iso_row_eq,
+    EllipsoidFitting.Graph.Cactus.retainedCoefficient_eq_of_iso,
+    EllipsoidFitting.Graph.SquareTree.Reoriented.compress_cost_eq,
+    EllipsoidFitting.Graph.SquareTree.Reoriented.retainedCoefficient_eq}
+  \leanok
+  A rooted graph and one outgoing port per square determine the ordered tree,
+  and the number of orientation profiles times $2^{\text{leaves}}$ is
+  $2^{\text{cost}}$. Every graph-isomorphism fiber is exactly one
+  local-reorientation class, so the orbit bound is an equality on complete
+  proper fibers. Cost and retained coefficients are constant on fibers.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:encoding}
+  Local reversals at single squares generate the reorientation class. Every
+  profile is realized within the class of a given realization, and two
+  realizations with the same graph are reorientations of each other.
+\end{proof}
+
+\section{Branching bounds}
+
+\begin{definition}[Offspring law]
+  \label{def:offspring}
+  \lean{EllipsoidFitting.Quantitative.OffspringLaw,
+    EllipsoidFitting.Quantitative.OffspringLaw.totalProgenyPolynomial}
+  \leanok
+  An offspring law of degree $D$ is a probability distribution on
+  $\{0, \dots, D\}$ with generating function $\varphi$. The total progeny
+  polynomial iterates $T(z) = z\,\varphi(T(z))$ from $0$.
+\end{definition}
+
+\begin{lemma}[Linear size cutoff; Corollary 5.3, coefficient form]
+  \label{lem:branching-tail}
+  \lean{EllipsoidFitting.Quantitative.OffspringLaw.barrier_of_moments,
+    EllipsoidFitting.Quantitative.OffspringLaw.decoratedProgeny_tail_of_moments,
+    EllipsoidFitting.Quantitative.geometricCost,
+    EllipsoidFitting.Quantitative.OffspringLaw.geometricDecorated_polynomial_tail,
+    EllipsoidFitting.Quantitative.OffspringLaw.eventually_geometricDecorated_linear_cutoff,
+    EllipsoidFitting.Quantitative.OffspringLaw.retainedSize_mass_defect}
+  \leanok
+  \uses{def:offspring}
+  Take offspring laws of degree at most $cK$ with mean at most $\rho < 1$ and
+  second moment at most $V$, decorated by geometric MP paths. For every $M$
+  there is a linear cutoff $S = O(K)$ beyond which the decorated total size has
+  mass at most $K^{-M}$. The bound is uniform in the depth, the path cap and
+  the path ratio $r \le r_0 < 1$. The retained-mass loss splits into depth,
+  path and size losses.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Under the hypotheses, $(1 + (1-\rho)t/4)\,\varphi(1+t) \le 1 + t$ for
+  $t \asymp \log K/K$. This barrier bounds the generating function at $1 + t$,
+  and hence its coefficients beyond $S$.
+\end{proof}
+
+\begin{lemma}[Quadratic coefficient bounds]
+  \label{lem:quadratic-coefficients}
+  \lean{EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_tendsto,
+    EllipsoidFitting.Quantitative.quadraticCoefficientBound_of_derivative_bound,
+    EllipsoidFitting.Quantitative.positiveLocalizedOffspringCoefficients_quadratic_bound}
+  \leanok
+  If $|p'| \le D$ on $[-2, 2]$, then
+  $\sum_j (j+2)^2\, b_{j+2}(p)^2 \le 4D^2$. In particular the nonlinear
+  offspring coefficients of the positive activation satisfy this bound with
+  constant $16$, independently of $K$, so its offspring laws have bounded
+  second moment.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:activation}
+  The derivative bound of Theorem~\ref{thm:activation}, expanded in the
+  Chebyshev basis.
+\end{proof}
+
+\begin{lemma}[Dual offspring laws]
+  \label{lem:dual-laws}
+  \lean{EllipsoidFitting.Quantitative.dualOffspringLaw,
+    EllipsoidFitting.Quantitative.dualOffspringCoefficients_mass,
+    EllipsoidFitting.Quantitative.dualOffspringLaw_mean_le,
+    EllipsoidFitting.Quantitative.dualOffspringLaw_secondMoment_le}
+  \leanok
+  \uses{def:offspring}
+  Scale the positive arities by $\rho$ and replace the constant coefficient by
+  $c_R b_0$. The squared mass of the result is exactly $\rho$, and its mean
+  and second moment are at most those of the primal law. So one cutoff serves
+  both sides.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:cR}
+  The choice of $c_R$ (Definition~\ref{def:cR}) fixes the squared mass; the
+  moment bounds compare the two normalized laws directly.
+\end{proof}

@@ -1,0 +1,191 @@
+\chapter{Certificates and the witness split}
+\label{chap:certificates}
+
+This chapter covers the framework of the paper (Sections~1--3 and Appendix~A),
+in the form the proof uses. The notation is the following
+(Definition~\ref{def:operators}):
+\begin{itemize}
+  \item $\mathcal{L}(X) = (v_i^\top X v_i)_i$ is the constraint map, and
+    $\mathcal{L}^*$ its adjoint;
+  \item $M = \mathcal{L}\mathcal{L}^*$ is the Gram matrix;
+  \item $\Pi$ is the Frobenius projection onto
+    $\mathcal{S} = \operatorname{span}\{v_i v_i^\top\}$, and
+    $\Pi^\perp = \mathrm{id} - \Pi$;
+  \item $\mathcal{R}$ is the correction with
+    $\mathcal{L}(I - \mathcal{R}) = \mathbb{1}$.
+\end{itemize}
+
+\section{Certificates}
+
+\begin{proposition}[Weak duality; Propositions 3.1, 3.2]
+  \label{prop:weak-duality}
+  \lean{EllipsoidFitting.not_hasEllipsoidFit_of_certificate,
+    EllipsoidFitting.not_hasEllipsoidFit_of_dual}
+  \leanok
+  \uses{def:model}
+  If $\sum_i y_i v_i v_i^\top \succeq 0$ and $\sum_i y_i < 0$, then no
+  ellipsoid fits $v$. Equivalently, if $\Lambda \in \mathcal{S}$,
+  $\Lambda \succeq 0$, $\mathcal{L}X_0 = \mathbb{1}$ and
+  $\langle \Lambda, X_0\rangle < 0$, then no ellipsoid fits $v$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:linear-algebra}
+  If $\Lambda'$ fits, then
+  $0 \le \langle \sum_i y_i v_i v_i^\top, \Lambda'\rangle = \sum_i y_i < 0$.
+  For the second form, write $\Lambda = \mathcal{L}^* y$. Only soundness is
+  formalized; the paper never uses strong duality.
+\end{proof}
+
+\begin{definition}[Primal and dual witnesses; Appendices A.1, A.2]
+  \label{def:witnesses}
+  \lean{EllipsoidFitting.corrPrimal, EllipsoidFitting.corrDual,
+    EllipsoidFitting.primalWitness, EllipsoidFitting.dualWitness}
+  \leanok
+  \uses{def:operators}
+  The corrections are
+  $\operatorname{corr}(H) = (1-\gamma)^{-1}(\gamma H - \Pi H)$ and
+  $\operatorname{corr}_{\mathrm{dual}}(H) = \gamma^{-1}(\Pi H - \gamma H)$.
+  For a polynomial $p$, a scale $C$, a matrix $Q$ and a Chebyshev part $A$, let
+  $\operatorname{Hor} = p(Q) - CI - Q - A$. The witnesses are
+  \begin{align*}
+    \Lambda &= C^{-1}\bigl(p(Q) - \operatorname{Hor} - (Q + C\mathcal{R})
+      + \operatorname{corr}(A)\bigr), \\
+    \Lambda_R &= C^{-1}\bigl(p(W) - \operatorname{Hor} - (W - Cc\mathcal{R})
+      + \operatorname{corr}_{\mathrm{dual}}(A)\bigr) - \Pi^\perp I .
+  \end{align*}
+  In the construction $Q$ and $W$ are the retained graph expansion itself, so
+  the paper's accumulated update errors never occur.
+\end{definition}
+
+\begin{proposition}[Primal and dual invariants; Propositions 2.3, 3.5]
+  \label{prop:invariants}
+  \lean{EllipsoidFitting.corrPrimal_add_self, EllipsoidFitting.corrDual_add_self,
+    EllipsoidFitting.corrDual_eq_neg_dualRatio_smul_corrPrimal,
+    EllipsoidFitting.primalWitness_eq, EllipsoidFitting.constraintMap_primalWitness,
+    EllipsoidFitting.dualWitness_eq_dualZ, EllipsoidFitting.dualZ_mem}
+  \leanok
+  \uses{def:witnesses}
+  $\Lambda = I - \mathcal{R} + (C(1-\gamma))^{-1}\Pi^\perp A$, and
+  $\mathcal{L}\Lambda = \mathbb{1}$ when $M$ is invertible. Also
+  $\Lambda_R = \Pi I + c\mathcal{R} + Z$ with
+  $Z = (\gamma C)^{-1}\Pi A \in \mathcal{S}$, and
+  $\operatorname{corr}_{\mathrm{dual}} = -\rho\operatorname{corr}$ with
+  $\rho = (1-\gamma)/\gamma$. This is the height-zero form of the paper's
+  invariants: one proper step and one first-exit residual replace the
+  iteration.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:linear-algebra}
+  Linear algebra in $\Pi$ (Lemma~\ref{lem:linear-algebra}).
+\end{proof}
+
+\begin{theorem}[Witness split]
+  \label{thm:witness-split}
+  \lean{EllipsoidFitting.Graph.ProperRecursion.primalWitness_split,
+    EllipsoidFitting.Graph.ProperRecursion.dualWitness_split,
+    EllipsoidFitting.Graph.ProperRecursion.primalWitness_fits,
+    EllipsoidFitting.Graph.ProperRecursion.dualWitness_posSemidef}
+  \leanok
+  \uses{def:model}
+  With the evaluated retained expansion as its matrix, the error of the primal
+  witness is the horizon error, plus the proper-step error, plus one
+  first-exit residual, with no factor depending on derivation height. The dual
+  error has the same terms plus the projection gap $\Pi^\perp I$. If these
+  terms are small against the spectral floor of the activation, the primal
+  witness is a fitting ellipsoid and the dual witness is positive
+  semidefinite.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:first-exit, lem:spectral, prop:invariants}
+  Proposition~\ref{prop:invariants} gives the constraints. Positivity follows
+  from the floor of $p$ on the spectrum by the Weyl step
+  (Lemma~\ref{lem:spectral}), with the first-exit identity
+  (Lemma~\ref{lem:first-exit}).
+\end{proof}
+
+\section{Constructions at the calibrated sample sizes}
+
+\begin{theorem}[Primal and dual constructions]
+  \label{thm:constructions}
+  \lean{EllipsoidFitting.Window.primal_construction_of_controls_at_degree,
+    EllipsoidFitting.Window.dual_construction_of_controls_at_degree}
+  \leanok
+  \uses{def:controls}
+  If $1 \le 300\kappa$, horizontal control and a vertical estimate for the
+  lower (respectively upper) calibrated family give a construction control at
+  $m_-$ (respectively $m_+$).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:vertical-records, thm:projected-identity, thm:sharpened-truncation}
+  The seed radius comes from the step-error identities and the projected
+  identity. The boundary radius comes from the common truncation
+  (Theorem~\ref{thm:sharpened-truncation}).
+\end{proof}
+
+\begin{theorem}[Dual refutation]
+  \label{thm:dual-refutation}
+  \lean{EllipsoidFitting.Graph.RemainingScaffold.dual_refutes_of_energy,
+    EllipsoidFitting.Window.dual_refutation_of_control_and_energies_at_slack}
+  \leanok
+  \uses{def:controls, lem:dual-energies}
+  At the upper calibrated sample, the dual construction control and the three
+  empirical energy inequalities refute a fit with probability tending to one.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{cor:projection-gap, lem:gram-invertible, lem:quadratic-coefficients, lem:vertical-records, prop:weak-duality, thm:witness-split}
+  The dual witness is positive semidefinite (Theorem~\ref{thm:witness-split}),
+  with the projection gap controlled by Corollary~\ref{cor:projection-gap}.
+  Its objective is negative by the six-term identity
+  (Proposition~\ref{prop:objective}) and the empirical energies. Weak duality
+  (Proposition~\ref{prop:weak-duality}) concludes.
+\end{proof}
+
+\begin{lemma}[Empirical energies]
+  \label{lem:dual-energies}
+  \lean{EllipsoidFitting.Window.DualEmpiricalEnergies,
+    EllipsoidFitting.Window.CriticalGram.scores_of_collision_energy,
+    EllipsoidFitting.Window.dual_empirical_energies_of_score_radius,
+    EllipsoidFitting.Window.dual_empirical_energies_of_collision_power}
+  \leanok
+  \uses{def:vertical-records}
+  The upper certificate uses three empirical energy inequalities. They follow
+  from Gram scores at any common radius $o(K^{-3})$, which in turn follow from
+  a gated squared Frobenius moment at each collision level. One gate is common
+  to all levels, so no union bound over the growing set of levels is needed.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:leading-variance}
+  Summing over the activation modes loses at most the square of a logarithm.
+\end{proof}
+
+\begin{proposition}[Dual objective; Definition 3.3, Proposition 3.4]
+  \label{prop:objective}
+  \lean{EllipsoidFitting.sixTerm, EllipsoidFitting.frobInner_projS_one_calR,
+    EllipsoidFitting.frobInner_projS_one_one}
+  \leanok
+  If $M$ is invertible, then for every $c$ and $Z$,
+  \[
+    \langle \Pi I + c\mathcal{R} + Z,\; I - \mathcal{R}\rangle
+    = d - \|\Pi^\perp I\|_F^2 + (c-1)\operatorname{Tr}\mathcal{R}
+      + \operatorname{Tr} Z - c\|\mathcal{R}\|_F^2 - \langle Z, \mathcal{R}\rangle .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:linear-algebra}
+  Expand, using $\langle \Pi I, \mathcal{R}\rangle = \operatorname{Tr}\mathcal{R}$
+  and $\langle \Pi I, I\rangle = d - \|\Pi^\perp I\|_F^2$.
+\end{proof}

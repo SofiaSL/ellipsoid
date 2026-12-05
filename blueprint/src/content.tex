@@ -1,7 +1,16 @@
-% In this file you should put the actual content of the blueprint.
-% It will be used both by the web and the print version.
-% It should *not* include the \begin{document}
+% Blueprint content, shared by the web and print versions (no \begin{document}).
+% Each chapter is in its own file under chapters/.
 %
-% If you want to split the blueprint content into several files then
-% the current file can be a simple sequence of \input. Otherwise It
-% can start with a \section or \chapter for instance.
+% The \uses{...} lists were computed from the Lean proof terms: a node uses
+% another if one of its declarations reaches one of the other node's
+% declarations without passing through a third node, after transitive
+% reduction. Statement \uses list the definitions a statement mentions; proof
+% \uses list the results its proof relies on.
+
+\input{chapters/overview}
+\input{chapters/estimates}
+\input{chapters/projected_identity}
+\input{chapters/activation}
+\input{chapters/certificates}
+\input{chapters/truncation}
+\input{chapters/supporting}
