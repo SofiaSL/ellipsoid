@@ -2141,30 +2141,32 @@ theorem activation_horizon_signed_split {d m : ℕ} (K : ℕ) (f : DerivationTre
     Matrix.one_mul, smul_mul_assoc]
   rfl
 
-/-- Construct the primal witness from its horizontal and vertical estimates. -/
-theorem primal_construction_of_controls_at_degree {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2) (hsize : 1 ≤ 300*exponent ε)
-    (horizontal : let P := witness hε hε'
-      HorizontalWitnessControl ε P.sampleMinus P.size P.primalCoefficients)
-    (vertical : let P := witness hε hε'
-      Nonempty (VerticalEstimate ε P.sampleMinus P.primalCoefficients P.size)) :
-    let P := witness hε hε'
-    Nonempty (ConstructionControl 0 P.sampleMinus P.degree P.size P.aspectMinus P.primalCoefficients
-      (inverseDegreeCube (degree ε)) (edgeMargin ε)) := by
-  intro P
-  have ha : AdmissibleFamily 0 1 P.sampleMinus (fun d => aspect d (P.sampleMinus d)) :=
-    P.endpointPrimalAdmissible
-  have hc : ∀ᶠ d : ℕ in atTop, P.primalCoefficients d 1 = 0 :=
-    P.eventually_primal_coefficients.mono fun _ h => h.1
-  have hv1 : ∀ᶠ d : ℕ in atTop, leadingVariance (aspect d (P.sampleMinus d))
-      (retainedWith ε P.primalCoefficients P.size d) ≤ 1 := P.eventually_primal_variance.mono fun _ h => h.2
+/-- Construct a witness from its horizontal and vertical estimates at a sample
+size `m` with coefficients `c`; shared by the primal and dual witnesses. -/
+theorem construction_of_controls_at_degree {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2)
+    {m : ℕ → ℕ} {c : ℕ → ℕ → ℝ}
+    (ha : AdmissibleFamily 0 1 m (fun d => aspect d (m d)))
+    (hc : ∀ᶠ d : ℕ in atTop, c d 1 = 0)
+    (hv1 : ∀ᶠ d : ℕ in atTop,
+      leadingVariance (aspect d (m d)) (retainedWith ε c (witness hε hε').size d) ≤ 1)
+    (hM : ∀ᶠ d : ℕ in atTop, FiniteForcing.costMoment (aspect d (m d))
+      (retainedWith ε c (witness hε hε').size d) ≤ 300000000)
+    (hbd : ∀ᶠ d : ℕ in atTop, gaussianSample d (m d) {v | ¬QFBound (evaluate v
+      (residual (c d) (degree ε d) ((witness hε hε').arity d) ((witness hε hε').size d)))
+        ((degree ε d : ℝ) ^ (-(8 : ℝ)))} ≤ ENNReal.ofReal (1 / (d : ℝ)))
+    (horizontal : HorizontalWitnessControl ε m (witness hε hε').size c)
+    (vertical : Nonempty (VerticalEstimate ε m c (witness hε hε').size)) :
+    Nonempty (ConstructionControl 0 m (witness hε hε').degree (witness hε hε').size
+      (fun d => aspect d (m d)) c (inverseDegreeCube (degree ε)) (edgeMargin ε)) := by
+  let P := witness hε hε'
   have hS : ∀ d, ((P.size d : ℕ) : ℝ) ≤ (witnessCutoff + 1) * (degree ε d : ℝ) :=
     witness_size_le hε hε'
   obtain ⟨hedge, rH, hrH, hhor⟩ := horizontal
   obtain ⟨Cs, hCs, hseed⟩ := seed_error_near_optimal hε hε' ha
   obtain ⟨V⟩ := vertical
-  obtain ⟨ρ, hρ, hvert⟩ := vertical_error_near_optimal hε hε' P.primalCoefficients P.size
+  obtain ⟨ρ, hρ, hvert⟩ := vertical_error_near_optimal hε hε' c P.size
     (witnessCutoff + 1) hS ha hc hv1 (by norm_num : (0:ℝ) ≤ 300000000)
-    ((RetainedCost.calibrated_second_cost P.toWitnessGeometry).mono fun _ h => h.1)
+    hM
   have hzero : Tendsto smallFailure atTop (𝓝 0) := by
     change Tendsto (fun d : ℕ => ENNReal.ofReal ((d : ℝ) ^ (-2 : ℝ))) atTop (𝓝 0)
     have ht : Tendsto (fun d : ℕ => (d : ℝ) ^ (-2 : ℝ)) atTop (𝓝 0) :=
@@ -2188,7 +2190,23 @@ theorem primal_construction_of_controls_at_degree {ε : ℝ} (hε : 0 < ε) (hε
     seed := tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h8
       (.of_forall fun _ => zero_le) hseed
     vertical := hvert V.verticalRadius V.vertical
-    boundary := tendsto_zero_of_inverse_dimension (witness_boundary_probability_of_degree hε hε' hsize).1 }⟩
+    boundary := tendsto_zero_of_inverse_dimension hbd }⟩
+
+/-- Construct the primal witness from its horizontal and vertical estimates. -/
+theorem primal_construction_of_controls_at_degree {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2) (hsize : 1 ≤ 300*exponent ε)
+    (horizontal : let P := witness hε hε'
+      HorizontalWitnessControl ε P.sampleMinus P.size P.primalCoefficients)
+    (vertical : let P := witness hε hε'
+      Nonempty (VerticalEstimate ε P.sampleMinus P.primalCoefficients P.size)) :
+    let P := witness hε hε'
+    Nonempty (ConstructionControl 0 P.sampleMinus P.degree P.size P.aspectMinus P.primalCoefficients
+      (inverseDegreeCube (degree ε)) (edgeMargin ε)) := by
+  intro P
+  exact construction_of_controls_at_degree hε hε' P.endpointPrimalAdmissible
+    (P.eventually_primal_coefficients.mono fun _ h => h.1)
+    (P.eventually_primal_variance.mono fun _ h => h.2)
+    ((RetainedCost.calibrated_second_cost P.toWitnessGeometry).mono fun _ h => h.1)
+    (witness_boundary_probability_of_degree hε hε' hsize).1 horizontal vertical
 
 /-! ## E. The dual certificate
 
@@ -2327,44 +2345,11 @@ theorem dual_construction_of_controls_at_degree {ε : ℝ} (hε : 0 < ε) (hε' 
     Nonempty (ConstructionControl 0 P.samplePlus P.degree P.size P.aspectPlus P.dualCoefficients
       (inverseDegreeCube (degree ε)) (edgeMargin ε)) := by
   intro P
-  have ha : AdmissibleFamily 0 1 P.samplePlus (fun d => aspect d (P.samplePlus d)) :=
-    P.endpointDualAdmissible
-  have hc : ∀ᶠ d : ℕ in atTop, P.dualCoefficients d 1 = 0 :=
-    P.eventually_dual_coefficients.mono fun _ h => h.1
-  have hv1 : ∀ᶠ d : ℕ in atTop, leadingVariance (aspect d (P.samplePlus d))
-      (retainedWith ε P.dualCoefficients P.size d) ≤ 1 := P.eventually_dual_variance.mono fun _ h => h.2
-  have hS : ∀ d, ((P.size d : ℕ) : ℝ) ≤ (witnessCutoff + 1) * (degree ε d : ℝ) :=
-    witness_size_le hε hε'
-  obtain ⟨hedge, rH, hrH, hhor⟩ := horizontal
-  obtain ⟨Cs, hCs, hseed⟩ := seed_error_near_optimal hε hε' ha
-  obtain ⟨V⟩ := vertical
-  obtain ⟨ρ, hρ, hvert⟩ := vertical_error_near_optimal hε hε' P.dualCoefficients P.size
-    (witnessCutoff + 1) hS ha hc hv1 (by norm_num : (0:ℝ) ≤ 300000000)
+  exact construction_of_controls_at_degree hε hε' P.endpointDualAdmissible
+    (P.eventually_dual_coefficients.mono fun _ h => h.1)
+    (P.eventually_dual_variance.mono fun _ h => h.2)
     ((RetainedCost.calibrated_second_cost P.toWitnessGeometry).mono fun _ h => h.2)
-  have hzero : Tendsto smallFailure atTop (𝓝 0) := by
-    change Tendsto (fun d : ℕ => ENNReal.ofReal ((d : ℝ) ^ (-2 : ℝ))) atTop (𝓝 0)
-    have ht : Tendsto (fun d : ℕ => (d : ℝ) ^ (-2 : ℝ)) atTop (𝓝 0) :=
-      (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 2)).comp tendsto_natCast_atTop_atTop
-    simpa only [smallFailure, ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal ht
-  have h8 : Tendsto (fun d => (8 : ENNReal) * smallFailure d) atTop (𝓝 0) := by
-    simpa only [mul_zero] using ENNReal.Tendsto.const_mul (a := (8 : ENNReal)) hzero (by simp)
-  have hneg : inverseDegreeEighth (degree ε) =o[atTop] inverseDegreeCube (degree ε) :=
-    quadraticDegree.neg_power (degree_tendsto hε') (by norm_num : (3 : ℝ) < 8)
-  exact ⟨{
-    horizonRadius := rH
-    seedRadius := fun d => Cs * seedRate ε d
-    verticalRadius := fun d => inverseDegreeEighth (degree ε) d + (V.verticalRadius d + ρ d)
-    boundaryRadius := inverseDegreeEighth (degree ε)
-    horizon_small := hrH
-    seed_small := (seedRate_small hε hε').const_mul_left Cs
-    vertical_small := hneg.add (V.vertical_small.add hρ)
-    boundary_small := hneg
-    spectral := hedge
-    horizon := hhor
-    seed := tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h8
-      (.of_forall fun _ => zero_le) hseed
-    vertical := hvert V.verticalRadius V.vertical
-    boundary := tendsto_zero_of_inverse_dimension (witness_boundary_probability_of_degree hε hε' hsize).2 }⟩
+    (witness_boundary_probability_of_degree hε hε' hsize).2 horizontal vertical
 
 /-- The centered polynomial path moment estimate gives a projection radius of
 order `d^(-1/2+ε/2)` at the upper sample. The extra `ε/2` makes this
