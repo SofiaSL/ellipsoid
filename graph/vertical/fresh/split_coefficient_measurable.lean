@@ -214,28 +214,6 @@ theorem splitFreshSampleWeight_isPolyFn (τ : FramedShape)
   · simp only [ite_eq_right hS]
     exact IsPolyFn.const 0
 
-theorem continuous_split_offdiagGram :
-    Continuous (offdiagGram : (Fin m → Fin d → ℝ) → Mat m) := by
-  apply continuous_pi
-  intro i
-  apply continuous_pi
-  intro j
-  simp only [offdiagGram_apply]
-  apply continuous_finsetSum
-  intro a _
-  apply continuous_finsetSum
-  intro c _
-  split_ifs <;> fun_prop
-
-/-- Measurability of the actual total inverse includes singular Gram matrices;
-no spectral gate is needed for the coefficient's measurable factorization. -/
-theorem measurable_split_offdiagGram_inv_entry (i j : Fin m) :
-    Measurable (fun v : Fin m → Fin d → ℝ=>(offdiagGram v)⁻¹ i j) := by
-  have hc := continuous_split_offdiagGram (d:=d) (m:=m)
-  simpa only [Matrix.inv_def,Ring.inverse_eq_inv,Matrix.smul_apply,smul_eq_mul] using
-    hc.matrix_det.measurable.fun_inv.fun_mul
-      (hc.matrix_adjugate.measurable.eval_matrix (i:=i) (j:=j))
-
 theorem measurable_split_inverseCoordinateReceiver (r : Fin m) :
     Measurable (fun v : Fin m → Fin d → ℝ=>inverseCoordinateReceiver v r) := by
   apply Measurable.of_eval_matrix
@@ -243,7 +221,7 @@ theorem measurable_split_inverseCoordinateReceiver (r : Fin m) :
   simp only [inverseCoordinateReceiver,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   apply Finset.measurable_sum
   intro s _
-  apply (measurable_split_offdiagGram_inv_entry s r).mul
+  apply (EllipsoidFitting.Graph.CompressedLiftGram.measurable_offdiagGram_inv_entry s r).mul
   have hF : Continuous (fun v : Fin m → Fin d → ℝ=>offdiagFeature v s i j) := by
     simp only [offdiagFeature,offdiagProjection_apply,SeedAlgebra.seedOffDiag,vecMulVec_apply]
     split_ifs <;> fun_prop

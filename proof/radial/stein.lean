@@ -2,6 +2,7 @@ import proof.ridge.high_moment
 import proof.radial.matrix_stein_moment_bound
 import proof.bounded_product_integration
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import graph.radial.gaussian
 
 /-!
 # A radial Stein identity and the moment recursion for radial sums
@@ -257,28 +258,6 @@ private theorem u7_continuous_density (d : ℕ) : Continuous (u7_density d) := b
 private theorem u7_density_nonneg (d : ℕ) (x : Fin d → ℝ) : 0 ≤ u7_density d x := by
   unfold u7_density; positivity
 
-private theorem u7_lintegral_pi_prod {n : ℕ} (μ : Fin n → Measure ℝ) [∀ i, SigmaFinite (μ i)]
-    (f : Fin n → ℝ → ENNReal) (hf : ∀ i, Measurable (f i)) :
-    ∫⁻ x, ∏ i, f i (x i) ∂Measure.pi μ = ∏ i, ∫⁻ x, f i x ∂μ i := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    calc
-      _ = ∫⁻ p : ℝ × (Fin n → ℝ), f 0 p.1 * ∏ i : Fin n, f i.succ (p.2 i)
-          ∂((μ 0).prod (Measure.pi fun i : Fin n => μ i.succ)) := by
-        rw [← ((measurePreserving_piFinSuccAbove μ 0).symm).lintegral_comp_emb
-          (MeasurableEquiv.measurableEmbedding _)]
-        congr 1
-        ext p
-        simp [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.prod_univ_succ]
-      _ = (∫⁻ x, f 0 x ∂μ 0) *
-          ∫⁻ y, ∏ i : Fin n, f i.succ (y i) ∂Measure.pi (fun i : Fin n => μ i.succ) :=
-        lintegral_prod_mul (hf 0).aemeasurable
-          (Finset.measurable_prod _
-            (fun (i : Fin n) _ => (hf i.succ).comp (measurable_pi_apply i))).aemeasurable
-      _ = _ := by
-        rw [ih (fun i => μ i.succ) (fun i => f i.succ) (fun i => hf i.succ), Fin.prod_univ_succ]
-
 private theorem u7_gaussianPoint_eq {d : ℕ} (hd : 0 < d) :
     gaussianPoint d = volume.withDensity (fun x => ENNReal.ofReal (u7_density d x)) := by
   have hv : ((d : NNReal)⁻¹) ≠ 0 := inv_ne_zero (by exact_mod_cast hd.ne')
@@ -288,7 +267,7 @@ private theorem u7_gaussianPoint_eq {d : ℕ} (hd : 0 < d) :
     unfold gaussianPoint
     refine Measure.pi_eq fun s hs => ?_
     rw [withDensity_apply _ (MeasurableSet.univ_pi hs), volume_pi, Measure.restrict_pi_pi,
-      u7_lintegral_pi_prod _ _ (fun _ => measurable_gaussianPDF _ _)]
+      EllipsoidFitting.Graph.RadialGaussianStein.lintegral_pi_prod _ _ (fun _ => measurable_gaussianPDF _ _)]
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [gaussianReal_apply _ hv]
   rw [he]

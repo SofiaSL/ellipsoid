@@ -235,7 +235,7 @@ theorem centered_component_total_energy {d m D S T : ℕ} (hd : 0 < d) (hm' : m 
         apply Finset.sum_le_sum
         intro j _
         by_cases hj : j.val=0
-        · simp only [E,centeredComponent,hj,ite_true,centeredInitial_eq,EllipsoidFitting.Graph.RemainingScaffold.u12_frobInner_neg_neg]
+        · simp only [E,centeredComponent,hj,ite_true,centeredInitial_eq,EllipsoidFitting.frobInner_neg_neg]
           apply (hUnweighted none (by simp [sourceDepthCost])).trans
           have hM' : 0 ≤ M := by dsimp [M]; positivity
           linarith
@@ -252,7 +252,7 @@ theorem centered_component_total_energy {d m D S T : ℕ} (hd : 0 < d) (hm' : m 
           have integr (Z : FramedCombination) (q : Option ℕ) : Integrable
               (fun v => frobInner (centeredSourceLinear v q Z) (centeredSourceLinear v q Z)) μ := by
             simpa only [pow_one] using frob_pow_integrable _ (centeredSourceLinear_entry_isPolyFn Z q) 1
-          simp only [E,centeredComponent,hj,ite_false,centeredForcing_eq,EllipsoidFitting.Graph.RemainingScaffold.u12_frobInner_neg_neg]
+          simp only [E,centeredComponent,hj,ite_false,centeredForcing_eq,EllipsoidFitting.frobInner_neg_neg]
           apply (integral_mono_of_nonneg (.of_forall fun _ => frobInner_self_nonneg _)
             (((integr G p).add (integr H (some n))).const_mul 2)
             (.of_forall fun _ => frob_two_add_le _ _)).trans

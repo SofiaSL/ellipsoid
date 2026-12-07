@@ -7,9 +7,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.FlatTwoPath
 open InitialWrapHermite OriginalEstimatesProof MatchingEdges MatchingFiber
 variable {d m : ℕ}
 
-private theorem two_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
-  fin_cases u <;> fin_cases v <;> decide
-
 private theorem nativeSlotCircle_gram (l : Fin 2 → ℕ)
     (a : MultiWalkSource.Edge l) (u t : Fin 2) :
     nativeSlotCircle l (MultiWalkSource.gramSlot sourceDegree l a u t)=
@@ -47,7 +44,7 @@ theorem nativeNormalCircle_mate_ne (l : Fin 2  →  ℕ) (P : NativeRaw l)
     subst v
     exact (nativeRawSlotMatching l P).property.2 _ hv.symm
   have hvr : v=t.rev := by
-    rcases two_eq_or_rev v t with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev v t with h|h
     · exact False.elim (hvt h)
     · exact h
   have hmate : P.val (nativeCircleSlotEquiv l (c,t))=nativeCircleSlotEquiv l (c,t.rev) :=
@@ -57,7 +54,7 @@ theorem nativeNormalCircle_mate_ne (l : Fin 2  →  ℕ) (P : NativeRaw l)
     obtain ⟨⟨a,w⟩,rfl⟩ := (nativeCircleSlotEquiv l).surjective z
     rw [nativeCircleSlotEquiv_circle] at hz
     subst a
-    rcases two_eq_or_rev w t with rfl|rfl
+    rcases EllipsoidFitting.fin_two_eq_or_rev w t with rfl|rfl
     · rw [hmate,nativeCircleSlotEquiv_circle]
     · have hh := congrArg P.val hmate
       rw [P.property.1] at hh
@@ -115,7 +112,7 @@ theorem nativeNormalCircle_complement (l : Fin 2  →  ℕ) (P : NativeRaw l)
     have ht := congrArg Prod.snd hh'
     fin_cases t <;> norm_num at ht
   have hwr : w=v.rev := by
-    rcases two_eq_or_rev w v with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev w v with h|h
     · exact False.elim (hwv h)
     · exact h
   exact hw.symm.trans (congrArg (fun t => nativeCircleSlotEquiv l (a,t)) hwr)

@@ -37,7 +37,7 @@ private def corePathDirtyTag {k : ℕ} (p : GramWickPattern k)
     (v : GramIntrinsicDamagedVertex p) : Prop :=
   ∃e : gramIntrinsicDirtyOriginalEdges p,v=.inr (.inr e)
 
-private theorem corePath_protected_iso {X Y : Type*} {G : SimpleGraph X} {H : SimpleGraph Y}
+theorem corePath_protected_iso {X Y : Type*} {G : SimpleGraph X} {H : SimpleGraph Y}
     (f : G ≃g H) (D : X → Prop) (E : Y → Prop) (hD : ∀u,D u ↔ E (f u)) (u : X) :
     graphProtectedVertex G D u ↔ graphProtectedVertex H E (f u) := by
   constructor

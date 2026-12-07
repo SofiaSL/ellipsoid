@@ -3,6 +3,7 @@ import graph.polynomial.horizontal.group_degrees
 import graph.polynomial.horizontal.native_support
 import graph.polynomial.horizontal.profile_asymptotics
 import graph.polynomial.horizontal.profile
+import graph.polynomial.vertical.created_fourth
 
 /-!
 # Native moment
@@ -131,24 +132,18 @@ namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 open Quantitative ProperRecursion ActualMixedCollision CorePhysical HorizontalPins
 variable {n m d N S : ℕ} {f : DerivationTree →₀ ℝ} {centered flip : Fin 4 → Bool}
 
-private theorem counts_of_range {x y k : ℕ} (a : Fin x ↪ Fin k) (b : Fin y ↪ Fin k)
-    (h : ∀ i, a i ∈ Set.range b) : x≤ y := by
-  choose g hg using h
-  have he : Function.Injective g := fun i j hh => a.injective ((hg i).symm.trans ((congrArg b hh).trans (hg j)))
-  simpa using Fintype.card_le_of_injective g he
-
 private theorem labeledWord_pin_counts {j a b : ℕ} (hj : 0< j)
     (P : Fin a ↪ Fin m) (Q : Fin b ↪ Fin d) (w : HorizontalLabeledWord f j d m)
     (hs : ∀ t∈f.support, t.cost ≤ S) (h : UsesPins P Q (labeledWordTable hj w)) :
     a≤ j*S ∧ b≤2*(j*S)+1 := by
   let τ := wordShape w.1
   have ht := TerminalChain.word_fourier_geometry hj w.1
-  have hrow : a ≤ τ.squares := counts_of_range P w.2.1 (by
+  have hrow : a ≤ τ.squares := EllipsoidFitting.Graph.InitialRootedWick.SourcePins.counts_of_range P w.2.1 (by
     intro i
     obtain ⟨k,hk⟩ := h.1 i
     by_contra hn
     exact hk (τ.placedIndex_eq_zero_of_not_mem_squareRange ht.1 w.2.1 w.2.2 hn k))
-  have hcol : b ≤ τ.circles := counts_of_range Q w.2.2 (by
+  have hcol : b ≤ τ.circles := EllipsoidFitting.Graph.InitialRootedWick.SourcePins.counts_of_range Q w.2.2 (by
     intro i
     obtain ⟨k,hk⟩ := h.2 i
     by_contra hn

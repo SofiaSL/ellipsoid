@@ -15,7 +15,7 @@ theorem multiWalk_slotChart (l : Fin j → ℕ) (b : Fin j) (n : ℕ)
     (z : GlobalSlots (StationaryGramSource.degree (retainedDegree l b) n)) :
     multiWalkSlotEquiv (setLength l b n) (slotChart l b n z)=
       MultiWalkSource.OpenClean.slotEquiv (endpointSourceDegree j) l b n z := by
-  apply EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.slot_ext
+  apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext
   · change (Equiv.sumComm _ _) ((Equiv.sumComm _ _)
       (MultiWalkSource.OpenClean.factorEquiv l b n z.1))=
         MultiWalkSource.OpenClean.factorEquiv l b n z.1
@@ -115,7 +115,7 @@ private theorem singletonOtherSlot_chart (l : Fin j → ℕ) (b c : Fin j) (hc :
         simpa only [setLength_other l b c 0 hc,setLength_other l b c k hc] using e.isLt⟩,u)⟩,
         ⟨0,by change 0 < 1;omega⟩⟩ :
         GlobalSlots (MultiWalkSource.degree (endpointSourceDegree j) (setLength l b k))) := by
-  apply EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.slot_ext
+  apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext
   · rfl
   · rfl
 
@@ -134,7 +134,7 @@ theorem singletonOldSlots_other_fourPort (l : Fin j → ℕ) (b c : Fin j) (hc :
       (⟨.inr ⟨c,(a,u)⟩,⟨0,by change 0 < 1;omega⟩⟩ :
         GlobalSlots (MultiWalkSource.degree (endpointSourceDegree j) (setLength l b n))) :=
     (singletonOtherSlot_chart l b c hc n a0 u).trans (by
-      apply EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.slot_ext <;> rfl)
+      apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext <;> rfl)
   rw [←hlo]
   change MultiWalkSource.OpenClean.slotEquiv (endpointSourceDegree j) l b (n+1)
     (StationaryGramSource.singletonSlotEquiv (retainedDegree l b) e π
@@ -155,7 +155,7 @@ theorem singletonOldSlots_other_fourPort (l : Fin j → ℕ) (b c : Fin j) (hc :
   exact hcancel.trans
     ((congrArg (MultiWalkSource.OpenClean.slotEquiv (endpointSourceDegree j) l b (n+1)) hfix).trans
       ((singletonOtherSlot_chart l b c hc (n+1) a0 u).trans (by
-        apply EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.slot_ext <;> rfl)))
+        apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext <;> rfl)))
 
 theorem singleton_other_noLeadingWalk_iff (l : Fin j → ℕ) (b c : Fin j) (hc : c≠b)
     (e : Fin n) (π : Equiv.Perm (Fin 2))

@@ -179,9 +179,6 @@ theorem endpointGramCircle_slots_cover (a : EndpointGramEdge l) (u : Fin 2)
   subst c
   exact ⟨t,rfl⟩
 
-private theorem endpoint_two_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
-  fin_cases u <;> fin_cases v <;> decide
-
 private theorem endpointGramCircle_closed_kernel (P : SchurEndpointRawPairing l)
     (S : Finset (Fin j)) (a : EndpointGramEdge l) (u : Fin 2)
     (hclosed : ∀z : Slot l,slotCircle l z=endpointGramCircle l a u →
@@ -220,7 +217,7 @@ theorem endpointGramCircle_normal_mate_ne (P : SchurEndpointRawPairing l)
     subst v
     exact P.property.2 _ (congrArg Sigma.fst hv)
   have hv' : v=t.rev := by
-    rcases endpoint_two_eq_or_rev v t with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev v t with h|h
     · exact False.elim (hne h)
     · exact h
   have hf : P.val (gramSlot l a.1 a.2 u t)=gramSlot l a.1 a.2 u t.rev :=
@@ -229,7 +226,7 @@ theorem endpointGramCircle_normal_mate_ne (P : SchurEndpointRawPairing l)
       slotCircle l (P.val z)=endpointGramCircle l a u := by
     intro z hz
     obtain ⟨v,rfl⟩ := endpointGramCircle_slots_cover a u z hz
-    rcases endpoint_two_eq_or_rev v t with rfl|rfl
+    rcases EllipsoidFitting.fin_two_eq_or_rev v t with rfl|rfl
     · rw [hf,slotCircle_gramSlot]
       rfl
     · have hh := congrArg P.val hf
@@ -296,7 +293,7 @@ theorem endpointGramCircle_normal_complement (P : SchurEndpointRawPairing l)
     have ht : t.rev=t := congrArg Prod.snd hh'
     fin_cases t <;> norm_num at ht
   have hqz : q=z.rev := by
-    rcases endpoint_two_eq_or_rev q z with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev q z with h|h
     · exact False.elim (hne h)
     · exact h
   exact hq.trans (congrArg (gramSlot l b.1 b.2 v) hqz)

@@ -170,7 +170,7 @@ end Record
 
 variable {d m j N S : ℕ} {f : DerivationTree →₀ ℝ}
 
-private theorem counts_of_range {a b k : ℕ} (P : Fin a ↪ Fin k) (Q : Fin b ↪ Fin k)
+theorem counts_of_range {a b k : ℕ} (P : Fin a ↪ Fin k) (Q : Fin b ↪ Fin k)
     (h : ∀ i,P i∈Set.range Q) : a≤ b := by
   choose g hg using h
   have hi : Function.Injective g := fun i i' he => P.injective ((hg i).symm.trans ((congrArg Q he).trans (hg i')))

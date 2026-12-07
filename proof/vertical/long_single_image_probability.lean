@@ -303,7 +303,7 @@ theorem principalImageResponse_frob_le (H : FramedCombination)
     have hsign : ((-1 : ℝ)^j)^2=1 := by
       rw [←pow_mul,Nat.mul_comm j 2,pow_mul]; norm_num
     dsimp only [term]
-    rw [frob_smul_self,hsign,one_mul]
+    rw [EllipsoidFitting.frobInner_smul_smul,hsign,one_mul]
     apply hh.trans
     have hn : ((T-j : ℕ)+1 : ℝ)≤ T+1 := by exact_mod_cast (show T-j+1≤ T+1 by omega)
     have hp : (15/16 : ℝ)^(T-j)*(15/16 : ℝ)^j=(15/16 : ℝ)^T := by

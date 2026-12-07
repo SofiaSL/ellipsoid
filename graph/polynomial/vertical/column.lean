@@ -375,7 +375,7 @@ private theorem failure_measurable (W : (Fin m → Fin d → ℝ) → Fin m → 
   have hA : Measurable A := by
     apply Measurable.of_eval_matrix
     intro r j
-    exact (RadialRowDecoupling.measurable_split_offdiagGram_inv_entry r j).comp hZ
+    exact (EllipsoidFitting.Graph.CompressedLiftGram.measurable_offdiagGram_inv_entry r j).comp hZ
   have hE : Measurable E := by
     apply Measurable.of_eval_matrix
     intro r j

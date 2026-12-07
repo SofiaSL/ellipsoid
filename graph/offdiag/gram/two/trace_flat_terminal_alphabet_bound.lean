@@ -26,9 +26,6 @@ open InitialWrapHermite OriginalEstimatesProof MatchingEdges MatchingFiber
 open StationaryGramSource.LeadingInterval
 variable {d m : ℕ}
 
-private theorem two_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
-  fin_cases u <;> fin_cases v <;> decide
-
 /-- A physical circle has exactly two original slots, including a
 protected source circle. Singleton support forces their literal pairing. -/
 theorem nativeSingletonCircle_selfMate (l : Fin 2  →  ℕ) (P : NativeRaw l)
@@ -52,7 +49,7 @@ theorem nativeSingletonCircle_selfMate (l : Fin 2  →  ℕ) (P : NativeRaw l)
     subst v
     exact (nativeRawSlotMatching l P).property.2 z hv.symm
   have hvr : v=t.rev := by
-    rcases two_eq_or_rev v t with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev v t with h|h
     · exact False.elim (hvt h)
     · exact h
   exact hv.symm.trans (congrArg (fun s => nativeCircleSlotEquiv l (c,s)) hvr)
@@ -90,7 +87,7 @@ theorem nativeSingletonPathCircle_slot_mem_largePairSlots
   rw [nativeAngularMatching_gramSlot,hm,nativeAngularMatching_gramSlot] at hc
   have hfirst (v : Fin 2) : P.val (MultiWalkSource.gramSlot sourceDegree l a v 0)=
       MultiWalkSource.gramSlot sourceDegree l a v 1 := by
-    rcases two_eq_or_rev v u with h|h
+    rcases EllipsoidFitting.fin_two_eq_or_rev v u with h|h
     · subst v
       exact hm
     · rw [h]

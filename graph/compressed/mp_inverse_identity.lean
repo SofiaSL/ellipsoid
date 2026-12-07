@@ -83,6 +83,19 @@ theorem offdiagGram_apply (v : Fin m → Fin d → ℝ) (i j : Fin m) :
   by_cases h : a=b <;> simp [offdiagFeature,SeedAlgebra.seedOffDiag,h,vecMulVec_apply]
   ring
 
+theorem continuous_offdiagGram : Continuous (offdiagGram : (Fin m → Fin d → ℝ) → Mat m) := by
+  refine continuous_pi fun i => continuous_pi fun j => ?_
+  simp only [offdiagGram_apply]
+  exact continuous_finsetSum _ fun a _ => continuous_finsetSum _ fun c _ => by split_ifs <;> fun_prop
+
+/-- Measurability of the inverse entries includes singular Gram matrices. -/
+theorem measurable_offdiagGram_inv_entry (i j : Fin m) :
+    Measurable (fun v : Fin m → Fin d → ℝ => (offdiagGram v)⁻¹ i j) := by
+  have hc := continuous_offdiagGram (d := d) (m := m)
+  simpa only [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.smul_apply, smul_eq_mul] using
+    hc.matrix_det.measurable.fun_inv.fun_mul
+      (hc.matrix_adjugate.measurable.eval_matrix (i := i) (j := j))
+
 theorem offdiagGram_isSymm (v : Fin m → Fin d → ℝ) : (offdiagGram v).IsSymm := by
   apply Matrix.IsSymm.ext
   intro i j

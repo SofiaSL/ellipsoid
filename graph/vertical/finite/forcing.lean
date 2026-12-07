@@ -39,15 +39,6 @@ theorem frob_two_add_le {d : ℕ} (A B : Mat d) :
     _ = _ := by simp only [frobInner_eq_sum, mul_add, Finset.sum_add_distrib,
       ← Finset.mul_sum, pow_two]
 
-theorem frob_smul_self {d : ℕ} (c : ℝ) (H : Mat d) :
-    frobInner (c • H) (c • H) = c ^ 2 * frobInner H H := by
-  simp only [frobInner_eq_sum, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
-
 /-- Existing sample-space polynomial bounds transfer to Frobenius energy
 with a fixed constant and with the literal zero mode retained. -/
 theorem polynomial_response_frob_le {d m : ℕ} (v : Fin m → Fin d → ℝ)
@@ -76,7 +67,7 @@ theorem polynomial_response_frob_le {d m : ℕ} (v : Fin m → Fin d → ℝ)
     convert hh using 1
     ring
   have hconst : frobInner (p.coeff 0 • H) (p.coeff 0 • H) ≤ B ^ 2 * frobInner H H := by
-    rw [frob_smul_self]
+    rw [EllipsoidFitting.frobInner_smul_smul]
     exact mul_le_mul_of_nonneg_right
       (by simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) h0 2) hF
   rw [offdiagLiftConstraint_polynomial_split]
@@ -221,7 +212,7 @@ theorem rawPrimitiveConvolution_frob_le {d m : ℕ} (v : Fin m → Fin d → ℝ
       rw [← pow_mul, Nat.mul_comm j 2, pow_mul]
       norm_num
     dsimp [term]
-    rw [frob_smul_self, hsign, one_mul]
+    rw [EllipsoidFitting.frobInner_smul_smul, hsign, one_mul]
     exact h.trans (mul_le_mul_of_nonneg_left (hBound j hjN) (sq_nonneg primitiveFrobConstant))
   have hsum := frob_sum_le_card (Finset.range (N + 1)) term
   have hsumBound := Finset.sum_le_sum (s := Finset.range (N + 1)) (fun j hj => he j hj)

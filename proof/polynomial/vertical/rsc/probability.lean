@@ -216,7 +216,7 @@ theorem polynomial_frob_energy {d m D : ℕ} {B U : ℝ}
       _ = _ := by ring
   · change frobInner (F v H) (F v H) ≤ bound v
     rw [hlin]
-    simpa only [bound,E,frob_smul_self] using frob_sum_le_card s
+    simpa only [bound,E,EllipsoidFitting.frobInner_smul_smul] using frob_sum_le_card s
       (fun j => b j.val • F v (properHorizontalChain f j.val))
 
 theorem polynomial_rest_energy {d m D S N : ℕ} {B γ : ℝ} (hd : 1 ≤ d) (hg : 0 ≤ γ)

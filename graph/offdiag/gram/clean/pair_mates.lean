@@ -1,5 +1,6 @@
 import graph.offdiag.gram.intrinsic.far
 import graph.offdiag.gram.dirty.support_core
+import graph.offdiag.gram.core.sample_dirty
 
 /-! # Original two-state mates of an actual clean two-edge block
 
@@ -11,11 +12,6 @@ Fin2 permutation at source and target. No new matching is supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-private theorem cleanPair_endpoint_class_injective {k : ℕ} (p : GramWickPattern k)
-    (i : Fin k) (hn : Quotient.mk p.sample i≠Quotient.mk p.sample (nextIndex i)) :
-    Function.Injective (fun s : Fin 2 => gramSampleEndpointClass p (i,s)) := by
-  exact injective_fin_two fun h => hn (by simpa [gramSampleEndpointClass] using h)
 
 private theorem cleanPair_endpoint_class_eq {k : ℕ} (p : GramWickPattern k)
     (i j : Fin k) (hsrc : Quotient.mk p.sample j=Quotient.mk p.sample i)
@@ -42,10 +38,10 @@ theorem gramCleanPair_endpoint_cover {k : ℕ} (p : GramWickPattern k)
   rcases Finset.mem_insert.mp ha with he|he
   · change e=i at he
     subst e
-    exact Or.inl (Prod.ext rfl (cleanPair_endpoint_class_injective p i hn hs))
+    exact Or.inl (Prod.ext rfl (EllipsoidFitting.Graph.CompressedLiftGram.endpoint_class_port_injective p i hn hs))
   · have hej : e=j := Finset.mem_singleton.mp he
     subst e
-    have ht : t=s := cleanPair_endpoint_class_injective p i hn
+    have ht : t=s := EllipsoidFitting.Graph.CompressedLiftGram.endpoint_class_port_injective p i hn
       ((cleanPair_endpoint_class_eq p i j hsrc htgt t).symm.trans hs)
     exact Or.inr (Prod.ext rfl ht)
 

@@ -1,5 +1,6 @@
 import graph.labeling_isomorphism
 import random_matrix.gaussian
+import graph.finite.setoid
 
 /-!
 # Overlap
@@ -152,14 +153,6 @@ structure TraceOverlapPattern {k : ℕ} (τ : Fin k → BipartiteShape) where
   square_injective : ∀ i s t, square.r ⟨i, s⟩ ⟨i, t⟩ → s = t
   circle_injective : ∀ i s t, circle.r ⟨i, s⟩ ⟨i, t⟩ → s = t
   trace_boundary : ∀ i, circle.r ⟨i, (τ i).right⟩ ⟨nextIndex i, (τ (nextIndex i)).left⟩
-
-private instance finiteSetoid (α : Type*) [Finite α] : Finite (Setoid α) := by
-  apply Finite.of_injective (fun s : Setoid α => s.r)
-  intro s t hst
-  cases s
-  cases t
-  cases hst
-  rfl
 
 private instance finiteOverlap {k : ℕ} (τ : Fin k → BipartiteShape) :
     Finite (TraceOverlapPattern τ) := by

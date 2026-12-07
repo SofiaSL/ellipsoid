@@ -335,7 +335,6 @@ private theorem volume_le_length (ε : ℝ) (d S : ℕ) :
 open HorizontalPins OriginalEstimatesProof.ActualMixedCollision OriginalEstimatesProof.CorePhysical
   HorizontalChainMoments BipartiteShape
 open private sectorGroup sectorGroup_table word_deficit_le_native from window.critical_escape_marked_cover
-open private counts_of_range from graph.polynomial.horizontal.native_moment
 open private univ_eq from graph.polynomial.horizontal.profile_asymptotics
 
 /-- The actual source and tail each fit the physical volume cap. -/
@@ -370,12 +369,12 @@ private theorem pin_counts_of_volume {j a b d m N : ℕ} {f : DerivationTree →
     (hcap : 2*(∑i,(w.1 i).val.cost)+1 ≤ N) (h : UsesPins P Q (labeledWordTable hj w)) : a ≤ N ∧ b ≤ N := by
   let τ := wordShape w.1
   have ht := TerminalChain.word_fourier_geometry hj w.1
-  have hr : a ≤ τ.squares := counts_of_range P w.2.1 (by
+  have hr : a ≤ τ.squares := EllipsoidFitting.Graph.InitialRootedWick.SourcePins.counts_of_range P w.2.1 (by
     intro i
     obtain ⟨k,hk⟩ := h.1 i
     by_contra hn
     exact hk (τ.placedIndex_eq_zero_of_not_mem_squareRange ht.1 w.2.1 w.2.2 hn k))
-  have hc : b ≤ τ.circles := counts_of_range Q w.2.2 (by
+  have hc : b ≤ τ.circles := EllipsoidFitting.Graph.InitialRootedWick.SourcePins.counts_of_range Q w.2.2 (by
     intro i
     obtain ⟨k,hk⟩ := h.2 i
     by_contra hn

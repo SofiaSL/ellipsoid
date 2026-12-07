@@ -65,7 +65,7 @@ theorem HasCompactSupport.comp_sqRadius {h : ℝ → ℝ} (hh : HasCompactSuppor
   rw [Metric.mem_closedBall,dist_zero_right]
   exact (pi_norm_le_iff_of_nonneg (by positivity)).mpr (fun i=>by simpa using hxi i)
 
-private theorem lintegral_pi_prod {n : ℕ} (μ : Fin n → Measure ℝ) [∀i,SigmaFinite (μ i)]
+theorem lintegral_pi_prod {n : ℕ} (μ : Fin n → Measure ℝ) [∀i,SigmaFinite (μ i)]
     (f : Fin n → ℝ → ℝ≥0∞) (hf : ∀i,Measurable (f i)) :
     ∫⁻x,∏i,f i (x i) ∂Measure.pi μ=∏i,∫⁻x,f i x ∂μ i := by
   induction n with

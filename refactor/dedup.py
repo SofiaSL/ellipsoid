@@ -32,6 +32,26 @@ def suffixes(full):
     return {".".join(parts[i:]) for i in range(len(parts))}
 
 
+_IMPORTS = {}
+
+
+def upstream(module, _seen=None):
+    """Modules imported by `module`, transitively (project modules only)."""
+    if not _IMPORTS:
+        for p in ROOT.rglob("*.lean"):
+            if ".lake" in p.parts or p.parts[len(ROOT.parts)] == "refactor":
+                continue
+            m = p.with_suffix("").relative_to(ROOT).as_posix().replace("/", ".")
+            _IMPORTS[m] = [l.split()[1] for l in p.read_text().splitlines()
+                           if l.startswith("import ")]
+    seen = set() if _seen is None else _seen
+    for i in _IMPORTS.get(module, []):
+        if i in _IMPORTS and i not in seen:
+            seen.add(i)
+            upstream(i, seen)
+    return seen
+
+
 def main():
     plan = json.load(open(sys.argv[1]))
     dry = "--dry-run" in sys.argv
@@ -46,9 +66,11 @@ def main():
     deletions = defaultdict(list)          # file -> [(start, stop, short)]
     renames = defaultdict(list)            # file -> [(dup_full, canon_full)]
     publicize = []                         # (file, start, stop)
+    imports = defaultdict(set)             # file -> modules to import
     for g in plan:
         cname, cmod = g["canon"]
-        cd = decls[tuple(g["canon"])]
+        # a canonical copy written by hand is not in decls.jsonl yet: treat it as public
+        cd = decls.get(tuple(g["canon"]), {"private": False, "body_consts": [], "start": 0})
         if cd["private"]:
             publicize.append((file_of(cmod), cd["start"], cd["stop"]))
             # once public, `open private canon from M` is an error: drop it there (the rename
@@ -68,6 +90,8 @@ def main():
             if dmod == cmod and d["start"] < cd["start"]:
                 sys.exit(f"{dname} precedes {cname} in {dmod}; keep the earlier one")
             deletions[file_of(dmod)].append((d["start"], d["stop"], dname.split(".")[-1]))
+            if dmod != cmod and cmod not in upstream(dmod):
+                imports[file_of(dmod)].add(cmod)
             # private names are recorded mangled in body_consts; match on the user-facing name too
             mods = users.get(dname, set()) | {dmod}
             for k, v in users.items():
@@ -84,17 +108,21 @@ def main():
                     if ".lake" not in p.parts and pat.search(p.read_text()):
                         renames[p].append((dname, cname))
 
-    files = set(deletions) | set(renames) | {f for f, _, _ in publicize}
+    for f, ms in imports.items():
+        for m in ms:
+            if f.with_suffix("").relative_to(ROOT).as_posix().replace("/", ".") in upstream(m) | {m}:
+                sys.exit(f"importing {m} into {f.relative_to(ROOT)} would create a cycle")
+    files = set(deletions) | set(renames) | {f for f, _, _ in publicize} | set(imports)
     for f in sorted(files):
         lines = f.read_text().splitlines(keepends=True)
         for _, start, stop in [p for p in publicize if p[0] == f]:
             for i in range(start - 1, stop):
-                if re.search(r"\bprivate\s+(theorem|lemma)\b", lines[i]):
+                if re.search(r"\bprivate\s+(theorem|lemma|instance)\b", lines[i]):
                     lines[i] = re.sub(r"\bprivate\s+", "", lines[i], count=1)
                     break
         for start, stop, short in sorted(deletions.get(f, []), reverse=True):
             block = "".join(lines[start - 1:stop])
-            if not re.search(rf"\b(theorem|lemma)\s+\S*{re.escape(short)}\b", block):
+            if not re.search(rf"\b(theorem|lemma|instance)\s+\S*{re.escape(short)}\b", block):
                 sys.exit(f"range check failed: {f}:{start}-{stop} does not declare {short}")
             # `include x in` / `omit [C] in` prefixes sit outside the declaration range
             while start >= 2 and re.match(r"(include|omit|open|set_option|variable)\b.*\bin\s*$",
@@ -109,6 +137,9 @@ def main():
                     and not lines[start - 1].strip():
                 del lines[start - 1]
         text = "".join(lines)
+        if f in imports:
+            last = max(m.end() for m in re.finditer(r"^import \S+\n", text, re.M))
+            text = text[:last] + "".join(f"import {m}\n" for m in sorted(imports[f])) + text[last:]
         for dup, canon in renames.get(f, []):
             sfx = suffixes(dup)
 

@@ -2,6 +2,7 @@ import proof.seed.diagonal_correction
 import graph.h2.row
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import graph.radial.gaussian
 
 /-!
 # The trace of the seed, `|Tr calR| ≤ C d^(1/8)`
@@ -37,29 +38,6 @@ theorem unitRows_eq_unitDir {d s : ℕ} (v : Fin s → Fin d → ℝ) :
     unitRows v = fun a => unitDir (v a) :=
   rfl
 
-/-- Tonelli for a product of one-variable functions on `Fin n → ℝ`. -/
-theorem lintegral_pi_prod_eq_prod_lintegral {n : ℕ} (μ : Fin n → Measure ℝ) [∀ i, SigmaFinite (μ i)]
-    (f : Fin n → ℝ → ℝ≥0∞) (hf : ∀ i, Measurable (f i)) :
-    ∫⁻ x, ∏ i, f i (x i) ∂(Measure.pi μ) = ∏ i, ∫⁻ x, f i x ∂(μ i) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    calc ∫⁻ x, ∏ i, f i (x i) ∂(Measure.pi μ)
-        = ∫⁻ p : ℝ × (Fin n → ℝ), f 0 p.1 * ∏ i : Fin n, f i.succ (p.2 i)
-            ∂((μ 0).prod (Measure.pi fun i : Fin n => μ i.succ)) := by
-          rw [← ((measurePreserving_piFinSuccAbove μ 0).symm).lintegral_comp_emb
-            (MeasurableEquiv.measurableEmbedding _)]
-          congr 1
-          ext p
-          simp [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.prod_univ_succ]
-      _ = (∫⁻ x, f 0 x ∂(μ 0)) *
-            ∫⁻ y, ∏ i : Fin n, f i.succ (y i) ∂(Measure.pi fun i : Fin n => μ i.succ) := by
-          have hg : Measurable (fun y : Fin n → ℝ => ∏ i : Fin n, f i.succ (y i)) :=
-            Finset.measurable_prod _ fun (i : Fin n) _ => (hf i.succ).comp (measurable_pi_apply i)
-          exact lintegral_prod_mul (hf 0).aemeasurable hg.aemeasurable
-      _ = ∏ i, ∫⁻ x, f i x ∂(μ i) := by
-          rw [ih (fun i => μ i.succ) (fun i => f i.succ) (fun i => hf i.succ), Fin.prod_univ_succ]
-
 /-- A Gaussian row has the product of the one-dimensional Gaussian densities as its density. -/
 theorem gaussianPoint_eq_withDensity_prod {d : ℕ} (hd : 0 < d) :
     gaussianPoint d = (volume : Measure (Fin d → ℝ)).withDensity
@@ -68,7 +46,7 @@ theorem gaussianPoint_eq_withDensity_prod {d : ℕ} (hd : 0 < d) :
   unfold gaussianPoint
   refine Measure.pi_eq fun s hs => ?_
   rw [withDensity_apply _ (MeasurableSet.univ_pi hs), volume_pi, Measure.restrict_pi_pi,
-    lintegral_pi_prod_eq_prod_lintegral _ _ (fun _ => measurable_gaussianPDF _ _)]
+    EllipsoidFitting.Graph.RadialGaussianStein.lintegral_pi_prod _ _ (fun _ => measurable_gaussianPDF _ _)]
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [gaussianReal_apply _ hv]
 

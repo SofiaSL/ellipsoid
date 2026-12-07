@@ -28,14 +28,4 @@ theorem frobeniusCoordinates_norm_sq (A : Mat d) :
     ‖frobeniusCoordinates d A‖^2 = frobInner A A := by
   rw [←real_inner_self_eq_norm_sq, frobeniusCoordinates_inner]
 
-/-- Frobenius energy controls the squared action on every physical vector. -/
-theorem matrix_mulVec_energy_le_frob (A : Mat d) (z : Fin d → ℝ) :
-    (A *ᵥ z) ⬝ᵥ (A *ᵥ z) ≤ frobInner A A * (z ⬝ᵥ z) := by
-  simp only [dotProduct,Matrix.mulVec,←pow_two,frobInner_eq_sum]
-  calc
-    _ ≤ ∑ i, (∑ j, (A i j)^2)*(∑ j, (z j)^2) :=
-      Finset.sum_le_sum (fun i _ =>
-        Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun j => A i j) z)
-    _ = _ := by rw [Finset.sum_mul]
-
 end EllipsoidFitting.Graph.CompressedLiftGram

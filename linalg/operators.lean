@@ -259,6 +259,23 @@ theorem frobInner_one_right (X : Mat d) : frobInner X 1 = X.trace := by
 theorem frobInner_one_one : frobInner (1 : Mat d) 1 = d := by
   simp [frobInner]
 
+theorem frobInner_neg_neg (A : Mat d) : frobInner (-A) (-A) = frobInner A A := by
+  simp only [frobInner_eq_sum, Matrix.neg_apply, neg_mul_neg]
+
+theorem frobInner_smul_smul (c : ℝ) (A : Mat d) :
+    frobInner (c • A) (c • A) = c ^ 2 * frobInner A A := by
+  simp only [frobInner_eq_sum, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+/-- Frobenius energy controls the squared action on every vector. -/
+theorem mulVec_dot_le_frobInner (A : Mat d) (z : Fin d → ℝ) :
+    (A *ᵥ z) ⬝ᵥ (A *ᵥ z) ≤ frobInner A A * (z ⬝ᵥ z) := by
+  simp only [dotProduct, Matrix.mulVec, ← pow_two, frobInner_eq_sum]
+  calc
+    _ ≤ ∑ i, (∑ j, (A i j)^2) * (∑ j, (z j)^2) :=
+      Finset.sum_le_sum fun i _ => Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun j => A i j) z
+    _ = _ := by rw [Finset.sum_mul]
+
 /-! ### `𝓛`, `𝓛*`, `M` -/
 
 /-- `xᵀ (y yᵀ) x = ⟨y, x⟩²`. -/

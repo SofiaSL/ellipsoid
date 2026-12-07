@@ -271,8 +271,6 @@ namespace EllipsoidFitting.Graph.RowSlotSubstitution
 def NoReturnAt {A R : Type*} (row : A→ R) (P : A→ A) (v : R) : Prop:=
   ∀x,row x=v→ row (P x)≠v
 
-private theorem rev_ne_self (j : Fin 2) : j.rev≠j := by fin_cases j <;> decide
-
 theorem noReturn_old_iff_and_fresh {A B R S : Type*}
     (P : A→ A) (Q : B→ B) (E : A⊕((Fin 2×Fin 2)×Fin 2)≃B) (J : R⊕Fin 2≃S)
     (row : A→ R) (row' : B→ S) (select : Fin 2→ Fin 2→ A) (selectedRow : Fin 2→ R)
@@ -359,7 +357,7 @@ theorem noReturn_old_iff_and_fresh {A B R S : Type*}
         have hp : row' (E (.inl (select i.rev v)))=J (.inr j):=by
           simpa only [hQold,hv] using he
         have hj : i.rev=j:=Sum.inr.inj (J.injective ((hrowSelected i.rev v).symm.trans hp))
-        exact rev_ne_self i (hj.trans hi.symm)
+        exact EllipsoidFitting.fin_two_rev_ne i (hj.trans hi.symm)
       · have hh:=J.injective ((hrowOther x hs).symm.trans hz)
         cases hh
     | inr w=>
@@ -374,7 +372,7 @@ theorem noReturn_old_iff_and_fresh {A B R S : Type*}
         have hp : row' (E (.inr ((i.rev,t),v)))=J (.inr j):=by simpa only [hv] using he
         rw [hrowNew,ite_eq_right ht] at hp
         have hj : i.rev=j:=Sum.inr.inj (J.injective hp)
-        exact rev_ne_self i (hj.trans hi.symm)
+        exact EllipsoidFitting.fin_two_rev_ne i (hj.trans hi.symm)
 end EllipsoidFitting.Graph.RowSlotSubstitution
 
 end

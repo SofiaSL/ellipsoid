@@ -152,7 +152,7 @@ theorem weighted_level_energy_decay {d m D : ℕ} (hd : 0 < d) {γ B W : ℝ}
         _ ≤ ((D:ℝ)+1)*(((D:ℝ)+1)*(B^2*(2*d*W^2*γ^(p.elim 0 (fun n => n+1))))) := by gcongr
         _ = _ := by ring)
   · simp only [properHorizontalPolynomial,map_sum,map_smul]
-    simpa only [U, s, E, X, frob_smul_self] using
+    simpa only [U, s, E, X, EllipsoidFitting.frobInner_smul_smul] using
       frob_sum_le_card s (fun j => b j.val • X j.val v)
 
 theorem weighted_level_energy {d m D : ℕ} (hd : 0 < d) {γ B W : ℝ}

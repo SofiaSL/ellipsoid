@@ -169,11 +169,6 @@ theorem gramCleanTwoEdge_nonloop {n : ℕ} (p : GramWickPattern n)
   simp only [Finset.card_singleton] at hc
   omega
 
-private theorem cleanTwoEdge_endpoint_class_injective {n : ℕ} (p : GramWickPattern n)
-    (e : Fin n) (hne : Quotient.mk p.sample e≠Quotient.mk p.sample (nextIndex e)) :
-    Function.Injective (fun t : Fin 2 => gramSampleEndpointClass p (e,t)) := by
-  exact injective_fin_two fun h => hne (by simpa [gramSampleEndpointClass] using h)
-
 theorem gramCleanTwoEdgeBoundary_edge_injective {n : ℕ} (p : GramWickPattern n)
     (W : GramPatternPairing p) (B : GramIntrinsicCleanBlocks p)
     (hcard : (gramIntrinsicCleanBlockEdges p B).card=2) (S : Quotient p.sample)
@@ -184,7 +179,7 @@ theorem gramCleanTwoEdgeBoundary_edge_injective {n : ℕ} (p : GramWickPattern n
   apply A.endpoint.injective
   apply Prod.ext hij
   have hn := gramCleanTwoEdge_nonloop p W B hcard (A.endpoint i).1 (A.member i).1
-  apply cleanTwoEdge_endpoint_class_injective p (A.endpoint i).1 hn
+  apply EllipsoidFitting.Graph.CompressedLiftGram.endpoint_class_port_injective p (A.endpoint i).1 hn
   have hh := (A.member i).2.trans (A.member j).2.symm
   change gramSampleEndpointClass p ((A.endpoint i).1,(A.endpoint i).2)=
     gramSampleEndpointClass p ((A.endpoint j).1,(A.endpoint j).2) at hh
@@ -281,7 +276,7 @@ theorem gramCorePathFreshBoundary_states {k : ℕ} (L : FiniteDoubleGap.Layout k
     intro h
     have hne := gramCleanTwoEdge_nonloop p W B (chart_clean_card L p B hB)
       (FiniteDoubleGap.edgeEquiv L (.inr j)) (chart_fresh_edge_mem L p B hB j)
-    have he := cleanTwoEdge_endpoint_class_injective p _ hne (h.trans (h0 j).symm)
+    have he := EllipsoidFitting.Graph.CompressedLiftGram.endpoint_class_port_injective p _ hne (h.trans (h0 j).symm)
     have hh : (1 : Fin 2)=0 := (gramCorePathSidePerm (side j)).injective he
     norm_num at hh
   have hS : S∈F := by rw [←h0 0];exact hm 0 0

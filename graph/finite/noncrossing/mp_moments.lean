@@ -1,5 +1,6 @@
 import graph.finite.noncrossing.root
 import graph.mp.series_coefficient_support
+import graph.finite.setoid
 
 /-!
 # Mp moments
@@ -651,14 +652,6 @@ open Polynomial
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.FiniteNoncrossing
 open MPInverse
-
-private instance ncMomentFiniteSetoid (α : Type*) [Finite α] : Finite (Setoid α) := by
-  apply Finite.of_injective (fun r : Setoid α => r.r)
-  intro r s h
-  cases r
-  cases s
-  cases h
-  rfl
 
 noncomputable local instance ncMomentFintype (k : ℕ) : Fintype (NCPart k) := Fintype.ofFinite _
 

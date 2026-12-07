@@ -347,16 +347,6 @@ private theorem frob_rankOne_quadratic {d : ℕ} (z : Fin d → ℝ) (Q : Mat d)
   intro j _
   ring
 
-theorem mulVec_energy_le_frob {d : ℕ} (C : Mat d) (x : Fin d → ℝ) :
-    (C*ᵥx) ⬝ᵥ(C*ᵥx)≤ frobInner C C*(x ⬝ᵥx) := by
-  have he (i : Fin d) : ((C*ᵥx) i)^2≤(∑j,(C i j)^2)*(x ⬝ᵥx) := by
-    simpa only [Matrix.mulVec,dotProduct,pow_two] using
-      Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin d)) (C i) x
-  calc
-    _=∑i,((C*ᵥx) i)^2 := by simp only [dotProduct,pow_two]
-    _≤∑i,(∑j,(C i j)^2)*(x ⬝ᵥx) := Finset.sum_le_sum (fun i _=>he i)
-    _=_ := by rw [←Finset.sum_mul,frobInner_eq_sum];simp only [pow_two]
-
 private theorem vector_add_fourth_le {d : ℕ} (u v : Fin d → ℝ) :
     ((u+v) ⬝ᵥ(u+v))^2≤8*((u ⬝ᵥu)^2+(v ⬝ᵥv)^2) := by
   have hu : 0≤ u ⬝ᵥu := by simpa using dotProduct_star_self_nonneg u
@@ -418,7 +408,7 @@ theorem standard_contraction_rankOne_mulVec_fourth_control {d : ℕ}
     simpa only [mul_one,one_mul,one_pow,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
       nsmul_eq_mul,h4,mul_comm] using hh
   have hmean : ((C*ᵥx) ⬝ᵥ(C*ᵥx))^2≤(d : ℝ)^2*(x ⬝ᵥx)^2 := by
-    have hh := (mulVec_energy_le_frob C x).trans
+    have hh := (EllipsoidFitting.mulVec_dot_le_frobInner C x).trans
       (mul_le_mul_of_nonneg_right hidentity hx)
     have hh0 : 0≤(C*ᵥx) ⬝ᵥ(C*ᵥx) := by simpa using dotProduct_star_self_nonneg (C*ᵥx)
     simpa only [mul_pow] using pow_le_pow_left₀ hh0 hh 2

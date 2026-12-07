@@ -39,7 +39,7 @@ private theorem receiver_test_good {M : ℕ → ℕ}
   filter_upwards [eventually_ge_atTop (1:ℕ)] with d hd
   let T := fun (i : Fin d) (Z : Fin (M d) → Fin d → ℝ) => receiverTensor Z (offdiagGram Z)⁻¹ (C d i Z)
   have hT (i r j) : Measurable (fun Z => T i Z r j) :=
-    tensor_measurable _ _ _ (fun _ _ => by fun_prop) RadialRowDecoupling.measurable_split_offdiagGram_inv_entry (hC d i) _ _
+    tensor_measurable _ _ _ (fun _ _ => by fun_prop) EllipsoidFitting.Graph.CompressedLiftGram.measurable_offdiagGram_inv_entry (hC d i) _ _
   simpa only [div_eq_mul_inv] using simultaneous_erased_linear_test_failure hd T hT
 
 private theorem test_sqrt_bound {d : ℕ} (hd : 1≤ d) (n : ℕ) (s : ℝ) (h : -(3/4:ℝ)+(n:ℝ)=2*s)

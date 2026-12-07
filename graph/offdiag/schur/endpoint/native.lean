@@ -324,16 +324,6 @@ open StationaryGramSource.LeadingInterval
 open VerticalRootPairGramWick.FreeInterval (IndependentLeadingGapArray)
 variable {j d m : ℕ}
 
-private theorem nativeOtherSlot_ext {F : Type} {r : F→ℕ}
-    (z w : GlobalSlots r) (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w := by
-  rcases z with ⟨f,u⟩
-  rcases w with ⟨g,v⟩
-  dsimp only at hf
-  subst g
-  have hu : u=v := Fin.ext hv
-  subst v
-  rfl
-
 private theorem nativeOtherSlotLength_source {F : Type} (r : F→ℕ)
     {n n' : ℕ} (h : n=n') (f : F) (u : Fin (r f)) :
     slotLengthEquiv r h ⟨.inl f,u⟩=⟨.inl f,u⟩ := by
@@ -398,7 +388,7 @@ private theorem nativeOtherRetainedSlot_chart (l : Fin j→ℕ) (b c : Fin j)
         (setLength_other l b c k hc).symm) e,u)⟩,
           ⟨0,by change 0 < 1;omega⟩⟩ : GlobalSlots
         (MultiWalkSource.degree (endpointSourceDegree j) (setLength l b k))) := by
-  apply nativeOtherSlot_ext
+  apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext
   · rfl
   · rfl
 
@@ -422,7 +412,7 @@ theorem nativeArrayOldMultiWalkSlots_other_fourPort (l : Fin j→ℕ) (b c : Fin
     ⟨.inr ⟨c,(a,u)⟩,⟨0,by change 0 < 1;omega⟩⟩
   have hlo : E0 z=w :=
     (nativeOtherRetainedSlot_chart l b c hc n a0 u).trans (by
-      apply nativeOtherSlot_ext <;> rfl)
+      apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext <;> rfl)
   have hback : E0.symm w=z :=
     (congrArg E0.symm hlo.symm).trans (E0.symm_apply_apply z)
   have hsource : H z=z' :=
@@ -432,7 +422,7 @@ theorem nativeArrayOldMultiWalkSlots_other_fourPort (l : Fin j→ℕ) (b c : Fin
   exact (congrArg (fun v=>E1 (H v)) hback).trans
     ((congrArg E1 hsource).trans
       ((nativeOtherRetainedSlot_chart l b c hc (n+total) a0 u).trans (by
-        apply nativeOtherSlot_ext <;> rfl)))
+        apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext <;> rfl)))
 
 /-- This is an exact actual interval iff on EVERY unselected copy,
 including all positive sites and the original mate restriction. -/

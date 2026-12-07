@@ -80,21 +80,11 @@ theorem rawChart_mate (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ
   apply Fin.ext
   rfl
 
-theorem slot_ext {F : Type} {r : F → ℕ} (z w : GlobalSlots r)
-    (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w := by
-  rcases z with ⟨f,u⟩
-  rcases w with ⟨g,v⟩
-  dsimp only at hf
-  subst g
-  have hu : u=v := Fin.ext hv
-  subst v
-  rfl
-
 theorem multiWalk_slotChart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ)
     (z : GlobalSlots (StationaryTwoWalkSource.degree (retainedDegree l b c) n k)) :
     multiWalkSlotEquiv (setLengths l b c n k) (slotChart l b c hbc n k z)=
       MultiWalkSource.TwoWalk.slotEquiv (endpointSourceDegree j) l b c hbc n k z := by
-  apply slot_ext
+  apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext
   · change (Equiv.sumComm _ _) ((Equiv.sumComm _ _)
       (MultiWalkSource.TwoWalk.factorEquiv l b c hbc n k z.1))=
         MultiWalkSource.TwoWalk.factorEquiv l b c hbc n k z.1
@@ -219,7 +209,7 @@ noncomputable def rowEquiv (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k 
   (MultiWalkSource.TwoWalk.rowEquiv (R:=Empty) l b c hbc n k).trans
     (multiWalkRowEquiv (setLengths l b c n k)).symm
 
-private theorem factorRow_sumComm (L : Fin j → ℕ)
+theorem factorRow_sumComm (L : Fin j → ℕ)
     (f : MultiWalkSource.Factor (SchurCyclicRoot j) (Fin j) L) :
     multiWalkRowEquiv L (factorRow L ((Equiv.sumComm _ _) f))=
       MultiWalkSource.factorRow (endpointSourceAttachment j) L f := by

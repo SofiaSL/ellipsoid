@@ -1,5 +1,6 @@
 import graph.wick.glue
 import graph.offdiag.gram.trace.wick
+import graph.finite.setoid
 
 /-!
 # Label count
@@ -53,14 +54,6 @@ theorem GramWickPattern.ext {k : ℕ} {p q : GramWickPattern k}
   cases q
   cases hs
   cases hc
-  rfl
-
-private instance finiteGramSetoid (A : Type*) [Finite A] : Finite (Setoid A) := by
-  apply Finite.of_injective (fun s : Setoid A => s.r)
-  intro s t h
-  cases s
-  cases t
-  cases h
   rfl
 
 private instance finiteGramWickPattern (k : ℕ) : Finite (GramWickPattern k) := by

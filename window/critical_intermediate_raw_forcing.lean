@@ -191,7 +191,7 @@ theorem intermediate_mp_forcing_good {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
     Nat.one_ne_zero,and_false,ite_false,Nat.add_sub_cancel] at hF hN hZ
   have hNR : E (normalForcing H v n)≤4*B := by
     rw [normalForcing]
-    exact (VerticalLongNormalOccupied.frob_neg_self _).le.trans ((offdiagLift_frob_le_of_mp_window v hg.1 hg.2
+    exact (EllipsoidFitting.frobInner_neg_neg _).le.trans ((offdiagLift_frob_le_of_mp_window v hg.1 hg.2
       h.2.1 _).trans (mul_le_mul_of_nonneg_left hN (by norm_num)))
   have hR := h.1.2 n hn
   have hH : H∈horizontalSpace := properHorizontalPolynomial_mem_horizontalSpace _ _ _ hproper
@@ -202,7 +202,7 @@ theorem intermediate_mp_forcing_good {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
   let R := rootSingleCombinedForcing H v n+D
   let Z := R-centeredForcing H v n
   have hsub (X Y : Mat d) : E (X-Y)≤2*(E X+E Y) := by
-    simpa only [sub_eq_add_neg,E,VerticalLongNormalOccupied.frob_neg_self] using frob_two_add_le X (-Y)
+    simpa only [sub_eq_add_neg,E,EllipsoidFitting.frobInner_neg_neg] using frob_two_add_le X (-Y)
   have hP' : E P≤4*B := (frob_two_add_le _ _).trans (by linarith only [hP,hP₀])
   have hD' : E D≤10*B := (hsub _ _).trans (by linarith only [hP',hD])
   have hR' : E R≤22*B := (frob_two_add_le _ _).trans (by linarith only [hR,hD'])

@@ -148,12 +148,10 @@ open InitialWrapHermite
 open CompressedLiftGram.SchurSourcePhysical (gramChronologicalNeighbor gramChronologicalNeighbor_spec gramChronologicalNeighbor_ne)
 variable {F R I : Type} [Fintype R] [Fintype I]
 
-private theorem finTwo_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
-  fin_cases u <;> fin_cases v <;> decide
 private theorem finTwoPerm_eq_of_apply_eq (e f : Equiv.Perm (Fin 2)) (t : Fin 2) (h : e t=f t) : e=f := by
   apply Equiv.ext
   intro u
-  rcases finTwo_eq_or_rev u t with rfl|rfl
+  rcases EllipsoidFitting.fin_two_eq_or_rev u t with rfl|rfl
   · exact h
   · rw [EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwoPerm_rev,EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwoPerm_rev,h]
 

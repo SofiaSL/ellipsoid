@@ -14,6 +14,14 @@ namespace EllipsoidFitting.Graph.InitialWrapHermite
 
 abbrev GlobalSlots {F : Type*} (r : F → ℕ) := Σ x : F,Fin (r x)
 
+theorem globalSlots_ext {F : Type*} {r : F → ℕ} (z w : GlobalSlots r)
+    (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w := by
+  rcases z with ⟨f,u⟩
+  rcases w with ⟨g,v⟩
+  dsimp only at hf
+  subst g
+  exact congrArg (Sigma.mk f) (Fin.ext hv)
+
 abbrev GlobalNumericPairing {F : Type*} (r : F → ℕ) {d m : ℕ}
     (label : F → Fin m × Fin d) :=
   {P : Wick.Pairing (fun x : GlobalSlots r => x.1) //

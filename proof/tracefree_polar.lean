@@ -620,11 +620,6 @@ theorem angularProxy_trace_le :
 
 /-! ### Helpers (u12) for `angularProxy_qfBound_of_average` -/
 
-theorem u12_frobInner_neg_neg {d : ℕ} (A : Mat d) :
-    frobInner (-A) (-A) = frobInner A A := by
-  rw [frobInner_eq_sum, frobInner_eq_sum]
-  simp only [Matrix.neg_apply, neg_mul_neg]
-
 private theorem u12_frobInner_diagonal_left {d : ℕ} (y : Fin d → ℝ) (X : Mat d) :
     frobInner (Matrix.diagonal y) X = ∑ i, y i * X i i := by
   rw [frobInner_eq_sum]
@@ -698,20 +693,6 @@ private theorem u12_dot_add3_le {n : ℕ} (p q r : Fin n → ℝ) :
   intro i _
   nlinarith [sq_nonneg (p i - q i), sq_nonneg (q i - r i), sq_nonneg (p i - r i)]
 
-private theorem u12_mulVec_sq_le_frob {d : ℕ} (A : Mat d) (z : Fin d → ℝ) :
-    (A *ᵥ z) ⬝ᵥ (A *ᵥ z) ≤ frobInner A A * (z ⬝ᵥ z) := by
-  rw [frobInner_eq_sum, Finset.sum_mul]
-  apply Finset.sum_le_sum
-  intro j _
-  have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun k => A j k) z
-  simpa only [pow_two, Matrix.mulVec, dotProduct] using h
-
-private theorem u12_frobInner_projPerp_comm {d s : ℕ} (v : Fin s → Fin d → ℝ)
-    (hM : IsUnit (gramMatrix v).det) (X Y : Mat d) :
-    frobInner (projPerp v X) Y = frobInner X (projPerp v Y) := by
-  rw [projPerp_apply, projPerp_apply, EllipsoidFitting.Graph.GramRankOne.frob_sub_left, frobInner_sub_right,
-    frobInner_projS_comm v hM]
-
 /-- u12: the coefficient of the projected identity in `Ξ(x)`. -/
 private noncomputable def u12_c {d s : ℕ} (v : Fin s → Fin d → ℝ) (x : Fin d → ℝ) : ℝ :=
   (x ⬝ᵥ tfDiag (projPerp v (1 : Mat d))) / (projPerp v (1 : Mat d)).trace
@@ -739,7 +720,7 @@ private theorem u12_constraint_Xi {d s : ℕ} (v : Fin s → Fin d → ℝ)
 private theorem u12_trace_projPerp_diagonal {d s : ℕ} (v : Fin s → Fin d → ℝ)
     (hM : IsUnit (gramMatrix v).det) (x : Fin d → ℝ) (hx : ∑ i, x i = 0) :
     (projPerp v (Matrix.diagonal x)).trace = x ⬝ᵥ tfDiag (projPerp v (1 : Mat d)) := by
-  rw [u12_dot_tfDiag x hx, ← frobInner_one_left, ← u12_frobInner_projPerp_comm v hM,
+  rw [u12_dot_tfDiag x hx, ← frobInner_one_left, ← EllipsoidFitting.frobInner_projPerp_comm v hM,
     frobInner_comm]
 
 private theorem u12_trace_Xi {d s : ℕ} (v : Fin s → Fin d → ℝ) (hM : IsUnit (gramMatrix v).det)
@@ -830,7 +811,7 @@ private theorem u12_coercive {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d →
     abel
   have hO : frobInner (offdiagProjection d (u12_Xi v x)) (offdiagProjection d (u12_Xi v x)) =
       u12_w v x ⬝ᵥ (offdiagGram v *ᵥ u12_w v x) := by
-    rw [u12_offdiag_Xi, u12_frobInner_neg_neg, frobInner_offdiagLift_self]
+    rw [u12_offdiag_Xi, EllipsoidFitting.frobInner_neg_neg, frobInner_offdiagLift_self]
   have hD : tfDiag (u12_Xi v x) ⬝ᵥ tfDiag (u12_Xi v x) =
       frobInner (diagonalPart (u12_Xi v x)) (diagonalPart (u12_Xi v x)) := by
     rw [frob_diagonalPart, u12_tfDiag_Xi v hM htr x hx]
@@ -1261,7 +1242,7 @@ theorem angularProxy_qfBound_of_average :
   -- the identity term
   have hY2 : (projPerp v (1 : Mat d) *ᵥ y) ⬝ᵥ (projPerp v (1 : Mat d) *ᵥ y) ≤
       128 * (y ⬝ᵥ y) := by
-    refine (u12_mulVec_sq_le_frob _ y).trans ?_
+    refine (EllipsoidFitting.mulVec_dot_le_frobInner _ y).trans ?_
     rw [t11_frob_projPerp_one v hM]
     exact mul_le_mul_of_nonneg_right htrb.2 (EllipsoidFitting.dot_self_nonneg y)
   have hc2 : ∑ a, u12_c v (x a) ^ 2 ≤ 226 ^ 2 * ((200000 * 1000000) * 128) := by
@@ -1301,27 +1282,6 @@ theorem angularProxy_qfBound_of_average :
 
 /-! ## Measurability -/
 
-/-- The off-diagonal Gram matrix is a continuous (polynomial) function of the sample. -/
-private theorem u9_continuous_offdiagGram {d s : ℕ} :
-    Continuous (offdiagGram : (Fin s → Fin d → ℝ) → Mat s) := by
-  apply continuous_pi
-  intro i
-  apply continuous_pi
-  intro j
-  simp only [offdiagGram_apply]
-  apply continuous_finsetSum
-  intro a _
-  apply continuous_finsetSum
-  intro c _
-  split_ifs <;> fun_prop
-
-private theorem u9_measurable_offdiagGram_inv_entry {d s : ℕ} (i j : Fin s) :
-    Measurable (fun v : Fin s → Fin d → ℝ => (offdiagGram v)⁻¹ i j) := by
-  have hc := u9_continuous_offdiagGram (d := d) (s := s)
-  simpa only [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.smul_apply, smul_eq_mul] using
-    hc.matrix_det.measurable.fun_inv.fun_mul
-      (hc.matrix_adjugate.measurable.eval_matrix (i := i) (j := j))
-
 private theorem u9_measurable_liftMap_entry {Ω : Type*} [MeasurableSpace Ω] {d s : ℕ}
     {θ : Ω → Fin s → Fin d → ℝ} (hθ : Measurable θ) {w : Ω → Fin s → ℝ}
     (hw : ∀ k, Measurable fun ω => w ω k) (i j : Fin d) :
@@ -1351,7 +1311,7 @@ private theorem u9_measurable_offdiagInverseProjection_entry {Ω : Type*} [Measu
     intro k
     simp only [Matrix.mulVec, dotProduct]
     exact Finset.measurable_sum _ fun l _ =>
-      ((u9_measurable_offdiagGram_inv_entry k l).comp hθ).mul
+      ((EllipsoidFitting.Graph.CompressedLiftGram.measurable_offdiagGram_inv_entry k l).comp hθ).mul
         (u9_measurable_constraintMap_entry hθ hX l)
   have hL := u9_measurable_liftMap_entry hθ hw a b
   simp only [offdiagInverseProjection, LinearMap.comp_apply, Matrix.mulVecLin_apply,

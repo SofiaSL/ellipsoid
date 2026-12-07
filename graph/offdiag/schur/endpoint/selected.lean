@@ -3,6 +3,7 @@ import graph.offdiag.schur.endpoint.sector_dimension_mass
 import graph.multi.walk.selected.one_walk
 import graph.stationary.source
 import graph.stationary.source_gram
+import graph.offdiag.schur.endpoint.two_selected
 
 /-!
 # Selected
@@ -124,14 +125,6 @@ noncomputable def rowEquiv (l : Fin j→ℕ) (b : Fin j) (n : ℕ) :
   (MultiWalkSource.OpenClean.rowEquiv (R:=Empty) l b n).trans
     (multiWalkRowEquiv (setLength l b n)).symm
 
-private theorem factorRow_sumComm (L : Fin j→ℕ)
-    (f : MultiWalkSource.Factor (SchurCyclicRoot j) (Fin j) L) :
-    multiWalkRowEquiv L (factorRow L ((Equiv.sumComm _ _) f))=
-      MultiWalkSource.factorRow (endpointSourceAttachment j) L f := by
-  cases f with
-  | inl a=>rcases a with ⟨c,t⟩;rfl
-  | inr f=>rcases f with ⟨c,e,u⟩;fin_cases u <;> rfl
-
 theorem factorRow_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)
     (f : StationaryGramSource.Factor (EndpointInterior.Retained l b) n) :
     rowEquiv l b n (StationaryGramSource.factorRow (retainedAttachment l b) n f)=
@@ -143,7 +136,7 @@ theorem factorRow_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)
           (StationaryGramSource.factorRow (retainedAttachment l b) n f)))=
     multiWalkRowEquiv (setLength l b n) (factorRow (setLength l b n)
       ((Equiv.sumComm _ _) (MultiWalkSource.OpenClean.factorEquiv l b n f)))
-  rw [Equiv.apply_symm_apply,factorRow_sumComm]
+  rw [Equiv.apply_symm_apply,EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.factorRow_sumComm]
   exact MultiWalkSource.OpenClean.factorRow_chart (endpointSourceAttachment j) l b n f
 
 theorem slotRow_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)

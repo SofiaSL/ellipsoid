@@ -34,16 +34,6 @@ open CompressedLiftGram.SchurSourcePhysical.Stationary
   (setLength openCleanOldEdge openCleanOldEdgeFiber openCleanFreshEdge)
 variable {F I : Type} [Fintype I] {n : ℕ}
 
-private theorem slot_ext {d : F→ℕ} (x y : GlobalSlots d)
-    (hf : x.1=y.1) (hv : x.2.val=y.2.val) : x=y := by
-  rcases x with ⟨f,u⟩
-  rcases y with ⟨g,v⟩
-  change f=g at hf
-  subst g
-  have hu : u=v:=Fin.ext hv
-  subst v
-  rfl
-
 
 omit [Fintype I] in
 private theorem source_or_gram (r : F→ℕ) (l : I→ℕ) (z : GlobalSlots (degree r l)) :
@@ -62,7 +52,7 @@ private theorem source_or_gram (r : F→ℕ) (l : I→ℕ) (z : GlobalSlots (deg
     let u : Fin 2:=⟨w.val%2,Nat.mod_lt _ (by omega)⟩
     let t : Fin 2:=⟨w.val/2,by have hw:=w.isLt;omega⟩
     refine .inr ⟨⟨j,e⟩,u,t,?_⟩
-    apply slot_ext
+    apply EllipsoidFitting.Graph.InitialWrapHermite.globalSlots_ext
     · have hw : w=(⟨u.val+2*t.val,by have hu:=u.isLt;have ht:=t.isLt;omega⟩ : Fin 4):=by
         apply Fin.ext
         dsimp only [u,t]

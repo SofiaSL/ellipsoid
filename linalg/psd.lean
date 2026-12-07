@@ -126,6 +126,11 @@ theorem frobInner_projS_comm (_hM : IsUnit (gramMatrix v).det) (X Y : Mat d) :
   rw [projS_apply, projS_apply, frobInner_liftMap_left, frobInner_liftMap_right,
     gramInv_dotProduct_comm]
 
+theorem frobInner_projPerp_comm (hM : IsUnit (gramMatrix v).det) (X Y : Mat d) :
+    frobInner (projPerp v X) Y = frobInner X (projPerp v Y) := by
+  rw [projPerp_apply, projPerp_apply, frobInner_sub_right, frobInner_comm (X - _),
+    frobInner_sub_right, frobInner_comm Y X, frobInner_comm Y _, frobInner_projS_comm v hM]
+
 /-- `⟨Π X, Π^⊥ Y⟩ = 0`. -/
 theorem frobInner_projS_projPerp (hM : IsUnit (gramMatrix v).det) (X Y : Mat d) :
     frobInner (projS v X) (projPerp v Y) = 0 := by

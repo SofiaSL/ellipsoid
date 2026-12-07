@@ -1,6 +1,7 @@
 import graph.vertical.initial.row.deficit
 import graph.minimal
 import graph.finite.surjection_anchors
+import graph.finite.setoid
 
 /-!
 # Weight bound
@@ -68,14 +69,6 @@ theorem Pattern.ext {K : ℕ} {τ : Fin K → FramedShape} {p q : Pattern τ}
   cases q
   cases hs
   cases hc
-  rfl
-
-private instance finiteSetoidRooted (α : Type*) [Finite α] : Finite (Setoid α) := by
-  apply Finite.of_injective (fun s : Setoid α => s.r)
-  intro s t h
-  cases s
-  cases t
-  cases h
   rfl
 
 private instance finitePattern {K : ℕ} (τ : Fin K → FramedShape) : Finite (Pattern τ) := by

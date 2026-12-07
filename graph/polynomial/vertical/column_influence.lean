@@ -266,7 +266,7 @@ private theorem weight_measurable (H : FramedCombination) (i : Fin d) :
   have hY (a b : Fin d) : Measurable (fun p => evaluateFramed (v p) H a b) :=
     (evaluateFramed_isPolyFn H a b).continuous.measurable.comp hv
   have hA (r s : Fin m) : Measurable (fun p : (Fin m → Fin d → ℝ) × (Fin m → ℝ) => (offdiagGram p.1)⁻¹ r s) :=
-    (RadialRowDecoupling.measurable_split_offdiagGram_inv_entry r s).comp measurable_fst
+    (EllipsoidFitting.Graph.CompressedLiftGram.measurable_offdiagGram_inv_entry r s).comp measurable_fst
   apply Measurable.of_eval
   intro r
   simp only [deletedConditionalWeight,restoredMeasurement,constraintMap_apply,mulVec,dotProduct]

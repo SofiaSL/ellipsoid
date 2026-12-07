@@ -1,5 +1,6 @@
 import graph.finite.partition.opened_kernel
 import graph.finite.surjection_anchors
+import graph.finite.setoid
 
 /-!
 # Sparse encoding
@@ -112,14 +113,6 @@ data per lost class and has a singleton alphabet when e=0.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof.ExcessPartitions
-
-private instance finitePartitionSetoid (α : Type*) [Finite α] : Finite (Setoid α) := by
-  apply Finite.of_injective (fun s : Setoid α => s.r)
-  intro s t h
-  cases s
-  cases t
-  cases h
-  rfl
 
 noncomputable local instance partitionQuotientFintype
     {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _

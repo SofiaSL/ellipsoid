@@ -393,11 +393,6 @@ variable {d m : ℕ}
 private theorem perp_symmetric (v : Fin m → Fin d → ℝ) (M : Mat d) (hM : M.IsSymm) :
     (projPerp v M).IsSymm := by rw [projPerp_apply];exact hM.sub (projS_isSymm ..)
 
-private theorem perp_comm (v : Fin m → Fin d → ℝ) (hv : IsUnit (gramMatrix v).det) (X Y : Mat d) :
-    frobInner (projPerp v X) Y=frobInner X (projPerp v Y) := by
-  rw [projPerp_apply,projPerp_apply,frobInner_sub_right,frobInner_comm (X-_),
-    frobInner_sub_right,frobInner_comm Y X,frobInner_comm Y _,frobInner_projS_comm v hv]
-
 theorem haarGridRadius_nonneg (d : ℕ) : 0≤ haarGridRadius d := by
   unfold haarGridRadius
   have h : 1≤2*(16*(d:ℝ)+1) := by linarith only [Nat.cast_nonneg (α:=ℝ) d]
@@ -421,7 +416,7 @@ theorem rotated_subsets_failure_le (hd : 0< d) (v : Fin m → Fin d → ℝ)
     linarith only [hh,h2,frobInner_self_nonneg (projS v (Y g))]
   have ht (g : Grid d) : |(F g).trace|≤64 := by
     dsimp only [F]
-    rw [←frobInner_one_right,perp_comm v hG,frobInner_comm,frobInner_vecMulVec_same_eq_quadratic]
+    rw [←frobInner_one_right,EllipsoidFitting.frobInner_projPerp_comm v hG,frobInner_comm,frobInner_vecMulVec_same_eq_quadratic]
     exact (hI.2 _).trans ((mul_le_mul_of_nonneg_left (hy g) (by norm_num : (0:ℝ)≤64)).trans_eq (mul_one _))
   apply le_trans (measure_mono ?_) (haar_grid_failure_le hd F hs he ht)
   intro U hb h
@@ -435,7 +430,7 @@ theorem rotated_subsets_failure_le (hd : 0< d) (v : Fin m → Fin d → ℝ)
   intro g
   have heq : frobInner (F g) M = gridProbe g ⬝ᵥ (projPerp v M *ᵥ gridProbe g) := by
     dsimp only [F,Y]
-    rw [perp_comm v hG,frobInner_comm,frobInner_vecMulVec_same_eq_quadratic]
+    rw [EllipsoidFitting.frobInner_projPerp_comm v hG,frobInner_comm,frobInner_vecMulVec_same_eq_quadratic]
   exact heq ▸ h g S
 
 /-- Testing diagonal coordinate subsets controls every diagonal input, including
@@ -447,7 +442,7 @@ theorem diagonal_of_subsets (v : Fin m → Fin d → ℝ) (hG : IsUnit (gramMatr
   refine ⟨perp_symmetric v _ (isSymm_diagonal _),fun y => ?_⟩
   let F := projPerp v (vecMulVec y y)
   have hdiag (z : Fin d → ℝ) : y ⬝ᵥ (projPerp v (diagonal z) *ᵥ y)=∑i,F i i*z i := by
-    rw [←frobInner_vecMulVec_same_eq_quadratic,perp_comm v hG,frobInner_comm]
+    rw [←frobInner_vecMulVec_same_eq_quadratic,EllipsoidFitting.frobInner_projPerp_comm v hG,frobInner_comm]
     simp [F,frobInner_eq_sum,Matrix.diagonal_apply]
   have hsub (S : Finset (Fin d)) : |∑i∈S,F i i|≤ R*(y ⬝ᵥ y) := by
     have hh := (h S).2 y

@@ -177,11 +177,6 @@ theorem row_frob_add_energy_le {d : ℕ} (A B : Mat d) :
       Finset.sum_le_sum (fun i _=>Finset.sum_le_sum (fun j _=>by nlinarith [sq_nonneg (A i j-B i j)]))
     _=_ := by simp only [Finset.sum_add_distrib,←Finset.mul_sum,mul_assoc]
 
-private theorem row_frob_smul {d : ℕ} (a : ℝ) (C : Mat d) :
-    frobInner (a • C) (a • C)=a^2*frobInner C C := by
-  rw [frobInner_smul_left,frobInner_comm,frobInner_smul_left,frobInner_comm]
-  ring
-
 theorem ridgeRowDelta_directional_domination {d m : ℕ}
     (v0 : Fin m → Fin d → ℝ) (i : Fin m) (hzero : v0 i=0)
     {lam : ℝ} (hlam : 0< lam) (x z : Fin d → ℝ) :
@@ -205,7 +200,7 @@ theorem ridgeRowDelta_directional_domination {d m : ℕ}
   have hY : 0≤ Y ⬝ᵥY := by simpa using dotProduct_star_self_nonneg Y
   have hV : 0≤ V ⬝ᵥV := by simpa using dotProduct_star_self_nonneg V
   have hCV : V ⬝ᵥV≤(d : ℝ)*(x ⬝ᵥx) :=
-    (EllipsoidFitting.Graph.RemainingScaffold.GaussianRidgeMoments.mulVec_energy_le_frob _ x).trans (mul_le_mul_of_nonneg_right
+    (EllipsoidFitting.mulVec_dot_le_frobInner _ x).trans (mul_le_mul_of_nonneg_right
       ((ridgeResidual_frob_le_trace v0 hlam).trans (ridgeTrace_le_dimension v0 hlam))
       (by simpa using dotProduct_star_self_nonneg x))
   rw [hD,Matrix.add_mulVec,Matrix.smul_mulVec,Matrix.smul_mulVec]
@@ -248,7 +243,7 @@ theorem ridgeRowDelta_frob_fourth_domination {d m : ℕ}
       (ridgeTrace_le_dimension v0 hlam)) 2
   rw [hD]
   have hs:=row_frob_add_energy_le (-u • Y) (w • C)
-  simp only [row_frob_smul,neg_sq] at hs
+  simp only [EllipsoidFitting.frobInner_smul_smul,neg_sq] at hs
   have hsq:=pow_le_pow_left₀ (frobInner_self_nonneg (-u • Y+w • C)) hs 2
   calc
     _≤(2*u^2*frobInner Y Y+2*w^2*frobInner C C)^2 := by simpa only [mul_assoc] using hsq
@@ -323,7 +318,7 @@ theorem ridgeRowDelta_frob_le {d m : ℕ} (v0 : Fin m → Fin d → ℝ) (i : Fi
   rw [he]
   have hh:=row_frob_add_energy_le (cappedRidgeResidual (Function.update v0 i z) lam)
     ((-1 : ℝ) • cappedRidgeResidual v0 lam)
-  rw [row_frob_smul] at hh
+  rw [EllipsoidFitting.frobInner_smul_smul] at hh
   have h1:=cappedRidgeResidual_frob_le (Function.update v0 i z) hlam
   have h0:=cappedRidgeResidual_frob_le v0 hlam
   norm_num only [neg_one_sq,one_mul] at hh

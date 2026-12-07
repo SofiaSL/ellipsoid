@@ -199,7 +199,7 @@ theorem weighted_slice_sum_energy {d m D S T : ℕ} (hd : 0 < d) (hm' : m ≤ d^
   have ht := integral_mono_of_nonneg (Filter.Eventually.of_forall (fun v => frobInner_self_nonneg (resp v)))
     ((integrable_finsetSum (Finset.range (V+1)) (fun n _ => (hi n).const_mul ((w n)^2))).const_mul ((V+1:ℕ):ℝ))
     (Filter.Eventually.of_forall (fun v => by
-      simpa only [Finset.card_range,frob_smul_self] using frob_sum_le_card
+      simpa only [Finset.card_range,EllipsoidFitting.frobInner_smul_smul] using frob_sum_le_card
         (Finset.range (V+1)) (fun n => w n • E n v)))
   apply ht.trans
   simp only [integral_const_mul,integral_finsetSum _ (fun n _ => (hi n).const_mul _)]

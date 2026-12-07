@@ -3,6 +3,7 @@ import graph.graph.edge_subdivision
 import graph.offdiag.gram.intrinsic.core_ports
 import graph.offdiag.gram.intrinsic.core
 import graph.graph.marked_edge_singleton_segment
+import graph.offdiag.gram.core.path_endpoint_ports
 
 /-!
 # Dirty
@@ -556,18 +557,6 @@ silently excluded from the new protected set.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-private theorem freshDirty_protected_iso {A B : Type*} {G : SimpleGraph A} {H : SimpleGraph B}
-    (f : G ≃g H) (D : A → Prop) (E : B → Prop) (hD : ∀u,D u ↔ E (f u)) (u : A) :
-    graphProtectedVertex G D u ↔ graphProtectedVertex H E (f u) := by
-  constructor
-  · rintro (hd|⟨v,hv,hnb⟩)
-    · exact .inl ((hD u).mp hd)
-    · exact .inr ⟨f v,f.map_rel_iff.mpr hv,fun hb => hnb ((graphIso_isBridge_iff f u v).mp hb)⟩
-  · rintro (hd|⟨v,hv,hnb⟩)
-    · exact .inl ((hD u).mpr hd)
-    · obtain ⟨v,rfl⟩ := f.surjective v
-      exact .inr ⟨v,f.map_rel_iff.mp hv,fun hb => hnb ((graphIso_isBridge_iff f u v).mpr hb)⟩
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2))
@@ -606,7 +595,7 @@ private theorem freshDirty_core_pull (v : GramIntrinsicDamagedVertex (gramMinima
         (fun u => (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) ((gramFreshDirtyGraphIso p W π hd hne) u))) v ↔ GramIntrinsicBridgeCore (gramFreshInsertedPattern p W π) ((gramFreshDirtyGraphIso p W π hd hne) v) :=
   graphBridgeCutHull_iso_iff (gramFreshDirtyGraphIso p W π hd hne)
     (graphProtectedVertex _ (fun u => (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) ((gramFreshDirtyGraphIso p W π hd hne) u))) (graphProtectedVertex _ (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)))
-    (freshDirty_protected_iso (gramFreshDirtyGraphIso p W π hd hne) (fun u => (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) ((gramFreshDirtyGraphIso p W π hd hne) u)) (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) (fun _ => Iff.rfl)) v
+    (EllipsoidFitting.Graph.CompressedLiftGram.corePath_protected_iso (gramFreshDirtyGraphIso p W π hd hne) (fun u => (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) ((gramFreshDirtyGraphIso p W π hd hne) u)) (fun v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π) => ∃d : gramIntrinsicDirtyOriginalEdges (gramFreshInsertedPattern p W π),v=Sum.inr (Sum.inr d)) (fun _ => Iff.rfl)) v
 
 include hd hne
 

@@ -430,11 +430,6 @@ private theorem u4_trace_abs_le {d m : ℕ} (v : Fin m → Fin d → ℝ) {lam :
   have hs := sq_abs (cappedDiagResidual v lam x).trace
   nlinarith only [hh, ha, hs]
 
-private theorem u4_frob_smul {d : ℕ} (a : ℝ) (C : Mat d) :
-    frobInner (a • C) (a • C) = a ^ 2 * frobInner C C := by
-  rw [frobInner_smul_left, frobInner_comm, frobInner_smul_left, frobInner_comm]
-  ring
-
 open RidgeClipping in
 /-- The row delta of the capped diagonal residual: a rank-one term with coefficient controlled by
 the quadratic form of `Ĝ = cappedDiagResidual v0 λ x`, plus a multiple of `ρ(diag x)` whose
@@ -527,7 +522,7 @@ private theorem u4_directional_domination {d m : ℕ} (v0 : Fin m → Fin d → 
   have hy0 : 0 ≤ y ⬝ᵥ y := by simpa using dotProduct_star_self_nonneg y
   have hR0 := (u2_ridgeMap_diagonal_frob_le v0 hlam x).trans hx
   have hV : V ⬝ᵥ V ≤ y ⬝ᵥ y :=
-    (matrix_mulVec_energy_le_frob _ y).trans (by nlinarith only [hR0, hy0])
+    (EllipsoidFitting.mulVec_dot_le_frobInner _ y).trans (by nlinarith only [hR0, hy0])
   rw [hD, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec]
   have hsum := EllipsoidFitting.Graph.RemainingScaffold.row_vector_add_energy_le (-u • Y) (w • V)
   simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul] at hsum
@@ -565,7 +560,7 @@ private theorem u4_frob_domination {d m : ℕ} (v0 : Fin m → Fin d → ℝ) (i
   have hR0 : frobInner R R ≤ 1 := (u2_ridgeMap_diagonal_frob_le v0 hlam x).trans hx
   rw [hD]
   have hs := EllipsoidFitting.Graph.RemainingScaffold.row_frob_add_energy_le (-u • Y) (w • R)
-  rw [u4_frob_smul, u4_frob_smul, neg_sq] at hs
+  rw [EllipsoidFitting.frobInner_smul_smul, EllipsoidFitting.frobInner_smul_smul, neg_sq] at hs
   change frobInner (-u • Y + w • R) (-u • Y + w • R) ≤
     2 * (1 / lam) ^ 2 * (a ^ 2 * (z ⬝ᵥ z) ^ 2) + 2 * (8192 / lam) ^ 2 * t ^ 4
   calc _ ≤ 2 * (u ^ 2 * frobInner Y Y) + 2 * (w ^ 2 * frobInner R R) := hs

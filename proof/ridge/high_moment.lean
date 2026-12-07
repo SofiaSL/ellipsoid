@@ -215,7 +215,7 @@ private theorem t3_frob_mul_le {d : ℕ} (X Y : Mat d) :
   rw [frob_eq_sum_column_energy (X * Y), frob_eq_sum_column_energy Y, Finset.mul_sum]
   refine Finset.sum_le_sum (fun j _ => ?_)
   rw [← Matrix.mulVec_mulVec]
-  exact matrix_mulVec_energy_le_frob X _
+  exact EllipsoidFitting.mulVec_dot_le_frobInner X _
 
 private theorem t3_frob_opNorm_mul_le {d : ℕ} (G X : Mat d) :
     frobInner (G * X) (G * X) ≤ ‖G‖ ^ 2 * frobInner X X := by

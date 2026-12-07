@@ -427,9 +427,6 @@ noncomputable def normalComponent (H : FramedCombination) (v : Fin m → Fin d �
     (N : ℕ) (j : Fin (N + 1)) : Fin m → ℝ :=
   if j.val = 0 then signedNormalOccupiedSampleWeight H v else normalStemSampleWeight H v (j.val - 1)
 
-theorem frob_neg_self (M : Mat d) : frobInner (-M) (-M) = frobInner M M := by
-  simp only [frobInner_eq_sum, Matrix.neg_apply, neg_mul_neg]
-
 theorem offdiag_normalInitial (H : FramedCombination) (v : Fin m → Fin d → ℝ) :
     offdiagProjection d (normalInitial H v) = normalInitial H v := by
   apply offdiagProjection_eq_self_of_diag_zero
@@ -467,7 +464,7 @@ theorem normalOccupiedRawResponse_frob_le_component_sum
       (fun _ _ => EllipsoidFitting.dot_self_nonneg _) (Finset.mem_univ (0 : Fin (N + 1)))
     have hvec : signedNormalOccupiedSampleWeight H v ⬝ᵥ signedNormalOccupiedSampleWeight H v ≤ B := by
       simpa only [B, normalComponent, Fin.val_zero, ite_true] using hs
-    rw [normalInitial, frob_neg_self]
+    rw [normalInitial, EllipsoidFitting.frobInner_neg_neg]
     exact (offdiagLift_frob_le_of_mp_window v hγ hγ1 hG _).trans
       (mul_le_mul_of_nonneg_left hvec (by norm_num))
   have hE (r : ℕ) (hr : r < N) : frobInner (normalForcing H v r) (normalForcing H v r) ≤ 4 * B := by
@@ -477,7 +474,7 @@ theorem normalOccupiedRawResponse_frob_le_component_sum
       (fun _ _ => EllipsoidFitting.dot_self_nonneg _) (Finset.mem_univ j)
     have hvec : normalStemSampleWeight H v r ⬝ᵥ normalStemSampleWeight H v r ≤ B := by
       simpa only [B, normalComponent, j, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel] using hs
-    rw [normalForcing, frob_neg_self]
+    rw [normalForcing, EllipsoidFitting.frobInner_neg_neg]
     exact (offdiagLift_frob_le_of_mp_window v hγ hγ1 hG _).trans
       (mul_le_mul_of_nonneg_left hvec (by norm_num))
   have hh := finite_forcing_response_frob_le v hγ hγ1 hG _ _ N

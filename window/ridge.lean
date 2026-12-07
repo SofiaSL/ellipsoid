@@ -584,7 +584,6 @@ open scoped BigOperators Classical Matrix.Norms.L2Operator
 namespace EllipsoidFitting.Window.RidgeMoment
 open EllipsoidFitting.Graph Graph.RemainingScaffold Graph.OriginalEstimatesProof
   Graph.RemainingScaffold.ProductVariance
-open private row_frob_smul from proof.ridge.row_moments
 open private u4_entry_abs_le from proof.ridge.diagonal_target
 
 private theorem scale_ratio {a lam d : ℝ} (ha : a^2 = lam^2*d) (hl : 0< lam)
@@ -637,7 +636,7 @@ private theorem conditional_bound {n : ℕ} (hn : 2 ≤ n) {C : ℝ} (hC : 1 ≤
       a^(2*n)*frobInner (F (Function.update v i z)^n-G^n)
         (F (Function.update v i z)^n-G^n) := by
     dsimp only [S,rescale,G,a]
-    rw [_root_.smul_pow,_root_.smul_pow,←smul_sub,row_frob_smul,←pow_mul]
+    rw [_root_.smul_pow,_root_.smul_pow,←smul_sub,EllipsoidFitting.frobInner_smul_smul,←pow_mul]
     congr 2; omega
   have hfirst : a^(2*n) * (C/(lam^2*(d:ℝ)^3) * (G^(2*(n-1))).trace) =
       C/(d:ℝ)^2*(S^(2*(n-1))).trace := by

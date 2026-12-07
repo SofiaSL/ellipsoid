@@ -80,12 +80,10 @@ theorem conjugate_no_common (P : Pairing R) (a b : R×Fin 2)
     exact hh
   exact hn _ hp
 
-private theorem rev_ne (e : Fin 2) : e.rev≠e:=by fin_cases e <;> decide
-
 theorem entered_angle_fixed (r s : R) (hrs : r≠s) (e u : Fin 2) :
     angleSwap (r,0) (s,e.rev) ((s,e),u)=((s,e),u):=by
   have ha : (s,e)≠(r,0):=fun h=>hrs (congrArg Prod.fst h).symm
-  have hb : (s,e)≠(s,e.rev):=fun h=>rev_ne e (congrArg Prod.snd h).symm
+  have hb : (s,e)≠(s,e.rev):=fun h=>EllipsoidFitting.fin_two_rev_ne e (congrArg Prod.snd h).symm
   change (Equiv.swap (r,0) (s,e.rev) (s,e),u)=((s,e),u)
   rw [Equiv.swap_apply_of_ne_of_ne ha hb]
 

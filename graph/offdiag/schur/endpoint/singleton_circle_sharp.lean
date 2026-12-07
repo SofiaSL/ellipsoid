@@ -153,9 +153,6 @@ def endpointGramInternalLoop (l : Fin j → ℕ) (P : SchurEndpointRawPairing l)
     (a : EndpointGramEdge l) : Prop :=
   ∀u t : Fin 2,P.val (gramSlot l a.1 a.2 u t) = gramSlot l a.1 a.2 u t.rev
 
-private theorem endpointSingleton_two_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
-  fin_cases u <;> fin_cases v <;> decide
-
 /-- A physical singleton Gram circle forces its true two original H1
 slots to be mates. This is compatible with original numerical properness. -/
 theorem endpointSingletonGramCircle_selfmates (P : SchurEndpointRawPairing l)
@@ -178,7 +175,7 @@ theorem endpointSingletonGramCircle_selfmates (P : SchurEndpointRawPairing l)
     subst v
     exact P.property.2 _ (congrArg Sigma.fst hv)
   have hrev : v=t.rev := by
-    rcases endpointSingleton_two_eq_or_rev v t with h | h
+    rcases EllipsoidFitting.fin_two_eq_or_rev v t with h | h
     · exact False.elim (hne h)
     · exact h
   exact hv.trans (congrArg (gramSlot l a.1 a.2 u) hrev)
@@ -204,11 +201,11 @@ theorem endpointSingletonGramCircle_off_large_loop (l : Fin j → ℕ)
   have h1 : P.val (gramSlot l a.1 a.2 u.rev t) = gramSlot l a.1 a.2 u.rev t.rev := by
     simpa only [h0,angularMatching_gramSlot] using hcomm
   have hf (v : Fin 2) : P.val (gramSlot l a.1 a.2 v t) = gramSlot l a.1 a.2 v t.rev := by
-    rcases endpointSingleton_two_eq_or_rev v u with rfl | rfl
+    rcases EllipsoidFitting.fin_two_eq_or_rev v u with rfl | rfl
     · exact h0
     · exact h1
   intro v s
-  rcases endpointSingleton_two_eq_or_rev s t with rfl | rfl
+  rcases EllipsoidFitting.fin_two_eq_or_rev s t with rfl | rfl
   · exact hf v
   · have hh := congrArg P.val (hf v)
     rw [P.property.1] at hh
