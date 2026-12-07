@@ -31,14 +31,13 @@ open HorizontalInterval
 
 noncomputable def labeling {K d m : ℕ} (ts : Fin K → Quantitative.DerivationTree)
     (l : TraceOccurrenceLabeling (CorePhysical.Shapes ts) d m) :
-    TraceOccurrenceLabeling (CorePhysical.Shapes (reverseTrees ts)) d m where
-  square a := l.square (squareEquiv ts a)
-  circle a := l.circle (circleEquiv ts a)
-  square_injective i a b h := (mirrorIso ts i).square.injective
-    (l.square_injective i.rev h)
-  circle_injective i a b h := (mirrorIso ts i).circle.injective
-    (l.circle_injective i.rev h)
-  trace_boundary i := by
+    TraceOccurrenceLabeling (CorePhysical.Shapes (reverseTrees ts)) d m :=
+  TraceOccurrenceLabeling.mk' (fun a => l.square (squareEquiv ts a)) (fun a => l.circle (circleEquiv ts a))
+  (fun i a b h => (mirrorIso ts i).square.injective
+    (l.square_injective i.rev h))
+  (fun i a b h => (mirrorIso ts i).circle.injective
+    (l.circle_injective i.rev h))
+  fun i => by
     change l.circle ⟨i.rev,(mirrorIso ts i).circle (CorePhysical.Shapes (reverseTrees ts) i).right⟩=
       l.circle ⟨(nextIndex i).rev,(mirrorIso ts (nextIndex i)).circle
         (CorePhysical.Shapes (reverseTrees ts) (nextIndex i)).left⟩

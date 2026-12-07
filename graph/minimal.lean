@@ -125,12 +125,11 @@ theorem circleSetoid_le {k : ℕ} {τ : Fin k → BipartiteShape}
 listed above. Within-factor injectivity is inherited from the original p. -/
 def pattern {k : ℕ} {τ : Fin k → BipartiteShape} {p : TraceOverlapPattern τ}
     (W : OverlapWickWitness p) {C : Type*} {copy : Fin k → C}
-    (M : WithinCopyCollisionMarks τ copy) (hM : M.Realized p) : TraceOverlapPattern τ where
-  square := squareSetoid W M
-  circle := circleSetoid W M
-  square_injective i a b h := p.square_injective i a b ((squareSetoid_le W M hM) h)
-  circle_injective i a b h := p.circle_injective i a b ((circleSetoid_le W M hM) h)
-  trace_boundary i := Relation.EqvGen.rel _ _ (CircleStep.trace i)
+    (M : WithinCopyCollisionMarks τ copy) (hM : M.Realized p) : TraceOverlapPattern τ :=
+  TraceOverlapPattern.mk' (squareSetoid W M) (circleSetoid W M)
+    (fun i a b h => p.square_injective i a b ((squareSetoid_le W M hM) h))
+    (fun i a b h => p.circle_injective i a b ((circleSetoid_le W M hM) h))
+    (fun i => Relation.EqvGen.rel _ _ (CircleStep.trace i))
 
 theorem pattern_le_original {k : ℕ} {τ : Fin k → BipartiteShape}
     {p : TraceOverlapPattern τ} (W : OverlapWickWitness p)

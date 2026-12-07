@@ -51,33 +51,43 @@ def circleLabel {K d : ℕ} (τ : Fin K → FramedShape)
   | Sum.inl u => c x.1 u
   | Sum.inr u => ![i x.1,j x.1] u
 
-/-- Unlike an overlap pattern on the whole wrapped shape, the root is not
-required to be distinct from the source. Both outer entry ports are retained. -/
-structure Pattern {K : ℕ} (τ : Fin K → FramedShape) where
-  square : Setoid (RowOccurrence τ)
-  circle : Setoid (CircleOccurrence τ)
-  source_square_injective : ∀ b u v,
-    square.r (Sum.inl ⟨b,u⟩) (Sum.inl ⟨b,v⟩) → u=v
-  source_circle_injective : ∀ b u v,
-    circle.r (sourceCircle τ b u) (sourceCircle τ b v) → u=v
-  outer_distinct : ∀ b,¬circle.r (outerCircle τ b 0) (outerCircle τ b 1)
-  trace_boundary : ∀ b,circle.r (outerCircle τ b 1) (outerCircle τ (nextIndex b) 0)
+/-- The constraints of a rooted pattern: source rows and source circles are injective within each
+copy, the two outer ports of a copy are distinct, and each copy's outgoing port is the next copy's
+incoming port. Unlike an overlap pattern on the whole wrapped shape, the root is not required to be
+distinct from the source. -/
+def rootedConstraints {K : ℕ} (τ : Fin K → FramedShape) :
+    OverlapConstraints (RowOccurrence τ) (CircleOccurrence τ) where
+  squareDistinct x y := ∃ b u v, u ≠ v ∧ x = Sum.inl ⟨b,u⟩ ∧ y = Sum.inl ⟨b,v⟩
+  circleDistinct x y := (∃ b u v, u ≠ v ∧ x = sourceCircle τ b u ∧ y = sourceCircle τ b v) ∨
+    ∃ b, x = outerCircle τ b 0 ∧ y = outerCircle τ b 1
+  circleGlue x y := ∃ b, x = outerCircle τ b 1 ∧ y = outerCircle τ (nextIndex b) 0
 
-theorem Pattern.ext {K : ℕ} {τ : Fin K → FramedShape} {p q : Pattern τ}
-    (hs : p.square=q.square) (hc : p.circle=q.circle) : p=q := by
-  cases p
-  cases q
-  cases hs
-  cases hc
-  rfl
+/-- A rooted overlap pattern. Both outer entry ports are retained. -/
+abbrev Pattern {K : ℕ} (τ : Fin K → FramedShape) := OverlapPattern (rootedConstraints τ)
 
-private instance finitePattern {K : ℕ} (τ : Fin K → FramedShape) : Finite (Pattern τ) := by
-  apply Finite.of_injective (fun p : Pattern τ => (p.square,p.circle))
-  intro p q h
-  exact Pattern.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
+namespace Pattern
+variable {K : ℕ} {τ : Fin K → FramedShape}
 
-noncomputable instance {K : ℕ} (τ : Fin K → FramedShape) : Fintype (Pattern τ) :=
-  Fintype.ofFinite _
+theorem source_square_injective (p : Pattern τ) (b : Fin K) (u v : Fin (τ b).squares)
+    (h : p.square.r (Sum.inl ⟨b,u⟩) (Sum.inl ⟨b,v⟩)) : u=v :=
+  by_contra fun huv => p.square_distinct _ _ ⟨b,u,v,huv,rfl,rfl⟩ h
+
+theorem source_circle_injective (p : Pattern τ) (b : Fin K) (u v : Fin ((τ b).interior+2))
+    (h : p.circle.r (sourceCircle τ b u) (sourceCircle τ b v)) : u=v :=
+  by_contra fun huv => p.circle_distinct _ _ (Or.inl ⟨b,u,v,huv,rfl,rfl⟩) h
+
+theorem outer_distinct (p : Pattern τ) (b : Fin K) :
+    ¬p.circle.r (outerCircle τ b 0) (outerCircle τ b 1) :=
+  p.circle_distinct _ _ (Or.inr ⟨b,rfl,rfl⟩)
+
+theorem trace_boundary (p : Pattern τ) (b : Fin K) :
+    p.circle.r (outerCircle τ b 1) (outerCircle τ (nextIndex b) 0) :=
+  p.circle_glue _ _ ⟨b,rfl,rfl⟩
+
+theorem ext {p q : Pattern τ} (hs : p.square=q.square) (hc : p.circle=q.circle) : p=q :=
+  OverlapPattern.ext hs hc
+
+end Pattern
 
 /-- Active Hermite factors retain their exact original color. Coordinate
 classes only constrain mate endpoints; they do not merge factor colors. -/

@@ -25,90 +25,68 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.InitialRootedWick
 open InitialWrapHermite InitialWrapSurvival OriginalEstimatesProof
 
-structure Labeling {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) where
-  square : RowOccurrence τ → Fin m
-  circle : CircleOccurrence τ → Fin d
-  source_square_injective : ∀ b,Function.Injective (fun u => square (Sum.inl ⟨b,u⟩))
-  source_circle_injective : ∀ b,Function.Injective (fun u => circle (sourceCircle τ b u))
-  outer_distinct : ∀ b,circle (outerCircle τ b 0) ≠ circle (outerCircle τ b 1)
-  trace_boundary : ∀ b,circle (outerCircle τ b 1)=circle (outerCircle τ (nextIndex b) 0)
+/-- Labelings of the root/source occurrences, with the constraints of `rootedConstraints`. -/
+abbrev Labeling {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) := OverlapLabeling (rootedConstraints τ) d m
 
-theorem Labeling.ext {K d m : ℕ} {τ : Fin K → FramedShape} {l r : Labeling τ d m}
-    (hs : l.square=r.square) (hc : l.circle=r.circle) : l=r := by
-  cases l
-  cases r
-  cases hs
-  cases hc
-  rfl
+namespace Labeling
+variable {K d m : ℕ} {τ : Fin K → FramedShape}
 
-private instance finiteRootedLabeling {K d m : ℕ} (τ : Fin K → FramedShape) :
-    Finite (Labeling τ d m) := by
-  apply Finite.of_injective (fun l : Labeling τ d m => (l.square,l.circle))
-  intro l r h
-  exact Labeling.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
+theorem source_square_injective (l : Labeling τ d m) (b : Fin K) :
+    Function.Injective (fun u => l.square (Sum.inl ⟨b,u⟩)) := fun u v h =>
+  by_contra fun huv => l.square_distinct _ _ ⟨b,u,v,huv,rfl,rfl⟩ h
 
-noncomputable instance {K d m : ℕ} (τ : Fin K → FramedShape) :
-    Fintype (Labeling τ d m) := Fintype.ofFinite _
+theorem source_circle_injective (l : Labeling τ d m) (b : Fin K) :
+    Function.Injective (fun u => l.circle (sourceCircle τ b u)) := fun u v h =>
+  by_contra fun huv => l.circle_distinct _ _ (Or.inl ⟨b,u,v,huv,rfl,rfl⟩) h
 
-def Labeling.pattern {K d m : ℕ} {τ : Fin K → FramedShape} (l : Labeling τ d m) : Pattern τ where
-  square := Setoid.ker l.square
-  circle := Setoid.ker l.circle
-  source_square_injective b _ _ h := l.source_square_injective b h
-  source_circle_injective b _ _ h := l.source_circle_injective b h
-  outer_distinct := l.outer_distinct
-  trace_boundary := l.trace_boundary
+theorem outer_distinct (l : Labeling τ d m) (b : Fin K) :
+    l.circle (outerCircle τ b 0) ≠ l.circle (outerCircle τ b 1) :=
+  l.circle_distinct _ _ (Or.inr ⟨b,rfl,rfl⟩)
 
-def Pattern.ofClassLabels {K d m : ℕ} {τ : Fin K → FramedShape} (p : Pattern τ)
-    (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) : Labeling τ d m where
-  square x := s (Quotient.mk p.square x)
-  circle x := c (Quotient.mk p.circle x)
-  source_square_injective b _ _ h := p.source_square_injective b _ _ (Quotient.exact (s.injective h))
-  source_circle_injective b _ _ h := p.source_circle_injective b _ _ (Quotient.exact (c.injective h))
-  outer_distinct b h := p.outer_distinct b (Quotient.exact (c.injective h))
-  trace_boundary b := congrArg c (Quotient.sound (p.trace_boundary b))
+theorem trace_boundary (l : Labeling τ d m) (b : Fin K) :
+    l.circle (outerCircle τ b 1)=l.circle (outerCircle τ (nextIndex b) 0) :=
+  l.circle_glue _ _ ⟨b,rfl,rfl⟩
+
+/-- A rooted labeling from its two label maps and the four rooted conditions. -/
+def mk' (square : RowOccurrence τ → Fin m) (circle : CircleOccurrence τ → Fin d)
+    (source_square_injective : ∀ b,Function.Injective (fun u => square (Sum.inl ⟨b,u⟩)))
+    (source_circle_injective : ∀ b,Function.Injective (fun u => circle (sourceCircle τ b u)))
+    (outer_distinct : ∀ b,circle (outerCircle τ b 0) ≠ circle (outerCircle τ b 1))
+    (trace_boundary : ∀ b,circle (outerCircle τ b 1)=circle (outerCircle τ (nextIndex b) 0)) :
+    Labeling τ d m where
+  square := square
+  circle := circle
+  square_distinct := by
+    rintro _ _ ⟨b,u,v,huv,rfl,rfl⟩ h
+    exact huv (source_square_injective b h)
+  circle_distinct := by
+    rintro _ _ (⟨b,u,v,huv,rfl,rfl⟩|⟨b,rfl,rfl⟩) h
+    · exact huv (source_circle_injective b h)
+    · exact outer_distinct b h
+  circle_glue := by
+    rintro _ _ ⟨b,rfl,rfl⟩
+    exact trace_boundary b
+
+theorem ext {l r : Labeling τ d m} (hs : l.square=r.square) (hc : l.circle=r.circle) : l=r :=
+  OverlapLabeling.ext hs hc
+
+/-- The overlap pattern of a rooted labeling. -/
+abbrev pattern (l : Labeling τ d m) : Pattern τ := OverlapLabeling.pattern l
+
+end Labeling
+
+/-- The labeling of a rooted pattern with an injective label of each class. -/
+abbrev Pattern.ofClassLabels {K d m : ℕ} {τ : Fin K → FramedShape} (p : Pattern τ)
+    (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) : Labeling τ d m :=
+  OverlapPattern.ofClassLabels p s c
 
 theorem Pattern.ofClassLabels_pattern {K d m : ℕ} {τ : Fin K → FramedShape} (p : Pattern τ)
     (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
-    (p.ofClassLabels s c).pattern=p := by
-  apply Pattern.ext
-  · apply Setoid.ext
-    intro a b
-    change (s (Quotient.mk p.square a)=s (Quotient.mk p.square b)) ↔ p.square.r a b
-    rw [s.injective.eq_iff,Quotient.eq]
-  · apply Setoid.ext
-    intro a b
-    change (c (Quotient.mk p.circle a)=c (Quotient.mk p.circle b)) ↔ p.circle.r a b
-    rw [c.injective.eq_iff,Quotient.eq]
+    (p.ofClassLabels s c).pattern=p := OverlapPattern.ofClassLabels_pattern p s c
 
-noncomputable def classLabelingEquiv {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) :
+noncomputable abbrev classLabelingEquiv {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) :
     (Σ p : Pattern τ,(Quotient p.square ↪ Fin m) × (Quotient p.circle ↪ Fin d)) ≃
-      Labeling τ d m :=
-  Equiv.ofBijective (fun l => l.1.ofClassLabels l.2.1 l.2.2) (by
-    constructor
-    · intro x y h
-      rcases x with ⟨p,s,c⟩
-      rcases y with ⟨q,s',c'⟩
-      have hp : p=q := by
-        have he := congrArg Labeling.pattern h
-        simpa only [Pattern.ofClassLabels_pattern] using he
-      cases hp
-      have hs : s=s' := by
-        apply Function.Embedding.ext
-        intro a
-        induction a using Quotient.inductionOn with
-        | h a => exact congrFun (congrArg Labeling.square h) a
-      have hc : c=c' := by
-        apply Function.Embedding.ext
-        intro a
-        induction a using Quotient.inductionOn with
-        | h a => exact congrFun (congrArg Labeling.circle h) a
-      cases hs
-      cases hc
-      rfl
-    · intro l
-      refine ⟨⟨l.pattern,⟨Setoid.kerLift l.square,Setoid.kerLift_injective _⟩,
-        ⟨Setoid.kerLift l.circle,Setoid.kerLift_injective _⟩⟩,?_⟩
-      exact Labeling.ext rfl rfl)
+      Labeling τ d m := Graph.classLabelingEquiv _ d m
 
 noncomputable local instance rootedClassLabelFintype {α : Type*} [Finite α]
     (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
@@ -120,15 +98,7 @@ theorem sum_labelings_eq_class_labels {K : ℕ} (τ : Fin K → FramedShape) (d 
     (∑ l : Labeling τ d m,F l.pattern)=
       ∑ p : Pattern τ,(m.descFactorial (Nat.card (Quotient p.square)) : ℝ)*
         (d.descFactorial (Nat.card (Quotient p.circle)) : ℝ)*F p := by
-  classical
-  rw [← (classLabelingEquiv τ d m).sum_comp,Fintype.sum_sigma]
-  apply Finset.sum_congr rfl
-  intro p _
-  change (∑ x : (Quotient p.square ↪ Fin m) × (Quotient p.circle ↪ Fin d),
-    F (p.ofClassLabels x.1 x.2).pattern)=_
-  simp only [Pattern.ofClassLabels_pattern,Finset.sum_const,Finset.card_univ,
-    nsmul_eq_mul,Fintype.card_prod,Fintype.card_embedding_eq,Fintype.card_fin,
-    Nat.card_eq_fintype_card,Nat.cast_mul]
+  convert Graph.sum_labelings_eq_class_labels (rootedConstraints τ) d m F
 
 def Labeling.numericCoordinate {K d m : ℕ} {τ : Fin K → FramedShape} (l : Labeling τ d m) :
     CopyFactor τ → Fin m × Fin d := fun x => (l.square (factorRow τ x),l.circle (factorCircle τ x))
@@ -228,15 +198,14 @@ theorem Labeling.marked_iff {K d m : ℕ} {τ : Fin K → FramedShape} (l : Labe
 
 /-- The actual unflipped cyclic entry data gives the rooted numerical labeling. -/
 def traceLabelingToRooted {K d m : ℕ} {τ : Fin K → FramedShape}
-    (t : InitialTraceLabeling τ (fun _ => false) d m) : Labeling τ d m where
-  square := sampleRowLabel τ (fun b => (t.val.2 b).1) (fun b => (t.val.2 b).2.1)
-  circle := circleLabel τ (fun b => (t.val.2 b).2.2.1) (fun b => (t.val.1 b).1) (fun b => (t.val.1 b).2)
-  source_square_injective b := (t.val.2 b).2.1.injective
-  source_circle_injective b := (t.val.2 b).2.2.1.injective
-  outer_distinct b := by
-    have h := (t.property.2 b).1
-    simpa [sourceEntryLeft,sourceEntryRight,circleLabel,outerCircle] using h
-  trace_boundary := t.property.1
+    (t : InitialTraceLabeling τ (fun _ => false) d m) : Labeling τ d m :=
+  Labeling.mk' (sampleRowLabel τ (fun b => (t.val.2 b).1) (fun b => (t.val.2 b).2.1))
+    (circleLabel τ (fun b => (t.val.2 b).2.2.1) (fun b => (t.val.1 b).1) (fun b => (t.val.1 b).2))
+    (fun b => (t.val.2 b).2.1.injective) (fun b => (t.val.2 b).2.2.1.injective)
+    (fun b => by
+      have h := (t.property.2 b).1
+      simpa [sourceEntryLeft,sourceEntryRight,circleLabel,outerCircle] using h)
+    t.property.1
 
 def traceSector {K d m : ℕ} {τ : Fin K → FramedShape}
     (t : InitialTraceLabeling τ (fun _ => false) d m) (b : Fin K) : Fin 5 :=
@@ -256,7 +225,7 @@ theorem traceLabelingToRooted_marked {K d m : ℕ} {τ : Fin K → FramedShape}
     intro u
     rfl
   rw [hs,hc]
-  simpa [traceLabelingToRooted,traceSector,Labeling.rootRow,Labeling.outerLeft,
+  simpa [traceLabelingToRooted,Labeling.mk',traceSector,Labeling.rootRow,Labeling.outerLeft,
     Labeling.outerRight,sampleRowLabel,circleLabel,outerCircle,sourceEntryLeft,sourceEntryRight]
     using (t.property.2 b).2
 

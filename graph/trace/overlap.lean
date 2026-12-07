@@ -1,6 +1,7 @@
 import graph.labeling_isomorphism
 import random_matrix.gaussian
 import graph.finite.setoid
+import graph.overlap_pattern
 
 /-!
 # Overlap
@@ -145,26 +146,101 @@ abbrev CircleOccurrence {k : ℕ} (τ : Fin k → BipartiteShape) := Σ i, Fin (
 def nextIndex {k : ℕ} (i : Fin k) : Fin k :=
   ⟨(i.val + 1) % k, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩
 
+/-- The constraints of a trace overlap pattern: labelings are injective within each factor, and
+adjacent factors share the trace boundary. -/
+def traceConstraints {k : ℕ} (τ : Fin k → BipartiteShape) :
+    OverlapConstraints (SquareOccurrence τ) (CircleOccurrence τ) where
+  squareDistinct x y := ∃ i s t, s ≠ t ∧ x = ⟨i,s⟩ ∧ y = ⟨i,t⟩
+  circleDistinct x y := ∃ i s t, s ≠ t ∧ x = ⟨i,s⟩ ∧ y = ⟨i,t⟩
+  circleGlue x y := ∃ i, x = ⟨i,(τ i).right⟩ ∧ y = ⟨nextIndex i,(τ (nextIndex i)).left⟩
+
 /-- Partitions of vertex occurrences, not assumptions about a random matrix. Labelings are
 injective within each factor; adjacent factors share the trace boundary. -/
-structure TraceOverlapPattern {k : ℕ} (τ : Fin k → BipartiteShape) where
-  square : Setoid (SquareOccurrence τ)
-  circle : Setoid (CircleOccurrence τ)
-  square_injective : ∀ i s t, square.r ⟨i, s⟩ ⟨i, t⟩ → s = t
-  circle_injective : ∀ i s t, circle.r ⟨i, s⟩ ⟨i, t⟩ → s = t
-  trace_boundary : ∀ i, circle.r ⟨i, (τ i).right⟩ ⟨nextIndex i, (τ (nextIndex i)).left⟩
+abbrev TraceOverlapPattern {k : ℕ} (τ : Fin k → BipartiteShape) := OverlapPattern (traceConstraints τ)
 
-private instance finiteOverlap {k : ℕ} (τ : Fin k → BipartiteShape) :
-    Finite (TraceOverlapPattern τ) := by
-  apply Finite.of_injective (fun p : TraceOverlapPattern τ => (p.square, p.circle))
-  intro p r hpr
-  cases p
-  cases r
-  cases hpr
-  rfl
+/-- Labelings of the occurrences of a trace word, injective within each factor. -/
+abbrev TraceOccurrenceLabeling {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) :=
+  OverlapLabeling (traceConstraints τ) d m
 
-noncomputable instance {k : ℕ} (τ : Fin k → BipartiteShape) :
-    Fintype (TraceOverlapPattern τ) := Fintype.ofFinite _
+namespace TraceOverlapPattern
+variable {k : ℕ} {τ : Fin k → BipartiteShape}
+
+theorem square_injective (p : TraceOverlapPattern τ) (i : Fin k) (s t : Fin (τ i).squares)
+    (h : p.square.r ⟨i,s⟩ ⟨i,t⟩) : s = t :=
+  by_contra fun hst => p.square_distinct _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+
+theorem circle_injective (p : TraceOverlapPattern τ) (i : Fin k) (s t : Fin (τ i).circles)
+    (h : p.circle.r ⟨i,s⟩ ⟨i,t⟩) : s = t :=
+  by_contra fun hst => p.circle_distinct _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+
+theorem trace_boundary (p : TraceOverlapPattern τ) (i : Fin k) :
+    p.circle.r ⟨i,(τ i).right⟩ ⟨nextIndex i,(τ (nextIndex i)).left⟩ :=
+  p.circle_glue _ _ ⟨i,rfl,rfl⟩
+
+/-- A trace overlap pattern from its two partitions and the three trace conditions. -/
+def mk' (square : Setoid (SquareOccurrence τ)) (circle : Setoid (CircleOccurrence τ))
+    (square_injective : ∀ i s t, square.r ⟨i,s⟩ ⟨i,t⟩ → s = t)
+    (circle_injective : ∀ i s t, circle.r ⟨i,s⟩ ⟨i,t⟩ → s = t)
+    (trace_boundary : ∀ i, circle.r ⟨i,(τ i).right⟩ ⟨nextIndex i,(τ (nextIndex i)).left⟩) :
+    TraceOverlapPattern τ where
+  square := square
+  circle := circle
+  square_distinct := by
+    rintro _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+    exact hst (square_injective i s t h)
+  circle_distinct := by
+    rintro _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+    exact hst (circle_injective i s t h)
+  circle_glue := by
+    rintro _ _ ⟨i,rfl,rfl⟩
+    exact trace_boundary i
+
+end TraceOverlapPattern
+
+namespace TraceOccurrenceLabeling
+variable {k : ℕ} {τ : Fin k → BipartiteShape} {d m : ℕ}
+
+theorem square_injective (l : TraceOccurrenceLabeling τ d m) (i : Fin k) :
+    Function.Injective (fun s => l.square ⟨i,s⟩) := fun s t h =>
+  by_contra fun hst => l.square_distinct _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+
+theorem circle_injective (l : TraceOccurrenceLabeling τ d m) (i : Fin k) :
+    Function.Injective (fun s => l.circle ⟨i,s⟩) := fun s t h =>
+  by_contra fun hst => l.circle_distinct _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+
+theorem trace_boundary (l : TraceOccurrenceLabeling τ d m) (i : Fin k) :
+    l.circle ⟨i,(τ i).right⟩ = l.circle ⟨nextIndex i,(τ (nextIndex i)).left⟩ :=
+  l.circle_glue _ _ ⟨i,rfl,rfl⟩
+
+/-- A trace labeling from its two label maps and the three trace conditions. -/
+def mk' (square : SquareOccurrence τ → Fin m) (circle : CircleOccurrence τ → Fin d)
+    (square_injective : ∀ i, Function.Injective (fun s => square ⟨i,s⟩))
+    (circle_injective : ∀ i, Function.Injective (fun s => circle ⟨i,s⟩))
+    (trace_boundary : ∀ i, circle ⟨i,(τ i).right⟩ = circle ⟨nextIndex i,(τ (nextIndex i)).left⟩) :
+    TraceOccurrenceLabeling τ d m where
+  square := square
+  circle := circle
+  square_distinct := by
+    rintro _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+    exact hst (square_injective i h)
+  circle_distinct := by
+    rintro _ _ ⟨i,s,t,hst,rfl,rfl⟩ h
+    exact hst (circle_injective i h)
+  circle_glue := by
+    rintro _ _ ⟨i,rfl,rfl⟩
+    exact trace_boundary i
+
+theorem ext {l r : TraceOccurrenceLabeling τ d m} (hs : l.square = r.square) (hc : l.circle = r.circle) :
+    l = r := OverlapLabeling.ext hs hc
+
+/-- The overlap pattern of a trace labeling. -/
+abbrev pattern (l : TraceOccurrenceLabeling τ d m) : TraceOverlapPattern τ := OverlapLabeling.pattern l
+
+end TraceOccurrenceLabeling
+
+theorem traceOverlapPattern_ext {k : ℕ} {τ : Fin k → BipartiteShape}
+    {p q : TraceOverlapPattern τ} (hs : p.square = q.square) (hc : p.circle = q.circle) :
+    p = q := OverlapPattern.ext hs hc
 
 /-- Descending factorials count distinct class labels. Each coordinate-edge class contributes
 one scalar product moment. -/
@@ -180,105 +256,22 @@ noncomputable def overlapWeight {k : ℕ} {τ : Fin k → BipartiteShape}
         then (sampleHermite d ((τ i).index b e)).eval x else 1
         ∂gaussianReal 0 (d : ℝ≥0)⁻¹
 
-structure TraceOccurrenceLabeling {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) where
-  square : SquareOccurrence τ → Fin m
-  circle : CircleOccurrence τ → Fin d
-  square_injective : ∀ i, Function.Injective (fun s => square ⟨i, s⟩)
-  circle_injective : ∀ i, Function.Injective (fun s => circle ⟨i, s⟩)
-  trace_boundary : ∀ i, circle ⟨i, (τ i).right⟩ =
-    circle ⟨nextIndex i, (τ (nextIndex i)).left⟩
-
-theorem TraceOccurrenceLabeling.ext {k : ℕ} {τ : Fin k → BipartiteShape} {d m : ℕ}
-    {l r : TraceOccurrenceLabeling τ d m}
-    (hs : l.square = r.square) (hc : l.circle = r.circle) : l = r := by
-  cases l
-  cases r
-  cases hs
-  cases hc
-  rfl
-
-theorem traceOverlapPattern_ext {k : ℕ} {τ : Fin k → BipartiteShape}
-    {p q : TraceOverlapPattern τ} (hs : p.square = q.square) (hc : p.circle = q.circle) :
-    p = q := by
-  cases p
-  cases q
-  cases hs
-  cases hc
-  rfl
-
-def TraceOccurrenceLabeling.pattern {k : ℕ} {τ : Fin k → BipartiteShape} {d m : ℕ}
-    (l : TraceOccurrenceLabeling τ d m) : TraceOverlapPattern τ where
-  square := Setoid.ker l.square
-  circle := Setoid.ker l.circle
-  square_injective i _ _ h := l.square_injective i h
-  circle_injective i _ _ h := l.circle_injective i h
-  trace_boundary := l.trace_boundary
-
-def TraceOverlapPattern.ofClassLabels {k : ℕ} {τ : Fin k → BipartiteShape} {d m : ℕ}
-    (p : TraceOverlapPattern τ)
-    (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
-    TraceOccurrenceLabeling τ d m where
-  square a := s (Quotient.mk p.square a)
-  circle a := c (Quotient.mk p.circle a)
-  square_injective i _ _ h := p.square_injective i _ _ (Quotient.exact (s.injective h))
-  circle_injective i _ _ h := p.circle_injective i _ _ (Quotient.exact (c.injective h))
-  trace_boundary i := congrArg c (Quotient.sound (p.trace_boundary i))
+/-- The labeling of a trace pattern with an injective label of each class. -/
+abbrev TraceOverlapPattern.ofClassLabels {k : ℕ} {τ : Fin k → BipartiteShape} {d m : ℕ}
+    (p : TraceOverlapPattern τ) (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
+    TraceOccurrenceLabeling τ d m := OverlapPattern.ofClassLabels p s c
 
 theorem TraceOverlapPattern.ofClassLabels_pattern {k : ℕ} {τ : Fin k → BipartiteShape}
     {d m : ℕ} (p : TraceOverlapPattern τ)
     (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
-    (p.ofClassLabels s c).pattern = p := by
-  apply traceOverlapPattern_ext
-  · apply Setoid.ext
-    intro a b
-    change (s (Quotient.mk p.square a) = s (Quotient.mk p.square b)) ↔ p.square.r a b
-    rw [s.injective.eq_iff, Quotient.eq]
-  · apply Setoid.ext
-    intro a b
-    change (c (Quotient.mk p.circle a) = c (Quotient.mk p.circle b)) ↔ p.circle.r a b
-    rw [c.injective.eq_iff, Quotient.eq]
+    (p.ofClassLabels s c).pattern = p := OverlapPattern.ofClassLabels_pattern p s c
 
 /-- Each trace-compatible labeling is uniquely its overlap partition together
 with an injective label of each square and circle class. -/
-noncomputable def traceClassLabelingEquiv {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) :
+noncomputable abbrev traceClassLabelingEquiv {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) :
     (Σ p : TraceOverlapPattern τ,
       (Quotient p.square ↪ Fin m) × (Quotient p.circle ↪ Fin d)) ≃
-      TraceOccurrenceLabeling τ d m :=
-  Equiv.ofBijective (fun l => l.1.ofClassLabels l.2.1 l.2.2) (by
-    constructor
-    · intro x y h
-      rcases x with ⟨p, s, c⟩
-      rcases y with ⟨q, s', c'⟩
-      have hp : p = q := by
-        have he := congrArg TraceOccurrenceLabeling.pattern h
-        simpa only [TraceOverlapPattern.ofClassLabels_pattern] using he
-      cases hp
-      have hs : s = s' := by
-        apply Function.Embedding.ext
-        intro a
-        induction a using Quotient.inductionOn with
-        | h a => exact congrFun (congrArg TraceOccurrenceLabeling.square h) a
-      have hc : c = c' := by
-        apply Function.Embedding.ext
-        intro a
-        induction a using Quotient.inductionOn with
-        | h a => exact congrFun (congrArg TraceOccurrenceLabeling.circle h) a
-      cases hs
-      cases hc
-      rfl
-    · intro l
-      refine ⟨⟨l.pattern, ⟨Setoid.kerLift l.square, Setoid.kerLift_injective _⟩,
-        ⟨Setoid.kerLift l.circle, Setoid.kerLift_injective _⟩⟩, ?_⟩
-      exact TraceOccurrenceLabeling.ext rfl rfl)
-
-private instance traceOccurrenceLabeling_finite {k : ℕ}
-    (τ : Fin k → BipartiteShape) (d m : ℕ) : Finite (TraceOccurrenceLabeling τ d m) := by
-  apply Finite.of_injective (fun l : TraceOccurrenceLabeling τ d m => (l.square, l.circle))
-  intro l r h
-  exact TraceOccurrenceLabeling.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
-
-noncomputable instance {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) :
-    Fintype (TraceOccurrenceLabeling τ d m) := Fintype.ofFinite _
+      TraceOccurrenceLabeling τ d m := classLabelingEquiv _ d m
 
 noncomputable local instance {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) : Fintype (Quotient p.square) := Fintype.ofFinite _
@@ -294,16 +287,7 @@ theorem sum_traceOccurrenceLabelings {k : ℕ} (τ : Fin k → BipartiteShape)
       ∑ p : TraceOverlapPattern τ,
         (m.descFactorial (Nat.card (Quotient p.square)) : ℝ) *
         (d.descFactorial (Nat.card (Quotient p.circle)) : ℝ) * F p := by
-  classical
-  rw [← (traceClassLabelingEquiv τ d m).sum_comp]
-  rw [Fintype.sum_sigma]
-  apply Finset.sum_congr rfl
-  intro p _
-  change (∑ y : (Quotient p.square ↪ Fin m) × (Quotient p.circle ↪ Fin d),
-    F (p.ofClassLabels y.1 y.2).pattern) = _
-  simp only [TraceOverlapPattern.ofClassLabels_pattern, Finset.sum_const,
-    Finset.card_univ, nsmul_eq_mul, Fintype.card_prod, Fintype.card_embedding_eq,
-    Fintype.card_fin, Nat.card_eq_fintype_card, Nat.cast_mul]
+  convert sum_labelings_eq_class_labels (traceConstraints τ) d m F
 
 /-- The product of all edge Hermite factors in one trace-compatible labeling. -/
 noncomputable def TraceOccurrenceLabeling.weight {k : ℕ} {τ : Fin k → BipartiteShape}
@@ -333,7 +317,7 @@ theorem integral_weight_ofClassLabels {k : ℕ} {τ : Fin k → BipartiteShape}
   let F (a : I) (x : ℝ) : ℝ := (sampleHermite d ((τ a.1).index a.2.1 a.2.2)).eval x
   have h := TraceWords.integral_partitioned_product classOf (s.prodMap c) F
   simpa only [I, classOf, F, TraceOccurrenceLabeling.weight,
-    TraceOverlapPattern.ofClassLabels, overlapMoment, Fintype.prod_sigma,
+    TraceOverlapPattern.ofClassLabels, OverlapPattern.ofClassLabels, overlapMoment, Fintype.prod_sigma,
     Fintype.prod_prod_type, Function.Embedding.coe_prodMap, Prod.map_apply,
     Prod.mk.injEq] using h
 
@@ -463,12 +447,8 @@ abbrev TraceFactorLabeling {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ)
 
 def traceFactorOccurrenceEquiv {k : ℕ} (τ : Fin k → BipartiteShape) (d m : ℕ) :
     TraceFactorLabeling τ d m ≃ TraceOccurrenceLabeling τ d m where
-  toFun l := {
-    square := fun a => (l.val a.1).1 a.2
-    circle := fun a => (l.val a.1).2 a.2
-    square_injective := fun i => (l.val i).1.injective
-    circle_injective := fun i => (l.val i).2.injective
-    trace_boundary := l.property }
+  toFun l := TraceOccurrenceLabeling.mk' (fun a => (l.val a.1).1 a.2) (fun a => (l.val a.1).2 a.2)
+    (fun i => (l.val i).1.injective) (fun i => (l.val i).2.injective) l.property
   invFun l := ⟨fun i =>
     (⟨fun a => l.square ⟨i, a⟩, l.square_injective i⟩,
       ⟨fun a => l.circle ⟨i, a⟩, l.circle_injective i⟩), l.trace_boundary⟩

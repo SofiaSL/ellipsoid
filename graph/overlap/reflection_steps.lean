@@ -82,14 +82,13 @@ theorem nextIndex_rev_nextIndex {K : ℕ} (i : Fin K) :
     omega
 
 noncomputable def reflected {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (p : TraceOverlapPattern (CorePhysical.Shapes ts)) : TraceOverlapPattern (CorePhysical.Shapes (reverseTrees ts)) where
-  square := Setoid.comap (squareEquiv ts) p.square
-  circle := Setoid.comap (circleEquiv ts) p.circle
-  square_injective i a b h := (mirrorIso ts i).square.injective
-    (p.square_injective i.rev _ _ h)
-  circle_injective i a b h := (mirrorIso ts i).circle.injective
-    (p.circle_injective i.rev _ _ h)
-  trace_boundary i := by
+    (p : TraceOverlapPattern (CorePhysical.Shapes ts)) : TraceOverlapPattern (CorePhysical.Shapes (reverseTrees ts)) :=
+  TraceOverlapPattern.mk' (Setoid.comap (squareEquiv ts) p.square) (Setoid.comap (circleEquiv ts) p.circle)
+  (fun i a b h => (mirrorIso ts i).square.injective
+    (p.square_injective i.rev _ _ h))
+  (fun i a b h => (mirrorIso ts i).circle.injective
+    (p.circle_injective i.rev _ _ h))
+  fun i => by
     change p.circle.r ⟨i.rev,(mirrorIso ts i).circle (CorePhysical.Shapes (reverseTrees ts) i).right⟩
       ⟨(nextIndex i).rev,(mirrorIso ts (nextIndex i)).circle
         (CorePhysical.Shapes (reverseTrees ts) (nextIndex i)).left⟩

@@ -26,3 +26,9 @@ name = "EllipsoidFitting"
 roots = ["challenge", "solution"]
 globs = ["challenge", "solution", "graph.+", "linalg.+", "model.+", "proof.+",
   "quantitative.+", "random_matrix.+", "window.+"]
+
+# The graph-matrix library of `refactor/graph_matrices/` (design notes in `refactor/graph_matrices.md`).
+# Not a default target: build it with `lake build GraphMatrices`.
+[[lean_lib]]
+name = "GraphMatrices"
+globs = ["refactor.graph_matrices.+"]
