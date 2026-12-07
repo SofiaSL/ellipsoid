@@ -247,7 +247,56 @@ bound each piece"), so the Möbius blow-up never arises, and the number of parti
 the proof already does. The split of the Gram world into diagonal and off-diagonal parts then comes
 for free.
 
-## 6. What the library does not simplify
+## 6. The two conventions as dual bases
+
+The relation between the injective and the non-injective conventions is a change of basis of the
+same kind as the Fourier transform: a structured, invertible transform that exchanges which
+operations are simple. It is not unitary, and the two directions do not cost the same.
+
+**A zeta transform.** The identity `N_α = Σ_π M_{α/π}` of §5 (`allMatrix_eq_sum_quotients` in the
+library) is the zeta transform of the partition lattice, and its inverse
+`M_α = Σ_π μ(π) N_{α/π}` is the Möbius transform. For the shape with `n` sample vertices and no
+edges, `N = mⁿ` and `M_{α/π} = (m)_{#blocks}`, and the identity reads
+
+`mⁿ = Σ_k S(n,k)·(m)_k`,
+
+with `S(n,k)` the Stirling numbers of the second kind. So the non-injective convention is the power
+basis and the injective one the falling-factorial basis; the general identity is the shape-valued
+version of this. It is the same transform that relates moments and cumulants,
+`E[xⁿ] = Σ_π ∏_B κ_{|B|}`.
+
+**The same duality on edges.** Hermite polynomials are this change of basis one level down, over
+matchings of slots instead of partitions of vertices: `xⁿ = Σ_{partial matchings} d^(−#pairs)·
+h_{n−2·#pairs}(x)` is the Wick formula, and `h_n` is the Wick-ordered monomial `:xⁿ:`. An injective
+Hermite graph matrix is the fully normal-ordered object at both levels; a non-injective graph
+matrix with monomial edges is the raw object at both.
+
+**Where the Fourier analogy is real.** The Fourier transform exchanges convolution and
+multiplication. Here:
+
+- in the non-injective basis, products are simple: `N_α N_β = N_{α∘β}` is a single glued shape,
+  because a sum over all labelings is ordinary matrix multiplication. The natural objects of the
+  construction live in this basis: `𝓛`, `𝓛*`, the Gram matrix `M`, the witness `p(Q)`;
+- in the injective basis, products are a convolution, `M_α M_β = Σ_γ M_{(α⊔β)/γ}`, but analysis is
+  simple: shapes are centered and nearly orthogonal under the Gaussian measure, and norms are bounded
+  shape by shape. This plays the role of Plancherel.
+
+For the Möbius algebra of a finite lattice (Solomon), this is a theorem: the zeta transform turns
+join-multiplication into a product of orthogonal idempotents. Graph-matrix multiplication is not the
+lattice join, so for graph matrices it is an analogy, not a theorem.
+
+**Where it breaks.** The Fourier transform is unitary and symmetric. Zeta and Möbius are triangular:
+the zeta direction has coefficient one, the Möbius direction factorially large alternating
+coefficients. This asymmetry is why the proof only goes from the natural, non-injective objects to
+the injective basis and never back. The closest genuine Fourier analogue is the Boolean lattice,
+where the zeta transform and the Walsh–Hadamard transform are both tensor powers of a `2 × 2`
+matrix, `[[1,1],[0,1]]` against `[[1,1],[1,−1]]`.
+
+**Consequence.** Non-injective is the algebraic side, where compositions are trivial; injective is
+the analytic side, where estimates are local. The horizontal error `horizonErr` is what the proof
+pays for doing algebra in the analytic basis.
+
+## 7. What the library does not simplify
 
 - **Sharp estimates.** The general norm bound, `‖M_α‖ ≲ n^((|V(α)|−|S_min|)/2)` times a
   combinatorial factor, loses factors like `(|V|·q)^(O(|V|))`. This is the kind of loss behind the
@@ -263,7 +312,7 @@ for free.
 The gain is mostly less repetition and clearer statements. Combinatorial files are about 65% of
 the roughly 302,000 Lean lines, and much of that restates the same machinery for each world.
 
-## 7. Migration plan
+## 8. Migration plan
 
 1. Build layers 1–5 next to the current code, in a new namespace.
 2. Prove that `TraceOverlapPattern`, `InitialRootedWick.Pattern` and `GramWickPattern` are
@@ -278,7 +327,7 @@ A good pilot is the shared core of `TraceOverlapPattern` and the rooted `Pattern
 already use them almost verbatim, so the equivalence of step 2 is cheap and the payoff is visible
 immediately.
 
-## 8. Open questions
+## 9. Open questions
 
 - Do the three current deficits agree, up to the choice of leading exponent, with the single
   definition of layer 5?
