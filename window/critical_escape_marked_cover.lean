@@ -144,36 +144,9 @@ private theorem word_deficit_le_native {n d m : ℕ} {f : DerivationTree →₀ 
     (∑ X : SupportedOriginalWickInput f (4*(n+2)),
       if P X.1 (dimensionDeficit X.trees X.pattern).toNat then |collisionFourthTerm d m C X| else 0) ≤
     ∑ z : HorizontalLabeledSector (n:=n) f C (alternatingFlip 2) d m,
-      if P z.1 (nativeSectorDeficit z) ∧ NativeSectorLive z then nativeSectorMass z else 0 := by
-  rw [Fintype.sum_sigma,Fintype.sum_sigma]
-  apply Finset.sum_le_sum
-  intro w _
-  let ts := fun a => (w a).val
-  let B (p : TraceOverlapPattern (Shapes ts)) :=
-    if P w (dimensionDeficit ts p).toNat ∧ PatternLive d m C w p then rawPattern d w p else 0
-  let S := fun l : TraceOccurrenceLabeling (Shapes ts) d m => recoveredPatternSector ts C (alternatingFlip 2) l.pattern
-  calc
-    _ ≤ ∑ p : TraceOverlapPattern (Shapes ts), (m.descFactorial (Nat.card (Quotient p.square)) : ℝ) *
-        (d.descFactorial (Nat.card (Quotient p.circle)) : ℝ) * B p := by
-      rw [Fintype.sum_sigma]
-      exact Finset.sum_le_sum (fun p _ => raw_fiber_sum w p (P w))
-    _ = ∑ l : TraceOccurrenceLabeling (Shapes ts) d m, B l.pattern :=
-      (sum_traceOccurrenceLabelings _ d m B).symm
-    _ = ∑ l : {l // S l}, B l.val.pattern := by
-      rw [←Finset.sum_subtype (Finset.univ.filter S) (by intro l; simp) (fun l => B l.pattern)]
-      apply (Finset.sum_subset (Finset.filter_subset _ _) _).symm
-      intro l _ hmiss
-      have hs : ¬ S l := by simpa only [Finset.mem_filter,Finset.mem_univ,true_and] using hmiss
-      exact ite_eq_right (fun h => hs (NativePatternLive.sector h.2))
-    _ ≤ _ := by
-      apply Finset.sum_le_sum
-      intro l _
-      let z : HorizontalLabeledSector (n:=n) f C (alternatingFlip 2) d m := ⟨w,l⟩
-      change (if P z.1 (nativeSectorDeficit z) ∧ NativeSectorLive z then rawPattern d w l.val.pattern else 0) ≤
-        if P z.1 (nativeSectorDeficit z) ∧ NativeSectorLive z then nativeSectorMass z else 0
-      split_ifs with h
-      · exact labeled_raw_le hd z h.2
-      · exact le_rfl
+      if P z.1 (nativeSectorDeficit z) ∧ NativeSectorLive z then nativeSectorMass z else 0 :=
+  EllipsoidFitting.Graph.OriginalEstimatesProof.CorePhysical.collisionFourthTerm_pattern_sum_abs_le_native_sector hd C
+    (fun w p => P w (dimensionDeficit (fun a => (w a).val) p).toNat)
 
 theorem maskedGroupAmplitude_sq_le {f : DerivationTree →₀ ℝ} {n : ℕ} (P : GroupMask f n)
     (u : ProfileGroup) (w : Fin (groupLength n u) → f.support) :

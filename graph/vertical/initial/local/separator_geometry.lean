@@ -29,10 +29,11 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.InitialRootedWick
 open InitialWrapHermite InitialWrapSurvival HorizontalSpaceSupport
 
-theorem localCharge_ge_one {K : ℕ} {τ : Fin K → FramedShape}
+/-- Each local charge is at least one plus its weighted middle count. -/
+theorem one_add_weightedMiddle_le_localCharge {K : ℕ} {τ : Fin K → FramedShape}
     (p : Pattern τ) (k : Fin K → Fin 5) (W : Pairing p k) (hK : 1 < K)
     (hshape : ∀ b,ProperHorizontalShape (τ b)) (hm : AllSectorMarked p k) (b : Fin K) :
-    1 ≤ localCharge p k b := by
+    1 + weightedMiddle p b ≤ localCharge p k b := by
   have hd := singletonCirclesAt_card_le_repeatIndicator p k W hK hshape hm b
   have hdi : ((singletonCirclesAt p b).card : ℤ) ≤ (repeatIndicator k b : ℤ) := by
     exact_mod_cast hd
@@ -42,6 +43,7 @@ theorem localCharge_ge_one {K : ℕ} {τ : Fin K → FramedShape}
   · have hr : repeatIndicator k b=1 := by simp only [repeatIndicator,hk0,ite_true]
     unfold localCharge
     rw [hr] at hdi ⊢
+    push_cast
     omega
   · have hr : repeatIndicator k b=0 := by simp only [repeatIndicator,hk0,ite_false]
     have hm' := hm b
@@ -57,37 +59,22 @@ theorem localCharge_ge_one {K : ℕ} {τ : Fin K → FramedShape}
     have hLi : (1 : ℤ) ≤ (circleLoss p b : ℤ) := by exact_mod_cast hpos
     unfold localCharge
     rw [hr] at hdi ⊢
+    push_cast
     omega
+
+theorem localCharge_ge_one {K : ℕ} {τ : Fin K → FramedShape}
+    (p : Pattern τ) (k : Fin K → Fin 5) (W : Pairing p k) (hK : 1 < K)
+    (hshape : ∀ b,ProperHorizontalShape (τ b)) (hm : AllSectorMarked p k) (b : Fin K) :
+    1 ≤ localCharge p k b := by
+  have h := one_add_weightedMiddle_le_localCharge p k W hK hshape hm b
+  omega
 
 theorem localCharge_ge_two_of_middle {K : ℕ} {τ : Fin K → FramedShape}
     (p : Pattern τ) (k : Fin K → Fin 5) (W : Pairing p k) (hK : 1 < K)
     (hshape : ∀ b,ProperHorizontalShape (τ b)) (hm : AllSectorMarked p k) (b : Fin K)
     (hmid : 1 ≤ weightedMiddle p b) : 2 ≤ localCharge p k b := by
-  have hd := singletonCirclesAt_card_le_repeatIndicator p k W hK hshape hm b
-  have hdi : ((singletonCirclesAt p b).card : ℤ) ≤ (repeatIndicator k b : ℤ) := by
-    exact_mod_cast hd
-  have hMi : (1 : ℤ) ≤ (weightedMiddle p b : ℤ) := by exact_mod_cast hmid
-  have hLi : (0 : ℤ) ≤ (circleLoss p b : ℤ) := Int.natCast_nonneg _
-  by_cases hk0 : k b=0
-  · have hr : repeatIndicator k b=1 := by simp only [repeatIndicator,hk0,ite_true]
-    unfold localCharge
-    rw [hr] at hdi ⊢
-    omega
-  · have hr : repeatIndicator k b=0 := by simp only [repeatIndicator,hk0,ite_false]
-    have hm' := hm b
-    unfold SectorMarked at hm'
-    rw [ite_eq_right hk0] at hm'
-    have hpos : 1 ≤ circleLoss p b := by
-      by_cases hk4 : k b=4
-      · rw [ite_eq_left hk4] at hm'
-        exact circleLoss_pos_of_collision p b hm'.2.1
-      · rw [ite_eq_right hk4] at hm'
-        rw [circleLoss_eq_two_of_boundaryMatch p b hm'.2]
-        decide
-    have hLi' : (1 : ℤ) ≤ (circleLoss p b : ℤ) := by exact_mod_cast hpos
-    unfold localCharge
-    rw [hr] at hdi ⊢
-    omega
+  have h := one_add_weightedMiddle_le_localCharge p k W hK hshape hm b
+  omega
 
 theorem localCharge_ge_two_of_higher_sector {K : ℕ} {τ : Fin K → FramedShape}
     (p : Pattern τ) (k : Fin K → Fin 5) (W : Pairing p k) (hK : 1 < K)

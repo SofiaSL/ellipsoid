@@ -114,31 +114,6 @@ theorem gramFreshDamagedVertexMap_ne_newDirty {n : ℕ} (p : GramWickPattern (n+
   | inl S => cases h
   | inr B => exact gramFreshDamagedBlockMap_ne_new p W π hd B (Sum.inr.inj h)
 
-/-- The two new vertices and the injected old vertices exhaust the literal graph. -/
-theorem gramFreshDirtyVertex_cases {n : ℕ} (p : GramWickPattern (n+1))
-    (W : GramPatternPairing p) (π : Equiv.Perm (Fin 2))
-    (hd : Fin.last n∈gramIntrinsicDirtyOriginalEdges (gramMinimalPattern W))
-    (v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π)) :
-    (∃u,v=gramFreshDamagedVertexMap p W π u) ∨
-      v=.inl (gramFreshNewSampleClass p W π) ∨ v=.inr (gramFreshNewDirtyBlock p W π hd) := by
-  cases v with
-  | inl S =>
-    rcases gramFreshSampleClass_cases p W π S with ⟨T,rfl⟩|rfl
-    · exact .inl ⟨.inl T,rfl⟩
-    · exact .inr (.inl rfl)
-  | inr B =>
-    cases B with
-    | inl B =>
-      obtain ⟨D,rfl⟩ := (gramFreshIntrinsicCleanBlockEquiv p W π).surjective B
-      exact .inl ⟨.inr (.inl D),rfl⟩
-    | inr e =>
-      obtain ⟨e,he⟩ := e
-      induction e using Fin.lastCases with
-      | last => exact .inr (.inr rfl)
-      | cast e =>
-        have hOld := (gramFreshDirtyEdge_old_iff p W π e).mp he
-        exact .inl ⟨.inr (.inr ⟨e,hOld⟩),rfl⟩
-
 /-- General coverage retains the optional new dirty block as an actual flag. -/
 theorem gramFreshAllVertex_cases {n : ℕ} (p : GramWickPattern (n+1))
     (W : GramPatternPairing p) (π : Equiv.Perm (Fin 2))
@@ -166,6 +141,16 @@ theorem gramFreshAllVertex_cases {n : ℕ} (p : GramWickPattern (n+1))
       | cast e =>
         have hOld := (gramFreshDirtyEdge_old_iff p W π e).mp he
         exact .inl ⟨.inr (.inr ⟨e,hOld⟩),rfl⟩
+
+/-- The two new vertices and the injected old vertices exhaust the literal graph. -/
+theorem gramFreshDirtyVertex_cases {n : ℕ} (p : GramWickPattern (n+1))
+    (W : GramPatternPairing p) (π : Equiv.Perm (Fin 2))
+    (hd : Fin.last n∈gramIntrinsicDirtyOriginalEdges (gramMinimalPattern W))
+    (v : GramIntrinsicDamagedVertex (gramFreshInsertedPattern p W π)) :
+    (∃u,v=gramFreshDamagedVertexMap p W π u) ∨
+      v=.inl (gramFreshNewSampleClass p W π) ∨ v=.inr (gramFreshNewDirtyBlock p W π hd) := by
+  rcases gramFreshAllVertex_cases p W π v with h | h | ⟨_, h⟩
+  exacts [.inl h, .inr (.inl h), .inr (.inr h)]
 
 theorem gramFreshCleanVertex_cases {n : ℕ} (p : GramWickPattern (n+1))
     (W : GramPatternPairing p) (π : Equiv.Perm (Fin 2))
