@@ -249,28 +249,68 @@ theorem selectedCopiesIsolated_iff_subset {α ι C : Type*} {color : α → ι}
   · intro h c hc
     exact (Finset.mem_filter.mp (h hc)).2
 
-private theorem selected_powerset_filter {C : Type*} [Fintype C] (I : Finset C) :
-    Finset.univ.powerset.filter (fun s : Finset C => s ⊆ I) = I.powerset := by
+private theorem marked_powerset_filter {C : Type*} (marked I : Finset C) :
+    marked.powerset.filter (fun s : Finset C => s ⊆ I) = (marked ∩ I).powerset := by
   classical
   ext s
-  simp only [Finset.mem_filter,Finset.mem_powerset]
-  exact ⟨fun h => h.2,fun h => ⟨Finset.subset_univ _,h⟩⟩
+  simp only [Finset.mem_filter,Finset.mem_powerset,Finset.subset_inter_iff]
+
+theorem sum_marked_centering_signs {α ι C : Type*} {color : α → ι}
+    [Fintype C] (copy : α → C) (P : Pairing color) (marked : Finset C) :
+    (∑ selected ∈ marked.powerset,
+      if SelectedCopiesIsolated copy P selected then (-1 : ℝ)^selected.card else 0) =
+      if Disjoint marked (isolatedCopies copy P) then 1 else 0 := by
+  classical
+  simp_rw [selectedCopiesIsolated_iff_subset]
+  rw [← Finset.sum_filter,marked_powerset_filter]
+  by_cases hi : marked ∩ isolatedCopies copy P = ∅
+  · have hd : Disjoint marked (isolatedCopies copy P) :=
+      Finset.disjoint_iff_inter_eq_empty.mpr hi
+    simp [hi,hd]
+  · have hd : ¬Disjoint marked (isolatedCopies copy P) :=
+      fun h => hi (Finset.disjoint_iff_inter_eq_empty.mp h)
+    have hz := Finset.sum_powerset_neg_one_pow_card_of_nonempty
+      (Finset.nonempty_iff_ne_empty.mpr hi)
+    have hr : (∑ s ∈ (marked ∩ isolatedCopies copy P).powerset,(-1 : ℝ)^s.card) = 0 := by
+      exact_mod_cast hz
+    simpa only [hd,ite_false] using hr
 
 theorem sum_centering_signs {α ι C : Type*} {color : α → ι} [Fintype C]
     (copy : α → C) (P : Pairing color) :
     (∑ selected ∈ (Finset.univ : Finset C).powerset,
       if SelectedCopiesIsolated copy P selected then (-1 : ℝ)^selected.card else 0) =
       if isolatedCopies copy P = ∅ then 1 else 0 := by
+  simpa only [Finset.disjoint_iff_inter_eq_empty,Finset.univ_inter] using
+    sum_marked_centering_signs copy P Finset.univ
+
+theorem sum_marked_pairings_eq_surviving {α ι C Q : Type*}
+    [Fintype α] [Fintype C] {color : α → ι}
+    (copy : α → C) (coordinate : α → Q) (marked : Finset C)
+    (weight : Pairing color → ℝ) :
+    (∑ selected ∈ marked.powerset,(-1 : ℝ)^selected.card *
+      ∑ P : Pairing color,
+        if PreservesPartition coordinate P ∧ SelectedCopiesIsolated copy P selected
+          then weight P else 0) =
+    ∑ P : Pairing color,
+      if PreservesPartition coordinate P ∧ Disjoint marked (isolatedCopies copy P)
+        then weight P else 0 := by
   classical
-  simp_rw [selectedCopiesIsolated_iff_subset]
-  rw [← Finset.sum_filter,selected_powerset_filter]
-  by_cases hI : isolatedCopies copy P = ∅
-  · simp [hI]
-  · have hZ := Finset.sum_powerset_neg_one_pow_card_of_nonempty
-      (Finset.nonempty_iff_ne_empty.mpr hI)
-    have hR : (∑ s ∈ (isolatedCopies copy P).powerset,(-1 : ℝ)^s.card) = 0 := by
-      exact_mod_cast hZ
-    simpa only [hI,ite_false] using hR
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro P _
+  by_cases hp : PreservesPartition coordinate P
+  · simp only [hp,true_and]
+    calc
+      _ = (∑ selected ∈ marked.powerset,
+          if SelectedCopiesIsolated copy P selected then (-1 : ℝ)^selected.card else 0) *
+            weight P := by
+          rw [Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro selected _
+          split_ifs <;> simp
+      _ = _ := by rw [sum_marked_centering_signs]; split_ifs <;> simp
+  · simp [hp]
 
 /-- The centering sum cancels every isolated copy even when pairings are
 additionally restricted by a numeric-coordinate partition. -/
@@ -284,23 +324,8 @@ theorem sum_selected_pairings_eq_surviving {α ι C Q : Type*}
     ∑ P : Pairing color,
       if PreservesPartition coordinate P ∧ isolatedCopies copy P = ∅
         then weight P else 0 := by
-  classical
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro P _
-  by_cases hp : PreservesPartition coordinate P
-  · simp only [hp,true_and]
-    calc
-      _ = (∑ selected ∈ (Finset.univ : Finset C).powerset,
-          if SelectedCopiesIsolated copy P selected then (-1 : ℝ)^selected.card else 0) *
-            weight P := by
-          rw [Finset.sum_mul]
-          apply Finset.sum_congr rfl
-          intro selected _
-          split_ifs <;> simp
-      _ = _ := by rw [sum_centering_signs]; split_ifs <;> simp
-  · simp [hp]
+  simpa only [Finset.disjoint_iff_inter_eq_empty,Finset.univ_inter] using
+    sum_marked_pairings_eq_surviving copy coordinate Finset.univ weight
 
 theorem crossing_of_no_isolated {α ι C : Type*} [Fintype C] {color : α → ι}
     (copy : α → C) (P : Pairing color) (h : isolatedCopies copy P = ∅) (c : C) :

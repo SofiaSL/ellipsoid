@@ -1,4 +1,5 @@
 import graph.stationary.open_clean
+import graph.wick.fresh_class
 import graph.stationary.source_gram
 import graph.finite.row_slot_substitution_no_return
 import graph.finite.quotient.boundary_merge
@@ -42,14 +43,14 @@ variable (r : F→ℕ) (a : F→ R⊕Fin 2) (B : Boundary n)
 
 noncomputable def quotientRowLabel (v : PhysicalRow R (n+2)) :
     Quotient (rowSetoid r a n P)⊕Fin 1 :=
-  Sum.map (Quotient.mk _) (fun _=>0) ((rowEquiv B).symm v)
+  FreshClass.label (rowSetoid r a n P) (rowEquiv B) v
 
 @[simp] theorem quotientRowLabel_old (v : PhysicalRow R n) :
-    quotientRowLabel r a B P (rowEquiv B (.inl v))=.inl (Quotient.mk _ v) := by
-  simp only [quotientRowLabel,Equiv.symm_apply_apply,Sum.map_inl]
+    quotientRowLabel r a B P (rowEquiv B (.inl v))=.inl (Quotient.mk _ v) :=
+  FreshClass.label_old ..
 @[simp] theorem quotientRowLabel_fresh (j : Fin 2) :
-    quotientRowLabel r a B P (rowEquiv B (.inr j))=.inr 0 := by
-  simp only [quotientRowLabel,Equiv.symm_apply_apply,Sum.map_inr]
+    quotientRowLabel r a B P (rowEquiv B (.inr j))=.inr 0 :=
+  FreshClass.label_fresh ..
 
 theorem quotientRowLabel_old_slot (z : GlobalSlots (degree r n)) :
     quotientRowLabel r a B P (factorRow a (n+2) (cleanSlotEquiv r B.layout (.inl z)).1)=
@@ -180,62 +181,28 @@ theorem rowSetoid_old_lift : rowSetoid r a n P≤ Setoid.comap (rowMap B)
       exact hg
 
 include hP in
-theorem quotientRowLabel_kernel_le : Setoid.ker (quotientRowLabel r a B P)≤
-    rowSetoid r a (n+2) (cleanRawInsert r B.layout B.side π P) := by
-  intro x y h
-  obtain ⟨x,rfl⟩:=(rowEquiv B).surjective x
-  obtain ⟨y,rfl⟩:=(rowEquiv B).surjective y
-  change quotientRowLabel r a B P (rowEquiv B x)=quotientRowLabel r a B P (rowEquiv B y) at h
-  cases x with
-  | inl x=>
-    cases y with
-    | inl y=>
-      rw [quotientRowLabel_old,quotientRowLabel_old] at h
-      rw [rowEquiv_old,rowEquiv_old]
-      exact rowSetoid_old_lift r a B π P hP (Quotient.exact (Sum.inl.inj h))
-    | inr j=>rw [quotientRowLabel_old,quotientRowLabel_fresh] at h;cases h
-  | inr i=>
-    cases y with
-    | inl y=>rw [quotientRowLabel_fresh,quotientRowLabel_old] at h;cases h
-    | inr j=>exact fresh_rows_related r a B π P i j
-
-include hP in
-noncomputable def rowQuotientMap :
-    Quotient (rowSetoid r a (n+2) (cleanRawInsert r B.layout B.side π P))→
-      Quotient (rowSetoid r a n P)⊕Fin 1 :=
-  Quotient.lift (quotientRowLabel r a B P) (fun _ _ h=>rowSetoid_le_label r a B π P hP h)
+/-- The insertion adds exactly one row class, formed by the two fresh rows. -/
+theorem isExtension : FreshClass.IsExtension (rowSetoid r a n P)
+    (rowSetoid r a (n+2) (cleanRawInsert r B.layout B.side π P)) (rowEquiv B) :=
+  ⟨rowSetoid_le_label r a B π P hP,
+    fun h=>by rw [rowEquiv_old,rowEquiv_old]; exact rowSetoid_old_lift r a B π P hP h,
+    fresh_rows_related r a B π P⟩
 
 include hP in
 noncomputable def rowQuotientEquiv :
     Quotient (rowSetoid r a (n+2) (cleanRawInsert r B.layout B.side π P))≃
-      Quotient (rowSetoid r a n P)⊕Fin 1 := by
-  apply Equiv.ofBijective (rowQuotientMap r a B π P hP)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (quotientRowLabel_kernel_le r a B π P hP h)
-  · intro x
-    cases x with
-    | inl x=>
-      induction x using Quotient.inductionOn with
-      | h x=>exact ⟨Quotient.mk _ (rowEquiv B (.inl x)),quotientRowLabel_old r a B P x⟩
-    | inr u=>
-      have hu : u=0 := Subsingleton.elim _ _
-      subst u
-      exact ⟨Quotient.mk _ (rowEquiv B (.inr 0)),quotientRowLabel_fresh r a B P 0⟩
+      Quotient (rowSetoid r a n P)⊕Fin 1 :=
+  (isExtension r a B π P hP).quotientEquiv
 
 include hP in
 @[simp] theorem rowQuotientEquiv_old (v : PhysicalRow R n) :
     rowQuotientEquiv r a B π P hP (Quotient.mk _ (rowMap B v))=.inl (Quotient.mk _ v) := by
-  change quotientRowLabel r a B P (rowMap B v)=.inl (Quotient.mk _ v)
-  simpa only [rowEquiv_old] using quotientRowLabel_old r a B P v
+  rw [←rowEquiv_old]; exact (isExtension r a B π P hP).quotientEquiv_old v
 
 include hP in
 @[simp] theorem rowQuotientEquiv_fresh (j : Fin 2) :
     rowQuotientEquiv r a B π P hP (Quotient.mk _ (.inr (B.fresh j)))=.inr 0 :=
-  quotientRowLabel_fresh r a B P j
+  (isExtension r a B π P hP).quotientEquiv_fresh j
 
 end Kernel
 end EllipsoidFitting.Graph.StationaryGramSource.OpenClean
@@ -494,85 +461,22 @@ variable (r : F→ℕ) (a : F→ R ⊕ Fin 2) (B : Boundary n) (π : Equiv.Perm 
   (hP : CrossMates r B P)
 include hP
 
-noncomputable def oldRowFiberMap (v : PhysicalRow R n) :
-    RowFiber r a P v→ RowFiber r a
-      (cleanRawInsert r B.layout B.side π P)
-      (rowEquiv B (.inl v)) := fun w=>
-  ⟨rowEquiv B (.inl w.val),by
-    have h:=rowSetoid_old_lift r a B π P hP w.property
-    change (rowSetoid r a (n+2) (cleanRawInsert r B.layout B.side π P)).r
-      (rowMap B w.val) (rowMap B v) at h
-    simpa only [rowEquiv_old] using h⟩
-
-theorem oldRowFiberMap_injective (v : PhysicalRow R n) :
-    Function.Injective (oldRowFiberMap r a B π P hP v) := by
-  intro x y h
-  exact Subtype.ext (Sum.inl.inj ((rowEquiv B).injective (congrArg Subtype.val h)))
-
-theorem oldRowFiberMap_surjective (v : PhysicalRow R n) :
-    Function.Surjective (oldRowFiberMap r a B π P hP v) := by
-  intro w
-  obtain ⟨z,hz⟩:=(rowEquiv B).surjective w.val
-  have he:=congrArg (rowQuotientEquiv r a B π P hP) (Quotient.sound w.property)
-  rw [←hz] at he
-  simp only [rowEquiv_old,rowQuotientEquiv_old] at he
-  cases z with
-  | inl z=>
-    simp only [rowEquiv_old,rowQuotientEquiv_old] at he
-    exact ⟨⟨z,Quotient.exact (Sum.inl.inj he)⟩,Subtype.ext hz⟩
-  | inr z=>
-    simp only [rowEquiv_new,rowQuotientEquiv_fresh] at he
-    cases he
-
 noncomputable def oldRowFiberEquiv (v : PhysicalRow R n) :
     RowFiber r a P v≃RowFiber r a
       (cleanRawInsert r B.layout B.side π P)
       (rowEquiv B (.inl v)) :=
-  Equiv.ofBijective (oldRowFiberMap r a B π P hP v)
-    ⟨oldRowFiberMap_injective r a B π P hP v,
-      oldRowFiberMap_surjective r a B π P hP v⟩
-
-noncomputable def freshRowFiberMap (k : Fin 2) : Fin 2→ RowFiber r a
-    (cleanRawInsert r B.layout B.side π P)
-    (rowEquiv B (.inr k)) := fun j=>
-  ⟨rowEquiv B (.inr j),fresh_rows_related r a B π P j k⟩
-
-omit hP in
-theorem freshRowFiberMap_injective (k : Fin 2) :
-    Function.Injective (freshRowFiberMap r a B π P k) := by
-  intro x y h
-  exact Sum.inr.inj ((rowEquiv B).injective (congrArg Subtype.val h))
-
-theorem freshRowFiberMap_surjective (k : Fin 2) :
-    Function.Surjective (freshRowFiberMap r a B π P k) := by
-  intro w
-  obtain ⟨z,hz⟩:=(rowEquiv B).surjective w.val
-  have he:=congrArg (rowQuotientEquiv r a B π P hP) (Quotient.sound w.property)
-  rw [←hz] at he
-  simp only [rowEquiv_new,rowQuotientEquiv_fresh] at he
-  cases z with
-  | inl z=>
-    simp only [rowEquiv_old,rowQuotientEquiv_old] at he
-    cases he
-  | inr z=>exact ⟨z,Subtype.ext hz⟩
-
-noncomputable def freshRowFiberEquiv (k : Fin 2) : Fin 2≃RowFiber r a
-    (cleanRawInsert r B.layout B.side π P)
-    (rowEquiv B (.inr k)) :=
-  Equiv.ofBijective (freshRowFiberMap r a B π P k)
-    ⟨freshRowFiberMap_injective r a B π P k,
-      freshRowFiberMap_surjective r a B π P hP k⟩
+  (isExtension r a B π P hP).oldFiberEquiv v
 
 theorem oldRowFiber_card (v : PhysicalRow R n) :
     Nat.card (RowFiber r a
       (cleanRawInsert r B.layout B.side π P)
       (rowEquiv B (.inl v)))=Nat.card (RowFiber r a P v) :=
-  Nat.card_congr (oldRowFiberEquiv r a B π P hP v).symm
+  (isExtension r a B π P hP).oldFiber_card v
 
 theorem freshRowFiber_card (k : Fin 2) : Nat.card (RowFiber r a
     (cleanRawInsert r B.layout B.side π P)
     (rowEquiv B (.inr k)))=2 := by
-  rw [←Nat.card_congr (freshRowFiberEquiv r a B π P hP k),Nat.card_fin]
+  rw [(isExtension r a B π P hP).freshFiber_card k,Nat.card_fin]
 end Fibers
 
 end EllipsoidFitting.Graph.StationaryGramSource.OpenClean

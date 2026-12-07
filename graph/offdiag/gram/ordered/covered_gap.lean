@@ -272,6 +272,22 @@ theorem gramOrderedGapInsert_injective_at_admissible_source {q : ℕ} (hq : 0 < 
     · rw [hCP,hDS,hP]
     · exact hQR
 
+/-- Gap insertion is injective at a source of configurations without core attachments. -/
+theorem gramOrderedGapInsert_injective_at_source {q : ℕ} (hq : 0 < q) (i : Fin q)
+    (n : ℕ) (C D : GramIndependentGapDecoration n)
+    (Q R : GramMinimalConfiguration q)
+    (hAQ : gramIntrinsicCoreAttachments Q.1=∅)
+    (hAR : gramIntrinsicCoreAttachments R.1=∅)
+    (hiQ : i∈gramIntrinsicCoreSourcePorts Q.1)
+    (hnQ : OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts Q.1)
+    (hiR : i∈gramIntrinsicCoreSourcePorts R.1)
+    (hnR : OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts R.1)
+    (he : gramOrderedGapInsert hq i n C Q=gramOrderedGapInsert hq i n D R) :
+    C=D ∧ Q=R :=
+  gramOrderedGapInsert_injective_at_covered_source hq i n C D Q R
+    (gramMinimalConfiguration_mem_covered_of_attachments_empty hq Q hAQ i)
+    (gramMinimalConfiguration_mem_covered_of_attachments_empty hq R hAR i) hiQ hnQ hiR hnR he
+
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

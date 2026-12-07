@@ -1,4 +1,6 @@
 import proof.ridge.high_moment
+import proof.radial.matrix_stein_moment_bound
+import proof.bounded_product_integration
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
@@ -686,12 +688,6 @@ theorem integral_radialCoeff_mul {d : ℕ} (hd : 3 ≤ d) (G : ℝ → ℝ) (hG 
 
 /-! #### Matrix calculus -/
 
-private theorem u8_hasDerivAt_matrix_trace {d : ℕ} {F : ℝ → Mat d} {D : Mat d} {t : ℝ}
-    (hF : HasDerivAt F D t) :
-    HasDerivAt (fun s => (F s).trace) D.trace t := by
-  let L : Mat d →L[ℝ] ℝ := (Matrix.traceLinearMap (Fin d) ℝ ℝ).toContinuousLinearMap
-  exact L.hasFDerivAt.comp_hasDerivAt t hF
-
 @[fun_prop] private theorem u8_contDiff_matrix_trace {d : ℕ} {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {n : WithTop ℕ∞} {F : E → Mat d} (hF : ContDiff ℝ n F) :
     ContDiff ℝ n (fun x => (F x).trace) := by
@@ -705,106 +701,13 @@ private theorem u8_hasDerivAt_trace_power {d : ℕ} (A B : Mat d) {g : ℝ → �
       (g' * ∑ j ∈ Finset.range n,
         (A * (B + g t • A) ^ (n - 1 - j) * A * (B + g t • A) ^ j).trace) t := by
   have hf := (hasDerivAt_const t B).add (hg.smul_const A)
-  have hp := u8_hasDerivAt_matrix_trace ((hasDerivAt_const t A).mul (hf.fun_pow' n))
+  have hp := RadialMatrixMoment.hasDerivAt_matrix_trace ((hasDerivAt_const t A).mul (hf.fun_pow' n))
   convert hp using 1
   simp only [zero_add, zero_mul, Matrix.trace_sum, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.trace_smul, Finset.mul_sum, Nat.pred_eq_sub_one, Matrix.mul_assoc, Pi.add_apply,
     smul_eq_mul]
 
 /-! #### Sandwich inequalities -/
-
-private theorem u8_frobInner_symmetric_sandwich {d : ℕ} {S A : Mat d}
-    (hS : S.IsSymm) (hA : A.IsSymm) (a b c e : ℕ) :
-    frobInner (S ^ a * A * S ^ b) (S ^ c * A * S ^ e) =
-      (S ^ (a + c) * A * S ^ (b + e) * A).trace := by
-  have ht (k : ℕ) : (S ^ k)ᵀ = S ^ k := by rw [Matrix.transpose_pow, hS.eq]
-  calc
-    _ = (S ^ b * (A * S ^ a * S ^ c * A * S ^ e)).trace := by
-      rw [frobInner, Matrix.transpose_mul, Matrix.transpose_mul, ht, ht, hA.eq]
-      simp only [Matrix.mul_assoc]
-    _ = (A * S ^ a * S ^ c * A * S ^ e * S ^ b).trace := Matrix.trace_mul_comm _ _
-    _ = (A * (S ^ (a + c) * A * S ^ (b + e))).trace := by
-      rw [pow_add S a c, add_comm b e, pow_add S e b]
-      simp only [Matrix.mul_assoc]
-    _ = _ := Matrix.trace_mul_comm _ _
-
-private theorem u8_trace_square_mul_even_nonneg {d : ℕ} {S A : Mat d}
-    (hS : S.IsSymm) (hA : A.IsSymm) (p : ℕ) :
-    0 ≤ (A ^ 2 * S ^ (2 * p)).trace := by
-  have he : frobInner (S ^ p * A) (S ^ p * A) = (A ^ 2 * S ^ (2 * p)).trace := by
-    have hh := u8_frobInner_symmetric_sandwich hS hA p 0 p 0
-    simp only [pow_zero, Matrix.mul_one, zero_add, show p + p = 2 * p by omega] at hh
-    apply hh.trans
-    rw [pow_two, Matrix.trace_mul_comm (A * A) (S ^ (2 * p))]
-    simp only [Matrix.mul_assoc]
-  rw [← he]
-  exact frobInner_self_nonneg _
-
-private theorem u8_even_sandwich_frob_le {d : ℕ} {S A : Mat d} (hS : S.IsSymm) (hA : A.IsSymm)
-    {a p : ℕ} (ha : a ≤ p) :
-    frobInner (S ^ (p - a) * A * S ^ a) (S ^ (p - a) * A * S ^ a) ≤
-      (A ^ 2 * S ^ (2 * p)).trace := by
-  rw [u8_frobInner_symmetric_sandwich hS hA,
-    show p - a + (p - a) = 2 * (p - a) by omega, show a + a = 2 * a by omega]
-  exact (trace_sandwich_le hS hA ha).trans_eq (Matrix.trace_mul_comm _ _)
-
-/-- Every ordered sandwich `Tr(A S^j A S^(2p-j))`, odd `j` included, is bounded by
-`Tr(A² S^(2p))`. -/
-private theorem u8_abs_trace_sandwich_le {d : ℕ} {S A : Mat d} (hS : S.IsSymm)
-    (hA : A.IsSymm) {j p : ℕ} (hj : j ≤ 2 * p) :
-    |(A * S ^ j * A * S ^ (2 * p - j)).trace| ≤ (A ^ 2 * S ^ (2 * p)).trace := by
-  let a := j / 2
-  have ha : a ≤ p := by dsimp [a]; omega
-  have hT := u8_trace_square_mul_even_nonneg hS hA p
-  have hcyc : (A * S ^ j * A * S ^ (2 * p - j)).trace = (S ^ (2 * p - j) * A * S ^ j * A).trace := by
-    rw [Matrix.trace_mul_comm (A * S ^ j * A) (S ^ (2 * p - j))]
-    simp only [Matrix.mul_assoc]
-  rw [hcyc]
-  rcases Nat.mod_two_eq_zero_or_one j with heven | hodd
-  · have hj' : j = 2 * a := by dsimp [a]; omega
-    have he : (S ^ (2 * p - j) * A * S ^ j * A).trace =
-        frobInner (S ^ (p - a) * A * S ^ a) (S ^ (p - a) * A * S ^ a) := by
-      rw [u8_frobInner_symmetric_sandwich hS hA,
-        show 2 * p - j = (p - a) + (p - a) by omega, show j = a + a by omega]
-    rw [he, abs_of_nonneg (frobInner_self_nonneg _)]
-    exact u8_even_sandwich_frob_le hS hA ha
-  · have hj' : j = 2 * a + 1 := by dsimp [a]; omega
-    have ha' : a + 1 ≤ p := by omega
-    let X := S ^ (p - a) * A * S ^ a
-    let Y := S ^ (p - (a + 1)) * A * S ^ (a + 1)
-    have he : (S ^ (2 * p - j) * A * S ^ j * A).trace = frobInner X Y := by
-      dsimp only [X, Y]
-      rw [u8_frobInner_symmetric_sandwich hS hA,
-        show 2 * p - j = (p - a) + (p - (a + 1)) by omega, show j = a + (a + 1) by omega]
-    have hX : frobInner X X ≤ (A ^ 2 * S ^ (2 * p)).trace := u8_even_sandwich_frob_le hS hA ha
-    have hY : frobInner Y Y ≤ (A ^ 2 * S ^ (2 * p)).trace := u8_even_sandwich_frob_le hS hA ha'
-    rw [he]
-    apply (sq_le_sq₀ (abs_nonneg _) hT).mp
-    rw [sq_abs]
-    exact (frobInner_sq_le_self_mul_self X Y).trans
-      (by simpa only [pow_two] using mul_le_mul hX hY (frobInner_self_nonneg Y) hT)
-
-private theorem u8_trace_transpose_sandwich_eq_sum {d : ℕ} (X B : Mat d) :
-    (Xᵀ * B * X).trace = ∑ i : Fin d, (fun j => X j i) ⬝ᵥ (B *ᵥ fun j => X j i) := by
-  have he : (Xᵀ * B * X).trace = frobInner X (B * X) := by
-    simp only [frobInner, Matrix.mul_assoc]
-  rw [he, frobInner_eq_sum, Finset.sum_comm]
-  rfl
-
-/-- A quadratic-form bound contracts against every even power: `Tr(B S^(2p)) ≤ ν Tr S^(2p)`. -/
-private theorem u8_trace_mul_even_le_of_qfBound {d : ℕ} {S B : Mat d} (hS : S.IsSymm)
-    {ν : ℝ} (hB : QFBound B ν) (p : ℕ) :
-    (B * S ^ (2 * p)).trace ≤ ν * (S ^ (2 * p)).trace := by
-  have ht : (S ^ p)ᵀ = S ^ p := by rw [Matrix.transpose_pow, hS.eq]
-  have he : (B * S ^ (2 * p)).trace = ((S ^ p)ᵀ * B * S ^ p).trace := by
-    rw [ht, show 2 * p = p + p by omega, pow_add, ← Matrix.mul_assoc, Matrix.trace_mul_cycle]
-  have hi : (S ^ (2 * p)).trace =
-      ∑ i : Fin d, (fun j => (S ^ p) j i) ⬝ᵥ (fun j => (S ^ p) j i) := by
-    have hh := u8_trace_transpose_sandwich_eq_sum (S ^ p) (1 : Mat d)
-    simpa only [ht, Matrix.mul_one, Matrix.one_mulVec, ← pow_add,
-      show p + p = 2 * p by omega] using hh
-  rw [he, u8_trace_transpose_sandwich_eq_sum, hi, Finset.mul_sum]
-  exact Finset.sum_le_sum (fun i _ => (le_abs_self _).trans (hB.2 (fun j => (S ^ p) j i)))
 
 private theorem u8_trace_sq_nonneg {d : ℕ} {A : Mat d} (hA : A.IsSymm) : 0 ≤ (A ^ 2).trace := by
   have h : (A ^ 2).trace = frobInner A A := by
@@ -844,7 +747,7 @@ private theorem u8_weighted_trace_derivative_le {d m : ℕ} (A : Fin m → Mat d
   have hpoint (i : Fin m) (j : ℕ) (hj : j ∈ Finset.range (2 * p + 1)) :
       w i * (A i * S ^ (2 * p - j) * A i * S ^ j).trace ≤ κ * ((A i) ^ 2 * S ^ (2 * p)).trace := by
     have hj' : j ≤ 2 * p := by have := Finset.mem_range.mp hj; omega
-    have hb := u8_abs_trace_sandwich_le hS (hA i) (show 2 * p - j ≤ 2 * p by omega)
+    have hb := RadialMatrixMoment.abs_trace_sandwich_le hS (hA i) (show 2 * p - j ≤ 2 * p by omega)
     rw [show 2 * p - (2 * p - j) = j by omega] at hb
     calc
       _ ≤ |w i * (A i * S ^ (2 * p - j) * A i * S ^ j).trace| := le_abs_self _
@@ -865,52 +768,6 @@ private theorem u8_weighted_trace_derivative_le {d m : ℕ} (A : Fin m → Mat d
 
 /-! #### Bounded functions of finitely many scalar coordinates -/
 
-private theorem u8_bounded_scalar_comp_exists_bound {Ω : Type*} {m : ℕ} (ζ : Ω → ℝ) {B : ℝ}
-    (hζ : ∀ x, |ζ x| ≤ B) (F : (Fin m → ℝ) → ℝ) (hF : Continuous F) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Fin m → Ω, |F (fun i => ζ (x i))| ≤ C := by
-  let K : Set (Fin m → ℝ) := Set.Icc (fun _ => -B) (fun _ => B)
-  have hK : IsCompact K := isCompact_Icc
-  obtain ⟨C, hC⟩ := hK.bddAbove_image hF.abs.continuousOn
-  refine ⟨max C 0, le_max_right _ _, fun x => ?_⟩
-  apply le_trans _ (le_max_left _ _)
-  apply hC
-  refine ⟨fun i => ζ (x i), ?_, rfl⟩
-  exact ⟨fun i => (abs_le.mp (hζ (x i))).1, fun i => (abs_le.mp (hζ (x i))).2⟩
-
-private theorem u8_measurable_scalar_comp {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} {ζ : Ω → ℝ}
-    (hζ : Measurable ζ) {F : (Fin m → ℝ) → ℝ} (hF : Continuous F) :
-    Measurable (fun x : Fin m → Ω => F (fun i => ζ (x i))) :=
-  hF.measurable.comp (measurable_pi_iff.mpr (fun i => hζ.comp (measurable_pi_apply i)))
-
-private theorem u8_integrable_bounded_scalar_comp {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
-    {ζ : Ω → ℝ} (hζ : Measurable ζ) {B : ℝ} (hB : ∀ x, |ζ x| ≤ B) {F : (Fin m → ℝ) → ℝ}
-    (hF : Continuous F) (ν : Measure (Fin m → Ω)) [IsFiniteMeasure ν] :
-    Integrable (fun x : Fin m → Ω => F (fun i => ζ (x i))) ν := by
-  obtain ⟨C, -, hC⟩ := u8_bounded_scalar_comp_exists_bound ζ hB F hF
-  exact Integrable.of_bound (u8_measurable_scalar_comp hζ hF).aestronglyMeasurable C
-    (Filter.Eventually.of_forall (fun x => by simpa only [Real.norm_eq_abs] using hC x))
-
-private theorem u8_integrable_bounded_weight_scalar_comp {Ω : Type*} [MeasurableSpace Ω]
-    {m : ℕ} {ζ : Ω → ℝ} (hζ : Measurable ζ) {B : ℝ} (hB : ∀ x, |ζ x| ≤ B)
-    {F : (Fin m → ℝ) → ℝ} (hF : Continuous F)
-    {η : (Fin m → Ω) → ℝ} (hη : Measurable η) {D : ℝ} (hD : ∀ x, |η x| ≤ D)
-    (ν : Measure (Fin m → Ω)) [IsFiniteMeasure ν] :
-    Integrable (fun x : Fin m → Ω => η x * F (fun i => ζ (x i))) ν := by
-  obtain ⟨C, -, hC⟩ := u8_bounded_scalar_comp_exists_bound ζ hB F hF
-  refine Integrable.of_bound (hη.mul (u8_measurable_scalar_comp hζ hF)).aestronglyMeasurable
-    (|D| * C) (Filter.Eventually.of_forall (fun x => ?_))
-  rw [Real.norm_eq_abs, abs_mul]
-  exact mul_le_mul ((hD x).trans (le_abs_self _)) (hC x) (abs_nonneg _) (abs_nonneg _)
-
-private theorem u8_scalar_comp_update {Ω : Type*} {m : ℕ} (ζ : Ω → ℝ) (x : Fin m → Ω)
-    (i : Fin m) (z : Ω) :
-    (fun j => ζ (Function.update x i z j)) = Function.update (fun j => ζ (x j)) i (ζ z) := by
-  funext j
-  by_cases hji : j = i
-  · subst j
-    simp only [Function.update_self]
-  · simp only [Function.update_of_ne hji]
-
 /-- Integrating out one coordinate of a product measure, for a bounded weight in that
 coordinate times a continuous function of all scalar coordinates. -/
 private theorem u8_integral_weight_refresh {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -920,14 +777,14 @@ private theorem u8_integral_weight_refresh {Ω : Type*} [MeasurableSpace Ω] {μ
     (∫ x : Fin m → Ω, η (x i) * F (fun j => ζ (x j)) ∂Measure.pi (fun _ : Fin m => μ)) =
       ∫ x : Fin m → Ω, ∫ z : Ω, η z * F (Function.update (fun j => ζ (x j)) i (ζ z))
         ∂μ ∂Measure.pi (fun _ : Fin m => μ) := by
-  obtain ⟨C, -, hC⟩ := u8_bounded_scalar_comp_exists_bound ζ hB F hF
+  obtain ⟨C, -, hC⟩ := RadialMatrixMoment.bounded_scalar_comp_exists_bound ζ hB F hF
   have hC' : ∀ x : Fin m → Ω, |η (x i) * F (fun j => ζ (x j))| ≤ |D| * C := fun x => by
     rw [abs_mul]
     exact mul_le_mul ((hD (x i)).trans (le_abs_self _)) (hC x) (abs_nonneg _) (abs_nonneg _)
-  have hm := (hη.comp (measurable_pi_apply i)).mul (u8_measurable_scalar_comp hζ hF)
+  have hm := (hη.comp (measurable_pi_apply i)).mul (RadialMatrixMoment.measurable_scalar_comp hζ hF)
   have hh := integral_pi_refresh (μ := μ)
     (fun x : Fin m → Ω => η (x i) * F (fun j => ζ (x j))) hm hC' i
-  simpa only [u8_scalar_comp_update, Function.update_self] using hh
+  simpa only [RadialMatrixMoment.scalar_comp_update, Function.update_self] using hh
 
 /-! #### The moment recursion for an abstract bounded Stein pair `(ζ, η)` -/
 
@@ -981,7 +838,7 @@ private theorem u8_integral_trace_succ_eq {Ω : Type*} [MeasurableSpace Ω] {μ 
   have hi (i : Fin m) : Integrable
       (fun x : Fin m → Ω => ζ (x i) * (A i * (∑ j, ζ (x j) • A j) ^ n).trace)
       (Measure.pi (fun _ => μ)) := by
-    have h := u8_integrable_bounded_weight_scalar_comp hζ hB
+    have h := RadialMatrixMoment.integrable_bounded_weight_scalar_comp hζ hB
       (F := fun u : Fin m → ℝ => (A i * (∑ j, u j • A j) ^ n).trace) (by fun_prop)
       (hζ.comp (measurable_pi_apply i)) (fun x => hB (x i)) (Measure.pi (fun _ => μ))
     beta_reduce at h
@@ -990,7 +847,7 @@ private theorem u8_integral_trace_succ_eq {Ω : Type*} [MeasurableSpace Ω] {μ 
       (fun x : Fin m → Ω => η (x i) * ∑ k ∈ Finset.range n,
         (A i * (∑ j, ζ (x j) • A j) ^ (n - 1 - k) * A i * (∑ j, ζ (x j) • A j) ^ k).trace)
       (Measure.pi (fun _ => μ)) := by
-    have h := u8_integrable_bounded_weight_scalar_comp hζ hB
+    have h := RadialMatrixMoment.integrable_bounded_weight_scalar_comp hζ hB
       (F := fun u : Fin m → ℝ => ∑ k ∈ Finset.range n,
         (A i * (∑ j, u j • A j) ^ (n - 1 - k) * A i * (∑ j, u j • A j) ^ k).trace)
       (by fun_prop) (hη.comp (measurable_pi_apply i)) (fun x => hD (x i))
@@ -1018,7 +875,7 @@ private theorem u8_integral_trace_even_succ_le {Ω : Type*} [MeasurableSpace Ω]
         (A i * (∑ j, ζ (x j) • A j) ^ (2 * p + 1 - 1 - k) * A i *
           (∑ j, ζ (x j) • A j) ^ k).trace)
       (Measure.pi (fun _ => μ)) := by
-    have h := u8_integrable_bounded_weight_scalar_comp hζ hB
+    have h := RadialMatrixMoment.integrable_bounded_weight_scalar_comp hζ hB
       (F := fun u : Fin m → ℝ => ∑ k ∈ Finset.range (2 * p + 1),
         (A i * (∑ j, u j • A j) ^ (2 * p + 1 - 1 - k) * A i * (∑ j, u j • A j) ^ k).trace)
       (by fun_prop) (hη.comp (measurable_pi_apply i)) (fun x => hD (x i))
@@ -1028,7 +885,7 @@ private theorem u8_integral_trace_even_succ_le {Ω : Type*} [MeasurableSpace Ω]
   have hint : Integrable
       (fun x : Fin m → Ω => ((∑ i, A i ^ 2) * (∑ j, ζ (x j) • A j) ^ (2 * p)).trace)
       (Measure.pi (fun _ => μ)) := by
-    have h := u8_integrable_bounded_scalar_comp hζ hB
+    have h := RadialMatrixMoment.integrable_bounded_scalar_comp hζ hB
       (F := fun u : Fin m → ℝ => ((∑ i, A i ^ 2) * (∑ j, u j • A j) ^ (2 * p)).trace)
       (by fun_prop) (Measure.pi (fun _ => μ))
     beta_reduce at h
@@ -1072,7 +929,7 @@ private theorem u8_integral_trace_even_le {Ω : Type*} [MeasurableSpace Ω]
     have hint1 : Integrable
         (fun x : Fin m → Ω => ((∑ i, A i ^ 2) * (∑ j, ζ (x j) • A j) ^ (2 * (p + 1))).trace)
         (Measure.pi (fun _ => μ)) := by
-      have h := u8_integrable_bounded_scalar_comp hζ hB
+      have h := RadialMatrixMoment.integrable_bounded_scalar_comp hζ hB
         (F := fun u : Fin m → ℝ => ((∑ i, A i ^ 2) * (∑ j, u j • A j) ^ (2 * (p + 1))).trace)
         (by fun_prop) (Measure.pi (fun _ => μ))
       beta_reduce at h
@@ -1080,7 +937,7 @@ private theorem u8_integral_trace_even_le {Ω : Type*} [MeasurableSpace Ω]
     have hint2 : Integrable
         (fun x : Fin m → Ω => ((∑ j, ζ (x j) • A j) ^ (2 * (p + 1))).trace)
         (Measure.pi (fun _ => μ)) := by
-      have h := u8_integrable_bounded_scalar_comp hζ hB
+      have h := RadialMatrixMoment.integrable_bounded_scalar_comp hζ hB
         (F := fun u : Fin m → ℝ => ((∑ j, u j • A j) ^ (2 * (p + 1))).trace)
         (by fun_prop) (Measure.pi (fun _ => μ))
       beta_reduce at h
@@ -1094,7 +951,7 @@ private theorem u8_integral_trace_even_le {Ω : Type*} [MeasurableSpace Ω]
               ∂Measure.pi (fun _ => μ) := by
           apply integral_mono hint1 (hint2.const_mul _)
           intro x
-          exact u8_trace_mul_even_le_of_qfBound (hS x) hV (p + 1)
+          exact RadialMatrixMoment.trace_mul_even_le_of_qfBound (hS x) hV (p + 1)
         _ = _ := integral_const_mul _ _
     have hc : 0 ≤ κ * ((2 * (p + 1) + 1 : ℕ) : ℝ) := by positivity
     have hpow : (κ * ((2 * p + 1 : ℕ) : ℝ) * ν) ^ p ≤

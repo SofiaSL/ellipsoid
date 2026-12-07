@@ -367,12 +367,7 @@ noncomputable def gramFreshCleanLeafGraphEmbedding (B : GramIntrinsicCleanBlocks
     SimpleGraph.completeGraph (Fin 2) ↪g gramIntrinsicDamagedGraph PN where
   toFun := gramFreshCleanLeafVertex p W π B
   inj' := by
-    intro u v h
-    fin_cases u <;> fin_cases v
-    · rfl
-    · exact False.elim (gramFreshDamagedVertexMap_ne_fresh p W π (.inr (.inl B)) h)
-    · exact False.elim (gramFreshDamagedVertexMap_ne_fresh p W π (.inr (.inl B)) h.symm)
-    · rfl
+    exact injective_fin_two fun h => gramFreshDamagedVertexMap_ne_fresh p W π (.inr (.inl B)) h
   map_rel_iff' := by
     intro u v
     have hadj : (gramIntrinsicDamagedGraph PN).Adj

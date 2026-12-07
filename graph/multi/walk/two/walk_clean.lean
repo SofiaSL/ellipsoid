@@ -1,3 +1,4 @@
+import graph.wick.fresh_class
 import graph.multi.walk.two.walk_clean_erasure
 import graph.offdiag.schur.two.walk_clean_edge_partition
 import graph.offdiag.schur.clean.partner_transport
@@ -89,10 +90,7 @@ private theorem slotEquiv_other_port (r : F→ℕ) (l : I→ℕ) (b c : I) (hbc 
       portSlot r (setLengths l b c n m)
         ⟨j,⟨e.val,by simpa only [setLengths_other l b c j n m hjb hjc] using e.isLt⟩⟩ w:=by
   apply retainedSlot_ext
-  · rw [slotEquiv_factor]
-    dsimp only [factorEquiv]
-    simp only [Equiv.coe_fn_mk,factorForward,dite_eq_right hjb,dite_eq_right hjc]
-    rfl
+  · rfl
   · rfl
 
 omit [Fintype I] in
@@ -562,9 +560,8 @@ omit [Fintype I] in
 
 omit [Fintype I] in
 theorem cleanErasedCarrier_data_old (a : CleanEdge r low P₀) :
-    cleanCellData r up U (E (.inl a))=cleanCellData r low P₀ a:=by
-  rw [cleanErasedCarrierEquiv,Equiv.trans_apply,cleanEdgeRawEqEquiv_data]
-  exact cleanEdgeCarrier_data_old r l b c hbc p q side π P₀ a
+    cleanCellData r up U (E (.inl a))=cleanCellData r low P₀ a := by
+  grind [rawEraseClean_rebuild, cleanErasedCarrierEquiv.eq_1, cleanEdgeRawEqEquiv_data, cleanEdgeCarrier_data_old]
 
 omit [Fintype I] in
 /-- The retained lower cell is recovered from the actual upper original
@@ -642,17 +639,6 @@ theorem oldRowMap_ne_fresh (l : I→ℕ) (b c : I) (hbc : b≠c) {n m : ℕ}
   have he:=(cleanPhysicalRowEquiv (R:=R) l b c hbc e f).injective h
   cases he
 
-noncomputable def rowFiberChartEquiv (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ)
-    (b c : I) (hbc : b≠c) (n m : ℕ)
-    (P : StationaryTwoWalkSource.RawPairing (retainedDegree r l b c) n m)
-    (v : StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m) :
-    StationaryTwoWalkSource.RowFiber (retainedDegree r l b c) (retainedAttachment α l b c) P v≃
-      {w : Row R I (setLengths l b c n m) //
-        (rowSetoid r α (setLengths l b c n m) (rawPairingEquiv r l b c hbc n m P)).r w
-          (rowEquiv (R:=R) l b c hbc n m v)}:=
-  Equiv.subtypeEquiv (rowEquiv (R:=R) l b c hbc n m)
-    (fun w=>rowSetoid_chart_iff r α l b c hbc n m P w v)
-
 omit [Fintype R] [Fintype I] in
 theorem noReturnAt_chart (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ)
     (b c : I) (hbc : b≠c) (n m : ℕ)
@@ -684,33 +670,30 @@ local notation "Q" => rawInsert r l b c hbc p q side π P₀
 include hP
 
 omit [Fintype R] [Fintype I] in
-theorem inserted_old_rowFiber_card (v : Row R I low) :
-    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (oldRowMap (R:=R) l b c hbc e f v)}=
-      Nat.card {w : Row R I low // (rowSetoid r α low P₀).r w v}:=by
+/-- The insertion adds exactly one row class: the stationary extension, carried through the
+selection charts. -/
+theorem insertedIsExtension :
+    FreshClass.IsExtension (rowSetoid r α low P₀) (rowSetoid r α up Q)
+      (cleanPhysicalRowEquiv (R:=R) l b c hbc e f) := by
   have hQ : Q=rawPairingEquiv r l b c hbc (n+1) (m+1) Q₀:=by
     unfold rawInsert
     rw [Equiv.symm_apply_apply]
   rw [hQ]
-  let z:=(rowEquiv (R:=R) l b c hbc n m).symm v
-  have hu:=Nat.card_congr (rowFiberChartEquiv r α l b c hbc (n+1) (m+1) Q₀
-    (StationaryTwoWalkSource.rowEquiv e f (.inl z)))
-  have hl:=Nat.card_congr (rowFiberChartEquiv r α l b c hbc n m P z)
-  have hf:=StationaryTwoWalkSource.oldRowFiber_card (retainedDegree r l b c)
-    (retainedAttachment α l b c) e f side π P hP z
-  simpa only [z,oldRowMap,rawInsert,Equiv.symm_apply_apply,Equiv.apply_symm_apply] using hu.symm.trans (hf.trans hl)
+  exact (StationaryTwoWalkSource.isExtension (retainedDegree r l b c)
+    (retainedAttachment α l b c) e f side π P hP).chart (rowEquiv (R:=R) l b c hbc n m)
+      (rowEquiv (R:=R) l b c hbc (n+1) (m+1)) (rowSetoid_chart_iff r α l b c hbc n m P)
+      (rowSetoid_chart_iff r α l b c hbc (n+1) (m+1) Q₀)
+
+omit [Fintype R] [Fintype I] in
+theorem inserted_old_rowFiber_card (v : Row R I low) :
+    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (oldRowMap (R:=R) l b c hbc e f v)}=
+      Nat.card {w : Row R I low // (rowSetoid r α low P₀).r w v}:=
+  (insertedIsExtension r α l b c hbc e f side π P hP).oldFiber_card v
 
 omit [Fintype R] [Fintype I] in
 theorem inserted_fresh_rowFiber_card (j : Fin 2) :
-    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (freshRow (R:=R) l b c hbc e f j)}=2:=by
-  have hQ : Q=rawPairingEquiv r l b c hbc (n+1) (m+1) Q₀:=by
-    unfold rawInsert
-    rw [Equiv.symm_apply_apply]
-  rw [hQ]
-  have hu:=Nat.card_congr (rowFiberChartEquiv r α l b c hbc (n+1) (m+1) Q₀
-    (StationaryTwoWalkSource.rowEquiv e f (.inr j)))
-  have hf:=StationaryTwoWalkSource.freshRowFiber_card (retainedDegree r l b c)
-    (retainedAttachment α l b c) e f side π P hP j
-  simpa only [freshRow,rawInsert,Equiv.symm_apply_apply] using hu.symm.trans hf
+    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (freshRow (R:=R) l b c hbc e f j)}=2:=
+  ((insertedIsExtension r α l b c hbc e f side π P hP).freshFiber_card j).trans (Nat.card_fin 2)
 
 omit [Fintype R] [Fintype I] in
 theorem clean_noReturn_old_iff (v : Row R I low) :
@@ -759,27 +742,8 @@ private theorem noSingletonRows_chart_iff (r : F→ℕ) (α : F→ Attachment R 
     NoSingletonRows r α (setLengths l b c n k) (rawPairingEquiv r l b c hbc n k P)↔
       ∀v : StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n k,∃w,w≠v ∧
         (StationaryTwoWalkSource.rowSetoid (retainedDegree r l b c)
-          (retainedAttachment α l b c) n k P).r w v := by
-  let E:=rowEquiv (R:=R) l b c hbc n k
-  constructor
-  · intro h v
-    obtain ⟨w,hw,hr⟩:=h (E v)
-    refine ⟨E.symm w,?_,?_⟩
-    · intro he
-      apply hw
-      have hh:=congrArg E he
-      simpa only [Equiv.apply_symm_apply] using hh
-    · apply (rowSetoid_chart_iff r α l b c hbc n k P _ _).mpr
-      simpa only [E,Equiv.apply_symm_apply] using hr
-  · intro h v
-    obtain ⟨w,hw,hr⟩:=h (E.symm v)
-    refine ⟨E w,?_,?_⟩
-    · intro he
-      apply hw
-      have hh:=congrArg E.symm he
-      simpa only [Equiv.symm_apply_apply] using hh
-    · have hh:=(rowSetoid_chart_iff r α l b c hbc n k P _ _).mp hr
-      simpa only [E,Equiv.apply_symm_apply] using hh
+          (retainedAttachment α l b c) n k P).r w v :=
+  (FreshClass.nonsingleton_iff_of_chart _ (rowSetoid_chart_iff r α l b c hbc n k P)).symm
 
 omit [Fintype R] [Fintype I] in
 theorem clean_noSingletonRows_iff (r : F→ℕ) (α : F→ Attachment R I)

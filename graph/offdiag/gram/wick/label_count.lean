@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.trace.wick
 
 /-!
@@ -28,6 +29,12 @@ open InitialWrapHermite OriginalEstimatesProof
 abbrev GramCoordinateOccurrence (k : ℕ) := Fin k×Fin 2
 abbrev GramWickSlot (k : ℕ) := GlobalSlots (fun _ : GramTraceFactor k => 1)
 abbrev GramRawPairing (k : ℕ) := Wick.Pairing (fun x : GramWickSlot k => x.1)
+
+/-- A Gram slot is determined by its factor: each factor has degree one. -/
+theorem gramWickSlot_factor_injective (k : ℕ) :
+    Function.Injective (fun x : GramWickSlot k => x.1) := by
+  rintro ⟨f, i⟩ ⟨g, j⟩ (rfl : f = g)
+  rw [Subsingleton.elim i j]
 
 def gramFactorSample {k : ℕ} (x : GramTraceFactor k) : Fin k :=
   if x.2.val<2 then x.1 else nextIndex x.1
@@ -164,20 +171,28 @@ def GramWickLabeling.pairingEquiv {k d m : ℕ} (l : GramWickLabeling k d m) :
       · exact Quotient.exact (congrArg Prod.fst (h x))
       · exact Quotient.exact (congrArg Prod.snd (h x)))
 
-inductive GramSampleStep {k : ℕ} (P : GramRawPairing k) : Fin k → Fin k → Prop
-  | mate (x : GramWickSlot k) : GramSampleStep P
-      (gramFactorSample (P.val x).1) (gramFactorSample x.1)
+/-- Samples related through one Gram mate. -/
+def GramSampleStep {k : ℕ} (P : GramRawPairing k) : Fin k → Fin k → Prop :=
+  MateSetoid.Step (fun x : GramWickSlot k => gramFactorSample x.1) P.val
 
-inductive GramCoordinateStep {k : ℕ} (P : GramRawPairing k) :
-    GramCoordinateOccurrence k → GramCoordinateOccurrence k → Prop
-  | mate (x : GramWickSlot k) : GramCoordinateStep P
-      (gramFactorCoordinate (P.val x).1) (gramFactorCoordinate x.1)
+/-- Coordinates related through one Gram mate. -/
+def GramCoordinateStep {k : ℕ} (P : GramRawPairing k) :
+    GramCoordinateOccurrence k → GramCoordinateOccurrence k → Prop :=
+  MateSetoid.Step (fun x : GramWickSlot k => gramFactorCoordinate x.1) P.val
+
+theorem GramSampleStep.mate {k : ℕ} {P : GramRawPairing k} (x : GramWickSlot k) :
+    GramSampleStep P (gramFactorSample (P.val x).1) (gramFactorSample x.1) :=
+  MateSetoid.Step.mate x
+
+theorem GramCoordinateStep.mate {k : ℕ} {P : GramRawPairing k} (x : GramWickSlot k) :
+    GramCoordinateStep P (gramFactorCoordinate (P.val x).1) (gramFactorCoordinate x.1) :=
+  MateSetoid.Step.mate x
 
 def gramSampleSetoid {k : ℕ} (P : GramRawPairing k) : Setoid (Fin k) :=
-  Relation.EqvGen.setoid (GramSampleStep P)
+  MateSetoid.setoid (fun x : GramWickSlot k => gramFactorSample x.1) P.val
 
 def gramCoordinateSetoid {k : ℕ} (P : GramRawPairing k) : Setoid (GramCoordinateOccurrence k) :=
-  Relation.EqvGen.setoid (GramCoordinateStep P)
+  MateSetoid.setoid (fun x : GramWickSlot k => gramFactorCoordinate x.1) P.val
 
 theorem gramSampleSetoid_le {k : ℕ} {p : GramWickPattern k} (W : GramPatternPairing p) :
     gramSampleSetoid W.val≤ p.sample := by

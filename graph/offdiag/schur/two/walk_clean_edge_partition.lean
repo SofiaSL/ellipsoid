@@ -174,18 +174,11 @@ omit [Fintype I] in
 omit [Fintype I] in
 theorem cleanFreshEdge_injective (l : I→ℕ) (b c : I) (hbc : b≠c)
     (p : Fin (n+1)) (q : Fin (k+1)) : Function.Injective (cleanFreshEdge l b c hbc p q) := by
-  intro j i he
-  fin_cases j <;> fin_cases i
-  · rfl
-  · change cleanFreshEdge l b c hbc p q (0 : Fin 2)=cleanFreshEdge l b c hbc p q (1 : Fin 2) at he
-    rw [cleanFreshEdge_zero,cleanFreshEdge_one] at he
-    have hc : b=c:=congrArg Sigma.fst he
-    exact (hbc hc).elim
-  · change cleanFreshEdge l b c hbc p q (1 : Fin 2)=cleanFreshEdge l b c hbc p q (0 : Fin 2) at he
-    rw [cleanFreshEdge_zero,cleanFreshEdge_one] at he
-    have hc : c=b:=congrArg Sigma.fst he
-    exact (hbc hc.symm).elim
-  · rfl
+  refine injective_fin_two fun he => ?_
+  change cleanFreshEdge l b c hbc p q (0 : Fin 2)=cleanFreshEdge l b c hbc p q (1 : Fin 2) at he
+  rw [cleanFreshEdge_zero,cleanFreshEdge_one] at he
+  have hc : b=c:=congrArg Sigma.fst he
+  exact (hbc hc).elim
 
 omit [Fintype I] in
 theorem cleanOldEdge_ne_fresh (l : I→ℕ) (b c : I) (hbc : b≠c)

@@ -20,54 +20,6 @@ noncomputable def middleStepWeight {k : ℕ} {τ : Fin k → BipartiteShape}
   ∑ i, if MiddleBlockStep p i then
     2 * (middleSquares p i).card + (middleCircles p i).card else 0
 
-private theorem gapBudget_F_incoming_middle {k : ℕ}
-    (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
-    (p : TraceOverlapPattern (fun t => (Cactus.encode (ts t)).toShape))
-    (h : overlapMoment d p ≠ 0) (i : Fin k) (hi : 0 < i.val)
-    (hF : FirstBlockStep p i) :
-    BlockMiddleCircle p i (Cactus.encode (ts i)).toShape.left := by
-  let j : Fin k := ⟨i.val - 1, by have := i.isLt; omega⟩
-  have hji : j < i := by change i.val - 1 < i.val; omega
-  have hnext : nextIndex j = i := by
-    apply Fin.ext
-    change (i.val - 1 + 1) % k = i.val
-    have hp : i.val - 1 + 1 = i.val := by omega
-    rw [hp, Nat.mod_eq_of_lt i.isLt]
-  have hrel := p.trace_boundary j
-  rw [hnext] at hrel
-  have heq : circleFirst p ⟨j, (Cactus.encode (ts j)).toShape.right⟩ =
-      circleFirst p ⟨i, (Cactus.encode (ts i)).toShape.left⟩ :=
-    congrArg (firstAppearance p.circle Sigma.fst) (Quotient.sound hrel)
-  have hpast := circleFirst_le_block p j (Cactus.encode (ts j)).toShape.right
-  rw [heq] at hpast
-  obtain ⟨b, hb⟩ := Cactus.encode_circle_not_isolated (ts i)
-    (Cactus.encode (ts i)).toShape.left
-  exact ⟨hpast.trans_lt hji, first_square_forces_circle_future d p
-    (fun j => Cactus.encode_index_le_two (ts j)) h i b _
-    (Nat.pos_of_ne_zero hb) (hF.1 b)⟩
-
-private theorem gapBudget_R_outgoing_middle {k : ℕ}
-    (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
-    (p : TraceOverlapPattern (fun t => (Cactus.encode (ts t)).toShape))
-    (h : overlapMoment d p ≠ 0) (i : Fin k) (hi : i.val + 1 < k)
-    (hR : LastBlockStep p i) :
-    BlockMiddleCircle p i (Cactus.encode (ts i)).toShape.right := by
-  have hij : i < nextIndex i := by
-    change i.val < (i.val + 1) % k
-    rw [Nat.mod_eq_of_lt hi]
-    omega
-  have heq : circleLast p ⟨i, (Cactus.encode (ts i)).toShape.right⟩ =
-      circleLast p ⟨nextIndex i, (Cactus.encode (ts (nextIndex i))).toShape.left⟩ :=
-    congrArg (lastAppearance p.circle Sigma.fst) (Quotient.sound (p.trace_boundary i))
-  have hfuture := block_le_circleLast p (nextIndex i)
-    (Cactus.encode (ts (nextIndex i))).toShape.left
-  rw [← heq] at hfuture
-  obtain ⟨b, hb⟩ := Cactus.encode_circle_not_isolated (ts i)
-    (Cactus.encode (ts i)).toShape.right
-  exact ⟨last_square_forces_circle_past d p
-    (fun j => Cactus.encode_index_le_two (ts j)) h i b _
-    (Nat.pos_of_ne_zero hb) (hR.1 b), hij.trans_le hfuture⟩
-
 /-- The non-S steps pay the ordinary trace-boundary baseline; the full
 remaining S-middle weight fits in the exact excess budget. -/
 theorem middleStepWeight_add_arity_le {k : ℕ}
@@ -96,11 +48,11 @@ theorem middleStepWeight_add_arity_le {k : ℕ}
           have hi' : i.val + 1 < k := by have := i.isLt; omega
           have hmid : 1 ≤ 2 * (middleSquares p i).card + (middleCircles p i).card := by
             rcases blockStep_trichotomy p i with hF | hR | hS'
-            · have hm := gapBudget_F_incoming_middle ts d p h i hi hF
+            · have hm := F_incoming_middle ts d p h i hi hF
               have hc : 0 < (middleCircles p i).card := Finset.card_pos.mpr
                 ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm⟩⟩
               omega
-            · have hm := gapBudget_R_outgoing_middle ts d p h i hi' hR
+            · have hm := R_outgoing_middle ts d p h i hi' hR
               have hc : 0 < (middleCircles p i).card := Finset.card_pos.mpr
                 ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm⟩⟩
               omega

@@ -43,12 +43,7 @@ theorem gramIntrinsicCoreDirtyBlockVertex_injective {k : ℕ} (p : GramWickPatte
 private theorem endpoint_class_port_injective {k : ℕ} (p : GramWickPattern k) (e : Fin k)
     (hne : Quotient.mk p.sample e≠Quotient.mk p.sample (nextIndex e)) :
     Function.Injective (fun u : Fin 2 => gramSampleEndpointClass p (e,u)) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hne (by simpa [gramSampleEndpointClass] using h))
-  · exact False.elim (hne (by simpa [gramSampleEndpointClass] using h.symm))
-  · rfl
+  exact injective_fin_two fun h => hne (by simpa [gramSampleEndpointClass] using h)
 
 private theorem endpoint_eq_of_edge_and_class {k : ℕ} (p : GramWickPattern k)
     (a b : GramSampleEndpoint k) (he : a.1=b.1)

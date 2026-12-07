@@ -353,7 +353,10 @@ theorem readOpen_anchor_lowerPair (j : Fin 2) :
 theorem readOpen_side_lowerSide (j : Fin 2) :
     (Y).side i j=openReadLowerSide X i hu hs j:=by
   fin_cases j
-  · rfl
+  · simp only [RawCleanUnitState.side,cleanActiveSide,openReadLowerSide]
+    split
+    · rfl
+    · next h=>exact absurd rfl h
   · change (cleanCellData r low P₀ ((Y).last i)).2 1=
       (cleanCellData r low P₀ (openReadAnchor X i hu hs (openReadLowerPrimary X i hs))).2 1
     exact congrArg (fun a : CleanEdge r low P₀=>(cleanCellData r low P₀ a).2 1)

@@ -77,32 +77,12 @@ theorem actual_wrap_mp_recurrence (τ : FramedShape) (hτ : τ.BoundarySymmetric
           τ.wrap.toShape.matrix v -
         (rootPairCoefficient τ d * boundaryPairCoefficient τ d γ) •
           τ.toShape.matrix v - verticalContractionRemainder τ v := by
-  have hp := boundaryPairCollision_eq_calibrated_symmetric τ hτ v γ
-    (by omega : τ.squares ≤ m) hratio
-  have hw := boundaryPairCollision_eq_calibrated_symmetric τ.wrap
-    (FramedShape.wrap_boundarySymmetric τ) v γ
-    (show τ.wrap.squares ≤ m from hm) hratio
-  change boundaryPairCollision τ v =
-    boundaryPairCoefficient τ d γ • τ.toShape.matrix v + boundaryPairRemainder τ v at hp
-  change boundaryPairCollision τ.wrap v =
-    boundaryPairCoefficient τ.wrap d γ • τ.wrap.toShape.matrix v +
-      boundaryPairRemainder τ.wrap v at hw
-  rw [wrap_matrix_eq_offdiag_lift_constraint_sub,
-    wrapCollision_eq_repeated_add_fresh, repeated_wrap_eq_root_add_nonroot,
-    rootRepeatedSampleCollision_eq_wrap_add_fresh,
-    freshCoordinateCollision_eq_pair_add_other τ,
-    freshCoordinateCollision_eq_pair_add_other τ.wrap, hp, hw]
-  change SeedAlgebra.seedOffDiag (liftMap v (constraintMap v (τ.wrap.toShape.matrix v))) -
-    ((rootPairCoefficient τ d •
-      (τ.wrap.toShape.matrix v +
-        (boundaryPairCoefficient τ d γ • τ.toShape.matrix v + boundaryPairRemainder τ v +
-          otherFreshCoordinateCollision τ v)) + rootPairRemainder τ v +
-        nonrootRepeatedSampleCollision τ v) +
-      (boundaryPairCoefficient τ.wrap d γ • τ.wrap.toShape.matrix v +
-        boundaryPairRemainder τ.wrap v + otherFreshCoordinateCollision τ.wrap v)) = _
-  simp only [verticalContractionRemainder, smul_add, add_smul, mul_smul]
-  change offdiagLiftConstraint v (τ.wrap.toShape.matrix v) - _ = _
-  abel
+  have hsymm : (τ.toShape.matrix v)ᵀ = τ.toShape.matrix v :=
+    (BipartiteShape.matrix_isSymm _ (τ.transposeIso hτ) v).eq
+  rw [actual_wrap_mp_recurrence_general τ v γ hm hratio, hsymm, ← two_smul ℝ, smul_smul]
+  congr 3
+  simp only [boundaryPairCoefficient]
+  ring
 
 /-- Finite-label corrections relative to the dimension-free MP recurrence. -/
 noncomputable def verticalMPError (τ : FramedShape) {d m : ℕ}

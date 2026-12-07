@@ -1,4 +1,5 @@
 import quantitative.scalars
+import graph.finite.fin_two
 import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 

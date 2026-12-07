@@ -37,12 +37,7 @@ abbrev GramSampleFiberMaximum {k : ℕ} (A : GramMinimalConfiguration k)
 
 theorem gramSampleFiberMaximum_unique {k : ℕ} (A : GramMinimalConfiguration k)
     (a : Fin k) {N M : ℕ} (hN : GramSampleFiberMaximum A a N)
-    (hM : GramSampleFiberMaximum A a M) : N=M := by
-  obtain ⟨x,hx,hxN⟩ := hN.1
-  obtain ⟨y,hy,hyM⟩ := hM.1
-  have hn := hM.2 x hx
-  have hm := hN.2 y hy
-  omega
+    (hM : GramSampleFiberMaximum A a M) : N=M := by grind
 
 theorem gramSampleFiberMaximum_lengthEquiv {k l : ℕ} (h : k=l)
     (A : GramMinimalConfiguration k) (a : Fin k) (N : ℕ) :

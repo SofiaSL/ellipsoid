@@ -15,43 +15,6 @@ namespace EllipsoidFitting.Graph.VerticalRepeatedRowSplit
 
 open WrapProductBridge SeedFirstWrapContractions
 
-private def headTailEquiv (n : ℕ) (α : Type*) :
-    (Fin (n + 1) ↪ α) ≃ Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s} where
-  toFun S := ⟨S 0, Fin.Embedding.tail S, by
-    rintro ⟨b, hb⟩
-    have hh := congrArg Fin.val (S.injective hb)
-    change (b : ℕ) + 1 = 0 at hh
-    omega⟩
-  invFun p := Fin.Embedding.cons p.2.val p.2.property
-  left_inv S := by
-    apply Function.Embedding.ext
-    intro b
-    refine Fin.cases ?_ (fun r => ?_) b <;> rfl
-  right_inv p := by
-    rcases p with ⟨a, s, hs⟩
-    rfl
-
-private theorem sum_head_tail {n : ℕ} {α : Type*} [Fintype α]
-    (F : α → (Fin n ↪ α) → ℝ) :
-    (∑ S : Fin (n + 1) ↪ α, F (S 0) (Fin.Embedding.tail S)) =
-      ∑ a : α, ∑ s : Fin n ↪ α,
-        if a ∉ Set.range s then F a s else 0 := by
-  calc
-    _ = ∑ p : Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s}, F p.1 p.2.val := by
-      apply Fintype.sum_equiv (headTailEquiv n α)
-      intro S
-      rfl
-    _ = ∑ a : α, ∑ s : {s : Fin n ↪ α // a ∉ Set.range s}, F a s.val := by
-      rw [Fintype.sum_sigma]
-    _ = _ := by
-      apply Finset.sum_congr rfl
-      intro a _
-      calc
-        _ = ∑ s ∈ Finset.univ.filter (fun s : Fin n ↪ α => a ∉ Set.range s),
-            F a s :=
-          (Finset.sum_subtype _ (by intro s; simp) _).symm
-        _ = _ := by rw [Finset.sum_filter]
-
 /-- The exact fresh-sample part of the lifted constraint product. -/
 theorem freshRowLift_add_repeated (τ : FramedShape) {d m : ℕ}
     (v : Fin m → Fin d → ℝ) :
@@ -65,7 +28,7 @@ theorem freshRowLift_add_repeated (τ : FramedShape) {d m : ℕ}
   · simp only [freshRowLift, repeatedSampleCollision, SeedAlgebra.seedOffDiag,
       Matrix.add_apply, ite_eq_right hij]
     rw [lift_constraint_graph_apply]
-    rw [sum_head_tail (fun (a : Fin m) (s : Fin τ.squares ↪ Fin m) =>
+    rw [WrapProductBridge.sum_head_tail (fun (a : Fin m) (s : Fin τ.squares ↪ Fin m) =>
       ∑ c : Fin (τ.interior + 2) ↪ Fin d, interaction τ v a s c i j)]
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl

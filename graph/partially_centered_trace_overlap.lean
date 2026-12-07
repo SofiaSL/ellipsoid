@@ -1,5 +1,5 @@
 import graph.centered.trace_overlap
-import graph.partially_centered_hermite_moments
+import graph.centered.hermite_copy_moments
 
 /-!
 # Exact overlap expansion with marked groups and uncentered tails

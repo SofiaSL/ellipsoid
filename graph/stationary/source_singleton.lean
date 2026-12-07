@@ -1,3 +1,5 @@
+import graph.wick.fresh_class
+import graph.wick.glue
 import graph.stationary.source
 import graph.offdiag.gram.fresh.sample
 
@@ -195,57 +197,22 @@ namespace EllipsoidFitting.Graph.StationaryGramSource
 open InitialWrapHermite CompressedLiftGram
 variable {F : Type} {n : ℕ}
 
-noncomputable def singletonInsertedPerm (r : F→ℕ) (e : Fin n)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) :
-    Equiv.Perm (GlobalSlots (degree r (n+1))):=
-  (singletonSlotEquiv r e π).symm.trans
-    ((Equiv.sumCongr P.val gramOneLoopRawPairing.val).trans (singletonSlotEquiv r e π))
-
-theorem singletonInsertedPerm_old (r : F→ℕ) (e : Fin n)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
-    singletonInsertedPerm r e π P (singletonSlotEquiv r e π (.inl z))=
-      singletonSlotEquiv r e π (.inl (P.val z)):=by
-  simp only [singletonInsertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,
-    Equiv.sumCongr_apply,Sum.map_inl]
-
-theorem singletonInsertedPerm_new (r : F→ℕ) (e : Fin n)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GramWickSlot 1) :
-    singletonInsertedPerm r e π P (singletonSlotEquiv r e π (.inr z))=
-      singletonSlotEquiv r e π (.inr (gramOneLoopRawPairing.val z)):=by
-  simp only [singletonInsertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,
-    Equiv.sumCongr_apply,Sum.map_inr]
-
+/-- The one-loop pairing glued into `P` along `singletonSlotEquiv`. -/
 noncomputable def singletonRawInsert (r : F→ℕ) (e : Fin n)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) : RawPairing r (n+1):=by
-  refine ⟨singletonInsertedPerm r e π P,?_,?_⟩
-  · intro z
-    obtain ⟨x,rfl⟩:=(singletonSlotEquiv r e π).surjective z
-    cases x with
-    | inl z=>rw [singletonInsertedPerm_old,singletonInsertedPerm_old,P.property.1]
-    | inr z=>rw [singletonInsertedPerm_new,singletonInsertedPerm_new,gramOneLoopRawPairing.property.1]
-  · intro z h
-    obtain ⟨x,rfl⟩:=(singletonSlotEquiv r e π).surjective z
-    cases x with
-    | inl z=>
-      rw [singletonInsertedPerm_old] at h
-      have he:=(singletonSlotEquiv_factor r e π (.inl (P.val z))).symm.trans
-        (h.trans (singletonSlotEquiv_factor r e π (.inl z)))
-      exact P.property.2 z (Sum.inl.inj ((singletonFactorEquiv e π).injective he))
-    | inr z=>
-      rw [singletonInsertedPerm_new] at h
-      have he:=(singletonSlotEquiv_factor r e π (.inr (gramOneLoopRawPairing.val z))).symm.trans
-        (h.trans (singletonSlotEquiv_factor r e π (.inr z)))
-      exact gramOneLoopRawPairing.property.2 z (Sum.inr.inj ((singletonFactorEquiv e π).injective he))
+    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) : RawPairing r (n+1):=
+  Wick.Pairing.glue (singletonSlotEquiv r e π)
+    (.of_factor (singletonFactorEquiv e π) (singletonFactorEquiv e π).injective
+      (singletonSlotEquiv_factor r e π)) P gramOneLoopRawPairing
 
 theorem singletonRawInsert_old (r : F→ℕ) (e : Fin n)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
     (singletonRawInsert r e π P).val (singletonSlotEquiv r e π (.inl z))=
-      singletonSlotEquiv r e π (.inl (P.val z)):=singletonInsertedPerm_old r e π P z
+      singletonSlotEquiv r e π (.inl (P.val z)):=Wick.Pairing.glue_inl ..
 
 theorem singletonRawInsert_new (r : F→ℕ) (e : Fin n)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GramWickSlot 1) :
     (singletonRawInsert r e π P).val (singletonSlotEquiv r e π (.inr z))=
-      singletonSlotEquiv r e π (.inr (gramOneLoopRawPairing.val z)):=singletonInsertedPerm_new r e π P z
+      singletonSlotEquiv r e π (.inr (gramOneLoopRawPairing.val z)):=Wick.Pairing.glue_inr ..
 
 theorem singletonRawInsert_incoming (r : F→ℕ) (e : Fin n)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (u : Fin 2) :
@@ -669,15 +636,15 @@ variable (r : F→ℕ) (a : F→ R⊕Fin 2) (e : Fin n)
 
 noncomputable def singletonRowLabel (v : PhysicalRow R (n+1)) :
     Quotient (rowSetoid r a n P)⊕Fin 1:=
-  Sum.map (Quotient.mk _) id ((singletonRowEquiv e).symm v)
+  FreshClass.label (rowSetoid r a n P) (singletonRowEquiv e) v
 
 theorem singletonRowLabel_old (v : PhysicalRow R n) :
-    singletonRowLabel r a e P (singletonRowEquiv e (.inl v))=.inl (Quotient.mk _ v):=by
-  simp only [singletonRowLabel,Equiv.symm_apply_apply,Sum.map_inl]
+    singletonRowLabel r a e P (singletonRowEquiv e (.inl v))=.inl (Quotient.mk _ v):=
+  FreshClass.label_old ..
 
 theorem singletonRowLabel_new (v : Fin 1) :
     singletonRowLabel r a e P (singletonRowEquiv e (.inr v))=.inr v:=by
-  simp only [singletonRowLabel,Equiv.symm_apply_apply,Sum.map_inr,id_eq]
+  rw [singletonRowLabel,FreshClass.label_fresh,Subsingleton.elim v 0]
 
 theorem singletonRowSetoid_le_label :
     rowSetoid r a (n+1) (singletonRawInsert r e π P)≤ Setoid.ker (singletonRowLabel r a e P):=by
@@ -710,55 +677,15 @@ theorem singletonRowSetoid_old_lift : rowSetoid r a n P≤
     rw [singletonRawInsert_old,singletonSlotRow_old,singletonSlotRow_old] at hg
     exact hg
 
-theorem singletonRowLabel_kernel_le : Setoid.ker (singletonRowLabel r a e P)≤
-    rowSetoid r a (n+1) (singletonRawInsert r e π P):=by
-  intro x y h
-  obtain ⟨v,rfl⟩:=(singletonRowEquiv e).surjective x
-  obtain ⟨w,rfl⟩:=(singletonRowEquiv e).surjective y
-  cases v with
-  | inl v=>
-    cases w with
-    | inl w=>
-      change singletonRowLabel r a e P (singletonRowEquiv e (.inl v))=
-        singletonRowLabel r a e P (singletonRowEquiv e (.inl w)) at h
-      rw [singletonRowLabel_old,singletonRowLabel_old] at h
-      exact singletonRowSetoid_old_lift r a e π P (Quotient.exact (Sum.inl.inj h))
-    | inr w=>
-      change singletonRowLabel r a e P (singletonRowEquiv e (.inl v))=
-        singletonRowLabel r a e P (singletonRowEquiv e (.inr w)) at h
-      rw [singletonRowLabel_old,singletonRowLabel_new] at h
-      cases h
-  | inr v=>
-    cases w with
-    | inl w=>
-      change singletonRowLabel r a e P (singletonRowEquiv e (.inr v))=
-        singletonRowLabel r a e P (singletonRowEquiv e (.inl w)) at h
-      rw [singletonRowLabel_new,singletonRowLabel_old] at h
-      cases h
-    | inr w=>
-      have hw : w=v:=Subsingleton.elim _ _
-      subst w
-      exact (rowSetoid r a (n+1) (singletonRawInsert r e π P)).refl _
-
-noncomputable def singletonRowQuotientMap :
-    Quotient (rowSetoid r a (n+1) (singletonRawInsert r e π P))→ Quotient (rowSetoid r a n P)⊕Fin 1:=
-  Quotient.lift (singletonRowLabel r a e P) (fun _ _ h=>singletonRowSetoid_le_label r a e π P h)
+/-- The loop adds exactly one row class, its fresh row. -/
+theorem singletonRowIsExtension : FreshClass.IsExtension (rowSetoid r a n P)
+    (rowSetoid r a (n+1) (singletonRawInsert r e π P)) (singletonRowEquiv e) :=
+  ⟨singletonRowSetoid_le_label r a e π P, fun h=>singletonRowSetoid_old_lift r a e π P h,
+    fun i j=>by rw [Subsingleton.elim i j]⟩
 
 noncomputable def singletonRowQuotientEquiv :
-    Quotient (rowSetoid r a (n+1) (singletonRawInsert r e π P))≃Quotient (rowSetoid r a n P)⊕Fin 1:=by
-  apply Equiv.ofBijective (singletonRowQuotientMap r a e π P)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (singletonRowLabel_kernel_le r a e π P h)
-  · intro x
-    cases x with
-    | inl v=>
-      induction v using Quotient.inductionOn with
-      | h v=>exact ⟨Quotient.mk _ (singletonRowEquiv e (.inl v)),singletonRowLabel_old r a e P v⟩
-    | inr v=>exact ⟨Quotient.mk _ (singletonRowEquiv e (.inr v)),singletonRowLabel_new r a e P v⟩
+    Quotient (rowSetoid r a (n+1) (singletonRawInsert r e π P))≃Quotient (rowSetoid r a n P)⊕Fin 1:=
+  (singletonRowIsExtension r a e π P).quotientEquiv
 
 theorem singletonRawInsert_generated_singleton (v : PhysicalRow R (n+1))
     (hv : (rowSetoid r a (n+1) (singletonRawInsert r e π P)).r v

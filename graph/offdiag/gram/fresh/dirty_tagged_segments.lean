@@ -371,6 +371,7 @@ noncomputable def gramDirtySingletonErasedTaggedPortEquiv :
     GramIntrinsicTaggedCorePort (gramFreshSingletonErasedPattern p W hsingle) ≃ GramIntrinsicTaggedCorePort r)
       (gramFreshSingletonErasedPattern_reinsert p W hsingle)).mp e
 
+set_option maxHeartbeats 800000 in
 @[simp] theorem gramDirtySingletonErasedTaggedPortEquiv_original
     (z : GramIntrinsicTaggedCorePort (gramFreshSingletonErasedPattern p W hsingle)) :
     gramIntrinsicTaggedCorePort_original (gramDirtySingletonErasedTaggedPortEquiv p W hsingle hncovered hne z)=

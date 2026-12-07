@@ -15,12 +15,7 @@ open OriginalEstimatesProof
 private theorem cleanPair_endpoint_class_injective {k : ℕ} (p : GramWickPattern k)
     (i : Fin k) (hn : Quotient.mk p.sample i≠Quotient.mk p.sample (nextIndex i)) :
     Function.Injective (fun s : Fin 2 => gramSampleEndpointClass p (i,s)) := by
-  intro s t h
-  fin_cases s <;> fin_cases t
-  · rfl
-  · exact False.elim (hn (by simpa [gramSampleEndpointClass] using h))
-  · exact False.elim (hn (by simpa [gramSampleEndpointClass] using h.symm))
-  · rfl
+  exact injective_fin_two fun h => hn (by simpa [gramSampleEndpointClass] using h)
 
 private theorem cleanPair_endpoint_class_eq {k : ℕ} (p : GramWickPattern k)
     (i j : Fin k) (hsrc : Quotient.mk p.sample j=Quotient.mk p.sample i)

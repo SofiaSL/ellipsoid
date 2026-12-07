@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.trace.wick
 import graph.trace.free
 import graph.offdiag.tracefree.diagonal
@@ -237,17 +238,13 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.H2Covariance
 open InitialWrapHermite OriginalEstimatesProof Wick
 
-inductive H2RowStep {k : ℕ} (P : H2RawPairing k) : Fin k→ Fin k→ Prop
-  | mate (a : H2Slot k) : H2RowStep P (P.val a).1.1 a.1.1
-
-inductive H2CircleStep {k : ℕ} (P : H2RawPairing k) : Fin k→ Fin k→ Prop
-  | mate (a : H2Slot k) : H2CircleStep P (cyclicFactorCircle (P.val a).1) (cyclicFactorCircle a.1)
-
+/-- Rows related through the mates of `P`. -/
 def h2RowSetoid {k : ℕ} (P : H2RawPairing k) : Setoid (Fin k):=
-  Relation.EqvGen.setoid (H2RowStep P)
+  MateSetoid.setoid (fun a : H2Slot k=>a.1.1) P.val
 
+/-- Circles related through the mates of `P`. -/
 def h2CircleSetoid {k : ℕ} (P : H2RawPairing k) : Setoid (Fin k):=
-  Relation.EqvGen.setoid (H2CircleStep P)
+  MateSetoid.setoid (fun a : H2Slot k=>cyclicFactorCircle a.1) P.val
 
 noncomputable instance h2RowQuotientFintype {k : ℕ} (P : H2RawPairing k) :
     Fintype (Quotient (h2RowSetoid P)):=Fintype.ofFinite _
@@ -262,11 +259,11 @@ def h2CircleClass {k : ℕ} (P : H2RawPairing k) (b : Fin k) : Quotient (h2Circl
 
 theorem h2RowClass_mate {k : ℕ} (P : H2RawPairing k) (a : H2Slot k) :
     h2RowClass P (P.val a).1.1=h2RowClass P a.1.1:=
-  Quotient.sound (Relation.EqvGen.rel _ _ (H2RowStep.mate a))
+  Quotient.sound (MateSetoid.rel_mate _ _ a)
 
 theorem h2CircleClass_mate {k : ℕ} (P : H2RawPairing k) (a : H2Slot k) :
     h2CircleClass P (cyclicFactorCircle (P.val a).1)=h2CircleClass P (cyclicFactorCircle a.1):=
-  Quotient.sound (Relation.EqvGen.rel _ _ (H2CircleStep.mate a))
+  Quotient.sound (MateSetoid.rel_mate _ _ a)
 
 noncomputable def h2RowCount {k : ℕ} (P : H2RawPairing k) : ℕ:=
   Fintype.card (Quotient (h2RowSetoid P))

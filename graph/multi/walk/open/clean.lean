@@ -1,3 +1,4 @@
+import graph.wick.fresh_class
 import graph.multi.walk.selected.one_walk
 import graph.multi.walk.clean.ends
 import graph.stationary.open_clean
@@ -64,13 +65,11 @@ theorem freshSlot (side : Fin 2→ Fin 2) (j t u : Fin 2) :
 
 theorem freshSlot_left (side : Fin 2→ Fin 2) (t u : Fin 2) :
     E (S (.inr (gramCorePathNewSlotEquiv side ((0,t),u))))=
-      gramSlot r up leftEdge u (gramCorePathSidePerm (side 0) t):=
-  freshSlot r l b L side 0 t u
+      gramSlot r up leftEdge u (gramCorePathSidePerm (side 0) t) := by grind [freshSlot]
 
 theorem freshSlot_right (side : Fin 2→ Fin 2) (t u : Fin 2) :
     E (S (.inr (gramCorePathNewSlotEquiv side ((1,t),u))))=
-      gramSlot r up rightEdge u (gramCorePathSidePerm (side 1) t):=
-  freshSlot r l b L side 1 t u
+      gramSlot r up rightEdge u (gramCorePathSidePerm (side 1) t) := by grind [freshSlot]
 
 theorem cleanFreshMates_of_eight (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
     (U : MultiWalkSource.RawPairing r up)
@@ -222,27 +221,8 @@ private theorem noSingletonPhysicalRows_chart_iff (r : F→ℕ) (α : F→ Attac
     (P : StationaryGramSource.RawPairing (retainedDegree r l b) n) :
     NoSingletonRows r α (setLength l b n) (rawPairingEquiv r l b n P)↔
       ∀v : StationaryGramSource.PhysicalRow (RetainedRow (R:=R) l b) n,∃w,w≠v ∧
-        (StationaryGramSource.rowSetoid (retainedDegree r l b) (retainedAttachment α l b) n P).r w v := by
-  let E:=rowEquiv (R:=R) l b n
-  constructor
-  · intro h v
-    obtain ⟨w,hw,hr⟩:=h (E v)
-    refine ⟨E.symm w,?_,?_⟩
-    · intro he
-      apply hw
-      have hh:=congrArg E he
-      simpa only [Equiv.apply_symm_apply] using hh
-    · apply (rowSetoid_chart_iff r α l b n P _ _).mpr
-      simpa only [E,Equiv.apply_symm_apply] using hr
-  · intro h v
-    obtain ⟨w,hw,hr⟩:=h (E.symm v)
-    refine ⟨E w,?_,?_⟩
-    · intro he
-      apply hw
-      have hh:=congrArg E.symm he
-      simpa only [Equiv.symm_apply_apply] using hh
-    · have hh:=(rowSetoid_chart_iff r α l b n P _ _).mp hr
-      simpa only [E,Equiv.apply_symm_apply] using hh
+        (StationaryGramSource.rowSetoid (retainedDegree r l b) (retainedAttachment α l b) n P).r w v :=
+  (FreshClass.nonsingleton_iff_of_chart _ (rowSetoid_chart_iff r α l b n P)).symm
 
 omit [Fintype R] [Fintype I] in
 theorem clean_noSingletonRows_iff (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ) (b : I) (B : FiniteOpenDoubleGap.Boundary n)

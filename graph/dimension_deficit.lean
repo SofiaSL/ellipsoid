@@ -196,7 +196,7 @@ theorem weightedMiddleTotal_eq_deficit {k : ℕ}
   unfold dimensionDeficit
   omega
 
-private theorem F_incoming_middle {k : ℕ}
+theorem F_incoming_middle {k : ℕ}
     (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
     (p : TraceOverlapPattern (fun j => (Cactus.encode (ts j)).toShape))
     (h : overlapMoment d p ≠ 0) (i : Fin k) (hi : 0 < i.val)
@@ -222,7 +222,7 @@ private theorem F_incoming_middle {k : ℕ}
     (fun j => Cactus.encode_index_le_two (ts j)) h i b _
     (Nat.pos_of_ne_zero hb) (hF.1 b)⟩
 
-private theorem R_outgoing_middle {k : ℕ}
+theorem R_outgoing_middle {k : ℕ}
     (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
     (p : TraceOverlapPattern (fun j => (Cactus.encode (ts j)).toShape))
     (h : overlapMoment d p ≠ 0) (i : Fin k) (hi : i.val + 1 < k)

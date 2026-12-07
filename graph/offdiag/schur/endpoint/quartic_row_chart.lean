@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.schur.endpoint.physical
 import graph.wick.matching_edge_chart
 import Mathlib.Data.Fintype.Powerset
@@ -155,21 +156,17 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical
 open InitialWrapHermite OriginalEstimatesProof
 variable {j : ℕ} {l : Fin j → ℕ}
 
-inductive RowStep (P : SchurEndpointRawPairing l) : Row l → Row l → Prop
-  | mate (z : Slot l) : RowStep P (slotRow l (P.val z)) (slotRow l z)
-
-inductive CircleStep (P : SchurEndpointRawPairing l) : Circle l → Circle l → Prop
-  | mate (z : Slot l) : CircleStep P (slotCircle l (P.val z)) (slotCircle l z)
-
 inductive ProjectorStep (S : Finset (Fin j)) : Circle l → Circle l → Prop
   | active (b : Fin j) (hb : b ∈ S) :
       ProjectorStep S (.inr (b,1)) (.inr (nextIndex b,0))
 
+/-- Rows related through the mates of `P`. -/
 def rowSetoid (P : SchurEndpointRawPairing l) : Setoid (Row l) :=
-  Relation.EqvGen.setoid (RowStep P)
+  MateSetoid.setoid (slotRow l) P.val
 
+/-- Circles related through the mates of `P`. -/
 def circleSetoid (P : SchurEndpointRawPairing l) : Setoid (Circle l) :=
-  Relation.EqvGen.setoid (CircleStep P)
+  MateSetoid.setoid (slotCircle l) P.val
 
 def projectorSetoid (S : Finset (Fin j)) : Setoid (Circle l) :=
   Relation.EqvGen.setoid (ProjectorStep S)
@@ -179,11 +176,11 @@ def sectorCircleSetoid (P : SchurEndpointRawPairing l) (S : Finset (Fin j)) :
 
 theorem rowSetoid_mate (P : SchurEndpointRawPairing l) (z : Slot l) :
     rowSetoid P (slotRow l (P.val z)) (slotRow l z) :=
-  Relation.EqvGen.rel _ _ (RowStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 theorem circleSetoid_mate (P : SchurEndpointRawPairing l) (z : Slot l) :
     circleSetoid P (slotCircle l (P.val z)) (slotCircle l z) :=
-  Relation.EqvGen.rel _ _ (CircleStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 theorem sectorCircleSetoid_projector (P : SchurEndpointRawPairing l)
     (S : Finset (Fin j)) (b : Fin j) (hb : b ∈ S) :

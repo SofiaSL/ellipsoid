@@ -47,8 +47,7 @@ theorem gramDirtyLastState_original_dirty {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n)
     (hd : Fin.last n∈gramIntrinsicDirtyOriginalEdges X.1.1) :
     (gramIntrinsicTaggedCorePort_original X.2.val).1∈gramIntrinsicDirtyOriginalEdges X.1.1 := by
-  rw [X.2.property]
-  exact hd
+  grind
 
 section
 variable {n : ℕ} (X : GramActualTaggedLastRootConfiguration (n+1))
@@ -98,8 +97,7 @@ theorem gramDirtyTargetLastLowerState_root_length :
 
 theorem gramDirtyTargetLastLowerState_long :
     2 < gramIntrinsicTaggedCorePortPhysicalLength (Y).1.1 (Y).2.val := by
-  have h := gramDirtyTargetLastLowerState_root_length X hfull hd hl ht
-  omega
+  grind [gramDirtyTargetLastLowerState_root_length]
 
 theorem gramDirtyTargetLast_reader_roundtrip :
     gramDirtyLastStateReader Y (gramDirtyTargetLastLowerState_dirty X hfull hd hl ht)
@@ -201,14 +199,12 @@ theorem gramDirtySourceLast_reflected_dirty :
 include hl in
 theorem gramDirtySourceLast_reflected_long :
     4 < gramIntrinsicTaggedCorePortPhysicalLength (FX).1.1 (FX).2.val := by
-  rw [gramActualTaggedLastSideReflection_root_length]
-  exact hl
+  grind [gramActualTaggedLastSideReflection_root_length]
 
 include hs in
 theorem gramDirtySourceLast_reflected_target :
     (gramIntrinsicTaggedCorePort_original (FX).2.val).2=1 := by
-  rw [gramActualTaggedLastSideReflection_side,hs]
-  rfl
+  grind [gramActualTaggedLastSideReflection_side]
 
 local notation "hfF" => gramDirtySourceLast_reflected_all_core X hfull
 local notation "hdF" => gramDirtySourceLast_reflected_dirty X hd

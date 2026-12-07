@@ -146,7 +146,6 @@ import graph.horizontal.backtrack
 import graph.wick.copy_partition
 import graph.seeded_quartic_row_map_count
 import graph.centered.hermite_copy_moments
-import graph.partially_centered_hermite_moments
 import graph.overlap.wick_global_pairing
 import graph.centered.trace_overlap
 import graph.partially_centered_trace_overlap

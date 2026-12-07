@@ -1,3 +1,5 @@
+import graph.wick.fresh_class
+import graph.wick.glue
 import graph.vertical.root.pair.free.interval_chronology
 import graph.vertical.root.pair.gram.normal_trace_circles
 import Mathlib.Data.Fintype.EquivFin
@@ -90,69 +92,25 @@ theorem slotEquiv_new_factor (r : F→ℕ) (p : Fin (n+1)) (z : GramWickSlot t) 
 theorem slotEquiv_source (r : F→ℕ) (p : Fin (n+1)) (f : F) (u : Fin (r f)) :
     slotEquiv (t:=t) r p (.inl ⟨.inl f,u⟩)=⟨.inl f,u⟩ := rfl
 
-noncomputable def insertedPerm (r : F→ℕ) (p : Fin (n+1))
-    (Q : GramRawPairing t) (P : RawPairing r n) : Equiv.Perm (GlobalSlots (degree r (n+t))) :=
-  (slotEquiv (t:=t) r p).symm.trans
-    ((Equiv.sumCongr P.val Q.val).trans (slotEquiv (t:=t) r p))
-
-theorem insertedPerm_old (r : F→ℕ) (p : Fin (n+1))
-    (Q : GramRawPairing t) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
-    insertedPerm r p Q P (slotEquiv (t:=t) r p (.inl z))=
-      slotEquiv (t:=t) r p (.inl (P.val z)) := by
-  simp only [insertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inl]
-
-theorem insertedPerm_new (r : F→ℕ) (p : Fin (n+1))
-    (Q : GramRawPairing t) (P : RawPairing r n) (z : GramWickSlot t) :
-    insertedPerm r p Q P (slotEquiv (t:=t) r p (.inr z))=
-      slotEquiv (t:=t) r p (.inr (Q.val z)) := by
-  simp only [insertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inr]
-
+/-- Insert the Gram pairing `Q` into `P` at position `p`: `P` and `Q` glued along `slotEquiv`. -/
 noncomputable def rawInsert (r : F→ℕ) (p : Fin (n+1))
-    (Q : GramRawPairing t) (P : RawPairing r n) : RawPairing r (n+t) := by
-  refine ⟨insertedPerm r p Q P,?_,?_⟩
-  · intro z
-    obtain ⟨x,rfl⟩:=(slotEquiv (t:=t) r p).surjective z
-    cases x with
-    | inl z=>rw [insertedPerm_old,insertedPerm_old,P.property.1]
-    | inr z=>rw [insertedPerm_new,insertedPerm_new,Q.property.1]
-  · intro z h
-    obtain ⟨x,rfl⟩:=(slotEquiv (t:=t) r p).surjective z
-    cases x with
-    | inl z=>
-      rw [insertedPerm_old] at h
-      have he:=(slotEquiv_old_factor r p (P.val z)).symm.trans (h.trans (slotEquiv_old_factor r p z))
-      exact P.property.2 z (Sum.inl.inj ((factorEquiv (F:=F) (t:=t) p).injective he))
-    | inr z=>
-      rw [insertedPerm_new] at h
-      have he:=(slotEquiv_new_factor r p (Q.val z)).symm.trans (h.trans (slotEquiv_new_factor r p z))
-      exact Q.property.2 z (Sum.inr.inj ((factorEquiv (F:=F) (t:=t) p).injective he))
+    (Q : GramRawPairing t) (P : RawPairing r n) : RawPairing r (n+t) :=
+  Wick.Pairing.glue (slotEquiv (t:=t) r p)
+    (.of_factor (factorEquiv p) (factorEquiv p).injective (by rintro (z|z) <;> rfl)) P Q
 
 theorem rawInsert_old (r : F→ℕ) (p : Fin (n+1))
     (Q : GramRawPairing t) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
     (rawInsert r p Q P).val (slotEquiv (t:=t) r p (.inl z))=
-      slotEquiv (t:=t) r p (.inl (P.val z)) := insertedPerm_old r p Q P z
+      slotEquiv (t:=t) r p (.inl (P.val z)) := Wick.Pairing.glue_inl ..
 
 theorem rawInsert_new (r : F→ℕ) (p : Fin (n+1))
     (Q : GramRawPairing t) (P : RawPairing r n) (z : GramWickSlot t) :
     (rawInsert r p Q P).val (slotEquiv (t:=t) r p (.inr z))=
-      slotEquiv (t:=t) r p (.inr (Q.val z)) := insertedPerm_new r p Q P z
+      slotEquiv (t:=t) r p (.inr (Q.val z)) := Wick.Pairing.glue_inr ..
 
 theorem rawInsert_joint_injective (r : F→ℕ) (p : Fin (n+1)) :
-    Function.Injective (fun x : GramRawPairing t × RawPairing r n=>rawInsert r p x.1 x.2) := by
-  intro x y h
-  have hp : x.2=y.2 := by
-    apply Wick.Pairing.ext
-    intro z
-    have hm:=congrArg (fun P : RawPairing r (n+t)=>P.val (slotEquiv (t:=t) r p (.inl z))) h
-    rw [rawInsert_old,rawInsert_old] at hm
-    exact Sum.inl.inj ((slotEquiv (t:=t) r p).injective hm)
-  have hq : x.1=y.1 := by
-    apply Wick.Pairing.ext
-    intro z
-    have hm:=congrArg (fun P : RawPairing r (n+t)=>P.val (slotEquiv (t:=t) r p (.inr z))) h
-    rw [rawInsert_new,rawInsert_new] at hm
-    exact Sum.inr.inj ((slotEquiv (t:=t) r p).injective hm)
-  exact Prod.ext hq hp
+    Function.Injective (fun x : GramRawPairing t × RawPairing r n=>rawInsert r p x.1 x.2) :=
+  fun x y h => Prod.swap_injective (Wick.Pairing.glue_injective _ _ (a₁:=x.swap) (a₂:=y.swap) h)
 
 end EllipsoidFitting.Graph.StationaryGramSource
 
@@ -232,17 +190,15 @@ variable (r : F→ℕ) (fc : F→ C) (U : Setoid C)
   (p : Fin (n+1)) (Q : GramRawPairing t) (P : RawPairing r n)
 noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+t)) :
     Quotient (circleSetoid r fc n U P) ⊕ Quotient (gramCoordinateSetoid Q) :=
-  match (circleEquiv (t:=t) p).symm c with
-  | Sum.inl c => Sum.inl (Quotient.mk _ c)
-  | Sum.inr c => Sum.inr (Quotient.mk _ c)
+  FreshClass.labelBy (circleSetoid r fc n U P) (circleEquiv (t:=t) p) (Quotient.mk _) c
 
 theorem quotientCircleLabel_old (c : PhysicalCircle C n) :
-    quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p (Sum.inl c)) = Sum.inl (Quotient.mk _ c) := by
-  simp only [quotientCircleLabel,Equiv.symm_apply_apply]
+    quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p (Sum.inl c)) = Sum.inl (Quotient.mk _ c) :=
+  FreshClass.labelBy_old ..
 
 theorem quotientCircleLabel_new (c : GramCoordinateOccurrence t) :
-    quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p (Sum.inr c)) = Sum.inr (Quotient.mk _ c) := by
-  simp only [quotientCircleLabel,Equiv.symm_apply_apply]
+    quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p (Sum.inr c)) = Sum.inr (Quotient.mk _ c) :=
+  FreshClass.labelBy_fresh ..
 
 theorem circleSetoid_le_label :
     circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P) ≤
@@ -300,50 +256,17 @@ theorem circleSetoid_new_lift : gramCoordinateSetoid Q ≤
     rw [rawInsert_new,slotCircle_new,slotCircle_new] at hg
     exact hg
 
-theorem quotientCircleLabel_kernel_le : Setoid.ker (quotientCircleLabel (t:=t) r fc U p Q P) ≤
-    circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P) := by
-  intro x y h
-  obtain ⟨x,rfl⟩ := (circleEquiv (t:=t) p).surjective x
-  obtain ⟨y,rfl⟩ := (circleEquiv (t:=t) p).surjective y
-  change quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p x) =
-    quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p y) at h
-  cases x with
-  | inl x =>
-    cases y with
-    | inl y =>
-      rw [quotientCircleLabel_old,quotientCircleLabel_old] at h
-      exact circleSetoid_old_lift (t:=t) r fc U p Q P (Quotient.exact (Sum.inl.inj h))
-    | inr y => rw [quotientCircleLabel_old,quotientCircleLabel_new] at h;cases h
-  | inr x =>
-    cases y with
-    | inl y => rw [quotientCircleLabel_new,quotientCircleLabel_old] at h;cases h
-    | inr y =>
-      rw [quotientCircleLabel_new,quotientCircleLabel_new] at h
-      exact circleSetoid_new_lift (t:=t) r fc U p Q P (Quotient.exact (Sum.inr.inj h))
-
-noncomputable def circleQuotientMap :
-    Quotient (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) →
-      Quotient (circleSetoid r fc n U P) ⊕ Quotient (gramCoordinateSetoid Q) :=
-  Quotient.lift (quotientCircleLabel (t:=t) r fc U p Q P) (fun _ _ h => circleSetoid_le_label (t:=t) r fc U p Q P h)
+/-- The insertion adds the classes of the inserted Gram word's coordinates. -/
+theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n U P)
+    (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) (circleEquiv (t:=t) p)
+    (Quotient.mk (gramCoordinateSetoid Q)) :=
+  ⟨circleSetoid_le_label (t:=t) r fc U p Q P, fun h=>circleSetoid_old_lift (t:=t) r fc U p Q P h,
+    fun _ _ h=>circleSetoid_new_lift (t:=t) r fc U p Q P (Quotient.exact h)⟩
 
 noncomputable def circleQuotientEquiv :
     Quotient (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) ≃
-      Quotient (circleSetoid r fc n U P) ⊕ Quotient (gramCoordinateSetoid Q) := by
-  apply Equiv.ofBijective (circleQuotientMap (t:=t) r fc U p Q P)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x =>
-      induction y using Quotient.inductionOn with
-      | h y => intro h;exact Quotient.sound (quotientCircleLabel_kernel_le (t:=t) r fc U p Q P h)
-  · intro x
-    cases x with
-    | inl x =>
-      induction x using Quotient.inductionOn with
-      | h c => exact ⟨Quotient.mk _ (circleEquiv (t:=t) p (Sum.inl c)),quotientCircleLabel_old r fc U p Q P c⟩
-    | inr x =>
-      induction x using Quotient.inductionOn with
-      | h c => exact ⟨Quotient.mk _ (circleEquiv (t:=t) p (Sum.inr c)),quotientCircleLabel_new r fc U p Q P c⟩
+      Quotient (circleSetoid r fc n U P) ⊕ Quotient (gramCoordinateSetoid Q) :=
+  (circleIsLabeled (t:=t) r fc U p Q P).quotientEquiv Quotient.mk_surjective
 end Kernel
 
 end EllipsoidFitting.Graph.StationaryGramSource
@@ -421,18 +344,15 @@ theorem slotRow_new (r : F→ℕ) (a : F→ R ⊕ Fin 2) (p : Fin (n+1)) (z : Gr
       .inr (intervalPosition p (gramFactorOpenedSample z.1)):=by
   rw [slotEquiv_new_factor,factorRow_new]
 
-inductive RowStep (r : F→ℕ) (a : F→ R ⊕ Fin 2) (n : ℕ) (P : RawPairing r n) :
-    PhysicalRow R n→ PhysicalRow R n→ Prop
-  | mate (z : GlobalSlots (degree r n)) : RowStep r a n P
-      (factorRow a n (P.val z).1) (factorRow a n z.1)
-
+/-- Rows of a sample, related through the mates of `P`. -/
 def rowSetoid (r : F→ℕ) (a : F→ R ⊕ Fin 2) (n : ℕ) (P : RawPairing r n) :
-    Setoid (PhysicalRow R n):=Relation.EqvGen.setoid (RowStep r a n P)
+    Setoid (PhysicalRow R n) :=
+  MateSetoid.setoid (fun z : GlobalSlots (degree r n) => factorRow a n z.1) P.val
 
 theorem rowSetoid_mate (r : F→ℕ) (a : F→ R ⊕ Fin 2) (n : ℕ) (P : RawPairing r n)
     (z : GlobalSlots (degree r n)) :
     (rowSetoid r a n P).r (factorRow a n (P.val z).1) (factorRow a n z.1):=
-  Relation.EqvGen.rel _ _ (RowStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 theorem openedSampleSetoid_lift (r : F→ℕ) (a : F→ R ⊕ Fin 2) (p : Fin (n+1))
     (Q : GramRawPairing t) (P : RawPairing r n) :
@@ -549,42 +469,11 @@ theorem slotCircle_chart {n : ℕ} (z : GlobalSlots (degree sourceDegree n)) :
     rcases f with ⟨e,v⟩
     fin_cases v <;> rfl
 
-theorem rowSetoid_forward_le {n : ℕ} (P : RawPairing sourceDegree n) :
-    rowSetoid sourceDegree sourceAttachment n P≤
-      Setoid.comap (rowEquiv n) (gramOpenedSampleSetoid (rawEquiv n P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    have hh:=Relation.EqvGen.rel _ _ (GramOpenedSampleStep.mate (P:=rawEquiv n P) (slotEquiv n z))
-    rw [rawEquiv_mate,←slotRow_chart,←slotRow_chart] at hh
-    exact hh
-
-theorem rowSetoid_backward_le {n : ℕ} (P : RawPairing sourceDegree n) :
-    gramOpenedSampleSetoid (rawEquiv n P)≤
-      Setoid.comap (rowEquiv n).symm (rowSetoid sourceDegree sourceAttachment n P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    obtain ⟨z,rfl⟩:=(slotEquiv n).surjective z
-    change (rowSetoid sourceDegree sourceAttachment n P).r
-      ((rowEquiv n).symm (gramFactorOpenedSample ((rawEquiv n P).val (slotEquiv n z)).1))
-      ((rowEquiv n).symm (gramFactorOpenedSample (slotEquiv n z).1))
-    rw [rawEquiv_mate,←slotRow_chart,←slotRow_chart,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact rowSetoid_mate _ _ _ P z
-
 theorem rowSetoid_iff {n : ℕ} (P : RawPairing sourceDegree n) (x y : PhysicalRow Empty n) :
     (rowSetoid sourceDegree sourceAttachment n P).r x y↔
-      (gramOpenedSampleSetoid (rawEquiv n P)).r (rowEquiv n x) (rowEquiv n y) := by
-  constructor
-  · intro h
-    exact rowSetoid_forward_le P h
-  · intro h
-    have hh:=rowSetoid_backward_le P h
-    change (rowSetoid sourceDegree sourceAttachment n P).r
-      ((rowEquiv n).symm (rowEquiv n x)) ((rowEquiv n).symm (rowEquiv n y)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+      (gramOpenedSampleSetoid (rawEquiv n P)).r (rowEquiv n x) (rowEquiv n y) :=
+  MateSetoid.rel_iff_of_chart (slotEquiv n) (rowEquiv n) (fun z=>(slotRow_chart z).symm)
+    (rawEquiv_mate P) x y
 
 noncomputable def rowQuotientEquiv {n : ℕ} (P : RawPairing sourceDegree n) :
     Quotient (rowSetoid sourceDegree sourceAttachment n P)≃

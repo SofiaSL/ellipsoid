@@ -449,9 +449,7 @@ private theorem nativeOtherRetainedSlot_chart (l : Fin j→ℕ) (b c : Fin j)
           ⟨0,by change 0 < 1;omega⟩⟩ : GlobalSlots
         (MultiWalkSource.degree (endpointSourceDegree j) (setLength l b k))) := by
   apply nativeOtherSlot_ext
-  · change MultiWalkSource.OpenClean.factorForward l b k (.inl (.inr ⟨c,(e,u)⟩))=_
-    simp only [MultiWalkSource.OpenClean.factorForward,dite_eq_right hc]
-    rfl
+  · rfl
   · rfl
 
 theorem nativeArrayOldMultiWalkSlots_other_fourPort (l : Fin j→ℕ) (b c : Fin j)

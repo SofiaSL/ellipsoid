@@ -227,11 +227,8 @@ theorem cleanActiveAnchor_no_enabled (j : Fin 2) (b : CleanEdge r l P)
       (cleanLabeledRepresentative r α l P E i 0) b hG
 
 theorem cleanActiveLength_gt_one (hu : 0< cleanRunUnits r α l P E i) :
-    1< cleanStrandLength r α l P (cleanLabeledRepresentative r α l P E i 0):=by
-  have h:=cleanRunUnits_base r α l P E i
-  rw [←cleanLabeledRepresentative_class r α l P E i 0,
-    cleanStrandClassLength_mk] at h
-  omega
+    1< cleanStrandLength r α l P (cleanLabeledRepresentative r α l P E i 0) := by
+  grind [cleanRunUnits_base, cleanStrandClassLength_mk, cleanLabeledRepresentative_class]
 
 noncomputable def cleanActivePenultimate (hu : 0< cleanRunUnits r α l P E i) :
     CleanEdge r l P:=

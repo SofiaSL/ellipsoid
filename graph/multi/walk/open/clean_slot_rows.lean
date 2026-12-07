@@ -1,3 +1,4 @@
+import graph.wick.fresh_class
 import graph.offdiag.schur.gram.chronological_exit
 import graph.multi.walk.selected.one_walk
 import graph.finite.open.adjacent_boundary
@@ -177,10 +178,7 @@ private theorem slotEquiv_other_port (r : F→ℕ) (l : I→ℕ) (b : I)
       EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.portSlot r (setLength l b n)
         ⟨j,⟨e.val,by simpa only [setLength_other l b j n hj] using e.isLt⟩⟩ w:=by
   apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.retainedSlot_ext
-  · rw [slotEquiv_factor]
-    dsimp only [factorEquiv]
-    simp only [Equiv.coe_fn_mk,factorForward,dite_eq_right hj]
-    rfl
+  · rfl
   · rfl
 
 omit [Fintype I] in
@@ -596,17 +594,6 @@ theorem oldRowMap_ne_fresh (l : I→ℕ) (b : I) {n : ℕ}
   have he:=(cleanPhysicalRowEquiv (R:=R) l b B).injective h
   cases he
 
-noncomputable def rowFiberChartEquiv (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ)
-    (b : I) (n : ℕ)
-    (P : StationaryGramSource.RawPairing (retainedDegree r l b) n)
-    (v : StationaryGramSource.PhysicalRow (RetainedRow (R:=R) l b) n) :
-    StationaryGramSource.OpenClean.RowFiber (retainedDegree r l b) (retainedAttachment α l b) P v≃
-      {w : Row R I (setLength l b n) //
-        (rowSetoid r α (setLength l b n) (rawPairingEquiv r l b n P)).r w
-          (rowEquiv (R:=R) l b n v)}:=
-  Equiv.subtypeEquiv (rowEquiv (R:=R) l b n)
-    (fun w=>rowSetoid_chart_iff r α l b n P w v)
-
 omit [Fintype R] [Fintype I] in
 theorem noReturnAt_chart (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ)
     (b : I) (n : ℕ)
@@ -636,33 +623,29 @@ local notation "Q" => rawInsert r l b B.layout B.side π P₀
 include hP
 
 omit [Fintype R] [Fintype I] in
-theorem inserted_old_rowFiber_card (v : Row R I low) :
-    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (oldRowMap (R:=R) l b B v)}=
-      Nat.card {w : Row R I low // (rowSetoid r α low P₀).r w v}:=by
+/-- The insertion adds exactly one row class: the stationary extension, carried through the
+selection charts. -/
+theorem insertedIsExtension :
+    FreshClass.IsExtension (rowSetoid r α low P₀) (rowSetoid r α up Q)
+      (cleanPhysicalRowEquiv (R:=R) l b B) := by
   have hQ : Q=rawPairingEquiv r l b (n+2) Q₀:=by
     unfold rawInsert
     rw [Equiv.symm_apply_apply]
   rw [hQ]
-  let z:=(rowEquiv (R:=R) l b n).symm v
-  have hu:=Nat.card_congr (rowFiberChartEquiv r α l b (n+2) Q₀
-    (StationaryGramSource.OpenClean.rowEquiv B (.inl z)))
-  have hl:=Nat.card_congr (rowFiberChartEquiv r α l b n P z)
-  have hf:=StationaryGramSource.OpenClean.oldRowFiber_card (retainedDegree r l b)
-    (retainedAttachment α l b) B π P hP z
-  simpa only [z,oldRowMap,rawInsert,Equiv.symm_apply_apply,Equiv.apply_symm_apply] using hu.symm.trans (hf.trans hl)
+  exact (StationaryGramSource.OpenClean.isExtension (retainedDegree r l b)
+    (retainedAttachment α l b) B π P hP).chart (rowEquiv (R:=R) l b n) (rowEquiv (R:=R) l b (n+2))
+      (rowSetoid_chart_iff r α l b n P) (rowSetoid_chart_iff r α l b (n+2) Q₀)
+
+omit [Fintype R] [Fintype I] in
+theorem inserted_old_rowFiber_card (v : Row R I low) :
+    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (oldRowMap (R:=R) l b B v)}=
+      Nat.card {w : Row R I low // (rowSetoid r α low P₀).r w v}:=
+  (insertedIsExtension r α l b B π P hP).oldFiber_card v
 
 omit [Fintype R] [Fintype I] in
 theorem inserted_fresh_rowFiber_card (j : Fin 2) :
-    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (freshRow (R:=R) l b B j)}=2:=by
-  have hQ : Q=rawPairingEquiv r l b (n+2) Q₀:=by
-    unfold rawInsert
-    rw [Equiv.symm_apply_apply]
-  rw [hQ]
-  have hu:=Nat.card_congr (rowFiberChartEquiv r α l b (n+2) Q₀
-    (StationaryGramSource.OpenClean.rowEquiv B (.inr j)))
-  have hf:=StationaryGramSource.OpenClean.freshRowFiber_card (retainedDegree r l b)
-    (retainedAttachment α l b) B π P hP j
-  simpa only [freshRow,rawInsert,Equiv.symm_apply_apply] using hu.symm.trans hf
+    Nat.card {w : Row R I up // (rowSetoid r α up Q).r w (freshRow (R:=R) l b B j)}=2:=
+  ((insertedIsExtension r α l b B π P hP).freshFiber_card j).trans (Nat.card_fin 2)
 
 omit [Fintype R] [Fintype I] in
 theorem clean_noReturn_old_iff (v : Row R I low) :

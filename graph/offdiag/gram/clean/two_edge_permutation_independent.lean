@@ -172,12 +172,7 @@ theorem gramCleanTwoEdge_nonloop {n : ℕ} (p : GramWickPattern n)
 private theorem cleanTwoEdge_endpoint_class_injective {n : ℕ} (p : GramWickPattern n)
     (e : Fin n) (hne : Quotient.mk p.sample e≠Quotient.mk p.sample (nextIndex e)) :
     Function.Injective (fun t : Fin 2 => gramSampleEndpointClass p (e,t)) := by
-  intro t u h
-  fin_cases t <;> fin_cases u
-  · rfl
-  · exact False.elim (hne (by simpa [gramSampleEndpointClass] using h))
-  · exact False.elim (hne (by simpa [gramSampleEndpointClass] using h.symm))
-  · rfl
+  exact injective_fin_two fun h => hne (by simpa [gramSampleEndpointClass] using h)
 
 theorem gramCleanTwoEdgeBoundary_edge_injective {n : ℕ} (p : GramWickPattern n)
     (W : GramPatternPairing p) (B : GramIntrinsicCleanBlocks p)
@@ -338,9 +333,7 @@ private theorem corePath_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
     omega
 
 theorem corePath_fin_two_other (j l : Fin 2) (h : l≠j) :
-    l=if j=0 then 1 else 0 := by
-  rcases corePath_fin_two_cases j with rfl|rfl <;>
-    rcases corePath_fin_two_cases l with rfl|rfl <;> simp_all
+    l=if j=0 then 1 else 0 := by grind
 
 private theorem corePath_state_injective {X : Type*} (S T : X) (hne : S≠T) :
     Function.Injective (fun t : Fin 2 => if t=0 then S else T) := by

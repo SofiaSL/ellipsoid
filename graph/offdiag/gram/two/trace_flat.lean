@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.two.trace_one_held_root_kernel
 import graph.offdiag.gram.two.trace_cross_anchor_rotation
 import graph.offdiag.schur.two.walk
@@ -77,17 +78,12 @@ theorem actualRawSumEquiv_mate (l : Fin 2 → ℕ) (P : ActualRaw l) (z : Actual
   Wick.slotPairingEquiv_apply (sumSlotChart l) color (actualRawSumColorEquiv l P) z
 
 /-- The full native C quotient, including retained protected H1 circles. -/
-inductive FullCircleStep (l : Fin 2 → ℕ) (P : NativeRaw l) :
-    NativeCircle l → NativeCircle l → Prop
-  | mate (z : NativeSlots l) : FullCircleStep l P
-      (nativeFactorCircle l (P.val z).1) (nativeFactorCircle l z.1)
-
 def fullCircleSetoid (l : Fin 2 → ℕ) (P : NativeRaw l) : Setoid (NativeCircle l) :=
-  Relation.EqvGen.setoid (FullCircleStep l P)
+  MateSetoid.setoid (fun z : NativeSlots l=>nativeFactorCircle l z.1) P.val
 
 theorem fullCircleSetoid_mate (l : Fin 2 → ℕ) (P : NativeRaw l) (z : NativeSlots l) :
     (fullCircleSetoid l P).r (nativeFactorCircle l (P.val z).1) (nativeFactorCircle l z.1) :=
-  Relation.EqvGen.rel _ _ (FullCircleStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 abbrev NumericLabels (l : Fin 2 → ℕ) (P : NativeRaw l) (d m : ℕ) :=
   (Quotient (MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P) → Fin m) ×

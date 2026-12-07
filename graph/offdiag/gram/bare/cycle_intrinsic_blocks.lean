@@ -30,12 +30,7 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 private theorem bare_color_port_injective {ell d : ℕ} (π : Fin ell → Equiv.Perm (Fin 2))
     (L : GramGeneratedCoordinateClassLabels (gramBareCycleRawPairing ell π) d) (i : Fin ell) :
     Function.Injective (fun u : Fin 2 => L.val (Quotient.mk _ (i.castAdd ell,u))) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (L.property (i.castAdd ell) h)
-  · exact False.elim (L.property (i.castAdd ell) h.symm)
-  · rfl
+  exact injective_fin_two fun h => L.property (i.castAdd ell) h
 
 noncomputable def gramBareCycleCoordinateColorsEquiv (ell d : ℕ)
     (π : Fin ell → Equiv.Perm (Fin 2)) :

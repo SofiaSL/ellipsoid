@@ -230,9 +230,8 @@ theorem distinctRead_distinct : (distinctRead X i hu hne).DistinctAt i:=by
 
 theorem distinctRead_last_direction :
     (cleanCellData r low P₀ ((distinctRead X i hu hne).last i)).2=
-      (cleanCellData r X.length X.raw A).2:=
-  (congrArg (fun d : CleanEdge r low P₀=>(cleanCellData r low P₀ d).2)
-    (distinctRead_last X i hu hne)).trans (distinctReadAnchor_direction X i hu hne)
+      (cleanCellData r X.length X.raw A).2 := by
+  grind [distinctRead_last, distinctReadAnchor_direction]
 
 end EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState
 
@@ -424,10 +423,8 @@ noncomputable def distinctWriteCarrier :
     anchor ha hs A i (distinctBaseAnchor_label X i hne) j).trans
       (congrArg (fun u : ℕ=>u+if i=j then 1 else 0) (distinctBase_units X i hne j))
 
-theorem distinctWrite_positive : 0<(distinctWrite X i hne π).units i:=by
-  rw [distinctWrite_units]
-  simp only [ite_true]
-  omega
+theorem distinctWrite_positive : 0<(distinctWrite X i hne π).units i := by
+  grind [distinctWrite_units]
 
 private theorem distinctWrite_old_anchor_class :
     Quotient.mk _ (distinctWriteCarrier X i hne π (.inl (anchor 0)))=
@@ -506,10 +503,8 @@ theorem distinctBaseLast_data (hne : X.DistinctAt i) :
   exact h0.trans (h1.trans (cleanEdgeLengthCast_data r (distinctBaseLength_eq X i).symm X.raw (X.last i)))
 
 theorem distinctBaseSide_actual (hne : X.DistinctAt i) :
-    distinctBaseSide X i hne=TwoWalk.primarySide (cleanCellData r X.length X.raw (X.last i)).2:=
-  (distinctBaseSide_primary X i hne).trans
-    (congrArg (fun d : Equiv.Perm (Fin 2)×Equiv.Perm (Fin 2)=>TwoWalk.primarySide d.2)
-      (distinctBaseLast_data X i hne))
+    distinctBaseSide X i hne=TwoWalk.primarySide (cleanCellData r X.length X.raw (X.last i)).2 := by
+  grind [distinctBaseSide_primary, distinctBaseLast_data]
 
 theorem distinctWriteLength_of_edges (b c : I) (e : Fin (X.length b)) (f : Fin (X.length c))
     (ha : (X.last i).val=Sigma.mk b e) (hb : (X.mate i).val=Sigma.mk c f) :
@@ -572,10 +567,8 @@ variable {r : F→ℕ} {α : F→ Attachment R I} {N : ℕ}
 
 omit [Fintype I] in
 theorem selectedRestore (l : I→ℕ) (b c : I) (n k : ℕ)
-    (hn : l b=n) (hk : l c=k) : setLengths l b c n k=l:=by
-  subst n
-  subst k
-  exact setLengths_restore l b c
+    (hn : l b=n) (hk : l c=k) : setLengths l b c n k=l := by
+  grind [CompressedLiftGram.SchurSourcePhysical.TwoWalk.setLengths_restore]
 
 private theorem writerLength_of_chart (X : RawCleanUnitState r α N) (i : Fin N)
     (b c : I) (n k : ℕ) (hn : X.length b=n) (hk : X.length c=k) (e : Fin n) (f : Fin k)

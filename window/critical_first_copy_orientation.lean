@@ -34,8 +34,6 @@ An interior first step has only its incoming boundary circle as a middle vertex,
 last step only its outgoing boundary circle, and a middle step has weight exactly two and is
 neither the first nor the last block. -/
 
-open private F_incoming_middle R_outgoing_middle from graph.dimension_deficit
-
 private theorem boundary_index_sum {k : ℕ} (hk : 0 < k) :
     (∑ i : Fin k, (if i.val = 0 then 1 else 0 : ℕ)) = 1 ∧
       (∑ i : Fin k, (if i.val + 1 = k then 1 else 0 : ℕ)) = 1 := by

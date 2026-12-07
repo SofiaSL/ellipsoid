@@ -109,7 +109,6 @@ theorem factorCircle_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)
           (factorCircle (setLength l b 0) (Sum.inl ⟨c,e,u⟩)))=
         factorCircle (setLength l b n) ((Equiv.sumComm _ _)
           (MultiWalkSource.OpenClean.factorForward l b n (Sum.inl (Sum.inr ⟨c,e,u⟩))))
-      rw [MultiWalkSource.OpenClean.factorForward,dite_eq_right hc]
       rfl
 
 theorem slotCircle_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)
@@ -159,47 +158,11 @@ section Kernels
 variable (l : Fin j→ℕ) (b : Fin j) (n : ℕ) (S : Finset (Fin j))
   (P : StationaryGramSource.RawPairing (EndpointInterior.retainedDegree l b) n)
 
-private theorem row_forward_le :
-    StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b) (retainedAttachment l b) n P ≤
-      Setoid.comap (rowEquiv l b n) (rowSetoid (EndpointInterior.rawChart l b n P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    change rowSetoid (EndpointInterior.rawChart l b n P)
-      (rowEquiv l b n (StationaryGramSource.factorRow (retainedAttachment l b) n (P.val z).1))
-      (rowEquiv l b n (StationaryGramSource.factorRow (retainedAttachment l b) n z.1))
-    have hh:=rowSetoid_mate (EndpointInterior.rawChart l b n P) (EndpointInterior.slotChart l b n z)
-    simpa only [EndpointInterior.rawChart_mate,←slotRow_chart] using hh
-
-private theorem row_backward_le : rowSetoid (EndpointInterior.rawChart l b n P) ≤
-    Setoid.comap (rowEquiv l b n).symm
-      (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b) (retainedAttachment l b) n P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    obtain ⟨z,rfl⟩:=(EndpointInterior.slotChart l b n).surjective z
-    change (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b)
-      (retainedAttachment l b) n P).r
-      ((rowEquiv l b n).symm (slotRow (setLength l b n)
-        ((EndpointInterior.rawChart l b n P).val (EndpointInterior.slotChart l b n z))))
-      ((rowEquiv l b n).symm (slotRow (setLength l b n) (EndpointInterior.slotChart l b n z)))
-    rw [EndpointInterior.rawChart_mate,←slotRow_chart,←slotRow_chart,
-      Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact StationaryGramSource.rowSetoid_mate _ _ _ P z
-
 theorem rowSetoid_chart_iff (x y : StationaryGramSource.PhysicalRow (RetainedRow l b) n) :
     (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b) (retainedAttachment l b) n P).r x y ↔
-      rowSetoid (EndpointInterior.rawChart l b n P) (rowEquiv l b n x) (rowEquiv l b n y) := by
-  constructor
-  · intro h;exact row_forward_le l b n P h
-  · intro h
-    have hh:=row_backward_le l b n P h
-    change (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b)
-      (retainedAttachment l b) n P).r
-      ((rowEquiv l b n).symm (rowEquiv l b n x)) ((rowEquiv l b n).symm (rowEquiv l b n y)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+      rowSetoid (EndpointInterior.rawChart l b n P) (rowEquiv l b n x) (rowEquiv l b n y) :=
+  MateSetoid.rel_iff_of_chart (EndpointInterior.slotChart l b n) (rowEquiv l b n)
+    (fun z=>(slotRow_chart l b n z).symm) (EndpointInterior.rawChart_mate l b n P) x y
 
 noncomputable def rowQuotientChartEquiv :
     Quotient (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b)

@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.schur.endpoint.physical
 import graph.finite.quotient.boundary_merge
 import graph.offdiag.schur.endpoint.quartic_row_chart
@@ -30,16 +31,13 @@ variable {j : ℕ}
 noncomputable local instance round63EndpointCopyQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
-inductive EndpointCopyStep (l : Fin j → ℕ) (P : SchurEndpointRawPairing l) :
-    Fin j → Fin j → Prop
-  | mate (z : Slot l) : EndpointCopyStep l P (slotCopy l (P.val z)) (slotCopy l z)
-
+/-- Walk copies related through the mates of `P`. -/
 def endpointCopySetoid (l : Fin j → ℕ) (P : SchurEndpointRawPairing l) :
-    Setoid (Fin j) := Relation.EqvGen.setoid (EndpointCopyStep l P)
+    Setoid (Fin j) := MateSetoid.setoid (slotCopy l) P.val
 
 theorem endpointCopySetoid_mate (l : Fin j → ℕ) (P : SchurEndpointRawPairing l)
     (z : Slot l) : (endpointCopySetoid l P).r (slotCopy l (P.val z)) (slotCopy l z) :=
-  Relation.EqvGen.rel _ _ (EndpointCopyStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 def endpointSlotCopyClass (l : Fin j → ℕ) (P : SchurEndpointRawPairing l)
     (z : Slot l) : Quotient (endpointCopySetoid l P) := Quotient.mk _ (slotCopy l z)

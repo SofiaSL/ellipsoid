@@ -69,12 +69,7 @@ theorem gramOrderedOffcoreUnitListWeight_succ (n d m : ℕ)
     gramOrderedOffcoreUnitListWeight d m (n+1) ((gramOrderedUnitListSuccEquiv n).symm A) =
       gramCompleteOffcoreUnitWeight d m (A.1.val+1) A.2.1 *
         gramOrderedOffcoreUnitListWeight d m (n-A.1.val) A.2.2 := by
-  rw [gramOrderedOffcoreUnitListWeight]
-  exact congrArg
-    (fun B : (Σ q : Fin (n+1),GramCompleteOffcoreUnit (q.val+1) × GramOrderedOffcoreUnitList (n-q.val)) =>
-      gramCompleteOffcoreUnitWeight d m (B.1.val+1) B.2.1 *
-        gramOrderedOffcoreUnitListWeight d m (n-B.1.val) B.2.2)
-    ((gramOrderedUnitListSuccEquiv n).apply_symm_apply A)
+  grind [gramOrderedOffcoreUnitListWeight.eq_2]
 
 noncomputable def gramOrderedOffcoreUnitListCoefficient (n d m : ℕ) : ℝ :=
   ∑ C : GramOrderedOffcoreUnitList n,gramOrderedOffcoreUnitListWeight d m n C
@@ -227,8 +222,7 @@ theorem gramOrderedUnitWeightSeries_recurrence (d m : ℕ) :
 theorem gramOrderedUnitWeightSeries_inverse (d m : ℕ) :
     gramOrderedUnitWeightSeries d m * (1 -
       PowerSeries.C (2*(m : ℝ)*(d : ℝ)⁻¹^2)*PowerSeries.X*gramLocalTreeWeightSeries d m) = 1 := by
-  have h := gramOrderedUnitWeightSeries_recurrence d m
-  linear_combination h
+  grind [gramOrderedUnitWeightSeries_recurrence]
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

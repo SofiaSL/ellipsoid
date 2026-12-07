@@ -172,6 +172,63 @@ theorem gramOrderedFreshRetainedEdge_injective {n : ℕ} (i : Fin (n+1)) :
   apply (finCycle (gramOrderedFreshOldStart i)).symm.injective
   exact Fin.castSucc_injective _ ((finCycle (gramOrderedFreshParentStart i)).injective h)
 
+theorem gramOrderedFreshOldStart_last {n : ℕ} (i : Fin (n+1)) :
+    finCycle (gramOrderedFreshOldStart i) (Fin.last n)=i := by
+  apply Fin.ext
+  change (n+(if i.val=n then 0 else i.val+1))%(n+1)=i.val
+  have hi:=i.isLt
+  by_cases hz : i.val=n
+  · simp only [ite_eq_left hz,Nat.add_zero,Nat.mod_eq_of_lt (show n< n+1 by omega)]
+    exact hz.symm
+  · rw [ite_eq_right hz,show n+(i.val+1)=(n+1)+i.val by omega]
+    simp only [Nat.add_mod,Nat.mod_self,Nat.zero_add,Nat.mod_eq_of_lt hi]
+
+/-- A configuration without core attachments covers every edge. -/
+theorem gramMinimalConfiguration_mem_covered_of_attachments_empty {q : ℕ} (hq : 0 < q)
+    (Q : GramMinimalConfiguration q) (hA : gramIntrinsicCoreAttachments Q.1=∅) (i : Fin q) :
+    i∈gramIntrinsicCoveredEdges Q.1 := by
+  rw [gramPureCore_covered_edges_eq_univ Q.1 Q.2.val
+    (congrArg GramWickPattern.coordinate Q.2.property) hq hA]
+  exact Finset.mem_univ i
+
+section
+variable {n : ℕ} (i : Fin (n+1)) (π : Equiv.Perm (Fin 2))
+variable (Q : GramMinimalConfiguration (n+1)) (hcovered : i∈gramIntrinsicCoveredEdges Q.1)
+include hcovered
+local notation "e" => finCycle (gramOrderedFreshOldStart i)
+local notation "f" => finCycle (gramOrderedFreshParentStart i)
+local notation "R" => gramMinimalConfigurationReindex Q e (finCycle_nextIndex (gramOrderedFreshOldStart i))
+local notation "F" => gramFreshSingletonConfiguration n (π,R)
+
+theorem exists_gramOrderedFreshRotatedCleanBlock_of_covered :
+    ∃ B : GramIntrinsicCleanBlocks (gramMinimalPattern (R).2.val),
+      Fin.last n∈gramIntrinsicCleanBlockEdges (gramMinimalPattern (R).2.val) B := by
+  have hmem : Fin.last n∈gramIntrinsicCoveredEdges (R).1:=by
+    change Fin.last n∈gramIntrinsicCoveredEdges (Q.1.cyclicReindex e)
+    apply (gramIntrinsicCoveredEdges_cyclic_mem Q.1 e (finCycle_nextIndex (gramOrderedFreshOldStart i)) _).mpr
+    rw [gramOrderedFreshOldStart_last]
+    exact hcovered
+  rw [←(R).2.property] at hmem
+  obtain ⟨B,_,hB⟩:=Finset.mem_biUnion.mp hmem
+  exact ⟨B,hB⟩
+
+theorem gramOrderedFreshInsert_source_image_of_covered :
+    gramIntrinsicCoreSourcePorts (gramOrderedFreshInsert i π Q).1=
+      (gramIntrinsicCoreSourcePorts Q.1).image (gramOrderedFreshRetainedEdge i) := by
+  obtain ⟨B,hB⟩:=exists_gramOrderedFreshRotatedCleanBlock_of_covered i Q hcovered
+  have hF:=gramFreshCleanCoreSourcePorts_eq_image (R).1 (R).2.val π B hB
+  rw [(R).2.property] at hF
+  change gramIntrinsicCoreSourcePorts (F).val.1=
+    (gramIntrinsicCoreSourcePorts (R).1).image Fin.castSucc at hF
+  change gramIntrinsicCoreSourcePorts ((F).val.1.cyclicReindex (f).symm)=_
+  rw [gramIntrinsicCoreSourcePorts_cyclic_eq_inverse_image (F).val.1 (F).val.2.val (f).symm
+    (gramReindex_symm_next _ (finCycle_nextIndex (gramOrderedFreshParentStart i))),hF]
+  change ((gramIntrinsicCoreSourcePorts (Q.1.cyclicReindex e)).image Fin.castSucc).image f=_
+  rw [gramIntrinsicCoreSourcePorts_cyclic_eq_inverse_image Q.1 Q.2.val e
+    (finCycle_nextIndex (gramOrderedFreshOldStart i)),Finset.image_image,Finset.image_image]
+  rfl
+
+end
 section
 variable {n : ℕ} (i : Fin (n+1)) (π : Equiv.Perm (Fin 2))
 variable (Q : GramMinimalConfiguration (n+1)) (hA : gramIntrinsicCoreAttachments Q.1=∅)
@@ -191,44 +248,20 @@ theorem gramOrderedFreshRotated_attachment_empty : gramIntrinsicCoreAttachments 
 
 theorem exists_gramOrderedFreshRotatedCleanBlock :
     ∃ B : GramIntrinsicCleanBlocks (gramMinimalPattern (R).2.val),
-      Fin.last n∈gramIntrinsicCleanBlockEdges (gramMinimalPattern (R).2.val) B := by
-  have hcover : gramIntrinsicCoveredEdges (gramMinimalPattern (R).2.val)=Finset.univ := by
-    rw [(R).2.property]
-    exact gramPureCore_covered_edges_eq_univ (R).1 (R).2.val
-      (congrArg GramWickPattern.coordinate (R).2.property) (by omega)
-      (gramOrderedFreshRotated_attachment_empty i Q hA)
-  have he : Fin.last n∈gramIntrinsicCoveredEdges (gramMinimalPattern (R).2.val) := by
-    rw [hcover];exact Finset.mem_univ _
-  obtain ⟨B,_,hB⟩ := Finset.mem_biUnion.mp he
-  exact ⟨B,hB⟩
+      Fin.last n∈gramIntrinsicCleanBlockEdges (gramMinimalPattern (R).2.val) B :=
+  exists_gramOrderedFreshRotatedCleanBlock_of_covered i Q
+    (gramMinimalConfiguration_mem_covered_of_attachments_empty (by omega) Q hA i)
 
 theorem gramOrderedFreshInsert_source_image :
     gramIntrinsicCoreSourcePorts (gramOrderedFreshInsert i π Q).1 =
-      (gramIntrinsicCoreSourcePorts Q.1).image (gramOrderedFreshRetainedEdge i) := by
-  obtain ⟨B,hB⟩ := exists_gramOrderedFreshRotatedCleanBlock i Q hA
-  have hF := gramFreshCleanCoreSourcePorts_eq_image (R).1 (R).2.val π B hB
-  rw [(R).2.property] at hF
-  change gramIntrinsicCoreSourcePorts (F).val.1 =
-    (gramIntrinsicCoreSourcePorts (R).1).image Fin.castSucc at hF
-  change gramIntrinsicCoreSourcePorts ((F).val.1.cyclicReindex (f).symm)=_
-  rw [gramIntrinsicCoreSourcePorts_cyclic_eq_inverse_image (F).val.1 (F).val.2.val (f).symm
-    (gramReindex_symm_next _ (finCycle_nextIndex (gramOrderedFreshParentStart i))),hF]
-  change ((gramIntrinsicCoreSourcePorts (Q.1.cyclicReindex e)).image Fin.castSucc).image f = _
-  rw [gramIntrinsicCoreSourcePorts_cyclic_eq_inverse_image Q.1 Q.2.val e
-    (finCycle_nextIndex (gramOrderedFreshOldStart i)),Finset.image_image,Finset.image_image]
-  rfl
+      (gramIntrinsicCoreSourcePorts Q.1).image (gramOrderedFreshRetainedEdge i) :=
+  gramOrderedFreshInsert_source_image_of_covered i π Q
+    (gramMinimalConfiguration_mem_covered_of_attachments_empty (by omega) Q hA i)
 
 theorem gramOrderedFreshInsert_source_mem (j : Fin (n+1)) :
     gramOrderedFreshRetainedEdge i j∈gramIntrinsicCoreSourcePorts (gramOrderedFreshInsert i π Q).1 ↔
       j∈gramIntrinsicCoreSourcePorts Q.1 := by
-  rw [gramOrderedFreshInsert_source_image i π Q hA]
-  constructor
-  · intro hj
-    obtain ⟨x,hx,he⟩ := Finset.mem_image.mp hj
-    have hxj := gramOrderedFreshRetainedEdge_injective i he
-    exact hxj ▸ hx
-  · intro hj
-    exact Finset.mem_image.mpr ⟨j,hj,rfl⟩
+  grind [gramOrderedFreshInsert_source_image, gramOrderedFreshRetainedEdge_injective]
 
 theorem gramOrderedFreshInsert_source_card :
     (gramIntrinsicCoreSourcePorts (gramOrderedFreshInsert i π Q).1).card =

@@ -372,10 +372,8 @@ include hBc hSc in
 theorem forwardTaggedPort_side :
     (gramIntrinsicTaggedCorePort_original
       (forwardTaggedPortEquiv L p W hmin B N hne X hnb hN A hr hBc hSc z)).2=
-        (gramIntrinsicTaggedCorePort_original z).2 :=
-  (congrArg Prod.snd (forwardTaggedPort_original L p W hmin B N hne X hnb hN A hr hBc hSc z)).trans
-    (gramCorePathPortImage_side Q V OB OS D πc (gramIntrinsicTaggedCorePort_attachment z).val
-      (gramIntrinsicTaggedCorePort_original z))
+        (gramIntrinsicTaggedCorePort_original z).2 := by
+  grind [forwardTaggedPort_original, gramCorePathPortImage_side]
 
 include hBc hSc in
 theorem forwardTaggedPort_kind :
@@ -751,9 +749,7 @@ theorem gramCleanLastStateReader_congr {n : ℕ}
     (hcY : (gramIntrinsicTaggedCorePort_original (gramCleanLastStateCanonicalRoot Y)).1∈
       gramIntrinsicCoveredEdges (gramMinimalPattern Y.1.2.val))
     (π : Equiv.Perm (Fin 2)) :
-    gramCleanLastStateReader X hfX hcX π=gramCleanLastStateReader Y hfY hcY π := by
-  subst Y
-  rfl
+    gramCleanLastStateReader X hfX hcX π=gramCleanLastStateReader Y hfY hcY π := by grind
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

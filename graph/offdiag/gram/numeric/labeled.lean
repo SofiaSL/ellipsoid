@@ -130,10 +130,8 @@ include hi in
 theorem gramNumericLabeledNormalize_return_rotation :
     gramActualLastRotation
       (gramIntrinsicTaggedCorePort_original ((gramNumericLabeledNormalize X j).val.2 i)).1=
-      (gramActualLastRotation (gramIntrinsicTaggedCorePort_original (X.2 j)).1).symm:=by
-  apply gramActualLastRotation_eq_of_last
-  · exact gramReindex_symm_next _ (gramActualLastRotation_next _)
-  · rw [gramNumericLabeledNormalize_original,hi]
+      (gramActualLastRotation (gramIntrinsicTaggedCorePort_original (X.2 j)).1).symm := by
+  grind [gramActualLastRotation_eq_of_last, gramReindex_symm_next, gramActualLastRotation_next, gramNumericLabeledNormalize_original]
 
 include hi in
 theorem gramNumericLabeledNormalize_roundtrip :

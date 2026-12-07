@@ -1,5 +1,5 @@
 import graph.offdiag.schur.isolated_endpoint
-import graph.partially_centered_hermite_moments
+import graph.centered.hermite_copy_moments
 import graph.horizontal.source
 import graph.polynomial.matrix_norm_moments
 

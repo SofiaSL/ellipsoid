@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.cyclic_bipartite_incidence_count
 import graph.vertical.initial.global.pairing
 import graph.trace.free
@@ -34,17 +35,15 @@ abbrev Slot (K : ℕ) := GlobalSlots (fun _ : Fin K => 2)
 abbrev RawPairing (K : ℕ) := Wick.Pairing (fun z : Slot K => z.1)
 noncomputable instance rawPairingFintype (K : ℕ) : Fintype (RawPairing K) := Fintype.ofFinite _
 
-inductive ColumnStep {K : ℕ} (P : RawPairing K) : Fin K → Fin K → Prop
-  | mate (z : Slot K) : ColumnStep P (P.val z).1 z.1
-
+/-- Columns related through the mates of `P`. -/
 def columnSetoid {K : ℕ} (P : RawPairing K) : Setoid (Fin K) :=
-  Relation.EqvGen.setoid (ColumnStep P)
+  MateSetoid.setoid (fun z : Slot K=>z.1) P.val
 
 noncomputable instance columnQuotientFintype {K : ℕ} (P : RawPairing K) :
     Fintype (Quotient (columnSetoid P)) := Fintype.ofFinite _
 
 theorem columnSetoid_mate {K : ℕ} (P : RawPairing K) (z : Slot K) :
-    (columnSetoid P).r (P.val z).1 z.1 := Relation.EqvGen.rel _ _ (ColumnStep.mate z)
+    (columnSetoid P).r (P.val z).1 z.1 := MateSetoid.rel_mate _ _ z
 
 theorem two_mul_columnCount_le {K : ℕ} (P : RawPairing K) :
     2*Nat.card (Quotient (columnSetoid P)) ≤ K := by

@@ -10,21 +10,19 @@ import graph.offdiag.gram.ordered.whole_sample_erasure
 
 This module collects the following parts, each in its own section:
 
-- `unit_sample_core`: The first fresh sample of an actual ordered unit stays off the core
+- `unit_sample_core`: Leading and tree grafts keep an offcore sample offcore
 - `gap_first_sample`: The actual initial sample distinguishes a corner from a complete unit
-- `gap_injective`: Faithfulness of the actual independent source-gap decoder
 -/
 
 /-! ## `unit_sample_core` -/
 
 section
 
-/-! # The first fresh sample of an actual ordered unit stays off the core
+/-! # Leading and tree grafts keep an offcore sample offcore
 
-Actual clean coverage supplies the fresh leaf, and genuine leading-root
-connectivity identifies its initial interval sample with the retained
-old fresh sample. This distinguishes a complete unit from an M corner,
-including a source gap ending at cyclic root zero.
+Genuine leading-root connectivity identifies the initial interval sample of a graft with the
+retained old sample. The fresh-sample and gap-faithfulness results built on these, which need only
+coverage of the selected edge, are in `ordered/covered_gap`.
 -/
 
 open scoped Classical
@@ -40,44 +38,6 @@ theorem gramSampleIsCore_lengthEquiv {k l : ℕ} (h : k=l)
       GramSampleIsCore A a := by
   cases h
   rfl
-
-/-- The two actual ordered cyclic charts retain the genuine clean fresh
-sample, whose vertex is outside the intrinsic bridge core. -/
-theorem gramOrderedFreshInsert_new_sample_not_core {n : ℕ}
-    (i : Fin (n+1)) (π : Equiv.Perm (Fin 2)) (Q : GramMinimalConfiguration (n+1))
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    ¬GramSampleIsCore (gramOrderedFreshInsert i π Q) (gramOrderedFreshPosition i) := by
-  let e := finCycle (gramOrderedFreshOldStart i)
-  let f := finCycle (gramOrderedFreshParentStart i)
-  let R := gramMinimalConfigurationReindex Q e (finCycle_nextIndex (gramOrderedFreshOldStart i))
-  let F := gramFreshSingletonConfiguration n (π,R)
-  obtain ⟨B,hB⟩ := exists_gramOrderedFreshRotatedCleanBlock i Q hA
-  have hnew := gramFreshCleanNewSample_not_core R.1 R.2.val π B hB
-  have hpos : f.symm (gramOrderedFreshPosition i)=Fin.last (n+1) := by
-    apply f.injective
-    rw [Equiv.apply_symm_apply]
-    exact (gramOrderedFreshParentStart_last i).symm
-  have hc := gramIntrinsicBridgeCore_cyclic_iff F.val.1 f.symm
-    (gramReindex_symm_next f (finCycle_nextIndex (gramOrderedFreshParentStart i)))
-    (.inl (Quotient.mk (F.val.1.cyclicReindex f.symm).sample (gramOrderedFreshPosition i)))
-  change GramSampleIsCore (gramOrderedFreshInsert i π Q) (gramOrderedFreshPosition i) ↔
-    GramIntrinsicBridgeCore F.val.1 (.inl (Quotient.mk F.val.1.sample
-      (f.symm (gramOrderedFreshPosition i)))) at hc
-  rw [hpos] at hc
-  change GramSampleIsCore (gramOrderedFreshInsert i π Q) (gramOrderedFreshPosition i) ↔
-    GramIntrinsicBridgeCore (gramFreshInsertedPattern R.1 R.2.val π)
-      (.inl (Quotient.mk (gramFreshInsertedPattern R.1 R.2.val π).sample (Fin.last (n+1)))) at hc
-  rw [gramFreshNewSampleClass_mk] at hc
-  exact fun h => hnew (hc.mp h)
-
-theorem gramOrderedFreshExtend_new_sample_not_core {q : ℕ}
-    (hq : 0 < q) (i : Fin q) (π : Equiv.Perm (Fin 2)) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    ¬GramSampleIsCore (gramOrderedFreshExtend hq i π Q)
-      (⟨i.val+1,by have := i.isLt;omega⟩ : Fin (q+1)) := by
-  cases q with
-  | zero => omega
-  | succ q => exact gramOrderedFreshInsert_new_sample_not_core i π Q hA
 
 /-- The first root of a leading graft is its actual retained cut sample;
 therefore an offcore exterior sample remains offcore there. -/
@@ -143,31 +103,6 @@ theorem gramOrderedTreeInsert_sample_not_core {q : ℕ}
     exact hQ
   | succ n => exact gramOrderedLeadingExtend_sample_not_core hq (by omega) i hi P Q hQ a ha
 
-/-- The actual initial fresh sample is offcore for every independent unit,
-including M0. This is an actual semantic stop test, not a flag oracle. -/
-theorem gramOrderedUnitInsert_first_sample_not_core {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (C : GramCompleteOffcoreUnit n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅)
-    (a : Fin (q+n)) (ha : a.val=i.val+1) :
-    ¬GramSampleIsCore (gramOrderedUnitInsert hq i n C Q) a := by
-  cases n with
-  | zero => exact Empty.elim C
-  | succ n =>
-    let b : Fin (q+1) := ⟨i.val+1,by have := i.isLt;omega⟩
-    have hf := gramOrderedFreshExtend_new_sample_not_core hq i C.1 Q hA
-    let a' : Fin ((q+1)+n) := ⟨i.val+1,by have := i.isLt;omega⟩
-    have ht := gramOrderedTreeInsert_sample_not_core (by omega : 0 < q+1) b
-      (by change 0 < i.val+1;omega) n C.2 (gramOrderedFreshExtend hq i C.1 Q) hf a' rfl
-    have hlen : (q+1)+n=q+(n+1) := by omega
-    have he : Fin.cast hlen a'=a := Fin.ext ha.symm
-    have hfinal : ¬GramSampleIsCore
-        (gramMinimalConfigurationLengthEquiv hlen
-          (gramOrderedTreeInsert (by omega : 0 < q+1) b n C.2
-            (gramOrderedFreshExtend hq i C.1 Q))) (Fin.cast hlen a') :=
-      fun h => ht ((gramSampleIsCore_lengthEquiv hlen _ a').mp h)
-    rw [he] at hfinal
-    exact hfinal
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -212,71 +147,6 @@ theorem gramOrderedGapInsert_corner {q : ℕ} (hq : 0 < q) (i : Fin q)
         gramOrderedTreeInsert hq (nextIndex i) n P Q
   rw [gramOrderedUnitListInsert]
   rfl
-
-private theorem gapFirst_empty_cast {k l : ℕ} (h : k=l)
-    (Q : GramMinimalConfiguration k) (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramMinimalConfigurationLengthEquiv h Q).1=∅ := by
-  cases h
-  exact hA
-
-private theorem gapFirst_tree_empty {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (P : GramRootedLeadingWord n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramOrderedTreeInsert hq i n P Q).1=∅ := by
-  cases n with
-  | zero => exact hA
-  | succ n =>
-    change GramZeroDefectSlice (n+1) at P
-    change gramIntrinsicCoreAttachments (gramOrderedLeadingExtend hq (by omega) i P Q).1=∅
-    unfold gramOrderedLeadingExtend
-    apply Finset.card_eq_zero.mp
-    rw [gramOrderedLeadingInsert_attachment_card]
-    exact Finset.card_eq_zero.mpr (gapFirst_empty_cast _ Q hA)
-
-private theorem gapFirst_fresh_empty {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (π : Equiv.Perm (Fin 2)) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramOrderedFreshExtend hq i π Q).1=∅ := by
-  cases q with
-  | zero => omega
-  | succ q => exact gramOrderedFreshInsert_attachment_empty i π Q hA
-
-private theorem gapFirst_unit_empty {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (C : GramCompleteOffcoreUnit n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramOrderedUnitInsert hq i n C Q).1=∅ := by
-  cases n with
-  | zero => exact Empty.elim C
-  | succ n =>
-    rw [gramOrderedUnitInsert]
-    apply gapFirst_empty_cast
-    apply gapFirst_tree_empty
-    exact gapFirst_fresh_empty hq i C.1 Q hA
-
-private theorem gapFirst_list_empty (n : ℕ) {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (C : GramOrderedOffcoreUnitList n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramOrderedUnitListInsert n hq i C Q).1=∅ := by
-  induction n using Nat.strong_induction_on with
-  | ind N ih =>
-    cases N with
-    | zero =>
-      rw [gramOrderedUnitListInsert]
-      exact hA
-    | succ n =>
-      rw [gramOrderedUnitListInsert]
-      apply gapFirst_empty_cast
-      apply gapFirst_unit_empty
-      exact ih (n-(gramOrderedUnitListSuccEquiv n C).1.val) (by omega) _
-
-theorem gramOrderedGapInsert_attachments_empty {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (C : GramIndependentGapDecoration n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅) :
-    gramIntrinsicCoreAttachments (gramOrderedGapInsert hq i n C Q).1=∅ := by
-  unfold gramOrderedGapInsert
-  apply gapFirst_empty_cast
-  apply gapFirst_list_empty
-  exact gapFirst_tree_empty hq (nextIndex i) _ _ Q hA
 
 theorem gapFirst_leading_start_core {k n : ℕ} (hk : 0 < k) (hn : n ≤ k)
     (hn0 : 0 < n) (hq : 0 < k-n) (i : Fin (k-n)) (P : GramZeroDefectSlice n)
@@ -345,153 +215,6 @@ theorem gapFirst_record_transport {s t q : ℕ} (h : s=t)
         (gramOrderedGapInsert hq i s C Q) := by
   cases h
   rfl
-
-/-- The actual semantic stop test of the chronological decoder. -/
-theorem gramOrderedGapInsert_first_sample_core_iff {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (hn : 0 < n) (C : GramIndependentGapDecoration n) (Q : GramMinimalConfiguration q)
-    (hA : gramIntrinsicCoreAttachments Q.1=∅)
-    (hnext : nextIndex i∈gramIntrinsicCoreSourcePorts Q.1)
-    (a : Fin (q+n)) (ha : a.val=i.val+1) :
-    GramSampleIsCore (gramOrderedGapInsert hq i n C Q) a ↔ C.1.val=0 := by
-  constructor
-  · intro hc
-    by_contra hz
-    obtain ⟨h,t,hlen,U,D,hC⟩ := exists_gramIndependentGapPrepend C (Nat.pos_of_ne_zero hz)
-    have hdecoded : gramOrderedGapInsert hq i n C Q=
-        gramMinimalConfigurationLengthEquiv (by omega : (q+t)+(h+1)=q+n)
-          (gramOrderedUnitInsert (by omega) (Fin.castLE (by omega : q ≤ q+t) i)
-            (h+1) U (gramOrderedGapInsert hq i t D Q)) := by
-      rw [hC,gapFirst_record_transport,gramOrderedGapInsert_prepend,
-        gramMinimalConfigurationLengthEquiv_trans]
-      exact hlen
-    let a' : Fin ((q+t)+(h+1)) := ⟨i.val+1,by have := i.isLt;omega⟩
-    have hu := gramOrderedUnitInsert_first_sample_not_core (by omega : 0 < q+t)
-      (Fin.castLE (by omega : q ≤ q+t) i) (h+1) U (gramOrderedGapInsert hq i t D Q)
-      (gramOrderedGapInsert_attachments_empty hq i t D Q hA) a' rfl
-    have hlen' : (q+t)+(h+1)=q+n := by omega
-    have he : Fin.cast hlen' a'=a := Fin.ext ha.symm
-    rw [hdecoded,←he] at hc
-    exact hu ((gramSampleIsCore_lengthEquiv hlen' _ a').mp hc)
-  · intro hz
-    obtain ⟨P,rfl⟩ := exists_gramGapCornerRecord C hz
-    rw [gramOrderedGapInsert_corner]
-    exact gapFirst_corner_core hq hn i P Q hnext a ha
-
-end EllipsoidFitting.Graph.CompressedLiftGram
-
-end
-
-/-! ## `gap_injective` -/
-
-section
-
-/-! # Faithfulness of the actual independent source-gap decoder
-
-The actual initial sample determines whether the record is a corner or
-starts with a complete unit. In the latter case its genuine sample fiber
-recovers the first unit length. Original UnitInsert faithfulness and a
-strictly shorter gap then recover every local factor and the old minimum.
-No global decoder, graph-count, or desired reconstruction is a premise.
--/
-
-open scoped Classical
-namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-/-- Both independent local data and the entire genuine exterior are
-recovered at an actual adjacent source boundary. The final cyclic gap is
-included: the semantic core test does not replace root zero by an upper
-bound on positive positions. -/
-theorem gramOrderedGapInsert_injective_at_source {q : ℕ} (hq : 0 < q) (i : Fin q)
-    (n : ℕ) (C D : GramIndependentGapDecoration n)
-    (Q R : GramMinimalConfiguration q)
-    (hAQ : gramIntrinsicCoreAttachments Q.1=∅)
-    (hAR : gramIntrinsicCoreAttachments R.1=∅)
-    (hiQ : i∈gramIntrinsicCoreSourcePorts Q.1)
-    (hnQ : OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts Q.1)
-    (hiR : i∈gramIntrinsicCoreSourcePorts R.1)
-    (hnR : OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts R.1)
-    (he : gramOrderedGapInsert hq i n C Q=gramOrderedGapInsert hq i n D R) :
-    C=D ∧ Q=R := by
-  have go (N : ℕ) : ∀(C D : GramIndependentGapDecoration N)
-      (Q R : GramMinimalConfiguration q),
-      gramIntrinsicCoreAttachments Q.1=∅ → gramIntrinsicCoreAttachments R.1=∅ →
-      i∈gramIntrinsicCoreSourcePorts Q.1 →
-      OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts Q.1 →
-      i∈gramIntrinsicCoreSourcePorts R.1 →
-      OriginalEstimatesProof.nextIndex i∈gramIntrinsicCoreSourcePorts R.1 →
-      gramOrderedGapInsert hq i N C Q=gramOrderedGapInsert hq i N D R → C=D ∧ Q=R := by
-    induction N using Nat.strong_induction_on with
-    | ind N ih =>
-      intro C D Q R hAQ hAR hiQ hnQ hiR hnR he
-      have hz : C.1.val=0 ↔ D.1.val=0 := by
-        by_cases hN : N=0
-        · have hc := C.1.isLt
-          have hd := D.1.isLt
-          constructor <;> intro _ <;> omega
-        · have hN0 : 0 < N := Nat.pos_of_ne_zero hN
-          let a : Fin (q+N) := ⟨i.val+1,by have := i.isLt;omega⟩
-          have hc := gramOrderedGapInsert_first_sample_core_iff hq i N hN0 C Q hAQ hnQ a rfl
-          have hd := gramOrderedGapInsert_first_sample_core_iff hq i N hN0 D R hAR hnR a rfl
-          have hp : GramSampleIsCore (gramOrderedGapInsert hq i N C Q) a ↔
-              GramSampleIsCore (gramOrderedGapInsert hq i N D R) a := by rw [he]
-          exact hc.symm.trans (hp.trans hd)
-      by_cases hC0 : C.1.val=0
-      · obtain ⟨P,hC⟩ := exists_gramGapCornerRecord C hC0
-        obtain ⟨S,hD⟩ := exists_gramGapCornerRecord D (hz.mp hC0)
-        rw [hC,hD,gramOrderedGapInsert_corner,gramOrderedGapInsert_corner] at he
-        have hp : (P,Q)=(S,R) := by
-          apply gramOrderedTreeInsert_injective hq (OriginalEstimatesProof.nextIndex i) N
-          exact he
-        have hP : P=S := congrArg (fun Z : GramRootedLeadingWord N × GramMinimalConfiguration q => Z.1) hp
-        have hQ : Q=R := congrArg (fun Z : GramRootedLeadingWord N × GramMinimalConfiguration q => Z.2) hp
-        constructor
-        · rw [hC,hD,hP]
-        · exact hQ
-      · have hD0 : D.1.val≠0 := by intro h;exact hC0 (hz.mpr h)
-        obtain ⟨h,t,hlen,U,TC,hC⟩ := exists_gramIndependentGapPrepend C (Nat.pos_of_ne_zero hC0)
-        obtain ⟨l,s,hlen',V,TD,hD⟩ := exists_gramIndependentGapPrepend D (Nat.pos_of_ne_zero hD0)
-        let A := gramOrderedGapInsert hq i t TC Q
-        let B := gramOrderedGapInsert hq i s TD R
-        let j : Fin (q+t) := Fin.castLE (by omega : q ≤ q+t) i
-        let j' : Fin (q+s) := Fin.castLE (by omega : q ≤ q+s) i
-        have hleft : gramOrderedGapInsert hq i N C Q=
-            gramMinimalConfigurationLengthEquiv (by omega : (q+t)+(h+1)=q+N)
-              (gramOrderedUnitInsert (by omega) j (h+1) U A) := by
-          rw [hC,gapFirst_record_transport,gramOrderedGapInsert_prepend,
-            gramMinimalConfigurationLengthEquiv_trans]
-          exact hlen
-        have hright : gramOrderedGapInsert hq i N D R=
-            gramMinimalConfigurationLengthEquiv (by omega : (q+s)+(l+1)=q+N)
-              (gramOrderedUnitInsert (by omega) j' (l+1) V B) := by
-          rw [hD,gapFirst_record_transport,gramOrderedGapInsert_prepend,
-            gramMinimalConfigurationLengthEquiv_trans]
-          exact hlen'
-        rw [hleft,hright] at he
-        have hunitlen : (q+t)+(h+1)=(q+s)+(l+1) := by omega
-        have hu : gramMinimalConfigurationLengthEquiv hunitlen
-            (gramOrderedUnitInsert (by omega : 0 < q+t) j (h+1) U A)=
-              gramOrderedUnitInsert (by omega : 0 < q+s) j' (l+1) V B := by
-          apply (gramMinimalConfigurationLengthEquiv (by omega : (q+s)+(l+1)=q+N)).injective
-          rw [gramMinimalConfigurationLengthEquiv_trans]
-          exact he
-        have hm := gramOrderedUnitInsert_length_unique (by omega : 0 < q+t)
-          (by omega : 0 < q+s) j j' rfl U V A B hunitlen hu
-        have hhl : h=l := by omega
-        subst l
-        have hts : t=s := by omega
-        subst s
-        have hu' : gramOrderedUnitInsert (by omega : 0 < q+t) j (h+1) U A=
-            gramOrderedUnitInsert (by omega : 0 < q+t) j' (h+1) V B := hu
-        have hp : (U,A)=(V,B) := by
-          apply gramOrderedUnitInsert_injective (by omega : 0 < q+t) j (h+1)
-          exact hu'
-        have hU : U=V := congrArg (fun Z : GramCompleteOffcoreUnit (h+1) × GramMinimalConfiguration (q+t) => Z.1) hp
-        have htail : A=B := congrArg (fun Z : GramCompleteOffcoreUnit (h+1) × GramMinimalConfiguration (q+t) => Z.2) hp
-        obtain ⟨hT,hQ⟩ := ih t (by omega) TC TD Q R hAQ hAR hiQ hnQ hiR hnR htail
-        constructor
-        · rw [hC,hD,hU,hT]
-        · exact hQ
-  exact go n C D Q R hAQ hAR hiQ hnQ hiR hnR he
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

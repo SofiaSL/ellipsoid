@@ -75,12 +75,7 @@ noncomputable def twoCoordinateEmbeddingEquiv :
     have hv := congrArg Fin.val hh
     norm_num at hv⟩
   invFun p := ⟨fun u => if u=0 then p.val.1 else p.val.2,by
-    intro u v h
-    fin_cases u <;> fin_cases v
-    · rfl
-    · exact False.elim (p.property (by simpa using h))
-    · exact False.elim (p.property (by simpa using h.symm))
-    · rfl⟩
+    exact injective_fin_two fun h => p.property (by simpa using h)⟩
   left_inv e := by
     apply Function.Embedding.ext
     intro u

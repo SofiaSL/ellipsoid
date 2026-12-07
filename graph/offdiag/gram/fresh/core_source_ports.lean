@@ -45,12 +45,7 @@ private theorem freshCoordinateQuotient_inverse_section (n : ℕ) (π : Equiv.Pe
 private theorem freshProperPort_injective {n d : ℕ} (P : GramRawPairing (n+1))
     (L : GramGeneratedCoordinateClassLabels P d) (e : Fin (n+1)) :
     Function.Injective (fun u : Fin 2 => L.val (Quotient.mk _ (e,u))) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (L.property e h)
-  · exact False.elim (L.property e h.symm)
-  · rfl
+  exact injective_fin_two fun h => L.property e h
 
 noncomputable def gramFreshCoordinateColorsEquiv (n : ℕ) (π : Equiv.Perm (Fin 2))
     (P : GramRawPairing (n+1)) (d : ℕ) :

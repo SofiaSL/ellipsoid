@@ -101,10 +101,7 @@ theorem gramActualCleanStripUnitWeight {d m : ℕ} (hd : 1 < d)
 
 theorem gramActualDirtyStripUnitWeight {d m : ℕ} (hd : 0 < d)
     {γ : ℝ} (hcal : 2*((m : ℝ)/(d : ℝ)^2)=γ) :
-    (m : ℝ)*(d : ℝ)⁻¹^2=γ/2:=by
-  have hd0 : (d : ℝ)≠0:=by exact_mod_cast hd.ne'
-  rw [←hcal]
-  field_simp [hd0]
+    (m : ℝ)*(d : ℝ)⁻¹^2=γ/2 := by grind
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -159,11 +156,8 @@ theorem gramCorePathDirtyOriginalEdges_card :
 
 theorem gramCorePathCoveredEdges_card :
     (gramIntrinsicCoveredEdges (gramCorePathInsertedPattern p W B S A π)).card=
-      (gramIntrinsicCoveredEdges (gramMinimalPattern W)).card+2:=by
-  have h:=gramCorePathDirtyOriginalEdges_card p W B S A π
-  have hn:=gramIntrinsicDirtyOriginalEdges_card_add_covered (gramCorePathInsertedPattern p W B S A π)
-  have ho:=gramIntrinsicDirtyOriginalEdges_card_add_covered (gramMinimalPattern W)
-  omega
+      (gramIntrinsicCoveredEdges (gramMinimalPattern W)).card+2 := by
+  grind [gramCorePathDirtyOriginalEdges_card, gramIntrinsicDirtyOriginalEdges_card_add_covered]
 end Clean
 
 section Dirty

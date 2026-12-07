@@ -211,7 +211,6 @@ theorem factorCircle_chart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k 
           (factorCircle (setLengths l b c 0 0) (.inl ⟨a,e,u⟩)))=
         factorCircle (setLengths l b c n k) ((Equiv.sumComm _ _)
           (MultiWalkSource.TwoWalk.factorForward l b c hbc n k (.inl (.inr ⟨a,e,u⟩))))
-      rw [MultiWalkSource.TwoWalk.factorForward,dite_eq_right hab,dite_eq_right hac]
       rfl
 
 theorem slotCircle_chart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ)
@@ -256,46 +255,12 @@ section Kernels
 variable (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ) (S : Finset (Fin j))
   (P : StationaryTwoWalkSource.RawPairing (retainedDegree l b c) n k)
 
-private theorem row_forward_le :
-    StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P ≤
-      Setoid.comap (rowEquiv l b c hbc n k) (rowSetoid (rawChart l b c hbc n k P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    change rowSetoid (rawChart l b c hbc n k P)
-      (rowEquiv l b c hbc n k (StationaryTwoWalkSource.factorRow (retainedAttachment l b c) n k (P.val z).1))
-      (rowEquiv l b c hbc n k (StationaryTwoWalkSource.factorRow (retainedAttachment l b c) n k z.1))
-    have hh := rowSetoid_mate (rawChart l b c hbc n k P) (slotChart l b c hbc n k z)
-    simpa only [rawChart_mate,←slotRow_chart] using hh
-
-private theorem row_backward_le : rowSetoid (rawChart l b c hbc n k P) ≤
-    Setoid.comap (rowEquiv l b c hbc n k).symm
-      (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    obtain ⟨z,rfl⟩ := (slotChart l b c hbc n k).surjective z
-    change (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P).r
-      ((rowEquiv l b c hbc n k).symm (slotRow (setLengths l b c n k)
-        ((rawChart l b c hbc n k P).val (slotChart l b c hbc n k z))))
-      ((rowEquiv l b c hbc n k).symm (slotRow (setLengths l b c n k) (slotChart l b c hbc n k z)))
-    rw [rawChart_mate,←slotRow_chart,←slotRow_chart,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact StationaryTwoWalkSource.rowSetoid_mate _ _ _ _ P z
-
 theorem rowSetoid_chart_iff
     (x y : StationaryTwoWalkSource.PhysicalRow (RetainedRow l b c) n k) :
     (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P).r x y ↔
-      rowSetoid (rawChart l b c hbc n k P) (rowEquiv l b c hbc n k x) (rowEquiv l b c hbc n k y) := by
-  constructor
-  · intro h;exact row_forward_le l b c hbc n k P h
-  · intro h
-    have hh := row_backward_le l b c hbc n k P h
-    change (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P).r
-      ((rowEquiv l b c hbc n k).symm (rowEquiv l b c hbc n k x))
-      ((rowEquiv l b c hbc n k).symm (rowEquiv l b c hbc n k y)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+      rowSetoid (rawChart l b c hbc n k P) (rowEquiv l b c hbc n k x) (rowEquiv l b c hbc n k y) :=
+  MateSetoid.rel_iff_of_chart (slotChart l b c hbc n k) (rowEquiv l b c hbc n k)
+    (fun z=>(slotRow_chart l b c hbc n k z).symm) (rawChart_mate l b c hbc n k P) x y
 
 noncomputable def rowQuotientChartEquiv :
     Quotient (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P) ≃

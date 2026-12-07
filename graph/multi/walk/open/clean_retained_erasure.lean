@@ -107,11 +107,7 @@ theorem clean_goodEnd_fresh_outer_iff (j : Fin 2) :
     CleanGoodEnd r α up Q (E (.inr j),gramCorePathSidePerm (B.side j) 0)↔
       CleanRowPairGood r α low P₀ (cleanSelectedRow r α l b B j)
         (cleanSelectedRow r α l b B j.rev) := by
-  rw [cleanGoodEnd_eq_rowPair,clean_fresh_end_mate_state,
-    clean_fresh_end_row_state r α l b B π P j 0,
-    clean_fresh_end_row_state r α l b B π P j.rev 0]
-  simp only [ite_true]
-  exact clean_rowPairGood_old_iff r α l b B π P hP _ _
+  grind [cleanGoodEnd_eq_rowPair, clean_fresh_end_mate_state, clean_fresh_end_row_state, clean_rowPairGood_old_iff]
 
 include α in
 omit [Fintype R] [Fintype I] in
@@ -200,16 +196,13 @@ omit [Fintype I] in
 
 omit [Fintype I] in
 theorem cleanErasedCarrier_data_old (a : CleanEdge r low P₀) :
-    cleanCellData r up U (E (.inl a))=cleanCellData r low P₀ a:=by
-  rw [cleanErasedCarrierEquiv,Equiv.trans_apply,cleanEdgeRawEqEquiv_data]
-  exact cleanEdgeCarrier_data_old r l b L side π P₀ a
+    cleanCellData r up U (E (.inl a))=cleanCellData r low P₀ a := by
+  grind [rawEraseClean_rebuild, cleanErasedCarrierEquiv.eq_1, cleanEdgeRawEqEquiv_data, cleanEdgeCarrier_data_old]
 
 omit [Fintype I] in
 theorem cleanErasedCarrier_mate_old (a : CleanEdge r low P₀) :
-    cleanMate r up U (E (.inl a))=E (.inl (cleanMate r low P₀ a)):=by
-  rw [cleanErasedCarrierEquiv,Equiv.trans_apply,cleanEdgeRawEqEquiv_mate,
-    cleanEdgeCarrier_mate_old]
-  rfl
+    cleanMate r up U (E (.inl a))=E (.inl (cleanMate r low P₀ a)) := by
+  grind [rawEraseClean_rebuild, cleanErasedCarrierEquiv.eq_1, cleanEdgeRawEqEquiv_mate, cleanEdgeCarrier_mate_old]
 
 omit [Fintype I] in
 /-- The retained lower cell is recovered from the actual upper original

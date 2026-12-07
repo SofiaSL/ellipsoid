@@ -70,9 +70,8 @@ theorem gramActualTagLastNormalizationTags_original (a : GramIntrinsicTaggedCore
 
 @[simp] theorem gramActualTagLastNormalizationTags_root :
     (gramIntrinsicTaggedCorePort_original (gramActualTagLastNormalizationTags A z z)).1=
-      Fin.last n:=by
-  rw [gramActualTagLastNormalizationTags_original]
-  exact (Equiv.symm_apply_eq _).mpr (gramActualLastRotation_last _).symm
+      Fin.last n := by
+  grind [gramActualTagLastNormalizationTags_original, gramActualLastRotation_last]
 
 @[simp] theorem gramActualTagLastNormalizationTags_kind (a : GramIntrinsicTaggedCorePort A.1) :
     gramIntrinsicTaggedCorePortKind (gramActualTagLastNormalizationTags A z a)=

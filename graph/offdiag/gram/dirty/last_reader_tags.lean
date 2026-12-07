@@ -44,8 +44,7 @@ theorem gramFreshDirtyTaggedCorePortEquiv_side :
     (gramIntrinsicTaggedCorePort_original
       (gramFreshDirtyTaggedCorePortEquiv p W π hd hne z)).2=
         (gramIntrinsicTaggedCorePort_original z).2 := by
-  rw [gramFreshDirtyTaggedCorePortEquiv_original]
-  exact gramFreshDirtyTaggedEndpoint_side p W hd z.1.val _
+  grind [gramFreshDirtyTaggedCorePortEquiv_original, gramFreshDirtyTaggedEndpoint_side]
 
 theorem gramFreshDirtyTaggedCorePortEquiv_kind :
     gramIntrinsicTaggedCorePortKind (gramFreshDirtyTaggedCorePortEquiv p W π hd hne z)=

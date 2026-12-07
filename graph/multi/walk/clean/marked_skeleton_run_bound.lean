@@ -61,9 +61,7 @@ theorem hitShapeGapEquiv_symm_fresh_sum (h : ℕ) (u : Fin (h+1)→ℕ) :
 
 theorem hitShapeGapEquiv_symm_letter_sum (h : ℕ) (u : Fin (h+1)→ℕ) :
     orientationLetterCount ((hitShapeGapEquiv h).symm u).val=
-      h+∑k : Fin (h+1),u k := by
-  rw [orientationLetterCount_eq,((hitShapeGapEquiv h).symm u).property,
-    hitShapeGapEquiv_symm_fresh_sum]
+      h+∑k : Fin (h+1),u k := by grind [orientationLetterCount_eq, hitShapeGapEquiv_symm_fresh_sum]
 
 end EllipsoidFitting.Graph.MarkedWordGaps
 namespace EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState

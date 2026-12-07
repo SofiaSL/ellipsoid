@@ -128,9 +128,8 @@ include hretained hzlast
 
 /-- This is derived from the genuine literal root, not a cyclic chart
 alignment assumption on the independent record. -/
-theorem gramCanonicalCleanLastReader_chart_rotation : R.rotation=(r).symm :=
-  (congrArg gramSingletonRotation hretained).trans
-    (gramCanonicalCleanLastReader_counterpart_rotation p W z hfull hc π hzlast)
+theorem gramCanonicalCleanLastReader_chart_rotation : R.rotation=(r).symm := by
+  grind [gramCanonicalCleanLastReader_counterpart_rotation]
 
 /-- The true unit's erased pair fixes the chronological layout uniquely. -/
 theorem gramCanonicalCleanLastReader_chart_layout : R.layout=(A).layout := by

@@ -1,3 +1,5 @@
+import graph.wick.fresh_class
+import graph.wick.glue
 import graph.offdiag.gram.core.source_root_slices
 import graph.offdiag.gram.core.path
 
@@ -166,62 +168,26 @@ namespace EllipsoidFitting.Graph.StationaryTwoWalkSource
 open CompressedLiftGram InitialWrapHermite
 variable {F : Type} {n m : ℕ}
 
-noncomputable def insertedPerm (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m) :
-    Equiv.Perm (GlobalSlots (degree r (n+1) (m+1))) :=
-  (slotEquiv r p q).symm.trans
-    ((Equiv.sumCongr P.val (gramCorePathNewRawPairing side π).val).trans (slotEquiv r p q))
-
-@[simp] theorem insertedPerm_old (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m)
-    (z : GlobalSlots (degree r n m)) :
-    insertedPerm r p q side π P (slotEquiv r p q (.inl z))=
-      slotEquiv r p q (.inl (P.val z)) := by
-  simp only [insertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inl]
-
-@[simp] theorem insertedPerm_new (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m)
-    (z : GramWickSlot 2) :
-    insertedPerm r p q side π P (slotEquiv r p q (.inr z))=
-      slotEquiv r p q (.inr ((gramCorePathNewRawPairing side π).val z)) := by
-  simp only [insertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inr]
-
+/-- The clean cell `gramCorePathNewRawPairing side π` glued into `P` along `slotEquiv`. -/
 noncomputable def rawInsert (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m) :
-    RawPairing r (n+1) (m+1) := by
-  refine ⟨insertedPerm r p q side π P,?_,?_⟩
-  · intro z
-    obtain ⟨x,rfl⟩:=(slotEquiv r p q).surjective z
-    cases x with
-    | inl x=>rw [insertedPerm_old,insertedPerm_old,P.property.1]
-    | inr x=>rw [insertedPerm_new,insertedPerm_new,(gramCorePathNewRawPairing side π).property.1]
-  · intro z h
-    obtain ⟨x,rfl⟩:=(slotEquiv r p q).surjective z
-    cases x with
-    | inl x=>
-      rw [insertedPerm_old] at h
-      have he:=(slotEquiv_old_factor r p q (P.val x)).symm.trans
-        (h.trans (slotEquiv_old_factor r p q x))
-      exact P.property.2 x (Sum.inl.inj ((factorEquiv (F:=F) p q).injective he))
-    | inr x=>
-      rw [insertedPerm_new] at h
-      have he:=(slotEquiv_new_factor r p q ((gramCorePathNewRawPairing side π).val x)).symm.trans
-        (h.trans (slotEquiv_new_factor r p q x))
-      exact (gramCorePathNewRawPairing side π).property.2 x
-        (Sum.inr.inj ((factorEquiv (F:=F) p q).injective he))
+    RawPairing r (n+1) (m+1) :=
+  Wick.Pairing.glue (slotEquiv r p q)
+    (.of_factor (factorEquiv p q) (factorEquiv p q).injective (by rintro (z|z) <;> rfl))
+    P (gramCorePathNewRawPairing side π)
 
 @[simp] theorem rawInsert_old (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m)
     (z : GlobalSlots (degree r n m)) :
     (rawInsert r p q side π P).val (slotEquiv r p q (.inl z))=
-      slotEquiv r p q (.inl (P.val z)) := insertedPerm_old r p q side π P z
+      slotEquiv r p q (.inl (P.val z)) := Wick.Pairing.glue_inl ..
 
 @[simp] theorem rawInsert_new (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m)
     (z : GramWickSlot 2) :
     (rawInsert r p q side π P).val (slotEquiv r p q (.inr z))=
       slotEquiv r p q (.inr ((gramCorePathNewRawPairing side π).val z)) :=
-  insertedPerm_new r p q side π P z
+  Wick.Pairing.glue_inr ..
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource
 
@@ -331,17 +297,15 @@ variable (r : F → ℕ) (fc : F → C) (U : Setoid C)
 
 noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+1) (m+1)) :
     Quotient (circleSetoid r fc n m U P) ⊕ Fin 2 :=
-  match (circleEquiv p q).symm c with
-  | .inl c=>.inl (Quotient.mk _ c)
-  | .inr c=>.inr (gramCorePathNewCoordinateLabel π c)
+  FreshClass.labelBy (circleSetoid r fc n m U P) (circleEquiv p q) (gramCorePathNewCoordinateLabel π) c
 
 @[simp] theorem quotientCircleLabel_old (c : PhysicalCircle C n m) :
-    quotientCircleLabel r fc U p q π P (circleEquiv p q (.inl c))=.inl (Quotient.mk _ c) := by
-  simp only [quotientCircleLabel,Equiv.symm_apply_apply]
+    quotientCircleLabel r fc U p q π P (circleEquiv p q (.inl c))=.inl (Quotient.mk _ c) :=
+  FreshClass.labelBy_old ..
 @[simp] theorem quotientCircleLabel_new (c : GramCoordinateOccurrence 2) :
     quotientCircleLabel r fc U p q π P (circleEquiv p q (.inr c))=
-      .inr (gramCorePathNewCoordinateLabel π c) := by
-  simp only [quotientCircleLabel,Equiv.symm_apply_apply]
+      .inr (gramCorePathNewCoordinateLabel π c) :=
+  FreshClass.labelBy_fresh ..
 
 theorem circleSetoid_le_label :
     circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P) ≤
@@ -399,69 +363,32 @@ theorem circleSetoid_new_lift : gramCoordinateSetoid (gramCorePathNewRawPairing 
     rw [rawInsert_new,slotCircle_new,slotCircle_new] at hh
     exact hh
 
-theorem quotientCircleLabel_kernel_le : Setoid.ker (quotientCircleLabel r fc U p q π P) ≤
-    circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P) := by
-  intro a b h
-  obtain ⟨a,rfl⟩:=(circleEquiv p q).surjective a
-  obtain ⟨b,rfl⟩:=(circleEquiv p q).surjective b
-  change quotientCircleLabel r fc U p q π P (circleEquiv p q a)=
-    quotientCircleLabel r fc U p q π P (circleEquiv p q b) at h
-  cases a with
-  | inl a=>
-    cases b with
-    | inl b=>
-      rw [quotientCircleLabel_old,quotientCircleLabel_old] at h
-      exact circleSetoid_old_lift r fc U p q side π P (Quotient.exact (Sum.inl.inj h))
-    | inr b=>rw [quotientCircleLabel_old,quotientCircleLabel_new] at h;cases h
-  | inr a=>
-    cases b with
-    | inl b=>rw [quotientCircleLabel_new,quotientCircleLabel_old] at h;cases h
-    | inr b=>
-      rw [quotientCircleLabel_new,quotientCircleLabel_new] at h
-      have he:=Sum.inr.inj h
-      have hr : (gramCoordinateSetoid (gramCorePathNewRawPairing side π)).r a b := by
-        have ha:=freshCoordinate_normalize side π a
-        rw [he] at ha
-        exact (gramCoordinateSetoid (gramCorePathNewRawPairing side π)).trans ha
-          ((gramCoordinateSetoid (gramCorePathNewRawPairing side π)).symm
-            (freshCoordinate_normalize side π b))
-      exact circleSetoid_new_lift r fc U p q side π P hr
-
-noncomputable def circleQuotientMap :
-    Quotient (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) →
-      Quotient (circleSetoid r fc n m U P) ⊕ Fin 2 :=
-  Quotient.lift (quotientCircleLabel r fc U p q π P)
-    (fun _ _ h=>circleSetoid_le_label r fc U p q side π P h)
+/-- The insertion adds the two fresh coordinate classes, labeled by their colors. -/
+theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n m U P)
+    (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) (circleEquiv p q)
+    (gramCorePathNewCoordinateLabel π) := by
+  refine ⟨circleSetoid_le_label r fc U p q side π P,
+    fun h=>circleSetoid_old_lift r fc U p q side π P h, fun a b he=>?_⟩
+  apply circleSetoid_new_lift r fc U p q side π P
+  have ha:=freshCoordinate_normalize side π a
+  rw [he] at ha
+  exact (gramCoordinateSetoid (gramCorePathNewRawPairing side π)).trans ha
+    ((gramCoordinateSetoid (gramCorePathNewRawPairing side π)).symm
+      (freshCoordinate_normalize side π b))
 
 /-- The actual generated circle quotient, with its complete old factor
 and two fresh proper coordinate colors separated literally. -/
 noncomputable def circleQuotientEquiv :
     Quotient (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) ≃
-      Quotient (circleSetoid r fc n m U P) ⊕ Fin 2 := by
-  apply Equiv.ofBijective (circleQuotientMap r fc U p q side π P)
-  constructor
-  · intro a b
-    induction a using Quotient.inductionOn with
-    | h a=>
-      induction b using Quotient.inductionOn with
-      | h b=>intro h;exact Quotient.sound (quotientCircleLabel_kernel_le r fc U p q side π P h)
-  · intro a
-    cases a with
-    | inl a=>
-      induction a using Quotient.inductionOn with
-      | h a=>exact ⟨Quotient.mk _ (circleEquiv p q (.inl a)),quotientCircleLabel_old r fc U p q π P a⟩
-    | inr u=>
-      refine ⟨Quotient.mk _ (circleEquiv p q (.inr (0,u))),?_⟩
-      change quotientCircleLabel r fc U p q π P (circleEquiv p q (.inr (0,u)))=.inr u
-      rw [quotientCircleLabel_new]
-      rfl
+      Quotient (circleSetoid r fc n m U P) ⊕ Fin 2 :=
+  (circleIsLabeled r fc U p q side π P).quotientEquiv fun u=>⟨(0,u),rfl⟩
 
 @[simp] theorem circleQuotientEquiv_old (c : PhysicalCircle C n m) :
     circleQuotientEquiv r fc U p q side π P (Quotient.mk _ (circleEquiv p q (.inl c)))=
-      .inl (Quotient.mk _ c) := quotientCircleLabel_old r fc U p q π P c
+      .inl (Quotient.mk _ c) := FreshClass.IsLabeled.quotientEquiv_old ..
 @[simp] theorem circleQuotientEquiv_new (c : GramCoordinateOccurrence 2) :
     circleQuotientEquiv r fc U p q side π P (Quotient.mk _ (circleEquiv p q (.inr c)))=
-      .inr (gramCorePathNewCoordinateLabel π c) := quotientCircleLabel_new r fc U p q π P c
+      .inr (gramCorePathNewCoordinateLabel π c) := FreshClass.IsLabeled.quotientEquiv_fresh ..
 end Kernel
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource
@@ -481,80 +408,34 @@ namespace EllipsoidFitting.Graph.StationaryTwoWalkSource
 open CompressedLiftGram InitialWrapHermite
 variable {F : Type} {n m : ℕ}
 
+/-- The upper word keeps the eight fresh slots of the clean cell among themselves. -/
 def CleanFreshMates (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1)) : Prop:=
-  ∀z : GramWickSlot 2,U.val (slotEquiv r p q (.inr z))=
-    slotEquiv r p q (.inr ((gramCorePathNewRawPairing side π).val z))
+  Wick.Pairing.FreshMates (slotEquiv r p q) (gramCorePathNewRawPairing side π) U
 
-theorem cleanFreshMates_old_exists (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) (z : GlobalSlots (degree r n m)) :
-    ∃w : GlobalSlots (degree r n m),U.val (slotEquiv r p q (.inl z))=slotEquiv r p q (.inl w):=by
-  obtain ⟨x,hx⟩:=(slotEquiv r p q).surjective (U.val (slotEquiv r p q (.inl z)))
-  cases x with
-  | inl w=>exact ⟨w,hx.symm⟩
-  | inr y=>
-    have hh : U.val (slotEquiv r p q (.inr y))=slotEquiv r p q (.inl z):=by
-      rw [hx,U.property.1]
-    rw [hnew y] at hh
-    have he:=(slotEquiv r p q).injective hh
-    cases he
+theorem slot_old_color (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
+    (w z : GlobalSlots (degree r n m)) (h : w.1=z.1) :
+    (slotEquiv r p q (.inl w)).1=(slotEquiv r p q (.inl z)).1 := by
+  rw [slotEquiv_old_factor,slotEquiv_old_factor,h]
 
-noncomputable def cleanOldMate (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) (z : GlobalSlots (degree r n m)) :
-    GlobalSlots (degree r n m):=Classical.choose (cleanFreshMates_old_exists r p q side π U hnew z)
-
-theorem cleanOldMate_spec (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) (z : GlobalSlots (degree r n m)) :
-    U.val (slotEquiv r p q (.inl z))=
-      slotEquiv r p q (.inl (cleanOldMate r p q side π U hnew z)):=
-  Classical.choose_spec (cleanFreshMates_old_exists r p q side π U hnew z)
-
-theorem cleanOldMate_involutive (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) :
-    Function.Involutive (cleanOldMate r p q side π U hnew):=by
-  intro z
-  apply Sum.inl.inj
-  apply (slotEquiv r p q).injective
-  calc
-    _=U.val (slotEquiv r p q (.inl (cleanOldMate r p q side π U hnew z))):=
-      (cleanOldMate_spec r p q side π U hnew _).symm
-    _=U.val (U.val (slotEquiv r p q (.inl z))):=
-      congrArg U.val (cleanOldMate_spec r p q side π U hnew z).symm
-    _=_:=U.property.1 _
-
+/-- Erase the clean cell from an upper word that keeps its fresh slots together. -/
 noncomputable def rawEraseClean (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) : RawPairing r n m:=by
-  let f:=cleanOldMate r p q side π U hnew
-  have hf : Function.Involutive f:=cleanOldMate_involutive r p q side π U hnew
-  refine ⟨⟨f,f,hf,hf⟩,hf,?_⟩
-  intro z hz
-  have hc : (U.val (slotEquiv r p q (.inl z))).1=(slotEquiv r p q (.inl z)).1:=by
-    rw [cleanOldMate_spec r p q side π U hnew z,slotEquiv_old_factor,slotEquiv_old_factor]
-    exact congrArg (fun a=>factorEquiv (F:=F) p q (.inl a)) hz
-  exact U.property.2 _ hc
+    (hnew : CleanFreshMates r p q side π U) : RawPairing r n m:=
+  Wick.Pairing.unglue (slot_old_color r p q) hnew
 
 theorem rawEraseClean_old (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
     (hnew : CleanFreshMates r p q side π U) (z : GlobalSlots (degree r n m)) :
     U.val (slotEquiv r p q (.inl z))=
       slotEquiv r p q (.inl ((rawEraseClean r p q side π U hnew).val z)):=
-  cleanOldMate_spec r p q side π U hnew z
+  Wick.Pairing.unglue_old _ hnew z
 
 theorem rawEraseClean_rebuild (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
     (hnew : CleanFreshMates r p q side π U) :
-    rawInsert r p q side π (rawEraseClean r p q side π U hnew)=U:=by
-  apply Wick.Pairing.ext
-  intro z
-  obtain ⟨x,rfl⟩:=(slotEquiv r p q).surjective z
-  cases x with
-  | inl z=>exact (rawInsert_old r p q side π _ z).trans (rawEraseClean_old r p q side π U hnew z).symm
-  | inr z=>exact (rawInsert_new r p q side π _ z).trans (hnew z).symm
+    rawInsert r p q side π (rawEraseClean r p q side π U hnew)=U:=
+  Wick.Pairing.glue_unglue _ _ hnew
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource
 

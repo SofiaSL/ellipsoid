@@ -71,6 +71,19 @@ def headTailEquiv (n : ℕ) (α : Type*) :
     rcases p with ⟨a, s, hs⟩
     rfl
 
+/-- Sums over embeddings of `Fin (n+1)` split into the head and an embedded tail avoiding it. -/
+theorem sum_head_tail {n : ℕ} {α V : Type*}
+    [Fintype α] [DecidableEq α] [AddCommMonoid V] (F : α → (Fin n ↪ α) → V) :
+    (∑ S : Fin (n+1) ↪ α, F (S 0) (Fin.Embedding.tail S))=
+      ∑ a : α, ∑ s : Fin n ↪ α, if a ∉ Set.range s then F a s else 0 := by
+  calc
+    _=∑ p : Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s}, F p.1 p.2.val :=
+      Fintype.sum_equiv (headTailEquiv n α) _ _ fun _ => rfl
+    _=∑ a : α, ∑ s : {s : Fin n ↪ α // a ∉ Set.range s}, F a s.val := by
+      rw [Fintype.sum_sigma]
+    _=_ := Finset.sum_congr rfl fun a _ =>
+      (Finset.sum_subtype _ (by intro s; simp) _).symm.trans (Finset.sum_filter _ _)
+
 private theorem sum_embedding_cons {n : ℕ} {α : Type*} [Fintype α]
     (F : (Fin (n + 1) ↪ α) → ℝ) :
     (∑ S, F S) = ∑ a : α, ∑ s : Fin n ↪ α,

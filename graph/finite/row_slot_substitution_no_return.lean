@@ -225,6 +225,35 @@ noncomputable def componentFiberEquiv (R : V→ V→ Prop) (anchor : J→ V) (a 
   left_inv z:=by rcases z with ⟨x,h⟩;cases x <;> rfl
   right_inv z:=by cases z <;> rfl
 
+/-- A relation `G` seen through a carrier `E : V ⊕ J ≃ W` generates the pendant extension once its
+steps are identified: old steps are `R`, a fresh vertex steps exactly to its anchor, and fresh
+vertices never step to each other. -/
+theorem related_iff_of_steps {W : Type*} (R : V→ V→ Prop) (anchor : J→ V) (G : W→ W→ Prop)
+    (E : V⊕J ≃ W) (hsymm : ∀ {x y}, G x y→ G y x)
+    (hold : ∀ a d, G (E (.inl a)) (E (.inl d))↔ R a d)
+    (hfresh : ∀ j a, G (E (.inr j)) (E (.inl a))↔ a=anchor j)
+    (hff : ∀ i j, ¬G (E (.inr i)) (E (.inr j))) (x y : V⊕J) :
+    (Relation.EqvGen.setoid G).r (E x) (E y)↔(upperSetoid R anchor).r x y :=by
+  have gen : ∀ x y, G (E x) (E y)→ (upperSetoid R anchor).r x y :=by
+    rintro (a|j) (d|i) h
+    · exact Relation.EqvGen.rel _ _ (Step.old ((hold a d).1 h))
+    · obtain rfl:=(hfresh i a).1 (hsymm h)
+      exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ (Step.attach i))
+    · obtain rfl:=(hfresh j d).1 h
+      exact Relation.EqvGen.rel _ _ (Step.attach j)
+    · exact (hff j i h).elim
+  have up : Relation.EqvGen.setoid G≤ Setoid.comap E.symm (upperSetoid R anchor) :=
+    Setoid.eqvGen_le fun x y h=>gen _ _ (by simpa using h)
+  have down : upperSetoid R anchor≤ Setoid.comap E (Relation.EqvGen.setoid G) :=by
+    apply Setoid.eqvGen_le
+    intro x y h
+    cases h with
+    | old h=>exact Relation.EqvGen.rel _ _ ((hold _ _).2 h)
+    | attach j=>exact Relation.EqvGen.rel _ _ ((hfresh j (anchor j)).2 rfl)
+  refine ⟨fun h=>?_,fun h=>down h⟩
+  have h' : (upperSetoid R anchor).r (E.symm (E x)) (E.symm (E y)) :=up h
+  simpa using h'
+
 end EllipsoidFitting.Graph.PendantComponent
 
 end

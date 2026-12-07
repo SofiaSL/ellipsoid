@@ -1,5 +1,5 @@
 import graph.offdiag.gram.low_defect_core_kernel
-import graph.offdiag.gram.ordered.gap_injective
+import graph.offdiag.gram.ordered.covered_gap
 import graph.offdiag.gram.independent.cycle_detector
 import graph.finite.mp.logarithmic_ratio
 

@@ -289,9 +289,7 @@ theorem clean_goodEnd_fresh_outer_selected_iff (a : CleanEdge r low P₀) (j : F
     (ha : a.val=cleanSelectedOriginalEdge l b c hbc e f j) :
     CleanGoodEnd r α up Q (E (.inr j),gramCorePathSidePerm (side j) 0)↔
       CleanGoodEnd r α low P₀ (a,side j) := by
-  rw [clean_goodEnd_fresh_outer_iff r α l b c hbc e f side π P hP j,cleanGoodEnd_eq_rowPair]
-  have h:=clean_selected_end_row_charts r α l b c hbc e f side π P hP a j ha
-  rw [h.1,h.2.1]
+  grind [clean_goodEnd_fresh_outer_iff, cleanGoodEnd_eq_rowPair, clean_selected_end_row_charts]
 
 theorem clean_lower_stopped_of_fresh_stopped
     (anchor : Fin 2→ CleanEdge r low P₀)
@@ -549,55 +547,15 @@ variable (anchor : Fin 2→ CleanEdge ρ (setLengths l b c n k)
       gramChronologicalNeighbor (setLengths l b c n k) (anchor j).val (side j)=some d.val))
 include hP ha hstop
 
-private theorem clean_pendant_generator_related (x y : CleanEdge ρ low P₀⊕Fin 2)
-    (h : CleanStrandStep ρ α up Q (E x) (E y)) :
-    (PendantComponent.upperSetoid Rel anchor).r x y := by
-  cases x with
-  | inl a=>
-    cases y with
-    | inl d=>exact Relation.EqvGen.rel _ _ (PendantComponent.Step.old
-        ((clean_pendant_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop a d).mp h))
-    | inr j=>
-      have he:=(clean_pendant_fresh_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop j a).mp h.symm
-      subst a
-      exact Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ (PendantComponent.Step.attach j))
-  | inr j=>
-    cases y with
-    | inl a=>
-      have he:=(clean_pendant_fresh_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop j a).mp h
-      subst a
-      exact Relation.EqvGen.rel _ _ (PendantComponent.Step.attach j)
-    | inr i=>exact (clean_pendant_fresh_step_false ρ α l b c hbc e f side π P j i h).elim
-
-private theorem clean_pendant_upper_le : cleanStrandSetoid ρ α up Q≤
-    Setoid.comap (E).symm (PendantComponent.upperSetoid Rel anchor) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  exact clean_pendant_generator_related ρ α l b c hbc e f side π P hP anchor ha hstop
-    ((E).symm x) ((E).symm y) (by simpa only [Equiv.apply_symm_apply] using h)
-
-private theorem clean_pendant_lower_le : PendantComponent.upperSetoid Rel anchor≤
-    Setoid.comap E (cleanStrandSetoid ρ α up Q) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | old h=>
-    exact Relation.EqvGen.rel _ _ ((clean_pendant_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop _ _).mpr h)
-  | attach j=>
-    exact Relation.EqvGen.rel _ _ ((clean_pendant_fresh_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop j (anchor j)).mpr rfl)
-
 /-- The real generated strand relation agrees exactly with the pendant
 relation on the literal old/fresh carrier. -/
 theorem clean_pendant_related_iff (x y : CleanEdge ρ low P₀⊕Fin 2) :
     (cleanStrandSetoid ρ α up Q).r (E x) (E y)↔
-      (PendantComponent.upperSetoid Rel anchor).r x y := by
-  constructor
-  · intro h
-    have hh:=clean_pendant_upper_le ρ α l b c hbc e f side π P hP anchor ha hstop h
-    change (PendantComponent.upperSetoid Rel anchor).r ((E).symm (E x)) ((E).symm (E y)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
-  · intro h
-    exact clean_pendant_lower_le ρ α l b c hbc e f side π P hP anchor ha hstop h
+      (PendantComponent.upperSetoid Rel anchor).r x y :=
+  PendantComponent.related_iff_of_steps Rel anchor _ E (fun h=>h.symm)
+    (clean_pendant_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop)
+    (clean_pendant_fresh_old_step_iff ρ α l b c hbc e f side π P hP anchor ha hstop)
+    (clean_pendant_fresh_step_false ρ α l b c hbc e f side π P) x y
 
 /-- Actual upper strand classes are in bijection with actual lower
 strand classes, through the proved literal generator relation. -/

@@ -192,7 +192,6 @@ private theorem slotChart_group (aN aK : ℕ)
         omega
       change schurEndpointGroup _ ((Equiv.sumComm _ _)
         (MultiWalkSource.TwoWalk.factorForward l b c hbc aN aK (.inl (.inr ⟨a,ed,u⟩))))=none
-      rw [MultiWalkSource.TwoWalk.factorForward,dite_eq_right hab,dite_eq_right hac]
       rfl
 
 private theorem clean_group_old

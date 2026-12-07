@@ -314,39 +314,6 @@ theorem usedColumnConstraintPolynomial_source (τ : FramedShape)
     ring
   · simp only [hr,false_and,ite_false,mul_zero,Finset.sum_const_zero]
 
-private def headTailEquiv (n : ℕ) (α : Type*) :
-    (Fin (n+1) ↪ α) ≃ Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s} where
-  toFun S := ⟨S 0,Fin.Embedding.tail S,by
-    rintro ⟨b,hb⟩
-    have hh := congrArg Fin.val (S.injective hb)
-    change (b : ℕ)+1=0 at hh
-    omega⟩
-  invFun p := Fin.Embedding.cons p.2.val p.2.property
-  left_inv S := by
-    apply Function.Embedding.ext
-    intro b
-    refine Fin.cases ?_ (fun t=>?_) b <;> rfl
-  right_inv p := by rcases p with ⟨a,s,hs⟩; rfl
-
-private theorem sum_head_tail {n : ℕ} {α V : Type*}
-    [Fintype α] [DecidableEq α] [AddCommMonoid V] (F : α → (Fin n ↪ α) → V) :
-    (∑S : Fin (n+1) ↪ α,F (S 0) (Fin.Embedding.tail S))=
-      ∑a : α,∑s : Fin n ↪ α,if a ∉ Set.range s then F a s else 0 := by
-  calc
-    _=∑p : Σ a : α,{s : Fin n ↪ α // a ∉ Set.range s},F p.1 p.2.val := by
-      apply Fintype.sum_equiv (headTailEquiv n α)
-      intro S
-      rfl
-    _=∑a : α,∑s : {s : Fin n ↪ α // a ∉ Set.range s},F a s.val := by
-      rw [Fintype.sum_sigma]
-    _=_ := by
-      apply Finset.sum_congr rfl
-      intro a _
-      calc
-        _=∑s ∈ Finset.univ.filter (fun s : Fin n ↪ α=>a ∉ Set.range s),F a s :=
-          (Finset.sum_subtype _ (by intro s; simp) _).symm
-        _=_ := by rw [Finset.sum_filter]
-
 theorem rootInitialUsedColumnCoordinates_eq_fresh_source_sum (τ : FramedShape)
     (v : Fin m → Fin d → ℝ) (r : Fin m) :
     rootInitialUsedColumnCoordinates τ v r=
@@ -358,7 +325,7 @@ theorem rootInitialUsedColumnCoordinates_eq_fresh_source_sum (τ : FramedShape)
   unfold rootInitialUsedColumnCoordinates
   simp only [rootInitialOldBase,rootInitialOldBasePolynomial,map_mul,
     MvPolynomial.eval_X,sourceLabelPolynomial_eval]
-  rw [sum_head_tail (fun (q : Fin m) (s : Fin τ.squares ↪ Fin m)=>
+  rw [WrapProductBridge.sum_head_tail (fun (q : Fin m) (s : Fin τ.squares ↪ Fin m)=>
     if q=r then ∑c : Fin (τ.interior+2) ↪ Fin d,
       (∑a : Fin (τ.interior+2),(sampleHermite d 2).eval (v q (c a)))*
         (v q (c 0)*v q (c 1)*τ.toShape.labelingWeight v s c) else 0)]

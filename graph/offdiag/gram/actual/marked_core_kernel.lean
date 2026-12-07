@@ -30,14 +30,7 @@ theorem gramRestrictedGapWeightSeries_actual_mask {q : ℕ} (B : GramMinimalConf
     gramRestrictedGapWeightSeries (gramActualCoreSourceMask B j) d m=
       if j∈gramIntrinsicCoveredEdges B.1 then gramIndependentGapWeightSeries d m
       else gramLocalTreeWeightSeries d m := by
-  by_cases hc : j∈gramIntrinsicCoveredEdges B.1
-  · have hm : gramActualCoreSourceMask B j=true:=(gramActualCoreSourceMask_eq_true B j).mpr hc
-    rw [hm,ite_eq_left hc,gramRestrictedGapWeightSeries_true]
-  · have hm : gramActualCoreSourceMask B j=false:=by
-      cases he : gramActualCoreSourceMask B j with
-      | false => rfl
-      | true => exact False.elim (hc ((gramActualCoreSourceMask_eq_true B j).mp he))
-    rw [hm,ite_eq_right hc,gramRestrictedGapWeightSeries_false]
+  grind [gramActualCoreSourceMask_eq_true, gramRestrictedGapWeightSeries_true, gramRestrictedGapWeightSeries_false]
 
 theorem gramActualCoreSourceSeries_product {q : ℕ} (B : GramMinimalConfiguration q) (d m : ℕ) :
     (∏j : Fin q,gramRestrictedGapWeightSeries (gramActualCoreSourceMask B j) d m)=

@@ -1,23 +1,25 @@
 import graph.multi.walk.source_model
+import graph.multi.walk.selected.general
 import graph.offdiag.schur.two.walk_clean
 import graph.stationary.two_walk_clean_row_fibers
 
 /-!
 # Two walk
 
-This module collects the following parts, each in its own section:
+The selection of two distinct walks `b` and `c` of a multi-walk source: the instance of
+`Selection` for the decomposition `walkSplit b c` of the walks into `b`, `c` and the others, with
+the two-walk stationary model identified with the multi-walk model over `Fin 2`.
 
-- `two_walk_chart`: A literal selected two-copy chart for an arbitrary original source. Every source factor and every Gram factor in an unselected copy remains retained with its original color. No circle or label kernel 
-- `two_walk_rows`: Full original-row chart for the generic selected-two-copy model. Every original source attachment and every unselected walk position is retained. The generated relation is transported through all actu
+- `two_walk_chart`: the factor and slot charts. Every source factor and every factor of an
+  unselected walk is retained with its original color.
+- `two_walk_rows`: the row chart. Every source attachment and every unselected walk position is
+  retained, and the generated row relations correspond.
 -/
 
 /-! ## `two_walk_chart` -/
 
 section
 
-/-! A literal selected two-copy chart for an arbitrary original source.
-Every source factor and every Gram factor in an unselected copy remains
-retained with its original color. No circle or label kernel is assumed. -/
 open scoped Classical
 namespace EllipsoidFitting.Graph.MultiWalkSource.TwoWalk
 open InitialWrapHermite
@@ -28,99 +30,70 @@ abbrev RetainedFactor (l : I→ℕ) (b c : I):=MultiWalkSource.Factor F I (setLe
 noncomputable def retainedDegree (r : F→ℕ) (l : I→ℕ) (b c : I) :
     RetainedFactor (F:=F) l b c→ℕ:=MultiWalkSource.degree r (setLengths l b c 0 0)
 
-noncomputable def factorForward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
-    StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m→
-      MultiWalkSource.Factor F I (setLengths l b c n m)
-  | .inl (.inl f)=>.inl f
-  | .inl (.inr ⟨j,(e,u)⟩)=>
-      if hjb : j=b then False.elim (by
-        have he:=e.isLt
-        simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] at he)
-      else if hjc : j=c then False.elim (by
-        have he:=e.isLt
-        simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] at he)
-      else .inr ⟨j,(⟨e.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hjc] using e.isLt⟩,u)⟩
-  | .inr (.inl e,u)=>.inr ⟨b,(⟨e.val,by simpa only [setLengths_left l b c hbc n m] using e.isLt⟩,u)⟩
-  | .inr (.inr e,u)=>.inr ⟨c,(⟨e.val,by simpa only [setLengths_right l b c n m] using e.isLt⟩,u)⟩
+/-- Classify a walk as `b`, `c` or another walk. -/
+noncomputable def walkClass (b c : I) (i : I) : {j : I // j≠b ∧ j≠c}⊕Fin 2 :=
+  if hb : i=b then .inr 0 else if hc : i=c then .inr 1 else .inl ⟨i,hb,hc⟩
 
-noncomputable def factorBackward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
-    MultiWalkSource.Factor F I (setLengths l b c n m)→
-      StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m
-  | .inl f=>.inl (.inl f)
-  | .inr ⟨j,(e,u)⟩=>
-      if hjb : j=b then .inr (.inl ⟨e.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] using e.isLt⟩,u)
-      else if hjc : j=c then .inr (.inr ⟨e.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] using e.isLt⟩,u)
-      else .inl (.inr ⟨j,(⟨e.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hjc] using e.isLt⟩,u)⟩)
+/-- The walks `b`, `c` and the other walks. -/
+noncomputable def walkSplit (b c : I) (hbc : b≠c) : {j : I // j≠b ∧ j≠c}⊕Fin 2≃I where
+  toFun
+    | .inl j=>j.val
+    | .inr k=>if k=0 then b else c
+  invFun:=walkClass b c
+  left_inv:=by
+    rintro (⟨j,hb,hc⟩|k)
+    · simp [walkClass,hb,hc]
+    · fin_cases k <;> simp [walkClass,Ne.symm hbc]
+  right_inv i:=by
+    unfold walkClass
+    split_ifs with hb hc <;> simp [*]
 
-theorem factorBackward_forward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
-    (x : StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m) :
-    factorBackward l b c hbc n m (factorForward l b c hbc n m x)=x:=by
-  cases x with
-  | inr x=>rcases x with ⟨e,u⟩;cases e <;> simp [factorForward,factorBackward,Ne.symm hbc]
-  | inl x=>
-    cases x with
-    | inl f=>rfl
-    | inr x=>
-      rcases x with ⟨j,e,u⟩
-      by_cases hjb : j=b
-      · have he : False:=by
-          simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] using e.isLt
-        exact he.elim
-      · by_cases hjc : j=c
-        · have he : False:=by
-            simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] using e.isLt
-          exact he.elim
-        · simp only [factorForward,factorBackward,dite_eq_right hjb,dite_eq_right hjc]
+theorem walkLengths (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
+    Selection.Lengths (walkSplit b c hbc) (setLengths l b c n m) (setLengths l b c 0 0) ![n,m]
+      (fun j=>l j.val) where
+  sel k:=by fin_cases k <;> simp [walkSplit,setLengths_left l b c hbc,setLengths_right]
+  zero k:=by fin_cases k <;> simp [walkSplit,setLengths_left l b c hbc,setLengths_right]
+  kept j:=by simp [walkSplit,setLengths_other l b c j.val _ _ j.property.1 j.property.2]
+  row j:=by simp [walkSplit,setLengths_other l b c j.val _ _ j.property.1 j.property.2]
 
-theorem factorForward_backward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
-    (x : MultiWalkSource.Factor F I (setLengths l b c n m)) :
-    factorForward l b c hbc n m (factorBackward l b c hbc n m x)=x:=by
-  cases x with
-  | inl f=>rfl
-  | inr x=>
-    rcases x with ⟨j,e,u⟩
-    by_cases hjb : j=b
-    · subst j
-      simp [factorBackward,factorForward]
-    · by_cases hjc : j=c
-      · subst j
-        simp [factorBackward,factorForward,Ne.symm hbc]
-      · simp only [factorBackward,factorForward,dite_eq_right hjb,dite_eq_right hjc]
+/-- The two-walk stationary model is the multi-walk model over `Fin 2`. -/
+def twoFactorEquiv (G : Type) (n m : ℕ) :
+    StationaryTwoWalkSource.Factor G n m≃MultiWalkSource.Factor G (Fin 2) ![n,m] where
+  toFun
+    | .inl g=>.inl g
+    | .inr (.inl e,u)=>.inr ⟨0,(e,u)⟩
+    | .inr (.inr e,u)=>.inr ⟨1,(e,u)⟩
+  invFun
+    | .inl g=>.inl g
+    | .inr ⟨j,(e,u)⟩=>match j,e with
+      | 0,e=>.inr (.inl e,u)
+      | 1,e=>.inr (.inr e,u)
+  left_inv:=by rintro (g|⟨e|e,u⟩) <;> rfl
+  right_inv:=by
+    rintro (g|⟨j,e,u⟩)
+    · rfl
+    · fin_cases j <;> rfl
 
 noncomputable def factorEquiv (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
     StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m≃
-      MultiWalkSource.Factor F I (setLengths l b c n m) where
-  toFun:=factorForward l b c hbc n m
-  invFun:=factorBackward l b c hbc n m
-  left_inv:=factorBackward_forward l b c hbc n m
-  right_inv:=factorForward_backward l b c hbc n m
+      MultiWalkSource.Factor F I (setLengths l b c n m):=
+  (twoFactorEquiv _ n m).trans (Selection.factorEquiv (walkLengths l b c hbc n m))
+
+noncomputable def factorForward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
+    StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m→
+      MultiWalkSource.Factor F I (setLengths l b c n m) := factorEquiv l b c hbc n m
+
+/-- A factor of another walk keeps its walk and its position. -/
+theorem factorForward_other (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) {j : I}
+    (e : Fin (setLengths l b c 0 0 j)) (u : Fin 4) :
+    factorForward (F:=F) l b c hbc n m (.inl (.inr ⟨j,(e,u)⟩))=
+      .inr ⟨j,(⟨e.val,(walkLengths l b c hbc n m).lt_of_retained e.isLt⟩,u)⟩ := rfl
 
 theorem factorEquiv_degree (r : F→ℕ) (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
     (x : StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m) :
     MultiWalkSource.degree r (setLengths l b c n m) (factorEquiv l b c hbc n m x)=
       StationaryTwoWalkSource.degree (retainedDegree r l b c) n m x:=by
-  cases x with
-  | inr x=>rcases x with ⟨e,u⟩;cases e <;> rfl
-  | inl x=>
-    cases x with
-    | inl f=>rfl
-    | inr x=>
-      rcases x with ⟨j,e,u⟩
-      by_cases hjb : j=b
-      · have he : False:=by
-          simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] using e.isLt
-        exact he.elim
-      · by_cases hjc : j=c
-        · have he : False:=by
-            simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] using e.isLt
-          exact he.elim
-        · change MultiWalkSource.degree r _ (factorForward l b c hbc n m (.inl (.inr ⟨j,(e,u)⟩)))=_
-          rw [factorForward,dite_eq_right hjb,dite_eq_right hjc]
-          rfl
+  rcases x with (x|x)|⟨e|e,u⟩ <;> rfl
 
 noncomputable def slotEquiv (r : F→ℕ) (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
     GlobalSlots (StationaryTwoWalkSource.degree (retainedDegree r l b c) n m)≃
@@ -155,10 +128,6 @@ end
 
 section
 
-/-! Full original-row chart for the generic selected-two-copy model.
-Every original source attachment and every unselected walk position is
-retained. The generated relation is transported through all actual mates,
-with no row-kernel or quotient supplied as a premise. -/
 open scoped Classical
 namespace EllipsoidFitting.Graph.MultiWalkSource.TwoWalk
 open InitialWrapHermite
@@ -167,123 +136,68 @@ variable {F R I : Type}
 
 abbrev RetainedRow (l : I→ℕ) (b c : I) := R ⊕ EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical.TwoWalk.OtherWalkRows l b c
 
-noncomputable def rowForward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
-    StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m→ MultiWalkSource.Row R I (setLengths l b c n m)
-  | .inl (.inl v)=>.inl v
-  | .inl (.inr ⟨j,v⟩)=>.inr ⟨j.val,⟨v.val,by
-      simpa only [setLengths_other l b c j.val n m j.property.1 j.property.2] using v.isLt⟩⟩
-  | .inr (.inl v)=>.inr ⟨b,⟨v.val,by simpa only [setLengths_left l b c hbc n m] using v.isLt⟩⟩
-  | .inr (.inr v)=>.inr ⟨c,⟨v.val,by simpa only [setLengths_right] using v.isLt⟩⟩
-
-noncomputable def rowBackward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
-    MultiWalkSource.Row R I (setLengths l b c n m)→ StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m
-  | .inl v=>.inl (.inl v)
-  | .inr ⟨j,v⟩=>if hjb : j=b then .inr (.inl ⟨v.val,by
-      simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] using v.isLt⟩)
-      else if hjc : j=c then .inr (.inr ⟨v.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] using v.isLt⟩)
-      else .inl (.inr ⟨⟨j,hjb,hjc⟩,⟨v.val,by
-        simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hjc] using v.isLt⟩⟩)
-
-theorem rowBackward_forward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
-    (v : StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m) :
-    rowBackward (R:=R) l b c hbc n m (rowForward (R:=R) l b c hbc n m v)=v := by
-  cases v with
-  | inl v=>cases v with
-    | inl v=>rfl
-    | inr v=>
-      rcases v with ⟨j,v⟩
-      simp only [rowForward,rowBackward,dite_eq_right j.property.1,dite_eq_right j.property.2]
-  | inr v=>cases v <;> simp [rowForward,rowBackward,Ne.symm hbc]
-
-theorem rowForward_backward (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
-    (v : MultiWalkSource.Row R I (setLengths l b c n m)) : rowForward (R:=R) l b c hbc n m (rowBackward (R:=R) l b c hbc n m v)=v := by
-  cases v with
-  | inl v=>rfl
-  | inr v=>
-    rcases v with ⟨j,v⟩
-    by_cases hjb : j=b
-    · subst j;simp [rowForward,rowBackward]
-    · by_cases hjc : j=c
-      · subst j;simp [rowForward,rowBackward,Ne.symm hbc]
-      · simp only [rowBackward,dite_eq_right hjb,dite_eq_right hjc,rowForward]
+/-- Two-walk stationary rows are the multi-walk rows over `Fin 2`. -/
+def twoRowEquiv (S : Type) (n m : ℕ) :
+    StationaryTwoWalkSource.PhysicalRow S n m≃MultiWalkSource.Row S (Fin 2) ![n,m] where
+  toFun
+    | .inl q=>.inl q
+    | .inr (.inl q)=>.inr ⟨0,q⟩
+    | .inr (.inr q)=>.inr ⟨1,q⟩
+  invFun
+    | .inl q=>.inl q
+    | .inr ⟨j,q⟩=>match j,q with
+      | 0,q=>.inr (.inl q)
+      | 1,q=>.inr (.inr q)
+  left_inv:=by rintro (q|q|q) <;> rfl
+  right_inv:=by
+    rintro (q|⟨j,q⟩)
+    · rfl
+    · fin_cases j <;> rfl
 
 noncomputable def rowEquiv (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ) :
-    StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m≃MultiWalkSource.Row R I (setLengths l b c n m) where
-  toFun:=rowForward (R:=R) l b c hbc n m
-  invFun:=rowBackward (R:=R) l b c hbc n m
-  left_inv:=rowBackward_forward (R:=R) l b c hbc n m
-  right_inv:=rowForward_backward (R:=R) l b c hbc n m
+    StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m≃
+      MultiWalkSource.Row R I (setLengths l b c n m) :=
+  (twoRowEquiv _ n m).trans (Selection.rowEquiv (walkLengths l b c hbc n m))
+
+theorem walkClass_zero (l : I→ℕ) (b c : I) (i : I) (k : Fin 2) (h : walkClass b c i=.inr k) :
+    setLengths l b c 0 0 i=0 := by
+  unfold walkClass at h
+  split_ifs at h with hb hc
+  · subst hb; simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength]
+  · subst hc; simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength]
+
+theorem walkClass_kept (l : I→ℕ) (b c : I) (i : I) (j : {j : I // j≠b ∧ j≠c})
+    (h : walkClass b c i=.inl j) : l j.val=setLengths l b c 0 0 i := by
+  unfold walkClass at h
+  split_ifs at h with hb hc
+  cases h
+  exact (setLengths_other l b c i 0 0 hb hc).symm
 
 noncomputable def retainedAttachment (α : F→ Attachment R I) (l : I→ℕ) (b c : I) :
-    RetainedFactor (F:=F) l b c→ RetainedRow (R:=R) l b c⊕(Fin 2×Fin 2)
-  | .inl f=>match α f with
-    | .inl v=>.inl (.inl v)
-    | .inr (j,t)=>if hjb : j=b then .inr (0,t)
-        else if hjc : j=c then .inr (1,t)
-        else .inl (.inr ⟨⟨j,hjb,hjc⟩,if t=0 then 0 else Fin.last (l j)⟩)
-  | .inr ⟨j,(e,u)⟩=>if hjb : j=b then False.elim (by
-      have he:=e.isLt
-      simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb] at he)
-      else if hjc : j=c then False.elim (by
-        have he:=e.isLt
-        simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] at he)
-      else .inl (.inr ⟨⟨j,hjb,hjc⟩,⟨if u.val<2 then e.val else e.val+1,by
-        have he : e.val< l j:=by
-          simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hjc] using e.isLt
-        change (if u.val<2 then e.val else e.val+1)< l j+1
-        split_ifs <;> omega⟩⟩)
+    RetainedFactor (F:=F) l b c→ RetainedRow (R:=R) l b c⊕(Fin 2×Fin 2) :=
+  Selection.retainedAttachment (walkClass b c) (walkClass_zero l b c) (walkClass_kept l b c) α
+
+theorem two_factorRow {G S : Type} (a : G→ Attachment S (Fin 2)) (n m : ℕ)
+    (z : StationaryTwoWalkSource.Factor G n m) :
+    twoRowEquiv S n m (StationaryTwoWalkSource.factorRow a n m z)=
+      MultiWalkSource.factorRow a ![n,m] (twoFactorEquiv G n m z) := by
+  rcases z with g|⟨e|e,u⟩
+  · rcases ha : a g with q|⟨j,t⟩
+    · simp [StationaryTwoWalkSource.factorRow,MultiWalkSource.factorRow,ha,attachRow,twoRowEquiv,
+        twoFactorEquiv]
+    · fin_cases j <;> simp [StationaryTwoWalkSource.factorRow,MultiWalkSource.factorRow,ha,attachRow,
+        twoRowEquiv,twoFactorEquiv,StationaryTwoWalkSource.walkEndpoint] <;> rfl
+  · rfl
+  · rfl
 
 theorem factorRow_chart (α : F→ Attachment R I) (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
     (z : StationaryTwoWalkSource.Factor (RetainedFactor (F:=F) l b c) n m) :
     rowEquiv (R:=R) l b c hbc n m (StationaryTwoWalkSource.factorRow (retainedAttachment α l b c) n m z)=
       MultiWalkSource.factorRow α (setLengths l b c n m) (factorEquiv l b c hbc n m z):=by
-  cases z with
-  | inr z=>
-    rcases z with ⟨ed,u⟩
-    cases ed <;>
-      simp only [StationaryTwoWalkSource.factorRow,rowEquiv,Equiv.coe_fn_mk,rowForward,
-        factorEquiv,factorForward,MultiWalkSource.factorRow]
-    all_goals split_ifs <;> rfl
-  | inl z=>
-    cases z with
-    | inl f=>
-      cases hα : α f with
-      | inl v=>simp [StationaryTwoWalkSource.factorRow,retainedAttachment,hα,rowEquiv,rowForward,
-          factorEquiv,factorForward,MultiWalkSource.factorRow,attachRow]
-      | inr x=>
-        rcases x with ⟨j,t⟩
-        by_cases hjb : j=b
-        · subst j
-          simp [StationaryTwoWalkSource.factorRow,retainedAttachment,hα,StationaryTwoWalkSource.walkEndpoint,
-            rowEquiv,rowForward,factorEquiv,factorForward,MultiWalkSource.factorRow,attachRow]
-          split_ifs <;> apply Fin.ext <;>
-            simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hbc]
-        · by_cases hjc : j=c
-          · subst j
-            simp [StationaryTwoWalkSource.factorRow,retainedAttachment,hα,StationaryTwoWalkSource.walkEndpoint,
-              rowEquiv,rowForward,factorEquiv,factorForward,MultiWalkSource.factorRow,attachRow,Ne.symm hbc]
-            split_ifs <;> apply Fin.ext <;>
-              simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength]
-          · simp [StationaryTwoWalkSource.factorRow,retainedAttachment,hα,hjb,hjc,rowEquiv,rowForward,
-              factorEquiv,factorForward,MultiWalkSource.factorRow,attachRow]
-            split_ifs <;> apply Fin.ext <;>
-              simp [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hjc]
-    | inr x=>
-      rcases x with ⟨j,e,u⟩
-      by_cases hjb : j=b
-      · have he : False:=by
-          simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjb,hbc] using e.isLt
-        exact he.elim
-      · by_cases hjc : j=c
-        · have he : False:=by
-            simpa [setLengths,CompressedLiftGram.SchurSourcePhysical.Stationary.setLength,hjc] using e.isLt
-          exact he.elim
-        · simp only [StationaryTwoWalkSource.factorRow,retainedAttachment,dite_eq_right hjb,dite_eq_right hjc,
-            Sum.map_inl,id_eq]
-          dsimp only [rowEquiv,factorEquiv]
-          simp only [Equiv.coe_fn_mk,factorForward,dite_eq_right hjb,dite_eq_right hjc,rowForward,MultiWalkSource.factorRow]
-          split_ifs <;> rfl
+  change Selection.rowEquiv (walkLengths l b c hbc n m) (twoRowEquiv _ n m
+    (StationaryTwoWalkSource.factorRow (retainedAttachment α l b c) n m z))=_
+  rw [two_factorRow]
+  exact Selection.factorRow_chart (walkLengths l b c hbc n m) α _
 
 theorem slotRow_chart (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
     (z : GlobalSlots (StationaryTwoWalkSource.degree (retainedDegree r l b c) n m)) :
@@ -295,48 +209,13 @@ section Chart
 variable (r : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ) (b c : I) (hbc : b≠c) (n m : ℕ)
   (P : StationaryTwoWalkSource.RawPairing (retainedDegree r l b c) n m)
 
-theorem rowSetoid_forward_le :
-    StationaryTwoWalkSource.rowSetoid (retainedDegree r l b c) (retainedAttachment α l b c) n m P≤
-      Setoid.comap (rowEquiv (R:=R) l b c hbc n m)
-        (MultiWalkSource.rowSetoid r α (setLengths l b c n m) (rawPairingEquiv r l b c hbc n m P)):=by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    have he:=MultiWalkSource.rowSetoid_mate r α (setLengths l b c n m) (rawPairingEquiv r l b c hbc n m P)
-      (slotEquiv r l b c hbc n m z)
-    rw [rawPairingEquiv_mate,←slotRow_chart,←slotRow_chart] at he
-    exact he
-
-theorem rowSetoid_backward_le :
-    MultiWalkSource.rowSetoid r α (setLengths l b c n m) (rawPairingEquiv r l b c hbc n m P)≤
-      Setoid.comap (rowEquiv (R:=R) l b c hbc n m).symm
-        (StationaryTwoWalkSource.rowSetoid (retainedDegree r l b c) (retainedAttachment α l b c) n m P):=by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    obtain ⟨z,rfl⟩:=(slotEquiv r l b c hbc n m).surjective z
-    change (StationaryTwoWalkSource.rowSetoid _ _ _ _ P).r
-      ((rowEquiv (R:=R) l b c hbc n m).symm (MultiWalkSource.factorRow α _
-        ((rawPairingEquiv r l b c hbc n m P).val (slotEquiv r l b c hbc n m z)).1))
-      ((rowEquiv (R:=R) l b c hbc n m).symm (MultiWalkSource.factorRow α _ (slotEquiv r l b c hbc n m z).1))
-    rw [rawPairingEquiv_mate,←slotRow_chart,←slotRow_chart,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact StationaryTwoWalkSource.rowSetoid_mate _ _ _ _ P z
-
 theorem rowSetoid_chart_iff
     (x y : StationaryTwoWalkSource.PhysicalRow (RetainedRow (R:=R) l b c) n m) :
     (StationaryTwoWalkSource.rowSetoid (retainedDegree r l b c) (retainedAttachment α l b c) n m P).r x y↔
       (MultiWalkSource.rowSetoid r α (setLengths l b c n m) (rawPairingEquiv r l b c hbc n m P)).r
-        (rowEquiv (R:=R) l b c hbc n m x) (rowEquiv (R:=R) l b c hbc n m y):=by
-  constructor
-  · intro h;exact rowSetoid_forward_le r α l b c hbc n m P h
-  · intro h
-    have he:=rowSetoid_backward_le r α l b c hbc n m P h
-    change (StationaryTwoWalkSource.rowSetoid _ _ _ _ P).r
-      ((rowEquiv (R:=R) l b c hbc n m).symm (rowEquiv (R:=R) l b c hbc n m x))
-      ((rowEquiv (R:=R) l b c hbc n m).symm (rowEquiv (R:=R) l b c hbc n m y)) at he
-    simpa only [Equiv.symm_apply_apply] using he
+        (rowEquiv (R:=R) l b c hbc n m x) (rowEquiv (R:=R) l b c hbc n m y):=
+  MateSetoid.rel_iff_of_chart (slotEquiv r l b c hbc n m) (rowEquiv (R:=R) l b c hbc n m)
+    (fun z=>(slotRow_chart r α l b c hbc n m z).symm) (rawPairingEquiv_mate r l b c hbc n m P) x y
 
 noncomputable def rowQuotientChartEquiv :
     Quotient (StationaryTwoWalkSource.rowSetoid (retainedDegree r l b c) (retainedAttachment α l b c) n m P)≃

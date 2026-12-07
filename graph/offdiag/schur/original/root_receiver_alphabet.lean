@@ -33,46 +33,6 @@ private theorem source_double_sum_fintype_transport {A B V : Type*} [AddCommMono
   cases hb
   exact h
 
-/-- This is the actual head/tail embedding bijection; the tail is the
-unchanged original source sample labeling. -/
-private def sourceHeadTailEquiv (n : ℕ) (α : Type*) :
-    (Fin (n+1) ↪ α) ≃ Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s} where
-  toFun S := ⟨S 0, Fin.Embedding.tail S, by
-    rintro ⟨b, hb⟩
-    have hh := congrArg Fin.val (S.injective hb)
-    change (b : ℕ)+1=0 at hh
-    omega⟩
-  invFun p := Fin.Embedding.cons p.2.val p.2.property
-  left_inv S := by
-    apply Function.Embedding.ext
-    intro b
-    refine Fin.cases ?_ (fun r => ?_) b <;> rfl
-  right_inv p := by
-    rcases p with ⟨a,s,hs⟩
-    rfl
-
-private theorem source_sum_head_tail {n : ℕ} {α V : Type*}
-    [Fintype α] [DecidableEq α] [AddCommMonoid V] (F : α → (Fin n ↪ α) → V) :
-    (∑ S : Fin (n+1) ↪ α, F (S 0) (Fin.Embedding.tail S))=
-      ∑ a : α, ∑ s : Fin n ↪ α,
-        if a ∉ Set.range s then F a s else 0 := by
-  calc
-    _=∑ p : Σ a : α, {s : Fin n ↪ α // a ∉ Set.range s},
-        F p.1 p.2.val := by
-      apply Fintype.sum_equiv (sourceHeadTailEquiv n α)
-      intro S
-      rfl
-    _=∑ a : α, ∑ s : {s : Fin n ↪ α // a ∉ Set.range s},
-        F a s.val := by rw [Fintype.sum_sigma]
-    _=_ := by
-      apply Finset.sum_congr rfl
-      intro a _
-      calc
-        _=∑ s ∈ Finset.univ.filter (fun s : Fin n ↪ α => a ∉ Set.range s),
-            F a s :=
-          (Finset.sum_subtype _ (by intro s; simp) _).symm
-        _=_ := by rw [Finset.sum_filter]
-
 /-- The original source column with its two actual boundary coordinates. -/
 noncomputable def sourceColumnScalar (τ : FramedShape)
     (v : Fin m → Fin d → ℝ) (a : Fin m) (s : Fin τ.squares ↪ Fin m)
@@ -106,7 +66,7 @@ theorem rootPairFreshSampleWeight_eq_sourceFresh (τ : FramedShape)
         if a ∉ Set.range s then
           (∑ c : Fin (τ.interior+2) ↪ Fin d, sourceColumnScalar τ v a s c) • Pi.single a 1
         else 0 := by
-      exact source_sum_head_tail
+      exact WrapProductBridge.sum_head_tail
         (fun (a : Fin m) (s : Fin τ.squares ↪ Fin m) =>
           (∑ c : Fin (τ.interior+2) ↪ Fin d, sourceColumnScalar τ v a s c) • Pi.single a (1 : ℝ))
     _=∑ a : Fin m, sourceFreshSampleWeight τ v a • Pi.single a 1 := by

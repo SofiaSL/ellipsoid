@@ -267,12 +267,7 @@ private theorem singletonLowerPort_label_injective
     (Y : SingletonLowerLabels l b S P (d:=d) (m:=m))
     (hY : ChartCircleProper l b n S P Y.2) :
     Function.Injective (fun u : Fin 2=>Y.2 (Quotient.mk _ (.inr (e,u)))) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hY.2 e h)
-  · exact False.elim (hY.2 e h.symm)
-  · rfl
+  exact injective_fin_two fun h => hY.2 e h
 
 theorem singletonMergeLabels_chartCircleProper
     (Y : SingletonLowerLabels l b S P (d:=d) (m:=m))

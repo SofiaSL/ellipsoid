@@ -184,12 +184,7 @@ theorem interiorSplit_proper (X : InteriorUpperLabels e π P (d:=d) (m:=m))
     exact hX.2.2 (oldEdge (t:=1) e.succ a)
 private theorem interior_port_injective (Y : ChartLabels P d m) (hY : ChartCircleProper P Y.2) :
     Function.Injective (fun u : Fin 2=>Y.2 (Quotient.mk _ (.inr (e,u)))) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hY.2.2 e h)
-  · exact False.elim (hY.2.2 e h.symm)
-  · rfl
+  exact injective_fin_two fun h => hY.2.2 e h
 theorem interiorMerge_proper (Y : ChartLabels P d m) (hY : ChartCircleProper P Y.2) (x : Fin m) :
     ChartCircleProper _ (interiorMerge e π P (Y,x)).2 := by
   refine ⟨?_,?_,?_⟩

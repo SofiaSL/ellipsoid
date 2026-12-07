@@ -88,8 +88,7 @@ theorem gramOrderedLeadingRetainedEdge_val (j : Fin (k-n)) :
 
 theorem gramOrderedLeadingRetainedEdge_root (j : Fin (k-n)) (hj : j.val = 0) :
     (gramOrderedLeadingRetainedEdge hk hn hn0 hq i j).val = 0 := by
-  rw [gramOrderedLeadingRetainedEdge_val]
-  split_ifs <;> omega
+  grind [gramOrderedLeadingRetainedEdge_val]
 
 def gramOrderedLeadingRetainedSlot (x : GramWickSlot (k-n)) : GramWickSlot k :=
   gramLocalCyclicSlot hk (gramChronologicalEdgeAt hk
@@ -337,10 +336,7 @@ theorem gramOrderedLeadingErase_rebuild {k n : ℕ} (hk : 0< k) (hn : n≤ k) (h
       (gramOrderedLeadingEraseRaw (k:=k) (n:=n) hk hn hn0 hq i (gramMinimalConfigurationRaw A) hc).1) :
     gramOrderedLeadingInsert hk hn hn0 hq i P
       (gramOrderedLeadingErase hk hn hn0 hq i A hclose hc) = A := by
-  apply gramMinimalConfigurationRaw_injective
-  rw [gramOrderedLeadingInsert_raw,
-    gramOrderedLeadingErase_raw hk hn hn0 hq i A hclose hc,hP]
-  exact gramOrderedLeadingEraseRaw_rebuild hk hn hn0 hq i (gramMinimalConfigurationRaw A) hc
+  grind [gramMinimalConfigurationRaw_injective, gramOrderedLeadingInsert_raw, gramOrderedLeadingErase_raw, gramOrderedLeadingEraseRaw_rebuild]
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.local.closed_interval
 
 /-!
@@ -238,55 +239,31 @@ noncomputable def gramClosedIntervalSlotEquiv {k n : ℕ} (hk : 0 < k)
     gramClosedIntervalSlotEquiv hk a hn (.inr x)=
       gramLocalCyclicSlot hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) x := rfl
 
+/-- Gluing retains original Gaussian factor colors, as well as mates. -/
+noncomputable def gramClosedIntervalGlue {k n : ℕ} (hk : 0 < k)
+    (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n)) :
+    GramRawPairing k :=
+  Wick.Pairing.glue (gramClosedIntervalSlotEquiv hk a hn)
+    (.of_injective (gramWickSlot_factor_injective k)) P Q
+
 noncomputable def gramClosedIntervalGluedPerm {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n)) :
-    Equiv.Perm (GramWickSlot k) :=
-  (gramClosedIntervalSlotEquiv hk a hn).symm.trans
-    ((Equiv.sumCongr P.val Q.val).trans (gramClosedIntervalSlotEquiv hk a hn))
+    Equiv.Perm (GramWickSlot k) := (gramClosedIntervalGlue hk a hn P Q).val
 
 @[simp] theorem gramClosedIntervalGluedPerm_local {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n))
     (x : GramWickSlot n) :
     gramClosedIntervalGluedPerm hk a hn P Q (gramLocalCyclicSlot hk a hn x)=
-      gramLocalCyclicSlot hk a hn (P.val x) := by
-  change gramClosedIntervalSlotEquiv hk a hn (Equiv.sumCongr P.val Q.val
-    ((gramClosedIntervalSlotEquiv hk a hn).symm
-      (gramClosedIntervalSlotEquiv hk a hn (.inl x))))=_
-  rw [Equiv.symm_apply_apply]
-  rfl
+      gramLocalCyclicSlot hk a hn (P.val x) :=
+  Wick.Pairing.glue_inl ..
 
 @[simp] theorem gramClosedIntervalGluedPerm_exterior {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n))
     (x : GramWickSlot (k-n)) :
     gramClosedIntervalGluedPerm hk a hn P Q
       (gramLocalCyclicSlot hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) x)=
-      gramLocalCyclicSlot hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) (Q.val x) := by
-  change gramClosedIntervalSlotEquiv hk a hn (Equiv.sumCongr P.val Q.val
-    ((gramClosedIntervalSlotEquiv hk a hn).symm
-      (gramClosedIntervalSlotEquiv hk a hn (.inr x))))=_
-  rw [Equiv.symm_apply_apply]
-  rfl
-
-/-- Gluing retains original Gaussian factor colors, as well as mates. -/
-noncomputable def gramClosedIntervalGlue {k n : ℕ} (hk : 0 < k)
-    (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n)) :
-    GramRawPairing k := by
-  refine ⟨gramClosedIntervalGluedPerm hk a hn P Q,?_,?_⟩
-  · intro x
-    obtain ⟨y,rfl⟩ := (gramClosedIntervalSlotEquiv hk a hn).surjective x
-    cases y with
-    | inl y => simp only [gramClosedIntervalSlotEquiv_inl,gramClosedIntervalGluedPerm_local,P.property.1]
-    | inr y => simp only [gramClosedIntervalSlotEquiv_inr,gramClosedIntervalGluedPerm_exterior,Q.property.1]
-  · intro x h
-    obtain ⟨y,rfl⟩ := (gramClosedIntervalSlotEquiv hk a hn).surjective x
-    cases y with
-    | inl y =>
-      rw [gramClosedIntervalSlotEquiv_inl,gramClosedIntervalGluedPerm_local] at h
-      exact P.property.2 y (gramLocalCyclicFactor_injective hk a hn h)
-    | inr y =>
-      rw [gramClosedIntervalSlotEquiv_inr,gramClosedIntervalGluedPerm_exterior] at h
-      exact Q.property.2 y (gramLocalCyclicFactor_injective hk
-        (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) h)
+      gramLocalCyclicSlot hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) (Q.val x) :=
+  Wick.Pairing.glue_inr ..
 
 /-- The inserted local word is genuinely closed under its glued mates. -/
 theorem gramClosedIntervalGlue_mateClosed {k n : ℕ} (hk : 0 < k)

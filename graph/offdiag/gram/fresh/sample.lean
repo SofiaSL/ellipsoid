@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.endpoint_slots
 import graph.offdiag.gram.one_edge_loop
 
@@ -176,59 +177,27 @@ theorem gramFreshSlotEquiv_new (n : ℕ) (π : Equiv.Perm (Fin 2)) (x : GramWick
   rw [gramFreshSlotSwitch_endpoint]
   simp [gramEndpointSlot,Fin.castSucc_ne_last]
 
+/-- No original Gaussian color is folded together by insertion: the one-loop pairing glued into
+`P` along `gramFreshSlotEquiv`. -/
+noncomputable def gramFreshInsert (n : ℕ) (π : Equiv.Perm (Fin 2))
+    (P : GramRawPairing (n+1)) : GramRawPairing (n+2) :=
+  Wick.Pairing.glue (gramFreshSlotEquiv n π)
+    (.of_injective (gramWickSlot_factor_injective (n+2))) P gramOneLoopRawPairing
+
 /-- Exact inserted original mate permutation. -/
 noncomputable def gramFreshInsertedPerm (n : ℕ) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing (n+1)) :
-    Equiv.Perm (GramWickSlot (n+2)) :=
-  (gramFreshSlotEquiv n π).symm.trans
-    ((Equiv.sumCongr P.val gramOneLoopRawPairing.val).trans (gramFreshSlotEquiv n π))
+    Equiv.Perm (GramWickSlot (n+2)) := (gramFreshInsert n π P).val
 
 @[simp] theorem gramFreshInsertedPerm_old (n : ℕ) (π : Equiv.Perm (Fin 2))
     (P : GramRawPairing (n+1)) (x : GramWickSlot (n+1)) :
-    gramFreshInsertedPerm n π P (gramFreshOldSlot n π x)=gramFreshOldSlot n π (P.val x) := by
-  simp only [gramFreshOldSlot_apply,gramFreshInsertedPerm,Equiv.trans_apply,
-    Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inl]
+    gramFreshInsertedPerm n π P (gramFreshOldSlot n π x)=gramFreshOldSlot n π (P.val x) :=
+  Wick.Pairing.glue_inl (gramFreshSlotEquiv n π) _ P _ x
 
 @[simp] theorem gramFreshInsertedPerm_new (n : ℕ) (π : Equiv.Perm (Fin 2))
     (P : GramRawPairing (n+1)) (x : GramWickSlot 1) :
     gramFreshInsertedPerm n π P (gramFreshNewSlot n π x)=
-      gramFreshNewSlot n π (gramOneLoopRawPairing.val x) := by
-  simp only [gramFreshNewSlot_apply,gramFreshInsertedPerm,Equiv.trans_apply,
-    Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inr]
-
-private theorem gramFreshSlot_factor_injective {k : ℕ} :
-    Function.Injective (fun x : GramWickSlot k => x.1) :=
-  (gramFreshFactorSlotEquiv k).symm.injective
-
-set_option maxRecDepth 4000 in
-/-- No original Gaussian color is folded together by insertion. -/
-noncomputable def gramFreshInsert (n : ℕ) (π : Equiv.Perm (Fin 2))
-    (P : GramRawPairing (n+1)) : GramRawPairing (n+2) := by
-  refine ⟨gramFreshInsertedPerm n π P,?_,?_⟩
-  · intro x
-    obtain ⟨y,rfl⟩ := (gramFreshSlotEquiv n π).surjective x
-    cases y with
-    | inl y =>
-      change gramFreshInsertedPerm n π P (gramFreshInsertedPerm n π P (gramFreshOldSlot n π y))=
-        gramFreshOldSlot n π y
-      rw [gramFreshInsertedPerm_old,gramFreshInsertedPerm_old,P.property.1]
-    | inr y =>
-      change gramFreshInsertedPerm n π P (gramFreshInsertedPerm n π P (gramFreshNewSlot n π y))=
-        gramFreshNewSlot n π y
-      rw [gramFreshInsertedPerm_new,gramFreshInsertedPerm_new,gramOneLoopRawPairing.property.1]
-  · intro x h
-    have he := gramFreshSlot_factor_injective h
-    obtain ⟨y,rfl⟩ := (gramFreshSlotEquiv n π).surjective x
-    cases y with
-    | inl y =>
-      change gramFreshInsertedPerm n π P (gramFreshOldSlot n π y)=gramFreshOldSlot n π y at he
-      rw [gramFreshInsertedPerm_old] at he
-      exact P.property.2 y (congrArg (fun z : GramWickSlot (n+1) => z.1)
-        ((gramFreshOldSlot n π).injective he))
-    | inr y =>
-      change gramFreshInsertedPerm n π P (gramFreshNewSlot n π y)=gramFreshNewSlot n π y at he
-      rw [gramFreshInsertedPerm_new] at he
-      exact gramOneLoopRawPairing.property.2 y (congrArg (fun z : GramWickSlot 1 => z.1)
-        ((gramFreshNewSlot n π).injective he))
+      gramFreshNewSlot n π (gramOneLoopRawPairing.val x) :=
+  Wick.Pairing.glue_inr (gramFreshSlotEquiv n π) _ P _ x
 
 @[simp] theorem gramFreshInsert_old (n : ℕ) (π : Equiv.Perm (Fin 2))
     (P : GramRawPairing (n+1)) (x : GramWickSlot (n+1)) :

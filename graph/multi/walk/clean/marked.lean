@@ -110,20 +110,14 @@ noncomputable def chronologicalCleanStreamEquiv :
 
 @[simp] theorem chronologicalCleanStreamEquiv_units (X : RawCleanUnitState r α N) (i : Fin N) :
     X.units i=((chronologicalCleanStreamEquiv X).2 i).length := by
-  rw [chronologicalCleanStreamEquiv_word,List.length_reverse]
-  exact cleanStreamEquiv_units X i
+  grind [chronologicalCleanStreamEquiv_word, cleanStreamEquiv_units]
 
 theorem chronologicalCleanStreamEquiv_length (X : RawCleanUnitState r α N) (b : I) :
     X.length b=(chronologicalCleanStreamEquiv X).1.val.length b+
       ∑j,((if (chronologicalCleanStreamEquiv X).1.val.source j=b then 1 else 0)+
         (if (chronologicalCleanStreamEquiv X).1.val.target j=b then 1 else 0))*
           ((chronologicalCleanStreamEquiv X).2 j).length := by
-  refine (cleanStreamEquiv_length X b).trans ?_
-  rw [chronologicalCleanStreamEquiv_terminal]
-  congr 1
-  refine Finset.sum_congr (by ext j; simp) ?_
-  intro j _
-  rw [chronologicalCleanStreamEquiv_word,List.length_reverse]
+  grind [cleanStreamEquiv_length, chronologicalCleanStreamEquiv_terminal, chronologicalCleanStreamEquiv_word]
 
 /-- Actual intrinsic ordinals identify exactly the original letter
 positions in the complete clean-stream codec. -/
@@ -181,9 +175,7 @@ theorem cleanMarkedGapEquiv_parse (X : RawCleanUnitState r α N)
 theorem cleanMarkedGapEquiv_word (X : RawCleanUnitState r α N)
     (H : Finset (IntrinsicUnit X)) (i : Fin N) :
     MarkedWordGaps.write ((cleanMarkedGapEquiv (r:=r) (α:=α) ⟨X,H⟩).2 i)=
-      actualMarkedStream X H i := by
-  rw [cleanMarkedGapEquiv_parse]
-  exact MarkedWordGaps.write_parse (actualMarkedStream X H i)
+      actualMarkedStream X H i := by grind [cleanMarkedGapEquiv_parse, MarkedWordGaps.write_parse]
 
 theorem cleanMarkedGapEquiv_letters (X : RawCleanUnitState r α N)
     (H : Finset (IntrinsicUnit X)) (i : Fin N) :
@@ -197,9 +189,7 @@ theorem cleanMarkedGapEquiv_units (X : RawCleanUnitState r α N)
     (H : Finset (IntrinsicUnit X)) (i : Fin N) :
     X.units i=((cleanMarkedGapEquiv (r:=r) (α:=α) ⟨X,H⟩).2 i).2.length+
       MarkedWordGaps.unmarkedLength ((cleanMarkedGapEquiv (r:=r) (α:=α) ⟨X,H⟩).2 i) := by
-  have h:=congrArg List.length (cleanMarkedGapEquiv_letters X H i)
-  rw [List.length_map,MarkedWordGaps.write_length] at h
-  exact (chronologicalCleanStreamEquiv_units X i).trans h.symm
+  grind [cleanMarkedGapEquiv_letters, chronologicalCleanStreamEquiv_units, MarkedWordGaps.write_length]
 
 /-- One gap unit remains shared by its true source and target copies;
 OPEN contributes twice to that copy, with no independent endpoint list. -/

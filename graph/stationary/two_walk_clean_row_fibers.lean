@@ -1,3 +1,5 @@
+import graph.wick.fresh_class
+import graph.wick.glue
 import graph.stationary.two_walk_clean
 import graph.finite.row_slot_substitution_no_return
 
@@ -188,18 +190,15 @@ noncomputable def selectedSlot (r : F→ℕ) (e : Fin n) (f : Fin m)
 def Selected (r : F→ℕ) (e : Fin n) (f : Fin m) (side : Fin 2→ Fin 2)
     (z : GlobalSlots (degree r n m)) : Prop := ∃j u,selectedSlot r e f side j u=z
 
-inductive RowStep (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2)) (n m : ℕ) (P : RawPairing r n m) :
-    PhysicalRow R n m→ PhysicalRow R n m→ Prop
-  | mate (z : GlobalSlots (degree r n m)) : RowStep r a n m P
-      (factorRow a n m (P.val z).1) (factorRow a n m z.1)
-
+/-- Rows of a sample, related through the mates of `P`. -/
 def rowSetoid (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2)) (n m : ℕ) (P : RawPairing r n m) :
-    Setoid (PhysicalRow R n m) := Relation.EqvGen.setoid (RowStep r a n m P)
+    Setoid (PhysicalRow R n m) :=
+  MateSetoid.setoid (fun z : GlobalSlots (degree r n m) => factorRow a n m z.1) P.val
 
 theorem rowSetoid_mate (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2)) (n m : ℕ) (P : RawPairing r n m)
     (z : GlobalSlots (degree r n m)) :
     (rowSetoid r a n m P).r (factorRow a n m (P.val z).1) (factorRow a n m z.1) :=
-  Relation.EqvGen.rel _ _ (RowStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource
 
@@ -409,15 +408,15 @@ variable (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2)) (e : Fin n) (f : Fin m)
 
 noncomputable def quotientRowLabel (v : PhysicalRow R (n+1) (m+1)) :
     Quotient (rowSetoid r a n m P) ⊕ Fin 1 :=
-  Sum.map (Quotient.mk _) (fun _=>0) ((rowEquiv e f).symm v)
+  FreshClass.label (rowSetoid r a n m P) (rowEquiv e f) v
 
 theorem quotientRowLabel_old (v : PhysicalRow R n m) :
-    quotientRowLabel r a e f P (rowEquiv e f (.inl v))=.inl (Quotient.mk _ v) := by
-  simp only [quotientRowLabel,Equiv.symm_apply_apply,Sum.map_inl]
+    quotientRowLabel r a e f P (rowEquiv e f (.inl v))=.inl (Quotient.mk _ v) :=
+  FreshClass.label_old ..
 
 theorem quotientRowLabel_fresh (j : Fin 2) :
-    quotientRowLabel r a e f P (rowEquiv e f (.inr j))=.inr 0 := by
-  simp only [quotientRowLabel,Equiv.symm_apply_apply,Sum.map_inr]
+    quotientRowLabel r a e f P (rowEquiv e f (.inr j))=.inr 0 :=
+  FreshClass.label_fresh ..
 
 theorem quotientRowLabel_old_slot (z : GlobalSlots (degree r n m)) :
     quotientRowLabel r a e f P (factorRow a (n+1) (m+1)
@@ -539,57 +538,18 @@ theorem rowSetoid_old_lift : rowSetoid r a n m P≤ Setoid.comap
       exact hg
 
 include hP in
-theorem quotientRowLabel_kernel_le : Setoid.ker (quotientRowLabel r a e f P)≤
-    rowSetoid r a (n+1) (m+1)
-      (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P) := by
-  intro x y h
-  obtain ⟨x,rfl⟩:=(rowEquiv e f).surjective x
-  obtain ⟨y,rfl⟩:=(rowEquiv e f).surjective y
-  cases x with
-  | inl x=>
-    cases y with
-    | inl y=>
-      change quotientRowLabel r a e f P (rowEquiv e f (.inl x))=quotientRowLabel r a e f P (rowEquiv e f (.inl y)) at h
-      rw [quotientRowLabel_old,quotientRowLabel_old] at h
-      exact rowSetoid_old_lift r a e f side π P hP (Quotient.exact (Sum.inl.inj h))
-    | inr y=>
-      change quotientRowLabel r a e f P (rowEquiv e f (.inl x))=quotientRowLabel r a e f P (rowEquiv e f (.inr y)) at h
-      rw [quotientRowLabel_old,quotientRowLabel_fresh] at h
-      cases h
-  | inr x=>
-    cases y with
-    | inl y=>
-      change quotientRowLabel r a e f P (rowEquiv e f (.inr x))=quotientRowLabel r a e f P (rowEquiv e f (.inl y)) at h
-      rw [quotientRowLabel_fresh,quotientRowLabel_old] at h
-      cases h
-    | inr y=>exact fresh_rows_related r a e f side π P x y
+/-- The insertion adds exactly one row class, formed by the two fresh rows. -/
+theorem isExtension : FreshClass.IsExtension (rowSetoid r a n m P)
+    (rowSetoid r a (n+1) (m+1) (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)) (rowEquiv e f) :=
+  ⟨rowSetoid_le_label r a e f side π P hP, fun h=>rowSetoid_old_lift r a e f side π P hP h,
+    fresh_rows_related r a e f side π P⟩
 
-noncomputable def rowQuotientMap :
-    Quotient (rowSetoid r a (n+1) (m+1)
-      (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P))→
-      Quotient (rowSetoid r a n m P)⊕Fin 1 :=
-  Quotient.lift (quotientRowLabel r a e f P) (fun _ _ h=>rowSetoid_le_label r a e f side π P hP h)
-
+include hP in
 noncomputable def rowQuotientEquiv :
     Quotient (rowSetoid r a (n+1) (m+1)
       (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P))≃
-      Quotient (rowSetoid r a n m P)⊕Fin 1 := by
-  apply Equiv.ofBijective (rowQuotientMap r a e f side π P hP)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (quotientRowLabel_kernel_le r a e f side π P hP h)
-  · intro x
-    cases x with
-    | inl x=>
-      induction x using Quotient.inductionOn with
-      | h x=>exact ⟨Quotient.mk _ (rowEquiv e f (.inl x)),quotientRowLabel_old r a e f P x⟩
-    | inr j=>
-      have hj : j=0:=Subsingleton.elim _ _
-      subst j
-      exact ⟨Quotient.mk _ (rowEquiv e f (.inr 0)),quotientRowLabel_fresh r a e f P 0⟩
+      Quotient (rowSetoid r a n m P)⊕Fin 1 :=
+  (isExtension r a e f side π P hP).quotientEquiv
 end Kernel
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource
@@ -619,12 +579,8 @@ noncomputable def selectedRowEmbedding (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin
     (e : Fin n) (f : Fin k) (side : Fin 2→ Fin 2) : Fin 2↪PhysicalRow R n k where
   toFun j:=factorRow a n k (selectedSlot r e f side j 0).1
   inj' := by
-    intro j i he
-    fin_cases j <;> fin_cases i
-    · rfl
-    · simp [selectedSlot,factorRow_endpoint] at he
-    · simp [selectedSlot,factorRow_endpoint] at he
-    · rfl
+    refine injective_fin_two fun he => ?_
+    simp [selectedSlot,factorRow_endpoint] at he
 
 theorem clean_noReturn_old_iff_and_fresh (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
     (e : Fin n) (f : Fin k) (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
@@ -714,85 +670,28 @@ include hP
 
 @[simp] theorem rowQuotientEquiv_old (v : PhysicalRow R n m) :
     rowQuotientEquiv r a e f side π P hP (Quotient.mk _ (rowEquiv e f (.inl v)))=
-      .inl (Quotient.mk _ v) := quotientRowLabel_old r a e f P v
+      .inl (Quotient.mk _ v) := (isExtension r a e f side π P hP).quotientEquiv_old v
 
 @[simp] theorem rowQuotientEquiv_fresh (j : Fin 2) :
     rowQuotientEquiv r a e f side π P hP (Quotient.mk _ (rowEquiv e f (.inr j)))=
-      .inr 0 := quotientRowLabel_fresh r a e f P j
-
-noncomputable def oldRowFiberMap (v : PhysicalRow R n m) :
-    RowFiber r a P v→ RowFiber r a
-      (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
-      (rowEquiv e f (.inl v)) := fun w=>
-  ⟨rowEquiv e f (.inl w.val),rowSetoid_old_lift r a e f side π P hP w.property⟩
-
-theorem oldRowFiberMap_injective (v : PhysicalRow R n m) :
-    Function.Injective (oldRowFiberMap r a e f side π P hP v) := by
-  intro x y h
-  exact Subtype.ext (Sum.inl.inj ((rowEquiv e f).injective (congrArg Subtype.val h)))
-
-theorem oldRowFiberMap_surjective (v : PhysicalRow R n m) :
-    Function.Surjective (oldRowFiberMap r a e f side π P hP v) := by
-  intro w
-  obtain ⟨z,hz⟩:=(rowEquiv e f).surjective w.val
-  have he:=congrArg (rowQuotientEquiv r a e f side π P hP) (Quotient.sound w.property)
-  rw [←hz,rowQuotientEquiv_old] at he
-  cases z with
-  | inl z=>
-    rw [rowQuotientEquiv_old] at he
-    exact ⟨⟨z,Quotient.exact (Sum.inl.inj he)⟩,Subtype.ext hz⟩
-  | inr z=>
-    rw [rowQuotientEquiv_fresh] at he
-    cases he
+      .inr 0 := (isExtension r a e f side π P hP).quotientEquiv_fresh j
 
 noncomputable def oldRowFiberEquiv (v : PhysicalRow R n m) :
     RowFiber r a P v≃RowFiber r a
       (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
       (rowEquiv e f (.inl v)) :=
-  Equiv.ofBijective (oldRowFiberMap r a e f side π P hP v)
-    ⟨oldRowFiberMap_injective r a e f side π P hP v,
-      oldRowFiberMap_surjective r a e f side π P hP v⟩
-
-noncomputable def freshRowFiberMap (k : Fin 2) : Fin 2→ RowFiber r a
-    (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
-    (rowEquiv e f (.inr k)) := fun j=>
-  ⟨rowEquiv e f (.inr j),fresh_rows_related r a e f side π P j k⟩
-
-omit hP in
-theorem freshRowFiberMap_injective (k : Fin 2) :
-    Function.Injective (freshRowFiberMap r a e f side π P k) := by
-  intro x y h
-  exact Sum.inr.inj ((rowEquiv e f).injective (congrArg Subtype.val h))
-
-theorem freshRowFiberMap_surjective (k : Fin 2) :
-    Function.Surjective (freshRowFiberMap r a e f side π P k) := by
-  intro w
-  obtain ⟨z,hz⟩:=(rowEquiv e f).surjective w.val
-  have he:=congrArg (rowQuotientEquiv r a e f side π P hP) (Quotient.sound w.property)
-  rw [←hz,rowQuotientEquiv_fresh] at he
-  cases z with
-  | inl z=>
-    rw [rowQuotientEquiv_old] at he
-    cases he
-  | inr z=>exact ⟨z,Subtype.ext hz⟩
-
-noncomputable def freshRowFiberEquiv (k : Fin 2) : Fin 2≃RowFiber r a
-    (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
-    (rowEquiv e f (.inr k)) :=
-  Equiv.ofBijective (freshRowFiberMap r a e f side π P k)
-    ⟨freshRowFiberMap_injective r a e f side π P k,
-      freshRowFiberMap_surjective r a e f side π P hP k⟩
+  (isExtension r a e f side π P hP).oldFiberEquiv v
 
 theorem oldRowFiber_card (v : PhysicalRow R n m) :
     Nat.card (RowFiber r a
       (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
       (rowEquiv e f (.inl v)))=Nat.card (RowFiber r a P v) :=
-  Nat.card_congr (oldRowFiberEquiv r a e f side π P hP v).symm
+  (isExtension r a e f side π P hP).oldFiber_card v
 
 theorem freshRowFiber_card (k : Fin 2) : Nat.card (RowFiber r a
     (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
     (rowEquiv e f (.inr k)))=2 := by
-  rw [←Nat.card_congr (freshRowFiberEquiv r a e f side π P hP k),Nat.card_fin]
+  rw [(isExtension r a e f side π P hP).freshFiber_card k,Nat.card_fin]
 end Fibers
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource

@@ -327,9 +327,7 @@ theorem gramCanonicalCleanLastWriterPivot_data :
 theorem gramCanonicalCleanLastWriterPivot_root_test :
     (gramIntrinsicTaggedCorePort_original X.2.val).1∈gramIntrinsicCleanBlockEdges X.1.1 (P).N ∨
       gramSampleEndpointClass X.1.1 (gramIntrinsicTaggedCorePort_original X.2.val)=(P).X := by
-  rcases gramCanonicalCleanLastWriterPivot_data X hfull hc hlong with ⟨_,hm,_⟩|⟨_,_,hs⟩
-  · exact Or.inl hm
-  · exact Or.inr hs
+  grind [gramCanonicalCleanLastWriterPivot_data]
 
 local notation "hz" => gramCanonicalCleanLastWriterPivot_root_test X hfull hc hlong
 local notation "R" => (P).rootChart X.1.2.val X.1.2.property hfull X.2.val hz

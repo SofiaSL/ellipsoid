@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.finite.surjection_anchors
 import graph.offdiag.gram.fresh.sample
 import graph.offdiag.gram.clean.sample_leaf_singleton
@@ -137,56 +138,28 @@ noncomputable def gramCorePathNewStateSlot {k : ℕ} (L : FiniteDoubleGap.Layout
 @[simp] theorem gramCorePathNewSlot_factor {k : ℕ} (L : FiniteDoubleGap.Layout k) (x : GramWickSlot 2) :
     (gramCorePathNewSlot L x).1=(FiniteDoubleGap.edgeEquiv L (.inr x.1.1),x.1.2) := rfl
 
+/-- Genuine full original-color raw insertion: the clean cell glued into `P` along
+`gramCorePathSlotEquiv`. Every old original mate is retained exactly; all eight new slots are
+accounted for by the slot sum. -/
+noncomputable def gramCorePathInsert {k : ℕ} (L : FiniteDoubleGap.Layout k)
+    (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) : GramRawPairing (k+2) :=
+  Wick.Pairing.glue (gramCorePathSlotEquiv L)
+    (.of_injective (gramWickSlot_factor_injective (k+2))) P (gramCorePathNewRawPairing s π)
+
 noncomputable def gramCorePathInsertedPerm {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) :
-    Equiv.Perm (GramWickSlot (k+2)) :=
-  (gramCorePathSlotEquiv L).symm.trans
-    ((Equiv.sumCongr P.val (gramCorePathNewRawPairing s π).val).trans (gramCorePathSlotEquiv L))
+    Equiv.Perm (GramWickSlot (k+2)) := (gramCorePathInsert L s π P).val
 
 @[simp] theorem gramCorePathInsertedPerm_old {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) (x : GramWickSlot k) :
-    gramCorePathInsertedPerm L s π P (gramCorePathOldSlot L x)=gramCorePathOldSlot L (P.val x) := by
-  simp only [gramCorePathOldSlot_apply,gramCorePathInsertedPerm,Equiv.trans_apply,
-    Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inl]
+    gramCorePathInsertedPerm L s π P (gramCorePathOldSlot L x)=gramCorePathOldSlot L (P.val x) :=
+  Wick.Pairing.glue_inl ..
 
 @[simp] theorem gramCorePathInsertedPerm_new {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) (x : GramWickSlot 2) :
     gramCorePathInsertedPerm L s π P (gramCorePathNewSlot L x)=
-      gramCorePathNewSlot L ((gramCorePathNewRawPairing s π).val x) := by
-  simp only [gramCorePathNewSlot_apply,gramCorePathInsertedPerm,Equiv.trans_apply,
-    Equiv.symm_apply_apply,Equiv.sumCongr_apply,Sum.map_inr]
-
-/-- Genuine full original-color raw insertion. Every old original mate is
-retained exactly; all eight new slots are accounted for by the slot sum. -/
-noncomputable def gramCorePathInsert {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) : GramRawPairing (k+2) := by
-  refine ⟨gramCorePathInsertedPerm L s π P,?_,?_⟩
-  · intro x
-    obtain ⟨y,rfl⟩ := (gramCorePathSlotEquiv L).surjective x
-    cases y with
-    | inl y =>
-      change gramCorePathInsertedPerm L s π P (gramCorePathInsertedPerm L s π P (gramCorePathOldSlot L y))=_
-      rw [gramCorePathInsertedPerm_old,gramCorePathInsertedPerm_old,P.property.1]
-      rfl
-    | inr y =>
-      change gramCorePathInsertedPerm L s π P (gramCorePathInsertedPerm L s π P (gramCorePathNewSlot L y))=_
-      rw [gramCorePathInsertedPerm_new,gramCorePathInsertedPerm_new,(gramCorePathNewRawPairing s π).property.1]
-      rfl
-  · intro x h
-    have he : gramCorePathInsertedPerm L s π P x=x := by
-      apply (gramFreshFactorSlotEquiv (k+2)).symm.injective
-      exact h
-    obtain ⟨y,rfl⟩ := (gramCorePathSlotEquiv L).surjective x
-    cases y with
-    | inl y =>
-      change gramCorePathInsertedPerm L s π P (gramCorePathOldSlot L y)=gramCorePathOldSlot L y at he
-      rw [gramCorePathInsertedPerm_old] at he
-      exact P.property.2 y (congrArg (fun z : GramWickSlot k => z.1) ((gramCorePathOldSlot L).injective he))
-    | inr y =>
-      change gramCorePathInsertedPerm L s π P (gramCorePathNewSlot L y)=gramCorePathNewSlot L y at he
-      rw [gramCorePathInsertedPerm_new] at he
-      exact (gramCorePathNewRawPairing s π).property.2 y
-        (congrArg (fun z : GramWickSlot 2 => z.1) ((gramCorePathNewSlot L).injective he))
+      gramCorePathNewSlot L ((gramCorePathNewRawPairing s π).val x) :=
+  Wick.Pairing.glue_inr ..
 
 @[simp] theorem gramCorePathInsert_old {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k) (x : GramWickSlot k) :
@@ -287,12 +260,7 @@ private def boundaryPairEmbedding {k : ℕ} (a b : GramSampleEndpoint k) (hab : 
     Fin 2↪GramSampleEndpoint k where
   toFun j := if j=0 then a else b
   inj' := by
-    intro i j h
-    fin_cases i <;> fin_cases j
-    · rfl
-    · exact False.elim (hab h)
-    · exact False.elim (hab h.symm)
-    · rfl
+    exact injective_fin_two fun h => hab h
 
 private noncomputable def boundaryOfOrderedPair {k : ℕ} (p : GramWickPattern k)
     (B : GramIntrinsicCleanBlocks p) (S : Quotient p.sample)

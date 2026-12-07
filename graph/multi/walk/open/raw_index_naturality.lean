@@ -263,9 +263,8 @@ theorem rawInsert_reference_normalized (r : F→ℕ) (l k : I→ℕ) (b : I)
     (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
     (P : RawPairing r (setLength l b n)) (Q : RawPairing r (setLength k b n))
     (hr : rawLengthCast r hlow P=Q) :
-    rawLengthCast r hup (rawInsert r l b L side π P)=rawInsert r k b L side π Q:=
-  (rawInsert_reference_natural r l k b L hlow hup side π P).trans
-    (congrArg (rawInsert r k b L side π) hr)
+    rawLengthCast r hup (rawInsert r l b L side π P)=rawInsert r k b L side π Q := by
+  grind [rawInsert_reference_natural]
 
 omit [Fintype I] in
 /-- The actual retained clean-cell carrier commutes with reference

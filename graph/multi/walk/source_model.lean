@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.vertical.initial.global.pairing
 import Mathlib.Order.Setoid.Basic
 
@@ -40,18 +41,15 @@ theorem gramSlot_row (r : F → ℕ) (a : F → Attachment R I) (l : I → ℕ)
     factorRow a l (gramSlot r l e u t).1=endpointRow l e t := by
   fin_cases u <;> fin_cases t <;> rfl
 
-inductive RowStep (r : F → ℕ) (a : F → Attachment R I) (l : I → ℕ)
-    (P : RawPairing r l) : Row R I l → Row R I l → Prop
-  | mate (z : GlobalSlots (degree r l)) : RowStep r a l P
-      (factorRow a l (P.val z).1) (factorRow a l z.1)
-
-def rowSetoid (r : F → ℕ) (a : F → Attachment R I) (l : I → ℕ)
-    (P : RawPairing r l) : Setoid (Row R I l) := Relation.EqvGen.setoid (RowStep r a l P)
+/-- Rows of a sample, related through the mates of `P`. -/
+def rowSetoid (r : F → ℕ) (a : F → Attachment R I) (l : I → ℕ) (P : RawPairing r l) :
+    Setoid (Row R I l) :=
+  MateSetoid.setoid (fun z : GlobalSlots (degree r l) => factorRow a l z.1) P.val
 
 theorem rowSetoid_mate (r : F → ℕ) (a : F → Attachment R I) (l : I → ℕ)
     (P : RawPairing r l) (z : GlobalSlots (degree r l)) :
     (rowSetoid r a l P).r (factorRow a l (P.val z).1) (factorRow a l z.1) :=
-  Relation.EqvGen.rel _ _ (RowStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 theorem rowSetoid_le_label {X : Type} (r : F → ℕ) (a : F → Attachment R I)
     (l : I → ℕ) (P : RawPairing r l) (label : Row R I l → X)

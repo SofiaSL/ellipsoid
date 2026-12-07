@@ -1,8 +1,6 @@
 import graph.offdiag.gram.numeric.strip_local_equiv
 import graph.finite.strip
 import graph.offdiag.gram.numeric.dirty_step_metadata
-import graph.offdiag.gram.clean.step_source_weights
-import graph.offdiag.gram.dirty.step_source_weights
 import graph.offdiag.gram.actual.strip_source_counts
 import graph.offdiag.gram.tagged.short_core_mass
 import graph.offdiag.gram.marked.source_card_kernel
@@ -152,61 +150,19 @@ noncomputable def gramNumericCleanCoreSeriesFactor (d m : ℕ) : PowerSeries ℝ
 noncomputable def gramNumericDirtyCoreSeriesFactor (d m : ℕ) : PowerSeries ℝ:=
   PowerSeries.C ((m : ℝ)*(d : ℝ)⁻¹^2)*PowerSeries.X*gramLocalTreeWeightSeries d m
 
-theorem gramStripCoreSeriesCounts_clean (d m q c b : ℕ) (W a : ℝ) :
-    gramStripCoreSeriesCounts d m (q+2) (c+2) b (a*W)=
-      gramStripCoreSeriesCounts d m q c b W*
-        (PowerSeries.C a*PowerSeries.X^2*(gramIndependentGapWeightSeries d m)^2):=by
-  unfold gramStripCoreSeriesCounts
+/-- A step of any kind multiplies the core series by its weight, `X` to its length, and its new
+covered and dirty gap series. -/
+theorem GramNumericStepKind.stripStepRead_coreSeries (K : GramNumericStepKind) {N : ℕ} (r i : Fin N)
+    (u : K.StepInput r i) (d m : ℕ) :
+    gramNumericStateCoreSeries (K.stripStepRead r i u).val d m =
+      gramNumericStateCoreSeries u.2.val d m*(PowerSeries.C (K.weightFactor d m)*
+        PowerSeries.X^K.shift*(gramIndependentGapWeightSeries d m)^K.coveredGain*
+          (gramLocalTreeWeightSeries d m)^K.dirtyGain):=by
+  unfold gramNumericStateCoreSeries gramStripCoreSeriesCounts
+  rw [K.stripStepRead_covered_card,K.stripStepRead_dirty_card,K.stripStepRead_weight,
+    K.stripStepRead_index]
   simp only [map_mul,pow_add]
   ring
-
-theorem gramStripCoreSeriesCounts_dirty (d m q c b : ℕ) (W a : ℝ) :
-    gramStripCoreSeriesCounts d m (q+1) c (b+1) (a*W)=
-      gramStripCoreSeriesCounts d m q c b W*
-        (PowerSeries.C a*PowerSeries.X*gramLocalTreeWeightSeries d m):=by
-  unfold gramStripCoreSeriesCounts
-  simp only [map_mul,pow_add,pow_one]
-  ring
-
-theorem gramNumericCleanStripStepRead_coreSeries {N : ℕ} (r i : Fin N)
-    (u : GramNumericCleanStepInput r i) (d m : ℕ) :
-    gramNumericStateCoreSeries (gramNumericCleanStripStepRead r i u).val d m=
-      gramNumericStateCoreSeries u.2.val d m*gramNumericCleanCoreSeriesFactor d m:=by
-  let Y:=(gramNumericCleanStripStepRead r i u).val
-  have hq:Y.index+1=(u.2.val.index+1)+2:=by
-    change (gramNumericCleanStripStepRead r i u).val.index+1=_
-    rw [gramNumericCleanStripStepRead_index]
-  have ht:(Y.index+1,(gramIntrinsicCoveredEdges Y.pattern).card,
-      (gramIntrinsicDirtyOriginalEdges Y.pattern).card,gramMinimalColorWeight Y.word.val.1 d m)=
-    ((u.2.val.index+1)+2,(gramIntrinsicCoveredEdges u.2.val.pattern).card+2,
-      (gramIntrinsicDirtyOriginalEdges u.2.val.pattern).card,
-        ((m : ℝ)*(d.descFactorial 2 : ℝ)*(d : ℝ)⁻¹^4)*gramMinimalColorWeight u.2.val.word.val.1 d m):=
-    Prod.ext hq (Prod.ext (gramNumericCleanStripStepRead_covered_card r i u)
-      (Prod.ext (gramNumericCleanStripStepRead_dirty_card r i u)
-        (gramNumericCleanStripStepRead_weight r i u d m)))
-  have he:=congrArg (fun t : ℕ×ℕ×ℕ×ℝ=>
-    gramStripCoreSeriesCounts d m t.1 t.2.1 t.2.2.1 t.2.2.2) ht
-  exact he.trans (gramStripCoreSeriesCounts_clean d m _ _ _ _ _)
-
-theorem gramNumericDirtyStripStepRead_coreSeries {N : ℕ} (r i : Fin N)
-    (u : GramNumericDirtyStepInput r i) (d m : ℕ) :
-    gramNumericStateCoreSeries (gramNumericDirtyStripStepRead r i u).val d m=
-      gramNumericStateCoreSeries u.2.val d m*gramNumericDirtyCoreSeriesFactor d m:=by
-  let Y:=(gramNumericDirtyStripStepRead r i u).val
-  have hq:Y.index+1=(u.2.val.index+1)+1:=by
-    change (gramNumericDirtyStripStepRead r i u).val.index+1=_
-    rw [gramNumericDirtyStripStepRead_index]
-  have ht:(Y.index+1,(gramIntrinsicCoveredEdges Y.pattern).card,
-      (gramIntrinsicDirtyOriginalEdges Y.pattern).card,gramMinimalColorWeight Y.word.val.1 d m)=
-    ((u.2.val.index+1)+1,(gramIntrinsicCoveredEdges u.2.val.pattern).card,
-      (gramIntrinsicDirtyOriginalEdges u.2.val.pattern).card+1,
-        ((m : ℝ)*(d : ℝ)⁻¹^2)*gramMinimalColorWeight u.2.val.word.val.1 d m):=
-    Prod.ext hq (Prod.ext (gramNumericDirtyStripStepRead_covered_card r i u)
-      (Prod.ext (gramNumericDirtyStripStepRead_dirty_card r i u)
-        (gramNumericDirtyStripStepRead_weight r i u d m)))
-  have he:=congrArg (fun t : ℕ×ℕ×ℕ×ℝ=>
-    gramStripCoreSeriesCounts d m t.1 t.2.1 t.2.2.1 t.2.2.2) ht
-  exact he.trans (gramStripCoreSeriesCounts_dirty d m _ _ _ _ _)
 
 theorem gramNumericCleanCoreSeriesFactor_calibrated {d m : ℕ} (hd:1 < d) {γ : ℝ}
     (hcal:2*((m : ℝ)/(d : ℝ)^2)=γ) :
@@ -254,12 +210,14 @@ theorem gramNumericActualStripStepEquiv_coreSeries {N : ℕ} (r i : Fin N)
   by_cases hc:u.2.val.clean i
   · have h:=(congrArg (fun X : GramNumericStripState N r=>gramNumericStateCoreSeries X d m)
       (gramNumericActualStripStepEquiv_val_clean r i u hc)).trans
-        (gramNumericCleanStripStepRead_coreSeries r i _ d m)
-    simpa only [gramNumericStateCoreSeriesFactor,ite_eq_left hc] using h
+        (gramCleanStepKind.stripStepRead_coreSeries r i _ d m)
+    simpa only [gramNumericStateCoreSeriesFactor,ite_eq_left hc,gramNumericCleanCoreSeriesFactor,
+      gramCleanStepKind,pow_zero,mul_one] using h
   · have h:=(congrArg (fun X : GramNumericStripState N r=>gramNumericStateCoreSeries X d m)
       (gramNumericActualStripStepEquiv_val_dirty r i u hc)).trans
-        (gramNumericDirtyStripStepRead_coreSeries r i _ d m)
-    simpa only [gramNumericStateCoreSeriesFactor,ite_eq_right hc] using h
+        (gramDirtyStepKind.stripStepRead_coreSeries r i _ d m)
+    simpa only [gramNumericStateCoreSeriesFactor,ite_eq_right hc,gramNumericDirtyCoreSeriesFactor,
+      gramDirtyStepKind,pow_zero,pow_one,mul_one] using h
 
 theorem gramNumericActualStripStepEquiv_coreSeriesFactor {N : ℕ} (r i : Fin N)
     (u : Equiv.Perm (Fin 2) × {X : GramNumericStripState N r // X.allowed i})

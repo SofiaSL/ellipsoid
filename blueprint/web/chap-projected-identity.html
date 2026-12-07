@@ -124,7 +124,10 @@
   <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Parameters</span></a>
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
  </li>
 
   </ul>
@@ -157,7 +160,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#thm:projected-identity">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -174,6 +177,10 @@
         <ul class="uses">
           
           <li><a href="chap-projected-identity.html#lem:angular-moments">Lemma 26</a></li>
+          
+          <li><a href="chap-supporting.html#def:mate-setoid">Definition 69</a></li>
+          
+          <li><a href="chap-supporting.html#lem:glue">Lemma 68</a></li>
           
         </ul>
     
@@ -210,7 +217,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000035">
+<div class="proof_wrapper" id="a0000000036">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -218,7 +225,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>By the rank-one identity (Lemma&#160;<a href="chap-projected-identity.html#lem:rank-one">23</a>), \(\Pi ^\perp I\) is \((I - Z)/(1 + u^\top T^{-1}u/d)\), and the denominator is at least \(d/4096\) on the Wishart event. Markov’s inequality on the trace moments of Lemma&#160;<a href="chap-projected-identity.html#lem:angular-moments">26</a>, with the moment order chosen after the desired failure exponent, bounds \(Z\). </p>
+  <p> By the rank-one identity (Lemma&#160;<a href="chap-projected-identity.html#lem:rank-one">23</a>), \(\Pi ^\perp I\) is \((I - Z)/(1 + u^\top T^{-1}u/d)\), and the denominator is at least \(d/4096\) on the Wishart event. Markov’s inequality on the trace moments of Lemma&#160;<a href="chap-projected-identity.html#lem:angular-moments">26</a>, with the moment order chosen after the desired failure exponent, bounds \(Z\). </p>
 
   </div>
 </div>
@@ -238,7 +245,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#cor:projection-gap">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -269,7 +276,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000036">
+<div class="proof_wrapper" id="a0000000037">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -298,7 +305,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#lem:rank-one">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -330,14 +337,14 @@
   </div>
   <div class="lemma_thmcontent">
   <p>   If \(d \ne 0\) and \(T\) is invertible, then </p>
-<div class="displaymath" id="a0000000038">
+<div class="displaymath" id="a0000000039">
   \[  \Pi ^\perp I = \frac{I - Z}{1 + u^\top T^{-1} u / d}.  \]
 </div>
 <p> On the Wishart event, where the Wishart statistic is at most \(4096\), a bound \(Z \in \operatorname {QF}(R)\) with \(R \ge 0\) gives \(\Pi ^\perp I \in \operatorname {QF}(4096(1 + R)/d)\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000037">
+<div class="proof_wrapper" id="a0000000038">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -365,7 +372,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#lem:ridge-extrapolation">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -418,7 +425,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000039">
+<div class="proof_wrapper" id="a0000000040">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -446,7 +453,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#lem:ridge-moments">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -479,7 +486,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000040">
+<div class="proof_wrapper" id="a0000000041">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -507,7 +514,7 @@
 
     <a class="icon proof" href="chap-projected-identity.html#lem:angular-moments">#</a>
     
-    <a class="icon proof" href="chap-projected-identity.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-projected-identity.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -540,7 +547,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000041">
+<div class="proof_wrapper" id="a0000000042">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof

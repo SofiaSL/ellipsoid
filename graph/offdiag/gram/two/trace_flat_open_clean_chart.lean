@@ -346,11 +346,9 @@ theorem factorCircle_chart (l : Fin 2  →  ℕ) (b : Fin 2) (n : ℕ)
     | inl a => rfl
     | inr f =>
       rcases f with ⟨c,e,u⟩
-      have hc := baseEdge_ne l b c e
       change circleForward l b n (.inl (nativeFactorCircle (setLength l b 0) (.inr ⟨c,(e,u)⟩)))=
         nativeFactorCircle (setLength l b n)
           (MultiWalkSource.OpenClean.factorForward l b n (.inl (.inr ⟨c,(e,u)⟩)))
-      rw [MultiWalkSource.OpenClean.factorForward,dite_eq_right hc]
       fin_cases u <;> rfl
 
 theorem slotCircle_chart (l : Fin 2  →  ℕ) (b : Fin 2) (n : ℕ)

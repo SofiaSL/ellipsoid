@@ -6,3 +6,9 @@
 *.tmp
 __pycache__/
 *.pyc
+
+# Generated refactor catalog (regenerate with refactor/README.md)
+refactor/decls.jsonl
+refactor/catalog.jsonl
+refactor/taxonomy.json
+refactor/twins.json

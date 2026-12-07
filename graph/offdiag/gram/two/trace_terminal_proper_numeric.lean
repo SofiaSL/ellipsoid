@@ -1,3 +1,4 @@
+import graph.wick.glue
 import graph.offdiag.gram.two.trace_cross_anchor_rotation
 import graph.offdiag.gram.two.trace_native_crossing_count
 import graph.stationary.source_gram
@@ -345,67 +346,23 @@ variable {k ell n : ℕ}
 def originalFactorRow : Factors k ell  →  Fin k ⊕ Fin ell :=
   Sum.elim (Sum.inl ∘ gramFactorSample) (Sum.inr ∘ gramFactorSample)
 
-inductive OriginalRowStep (P : Raw k ell) : (Fin k ⊕ Fin ell)  →  (Fin k ⊕ Fin ell)  →  Prop
-  | mate (z : Slots k ell) : OriginalRowStep P
-      (originalFactorRow (color (P.val z))) (originalFactorRow (color z))
-
+/-- Rows related through the mates of `P`. -/
 def originalRowSetoid (P : Raw k ell) : Setoid (Fin k ⊕ Fin ell) :=
-  Relation.EqvGen.setoid (OriginalRowStep P)
+  MateSetoid.setoid (fun z=>originalFactorRow (color z)) P.val
 
 theorem originalRowSetoid_mate (P : Raw k ell) (z : Slots k ell) :
     (originalRowSetoid P).r
       (originalFactorRow (color (P.val z))) (originalFactorRow (color z)) :=
-  Relation.EqvGen.rel _ _ (OriginalRowStep.mate z)
+  MateSetoid.rel_mate _ _ z
 
 namespace ProtectedPath
-
-theorem originalRowSetoid_forward_le (e0 : Fin (n+1)) (P : NativeRaw n ell) :
-    StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P  ≤ 
-    Setoid.comap (rowChart e0) (originalRowSetoid (rawEquiv e0 P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    have hh:=originalRowSetoid_mate (rawEquiv e0 P) (slotChart e0 z)
-    rw [rawEquiv_mate,slotChart_color,slotChart_color] at hh
-    change (originalRowSetoid (rawEquiv e0 P)).r
-      (rowChart e0 (StationaryGramSource.factorRow (retainedAttachment ell) n (P.val z).1))
-      (rowChart e0 (StationaryGramSource.factorRow (retainedAttachment ell) n z.1))
-    simpa only [factorChart_row,actualFactorRow,originalFactorRow] using hh
-
-theorem originalRowSetoid_backward_le (e0 : Fin (n+1)) (P : NativeRaw n ell) :
-    originalRowSetoid (rawEquiv e0 P)  ≤ 
-    Setoid.comap (rowChart e0).symm
-      (StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    obtain ⟨z,rfl⟩:=(slotChart e0).surjective z
-    change (StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P).r
-      ((rowChart e0).symm (originalFactorRow (color ((rawEquiv e0 P).val (slotChart e0 z)))))
-      ((rowChart e0).symm (originalFactorRow (color (slotChart e0 z))))
-    rw [rawEquiv_mate,slotChart_color,slotChart_color]
-    change (StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P).r
-      ((rowChart e0).symm (actualFactorRow (factorChart e0 (P.val z).1)))
-      ((rowChart e0).symm (actualFactorRow (factorChart e0 z.1)))
-    rw [←factorChart_row,←factorChart_row,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact StationaryGramSource.rowSetoid_mate _ _ _ P z
 
 theorem originalRowSetoid_chart_iff (e0 : Fin (n+1)) (P : NativeRaw n ell)
     (a b : NativeRow n ell) :
     (StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P).r a b  ↔ 
-    (originalRowSetoid (rawEquiv e0 P)).r (rowChart e0 a) (rowChart e0 b) := by
-  constructor
-  · intro h
-    have hh:=originalRowSetoid_forward_le e0 P h
-    change (originalRowSetoid (rawEquiv e0 P)).r (rowChart e0 a) (rowChart e0 b) at hh
-    exact hh
-  · intro h
-    have hh:=originalRowSetoid_backward_le e0 P h
-    change (StationaryGramSource.rowSetoid (retainedDegree ell) (retainedAttachment ell) n P).r
-      ((rowChart e0).symm (rowChart e0 a)) ((rowChart e0).symm (rowChart e0 b)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+    (originalRowSetoid (rawEquiv e0 P)).r (rowChart e0 a) (rowChart e0 b) :=
+  MateSetoid.rel_iff_of_chart (slotChart e0) (rowChart e0)
+    (fun z=>by rw [slotChart_color,factorChart_row]; rfl) (rawEquiv_mate e0 P) a b
 
 end ProtectedPath
 namespace FlatTwoPath
@@ -449,52 +406,13 @@ theorem originalSlots_row (l : Fin 2  →  ℕ) (e0 : ∀b,Fin (l b+1)) (z : Nat
   rw [factorChart_row,sumSlotChart_color,slotChart_factor]
   exact originalSumRows_factor l (factorChart l e0 z.1)
 
-theorem originalRowSetoid_forward_le (l : Fin 2  →  ℕ) (e0 : ∀b,Fin (l b+1))
-    (P : NativeRaw l) :
-    MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P  ≤ 
-    Setoid.comap (originalRowChart l e0) (originalRowSetoid (rawSumChart l e0 P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    have hh:=originalRowSetoid_mate (rawSumChart l e0 P) (originalSlots l e0 z)
-    rw [originalSlots_mate,←originalSlots_row,←originalSlots_row] at hh
-    exact hh
-
-theorem originalRowSetoid_backward_le (l : Fin 2  →  ℕ) (e0 : ∀b,Fin (l b+1))
-    (P : NativeRaw l) :
-    originalRowSetoid (rawSumChart l e0 P)  ≤ 
-    Setoid.comap (originalRowChart l e0).symm
-      (MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    obtain ⟨z,rfl⟩:=(originalSlots l e0).surjective z
-    change (MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P).r
-      ((originalRowChart l e0).symm (originalFactorRow (color ((rawSumChart l e0 P).val (originalSlots l e0 z)))))
-      ((originalRowChart l e0).symm (originalFactorRow (color (originalSlots l e0 z))))
-    rw [originalSlots_mate,←originalSlots_row,←originalSlots_row,
-      Equiv.symm_apply_apply,Equiv.symm_apply_apply]
-    exact MultiWalkSource.rowSetoid_mate _ _ _ P z
-
 theorem originalRowSetoid_chart_iff (l : Fin 2  →  ℕ) (e0 : ∀b,Fin (l b+1))
     (P : NativeRaw l) (a b : NativeRow l) :
     (MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P).r a b  ↔ 
     (originalRowSetoid (rawSumChart l e0 P)).r
-      (originalRowChart l e0 a) (originalRowChart l e0 b) := by
-  constructor
-  · intro h
-    have hh:=originalRowSetoid_forward_le l e0 P h
-    change (originalRowSetoid (rawSumChart l e0 P)).r
-      (originalRowChart l e0 a) (originalRowChart l e0 b) at hh
-    exact hh
-  · intro h
-    have hh:=originalRowSetoid_backward_le l e0 P h
-    change (MultiWalkSource.rowSetoid sourceDegree sourceAttachment l P).r
-      ((originalRowChart l e0).symm (originalRowChart l e0 a))
-      ((originalRowChart l e0).symm (originalRowChart l e0 b)) at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+      (originalRowChart l e0 a) (originalRowChart l e0 b) :=
+  MateSetoid.rel_iff_of_chart (originalSlots l e0) (originalRowChart l e0)
+    (fun z=>(originalSlots_row l e0 z).symm) (originalSlots_mate l e0 P) a b
 
 /-- Both original copy reductions cover ALL physical rows of the flat source. -/
 theorem noSingletonRows_iff_original_rows (l : Fin 2  →  ℕ)
@@ -594,12 +512,7 @@ private theorem protectedBoundary_values_injective (Y : ChartLabels P d m)
     (hY : ChartCircleProper P Y.2) :
     Function.Injective (fun u : Fin 2=>Y.2 (Quotient.mk _
       (.inl (retainedFactorCircle ell (terminalBoundary ell u))))) := by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hY.1 h)
-  · exact False.elim (hY.1 h.symm)
-  · rfl
+  exact injective_fin_two fun h => hY.1 h
 
 theorem terminalProperMerge_proper (Y : ChartLabels P d m)
     (hY : ChartCircleProper P Y.2) (x : Fin m) :

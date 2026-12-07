@@ -169,15 +169,16 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof OriginalEstimatesProof.CyclicCutCount
 
-/-- A sample-side attachment is one actual interval in the full original
-cyclic word. The even and odd formulas retain ALL original sample and block
-occurrences and the final range describes exactly the whole far component. -/
-theorem exists_gramIntrinsicSampleAttachmentFullTraceInterval {k : ℕ}
+/-- A sample-side far component whose root `x` lies outside it is one actual interval in the full
+original cyclic word. The even and odd formulas retain ALL original sample and block occurrences and
+the final range describes exactly the whole far component. This covers both core attachments and
+genuine bridges. -/
+theorem exists_gramSampleFarFullTraceInterval {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
     (a : Fin k) (y : GramIntrinsicDamagedVertex p)
     (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
-    (hx : GramIntrinsicBridgeCore p (.inl (Quotient.mk p.sample a)))
-    (hy : ¬GramIntrinsicBridgeCore p y) :
+    (hroot : ¬GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+      (.inl (Quotient.mk p.sample a))) :
     ∃ w : (gramIntrinsicDamagedGraph p).Walk (.inl (Quotient.mk p.sample a))
         (.inl (Quotient.mk p.sample a)),
       w.edges=gramIntrinsicChronologicalEndpointTrace p hk a k ∧ w.length=2*k ∧
@@ -213,12 +214,9 @@ theorem exists_gramIntrinsicSampleAttachmentFullTraceInterval {k : ℕ}
   have hcount := gramIntrinsicChronologicalEndpointTrace_count_le_two_rotated p W hk a k
     (Nat.le_refl k) cut
   rw [hcut,←hw] at hcount
-  have hxnotU : ¬GramIntrinsicFarComponent p x y x := by
-    intro hu
-    exact gramIntrinsicFar_not_core p hk x y hxy hx hy x hu hx
   have hxnot : ¬((gramIntrinsicDamagedGraph p).deleteEdges {s(x,y)}).Reachable y x := by
     intro hu
-    exact hxnotU hu
+    exact hroot hu
   have hvisit : (bridgeVisitPositions (gramIntrinsicDamagedGraph p) s(x,y) y w).Nonempty := by
     obtain ⟨b,hb⟩ : ∃ b : GramIntrinsicDamagedBlock p,y=Sum.inr b := by
       cases y with
@@ -269,10 +267,9 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-private theorem gramIntrinsicFar_crossing_endpoints {k : ℕ}
-    (p : GramWickPattern k) (hk : 0 < k) (x y : GramIntrinsicDamagedVertex p)
-    (hxy : (gramIntrinsicDamagedGraph p).Adj x y)
-    (hx : GramIntrinsicBridgeCore p x) (hy : ¬GramIntrinsicBridgeCore p y)
+private theorem gramSampleFar_crossing_endpoints {k : ℕ}
+    (p : GramWickPattern k) (x y : GramIntrinsicDamagedVertex p)
+    (hroot : ¬GramIntrinsicFarComponent p x y x)
     (u v : GramIntrinsicDamagedVertex p) (hu : GramIntrinsicFarComponent p x y u)
     (hv : ¬GramIntrinsicFarComponent p x y v) (huv : (gramIntrinsicDamagedGraph p).Adj u v) :
     u=y ∧ v=x := by
@@ -283,16 +280,16 @@ private theorem gramIntrinsicFar_crossing_endpoints {k : ℕ}
       SimpleGraph.deleteEdges_adj.mpr ⟨huv,by simpa only [Set.mem_singleton_iff] using hn⟩
     exact hv (hu.trans hadj.reachable)
   rcases Sym2.eq_iff.mp he with ⟨hux,hvy⟩|⟨huy,hvx⟩
-  · exact False.elim (gramIntrinsicFar_not_core p hk x y hxy hx hy u hu (hux.symm ▸ hx))
+  · exact False.elim (hroot (hux ▸ hu))
   · exact ⟨huy,hvx⟩
 
 /-- Convert the actual far-visit interval to original whole-edge indices.
 All range and closure conclusions are derived from the actual walk. -/
-theorem gramIntrinsicSampleAttachmentFarInterval_edges {k : ℕ}
+theorem gramSampleFarInterval_edges {k : ℕ}
     (p : GramWickPattern k) (hk : 0 < k) (a : Fin k) (y : GramIntrinsicDamagedVertex p)
     (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
-    (hx : GramIntrinsicBridgeCore p (.inl (Quotient.mk p.sample a)))
-    (hy : ¬GramIntrinsicBridgeCore p y)
+    (hroot : ¬GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+      (.inl (Quotient.mk p.sample a)))
     (w : (gramIntrinsicDamagedGraph p).Walk (.inl (Quotient.mk p.sample a))
       (.inl (Quotient.mk p.sample a)))
     (hlen : w.length=2*k)
@@ -345,9 +342,9 @@ theorem gramIntrinsicSampleAttachmentFarInterval_edges {k : ℕ}
     exact h.symm
   have hAdjHi : (gramIntrinsicDamagedGraph p).Adj (w.getVert hi.val) (w.getVert next.val) :=
     w.adj_getVert_succ hhiNat
-  obtain ⟨hloY,hprevX⟩ := gramIntrinsicFar_crossing_endpoints p hk x y hxy hx hy
+  obtain ⟨hloY,hprevX⟩ := gramSampleFar_crossing_endpoints p x y hroot
     _ _ hLo hPrev hAdjLo
-  obtain ⟨hhiY,hnextX⟩ := gramIntrinsicFar_crossing_endpoints p hk x y hxy hx hy
+  obtain ⟨hhiY,hnextX⟩ := gramSampleFar_crossing_endpoints p x y hroot
     _ _ hHi hNext hAdjHi
   have hloOdd : lo.val%2=1 := by
     by_contra hn
@@ -400,8 +397,27 @@ theorem gramIntrinsicSampleAttachmentFarInterval_edges {k : ℕ}
     dsimp [α,β] at ht
     omega
 
-/-- Genuine sample-containing far components therefore determine a closed
-nonempty original cyclic edge interval with exact whole-block membership. -/
+/-- Sample-side far components not containing their root therefore determine a closed nonempty
+original cyclic edge interval with exact whole-block membership. -/
+theorem exists_gramSampleFarWholeEdgeInterval {k : ℕ}
+    (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
+    (a : Fin k) (y : GramIntrinsicDamagedVertex p)
+    (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
+    (hroot : ¬GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+      (.inl (Quotient.mk p.sample a))) :
+    ∃ α β : ℕ,α < β ∧ β ≤ k ∧
+      p.sample.r (gramChronologicalEdgeAt hk a α) a ∧
+      p.sample.r (gramChronologicalEdgeAt hk a β) a ∧
+      ∀ t : Fin k,
+        GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+          (.inr (gramIntrinsicDamagedBlockOfEdge p (gramChronologicalEdgeAt hk a t.val))) ↔
+          α ≤ t.val ∧ t.val < β := by
+  obtain ⟨w,_,hlen,heven,hodd,lo,hi,hlo,hhi,hlohi,hrange⟩ :=
+    exists_gramSampleFarFullTraceInterval p W hk a y hxy hroot
+  exact gramSampleFarInterval_edges p hk a y hxy hroot w hlen heven hodd lo hi hlo hhi hlohi hrange
+
+/-- Genuine sample-containing far components of a core attachment determine a closed nonempty
+original cyclic edge interval with exact whole-block membership. -/
 theorem exists_gramIntrinsicSampleAttachmentWholeEdgeInterval {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
     (a : Fin k) (y : GramIntrinsicDamagedVertex p)
@@ -414,11 +430,9 @@ theorem exists_gramIntrinsicSampleAttachmentWholeEdgeInterval {k : ℕ}
       ∀ t : Fin k,
         GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
           (.inr (gramIntrinsicDamagedBlockOfEdge p (gramChronologicalEdgeAt hk a t.val))) ↔
-          α ≤ t.val ∧ t.val < β := by
-  obtain ⟨w,_,hlen,heven,hodd,lo,hi,hlo,hhi,hlohi,hrange⟩ :=
-    exists_gramIntrinsicSampleAttachmentFullTraceInterval p W hk a y hxy hx hy
-  exact gramIntrinsicSampleAttachmentFarInterval_edges p hk a y hxy hx hy w hlen heven hodd
-    lo hi hlo hhi hlohi hrange
+          α ≤ t.val ∧ t.val < β :=
+  exists_gramSampleFarWholeEdgeInterval p W hk a y hxy
+    fun hu => gramIntrinsicFar_not_core p hk _ y hxy hx hy _ hu hx
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

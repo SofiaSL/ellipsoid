@@ -1,3 +1,5 @@
+import graph.wick.fresh_class
+import graph.wick.glue
 import graph.stationary.source_singleton
 import Mathlib.GroupTheory.Perm.ViaEmbedding
 import graph.stationary.source
@@ -228,57 +230,22 @@ namespace EllipsoidFitting.Graph.StationaryGramSource
 open InitialWrapHermite CompressedLiftGram
 variable {F : Type} {n : ℕ}
 
-noncomputable def terminalInsertedPerm (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) :
-    Equiv.Perm (GlobalSlots (degree r (n+1))):=
-  (terminalSlotEquiv r b hb π).symm.trans
-    ((Equiv.sumCongr P.val gramOneLoopRawPairing.val).trans (terminalSlotEquiv r b hb π))
-
-theorem terminalInsertedPerm_old (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
-    terminalInsertedPerm r b hb π P (terminalSlotEquiv r b hb π (.inl z))=
-      terminalSlotEquiv r b hb π (.inl (P.val z)):=by
-  simp only [terminalInsertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,
-    Equiv.sumCongr_apply,Sum.map_inl]
-
-theorem terminalInsertedPerm_new (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GramWickSlot 1) :
-    terminalInsertedPerm r b hb π P (terminalSlotEquiv r b hb π (.inr z))=
-      terminalSlotEquiv r b hb π (.inr (gramOneLoopRawPairing.val z)):=by
-  simp only [terminalInsertedPerm,Equiv.trans_apply,Equiv.symm_apply_apply,
-    Equiv.sumCongr_apply,Sum.map_inr]
-
+/-- The one-loop pairing glued into `P` along `terminalSlotEquiv`. -/
 noncomputable def terminalRawInsert (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
-    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) : RawPairing r (n+1):=by
-  refine ⟨terminalInsertedPerm r b hb π P,?_,?_⟩
-  · intro z
-    obtain ⟨x,rfl⟩:=(terminalSlotEquiv r b hb π).surjective z
-    cases x with
-    | inl z=>rw [terminalInsertedPerm_old,terminalInsertedPerm_old,P.property.1]
-    | inr z=>rw [terminalInsertedPerm_new,terminalInsertedPerm_new,gramOneLoopRawPairing.property.1]
-  · intro z h
-    obtain ⟨x,rfl⟩:=(terminalSlotEquiv r b hb π).surjective z
-    cases x with
-    | inl z=>
-      rw [terminalInsertedPerm_old] at h
-      have he:=(terminalSlotEquiv_factor r b hb π (.inl (P.val z))).symm.trans
-        (h.trans (terminalSlotEquiv_factor r b hb π (.inl z)))
-      exact P.property.2 z (Sum.inl.inj ((terminalFactorEquiv b π).injective he))
-    | inr z=>
-      rw [terminalInsertedPerm_new] at h
-      have he:=(terminalSlotEquiv_factor r b hb π (.inr (gramOneLoopRawPairing.val z))).symm.trans
-        (h.trans (terminalSlotEquiv_factor r b hb π (.inr z)))
-      exact gramOneLoopRawPairing.property.2 z (Sum.inr.inj ((terminalFactorEquiv b π).injective he))
+    (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) : RawPairing r (n+1):=
+  Wick.Pairing.glue (terminalSlotEquiv r b hb π)
+    (.of_factor (terminalFactorEquiv b π) (terminalFactorEquiv b π).injective
+      (terminalSlotEquiv_factor r b hb π)) P gramOneLoopRawPairing
 
 theorem terminalRawInsert_old (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GlobalSlots (degree r n)) :
     (terminalRawInsert r b hb π P).val (terminalSlotEquiv r b hb π (.inl z))=
-      terminalSlotEquiv r b hb π (.inl (P.val z)):=terminalInsertedPerm_old r b hb π P z
+      terminalSlotEquiv r b hb π (.inl (P.val z)):=Wick.Pairing.glue_inl ..
 
 theorem terminalRawInsert_new (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (z : GramWickSlot 1) :
     (terminalRawInsert r b hb π P).val (terminalSlotEquiv r b hb π (.inr z))=
-      terminalSlotEquiv r b hb π (.inr (gramOneLoopRawPairing.val z)):=terminalInsertedPerm_new r b hb π P z
+      terminalSlotEquiv r b hb π (.inr (gramOneLoopRawPairing.val z)):=Wick.Pairing.glue_inr ..
 
 theorem terminalRawInsert_boundary (r : F→ℕ) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (u : Fin 2) :
@@ -620,31 +587,11 @@ theorem terminalCircleSetoid_old_lift : circleSetoid r c n U P≤
     rw [terminalCircleSection_source,terminalCircleSection_source]
     exact circleSetoid_retained r c (n+1) U (terminalRawInsert r b hb π P) x y h
 
-theorem terminalCircleLabel_kernel_le : Setoid.ker (terminalCircleLabel r c U b π P)≤
-    circleSetoid r c (n+1) U (terminalRawInsert r b hb π P):=by
-  intro x y h
-  let G:=circleSetoid r c (n+1) U (terminalRawInsert r b hb π P)
-  exact G.trans (G.symm (terminalCircleCollapse_section_related r c U b hb π P x))
-    (G.trans (terminalCircleSetoid_old_lift r c U b hb π P (Quotient.exact h))
-      (terminalCircleCollapse_section_related r c U b hb π P y))
-
-noncomputable def terminalCircleQuotientMap :
-    Quotient (circleSetoid r c (n+1) U (terminalRawInsert r b hb π P))→ Quotient (circleSetoid r c n U P):=
-  Quotient.lift (terminalCircleLabel r c U b π P)
-    (fun _ _ h=>terminalCircleSetoid_le_label r c U b hb π P h)
-
 noncomputable def terminalCircleQuotientEquiv :
-    Quotient (circleSetoid r c (n+1) U (terminalRawInsert r b hb π P))≃Quotient (circleSetoid r c n U P):=by
-  apply Equiv.ofBijective (terminalCircleQuotientMap r c U b hb π P)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (terminalCircleLabel_kernel_le r c U b hb π P h)
-  · intro x
-    induction x using Quotient.inductionOn with
-    | h x=>exact ⟨Quotient.mk _ (terminalCircleSection C n x),terminalCircleLabel_old r c U b π P x⟩
+    Quotient (circleSetoid r c (n+1) U (terminalRawInsert r b hb π P))≃Quotient (circleSetoid r c n U P):=
+  FreshClass.collapseEquiv (terminalCircleCollapse_section c b π)
+    (terminalCircleSetoid_le_label r c U b hb π P) (terminalCircleSetoid_old_lift r c U b hb π P)
+    (terminalCircleCollapse_section_related r c U b hb π P)
 
 end Kernel
 end EllipsoidFitting.Graph.StationaryGramSource
@@ -726,31 +673,11 @@ theorem singletonCircleSetoid_old_lift : circleSetoid r c n U P≤
     rw [singletonCircleSection_source,singletonCircleSection_source]
     exact circleSetoid_retained r c (n+1) U (singletonRawInsert r e π P) x y h
 
-theorem singletonCircleLabel_kernel_le : Setoid.ker (singletonCircleLabel r c U e π P)≤
-    circleSetoid r c (n+1) U (singletonRawInsert r e π P):=by
-  intro x y h
-  let G:=circleSetoid r c (n+1) U (singletonRawInsert r e π P)
-  exact G.trans (G.symm (singletonCircleCollapse_section_related r c U e π P x))
-    (G.trans (singletonCircleSetoid_old_lift r c U e π P (Quotient.exact h))
-      (singletonCircleCollapse_section_related r c U e π P y))
-
-noncomputable def singletonCircleQuotientMap :
-    Quotient (circleSetoid r c (n+1) U (singletonRawInsert r e π P))→ Quotient (circleSetoid r c n U P):=
-  Quotient.lift (singletonCircleLabel r c U e π P)
-    (fun _ _ h=>singletonCircleSetoid_le_label r c U e π P h)
-
 noncomputable def singletonCircleQuotientEquiv :
-    Quotient (circleSetoid r c (n+1) U (singletonRawInsert r e π P))≃Quotient (circleSetoid r c n U P):=by
-  apply Equiv.ofBijective (singletonCircleQuotientMap r c U e π P)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (singletonCircleLabel_kernel_le r c U e π P h)
-  · intro x
-    induction x using Quotient.inductionOn with
-    | h x=>exact ⟨Quotient.mk _ (singletonCircleSection e x),singletonCircleLabel_old r c U e π P x⟩
+    Quotient (circleSetoid r c (n+1) U (singletonRawInsert r e π P))≃Quotient (circleSetoid r c n U P):=
+  FreshClass.collapseEquiv (singletonCircleCollapse_section e π)
+    (singletonCircleSetoid_le_label r c U e π P) (singletonCircleSetoid_old_lift r c U e π P)
+    (singletonCircleCollapse_section_related r c U e π P)
 
 end Kernel
 end EllipsoidFitting.Graph.StationaryGramSource

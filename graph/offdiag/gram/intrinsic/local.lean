@@ -29,21 +29,21 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-/-- Existence of an actual nonempty closed cyclic interval whose original
-edge image is exactly the whole sample-side far component. -/
-theorem exists_gramIntrinsicSampleAttachmentClosedInterval {k : ℕ}
+/-- Existence of an actual nonempty closed cyclic interval whose original edge image is exactly the
+whole sample-side far component, when the root lies outside that component. -/
+theorem exists_gramSampleFarClosedInterval {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
     (a : Fin k) (y : GramIntrinsicDamagedVertex p)
     (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
-    (hx : GramIntrinsicBridgeCore p (.inl (Quotient.mk p.sample a)))
-    (hy : ¬GramIntrinsicBridgeCore p y) :
+    (hroot : ¬GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+      (.inl (Quotient.mk p.sample a))) :
     ∃ n : ℕ,∃ _hn0 : 0 < n,∃ hn : n ≤ k,∃ b : Fin k,
       gramLocalCyclicEdges hk b hn=
         gramIntrinsicFarEdges p (.inl (Quotient.mk p.sample a)) y ∧
       p.sample.r b a ∧ p.sample.r (gramChronologicalEdgeAt hk b n) b := by
   classical
   obtain ⟨α,β,hαβ,hβk,hα,hβ,hrange⟩ :=
-    exists_gramIntrinsicSampleAttachmentWholeEdgeInterval p W hk a y hxy hx hy
+    exists_gramSampleFarWholeEdgeInterval p W hk a y hxy hroot
   let n := β-α
   have hn0 : 0 < n := by dsimp [n];omega
   have hn : n ≤ k := by dsimp [n];omega
@@ -103,14 +103,15 @@ structure GramIntrinsicSampleAttachmentClosedInterval {k : ℕ} (p : GramWickPat
   starts_at_root : p.sample.r start a
   closes : p.sample.r (gramChronologicalEdgeAt hk start length) start
 
-noncomputable def gramIntrinsicSampleAttachmentClosedInterval {k : ℕ}
+/-- The chosen closed interval of a sample-side far component not containing its root. -/
+noncomputable def gramSampleFarClosedInterval {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
     (a : Fin k) (y : GramIntrinsicDamagedVertex p)
     (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
-    (hx : GramIntrinsicBridgeCore p (.inl (Quotient.mk p.sample a)))
-    (hy : ¬GramIntrinsicBridgeCore p y) :
+    (hroot : ¬GramIntrinsicFarComponent p (.inl (Quotient.mk p.sample a)) y
+      (.inl (Quotient.mk p.sample a))) :
     GramIntrinsicSampleAttachmentClosedInterval p hk a y := by
-  let h := exists_gramIntrinsicSampleAttachmentClosedInterval p W hk a y hxy hx hy
+  let h := exists_gramSampleFarClosedInterval p W hk a y hxy hroot
   let n := Classical.choose h
   let hn0 := Classical.choose (Classical.choose_spec h)
   let hn := Classical.choose (Classical.choose_spec (Classical.choose_spec h))
@@ -119,6 +120,16 @@ noncomputable def gramIntrinsicSampleAttachmentClosedInterval {k : ℕ}
   have hb := Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec h)))
   exact ⟨n,hn0,hn,b,hb.1,hb.2.1,hb.2.2⟩
+
+noncomputable def gramIntrinsicSampleAttachmentClosedInterval {k : ℕ}
+    (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
+    (a : Fin k) (y : GramIntrinsicDamagedVertex p)
+    (hxy : (gramIntrinsicDamagedGraph p).Adj (.inl (Quotient.mk p.sample a)) y)
+    (hx : GramIntrinsicBridgeCore p (.inl (Quotient.mk p.sample a)))
+    (hy : ¬GramIntrinsicBridgeCore p y) :
+    GramIntrinsicSampleAttachmentClosedInterval p hk a y :=
+  gramSampleFarClosedInterval p W hk a y hxy
+    fun hu => gramIntrinsicFar_not_core p hk _ y hxy hx hy _ hu hx
 
 /-- Closure is derived from the genuine whole far-block union. -/
 theorem GramIntrinsicSampleAttachmentClosedInterval.mate_closed {k : ℕ}

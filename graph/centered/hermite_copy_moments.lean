@@ -109,6 +109,77 @@ theorem selected_mean_product_eq_pairings {α ι C : Type*} [Fintype α] [Fintyp
       congr 1
       rw [Nat.card_eq_fintype_card,Fintype.card_subtype]
 
+private theorem marked_prod_sub {C : Type*} [Fintype C]
+    (f g : C → ℝ) (marked : Finset C) :
+    (∏ c ∈ marked,(f c-g c)) * (∏ c ∈ (Finset.univ : Finset C) \ marked,f c) =
+      ∑ selected ∈ marked.powerset,(-1 : ℝ)^selected.card *
+        (∏ c ∈ (Finset.univ : Finset C) \ selected,f c) * (∏ c ∈ selected,g c) := by
+  classical
+  rw [Finset.prod_sub,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro selected hs
+  have hsub : selected ⊆ marked := Finset.mem_powerset.mp hs
+  have hd : Disjoint (marked \ selected) ((Finset.univ : Finset C) \ marked) := by
+    apply Finset.disjoint_left.mpr
+    intro c hc hnot
+    exact (Finset.mem_sdiff.mp hnot).2 (Finset.mem_sdiff.mp hc).1
+  have hu : (marked \ selected) ∪ ((Finset.univ : Finset C) \ marked) =
+      (Finset.univ : Finset C) \ selected := by
+    ext c
+    simp only [Finset.mem_union,Finset.mem_sdiff,Finset.mem_univ,true_and]
+    constructor
+    · rintro (h | h)
+      · exact h.2
+      · exact fun hc => h (hsub hc)
+    · intro hc
+      by_cases hm : c ∈ marked
+      · exact Or.inl ⟨hm,hc⟩
+      · exact Or.inr hm
+  have hr : (∏ c ∈ marked \ selected,f c) *
+      (∏ c ∈ (Finset.univ : Finset C) \ marked,f c) =
+        ∏ c ∈ (Finset.univ : Finset C) \ selected,f c := by
+    rw [← Finset.prod_union hd,hu]
+  calc
+    _ = (-1 : ℝ)^selected.card *
+        ((∏ c ∈ marked \ selected,f c) *
+          (∏ c ∈ (Finset.univ : Finset C) \ marked,f c)) *
+        (∏ c ∈ selected,g c) := by ring
+    _ = _ := by rw [hr]
+
+/-- Exact Gaussian inclusion-exclusion leaves all unmarked groups in the
+remaining product instead of replacing their random tails by constants. -/
+theorem integral_partially_centered_hermiteCopyProduct_eq_subsets
+    {α ι C : Type*} [Fintype α] [Fintype ι] [Fintype C] {d m : ℕ}
+    (color : α → ι) (coordinate : ι → Fin m × Fin d) (copy : ι → C)
+    (marked : Finset C) :
+    (∫ v : Fin m → Fin d → ℝ,
+      (∏ c ∈ marked,(hermiteCopyProduct color coordinate copy c v -
+        ∫ w : Fin m → Fin d → ℝ,
+          hermiteCopyProduct color coordinate copy c w ∂gaussianSample d m)) *
+      (∏ c ∈ (Finset.univ : Finset C) \ marked,
+        hermiteCopyProduct color coordinate copy c v) ∂gaussianSample d m) =
+    ∑ selected ∈ marked.powerset,(-1 : ℝ)^selected.card *
+      ((∏ c ∈ selected,∫ w : Fin m → Fin d → ℝ,
+          hermiteCopyProduct color coordinate copy c w ∂gaussianSample d m) *
+        (∫ v : Fin m → Fin d → ℝ,
+          ∏ c ∈ (Finset.univ : Finset C) \ selected,
+            hermiteCopyProduct color coordinate copy c v ∂gaussianSample d m)) := by
+  classical
+  simp_rw [marked_prod_sub]
+  rw [integral_finsetSum]
+  · apply Finset.sum_congr rfl
+    intro selected _
+    rw [integral_mul_const,integral_const_mul]
+    ring
+  · intro selected _
+    apply IsPolyFn.integrable
+    apply IsPolyFn.mul
+    · apply IsPolyFn.smul
+      apply IsPolyFn.prod
+      intro c _
+      exact hermiteCopyProduct_isPolyFn color coordinate copy c
+    · exact IsPolyFn.const _
+
 /-- Actual finite Gaussian inclusion-exclusion for these Hermite copies. -/
 theorem integral_centered_hermiteCopyProduct_eq_subsets
     {α ι C : Type*} [Fintype α] [Fintype ι] [Fintype C] {d m : ℕ}
@@ -124,21 +195,32 @@ theorem integral_centered_hermiteCopyProduct_eq_subsets
         (∫ v : Fin m → Fin d → ℝ,
           ∏ c ∈ (Finset.univ : Finset C) \ selected,
             hermiteCopyProduct color coordinate copy c v ∂gaussianSample d m)) := by
-  classical
-  simp_rw [Finset.prod_sub]
-  rw [integral_finsetSum]
-  · apply Finset.sum_congr rfl
-    intro selected _
-    rw [integral_mul_const,integral_const_mul]
-    ring
-  · intro selected _
-    apply IsPolyFn.integrable
-    apply IsPolyFn.mul
-    · apply IsPolyFn.smul
-      apply IsPolyFn.prod
-      intro c _
-      exact hermiteCopyProduct_isPolyFn color coordinate copy c
-    · exact IsPolyFn.const _
+  simpa only [Finset.sdiff_self,Finset.prod_empty,mul_one] using
+    integral_partially_centered_hermiteCopyProduct_eq_subsets color coordinate copy Finset.univ
+
+/-- The exact compensated-subfactor formula: every marked group must have
+an actual mate outside itself, while unmarked factors remain arbitrary.
+This is valid for a squared Hermite product minus its actual mean times an
+uncentered random tail, without assuming a small collision remainder. -/
+theorem integral_partially_centered_hermiteCopyProduct_eq_surviving
+    {α ι C : Type*} [Fintype α] [Fintype ι] [Fintype C] {d m : ℕ}
+    (color : α → ι) (coordinate : ι → Fin m × Fin d) (copy : ι → C)
+    (marked : Finset C) :
+    (∫ v : Fin m → Fin d → ℝ,
+      (∏ c ∈ marked,(hermiteCopyProduct color coordinate copy c v -
+        ∫ w : Fin m → Fin d → ℝ,
+          hermiteCopyProduct color coordinate copy c w ∂gaussianSample d m)) *
+      (∏ c ∈ (Finset.univ : Finset C) \ marked,
+        hermiteCopyProduct color coordinate copy c v) ∂gaussianSample d m) =
+    ∑ P : Pairing color,
+      if PreservesPartition (fun a => coordinate (color a)) P ∧
+          Disjoint marked (isolatedCopies (fun a => copy (color a)) P)
+        then (d : ℝ)⁻¹^(Fintype.card α/2) else 0 := by
+  rw [integral_partially_centered_hermiteCopyProduct_eq_subsets]
+  simp_rw [selected_mean_product_eq_pairings]
+  exact sum_marked_pairings_eq_surviving
+    (fun a => copy (color a)) (fun a => coordinate (color a)) marked
+      (fun _ => (d : ℝ)⁻¹^(Fintype.card α/2))
 
 /-- The centered product is the exact sum of genuine coordinate-compatible
 colored Wick pairings having no isolated residual copy. In particular there
@@ -155,10 +237,8 @@ theorem integral_centered_hermiteCopyProduct_eq_surviving
       if PreservesPartition (fun a => coordinate (color a)) P ∧
           isolatedCopies (fun a => copy (color a)) P = ∅
         then (d : ℝ)⁻¹^(Fintype.card α/2) else 0 := by
-  rw [integral_centered_hermiteCopyProduct_eq_subsets]
-  simp_rw [selected_mean_product_eq_pairings]
-  exact sum_selected_pairings_eq_surviving
-    (fun a => copy (color a)) (fun a => coordinate (color a))
-      (fun _ => (d : ℝ)⁻¹^(Fintype.card α/2))
+  simpa only [Finset.sdiff_self,Finset.prod_empty,mul_one,Finset.disjoint_iff_inter_eq_empty,
+    Finset.univ_inter] using
+    integral_partially_centered_hermiteCopyProduct_eq_surviving color coordinate copy Finset.univ
 
 end EllipsoidFitting.Graph.Wick

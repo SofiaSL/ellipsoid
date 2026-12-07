@@ -1,3 +1,4 @@
+import graph.wick.fresh_class
 import graph.stationary.source_singleton
 import graph.stationary.source_singleton_circle_kernel
 import graph.stationary.source_gram
@@ -147,12 +148,7 @@ include hdistinct in
 private theorem singletonActualOutgoing_values_injective : Function.Injective
     (fun u : Fin 2=>Y.2 (Quotient.mk _
       (factorCircle fc (n+1) (gramSlot r (gramOutgoingSlot e.succ u)).1))):=by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hdistinct h)
-  · exact False.elim (hdistinct h.symm)
-  · rfl
+  exact injective_fin_two fun h => hdistinct h
 
 include hdistinct in
 private theorem singletonActualOutgoing_mate_ne_outgoing (u v : Fin 2) :
@@ -374,15 +370,15 @@ variable {F R : Type} {n : ℕ}
 
 noncomputable def terminalRowLabel (r : F→ℕ) (a : F→ R⊕Fin 2) (P : RawPairing r n)
     (v : PhysicalRow R (n+1)) : Quotient (rowSetoid r a n P)⊕Fin 1:=
-  Sum.map (Quotient.mk _) id ((terminalRowEquiv R n).symm v)
+  FreshClass.label (rowSetoid r a n P) (terminalRowEquiv R n) v
 
 theorem terminalRowLabel_old (r : F→ℕ) (a : F→ R⊕Fin 2) (P : RawPairing r n) (v : PhysicalRow R n) :
-    terminalRowLabel r a P (terminalRowEquiv R n (.inl v))=.inl (Quotient.mk _ v):=by
-  simp only [terminalRowLabel,Equiv.symm_apply_apply,Sum.map_inl]
+    terminalRowLabel r a P (terminalRowEquiv R n (.inl v))=.inl (Quotient.mk _ v):=
+  FreshClass.label_old ..
 
 theorem terminalRowLabel_new (r : F→ℕ) (a : F→ R⊕Fin 2) (P : RawPairing r n) (v : Fin 1) :
     terminalRowLabel r a P (terminalRowEquiv R n (.inr v))=.inr v:=by
-  simp only [terminalRowLabel,Equiv.symm_apply_apply,Sum.map_inr,id_eq]
+  rw [terminalRowLabel,FreshClass.label_fresh,Subsingleton.elim v 0]
 
 section Kernel
 variable (r : F→ℕ) (a : F→ R⊕Fin 2) (b : Fin 2↪F) (hb : ∀u,r (b u)=1)
@@ -422,55 +418,15 @@ theorem terminalRowSetoid_old_lift : rowSetoid r a n P≤
     rw [terminalRawInsert_old,terminalSlotRow_old r a b hb ha hex π,terminalSlotRow_old r a b hb ha hex π] at hg
     exact hg
 
-theorem terminalRowLabel_kernel_le : Setoid.ker (terminalRowLabel r a P)≤
-    rowSetoid r a (n+1) (terminalRawInsert r b hb π P):=by
-  intro x y h
-  obtain ⟨v,rfl⟩:=(terminalRowEquiv R n).surjective x
-  obtain ⟨w,rfl⟩:=(terminalRowEquiv R n).surjective y
-  cases v with
-  | inl v=>
-    cases w with
-    | inl w=>
-      change terminalRowLabel r a P (terminalRowEquiv R n (.inl v))=
-        terminalRowLabel r a P (terminalRowEquiv R n (.inl w)) at h
-      rw [terminalRowLabel_old,terminalRowLabel_old] at h
-      exact terminalRowSetoid_old_lift r a b hb ha hex π P (Quotient.exact (Sum.inl.inj h))
-    | inr w=>
-      change terminalRowLabel r a P (terminalRowEquiv R n (.inl v))=
-        terminalRowLabel r a P (terminalRowEquiv R n (.inr w)) at h
-      rw [terminalRowLabel_old,terminalRowLabel_new] at h
-      cases h
-  | inr v=>
-    cases w with
-    | inl w=>
-      change terminalRowLabel r a P (terminalRowEquiv R n (.inr v))=
-        terminalRowLabel r a P (terminalRowEquiv R n (.inl w)) at h
-      rw [terminalRowLabel_new,terminalRowLabel_old] at h
-      cases h
-    | inr w=>
-      have hw : w=v:=Subsingleton.elim _ _
-      subst w
-      exact (rowSetoid r a (n+1) (terminalRawInsert r b hb π P)).refl _
-
-noncomputable def terminalRowQuotientMap :
-    Quotient (rowSetoid r a (n+1) (terminalRawInsert r b hb π P))→ Quotient (rowSetoid r a n P)⊕Fin 1:=
-  Quotient.lift (terminalRowLabel r a P) (fun _ _ h=>terminalRowSetoid_le_label r a b hb ha hex π P h)
+/-- The terminal surgery adds exactly one row class, its fresh row. -/
+theorem terminalRowIsExtension : FreshClass.IsExtension (rowSetoid r a n P)
+    (rowSetoid r a (n+1) (terminalRawInsert r b hb π P)) (terminalRowEquiv R n) :=
+  ⟨terminalRowSetoid_le_label r a b hb ha hex π P,
+    fun h=>terminalRowSetoid_old_lift r a b hb ha hex π P h, fun i j=>by rw [Subsingleton.elim i j]⟩
 
 noncomputable def terminalRowQuotientEquiv :
-    Quotient (rowSetoid r a (n+1) (terminalRawInsert r b hb π P))≃Quotient (rowSetoid r a n P)⊕Fin 1:=by
-  apply Equiv.ofBijective (terminalRowQuotientMap r a b hb ha hex π P)
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | h x=>
-      induction y using Quotient.inductionOn with
-      | h y=>intro h;exact Quotient.sound (terminalRowLabel_kernel_le r a b hb ha hex π P h)
-  · intro x
-    cases x with
-    | inl v=>
-      induction v using Quotient.inductionOn with
-      | h v=>exact ⟨Quotient.mk _ (terminalRowEquiv R n (.inl v)),terminalRowLabel_old r a P v⟩
-    | inr v=>exact ⟨Quotient.mk _ (terminalRowEquiv R n (.inr v)),terminalRowLabel_new r a P v⟩
+    Quotient (rowSetoid r a (n+1) (terminalRawInsert r b hb π P))≃Quotient (rowSetoid r a n P)⊕Fin 1:=
+  (terminalRowIsExtension r a b hb ha hex π P).quotientEquiv
 
 theorem terminalRawInsert_generated_singleton (v : PhysicalRow R (n+1))
     (hv : (rowSetoid r a (n+1) (terminalRawInsert r b hb π P)).r v

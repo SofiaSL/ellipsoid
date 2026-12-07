@@ -57,12 +57,7 @@ include hdistinct in
 private theorem terminalActualOutgoing_values_injective : Function.Injective
     (fun u : Fin 2=>Y.2 (Quotient.mk _
       (factorCircle fc (n+1) (terminalBoundarySlot r b hb (n+1) u).1))):=by
-  intro u v h
-  fin_cases u <;> fin_cases v
-  · rfl
-  · exact False.elim (hdistinct h)
-  · exact False.elim (hdistinct h.symm)
-  · rfl
+  exact injective_fin_two fun h => hdistinct h
 
 include hdistinct in
 private theorem terminalActualOutgoing_mate_ne_outgoing (u v : Fin 2) :

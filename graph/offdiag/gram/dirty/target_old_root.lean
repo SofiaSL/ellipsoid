@@ -97,9 +97,7 @@ theorem gramFreshDirtyTaggedPort_dirty_iff (z : GramIntrinsicTaggedCorePort old)
     (gramIntrinsicTaggedCorePort_original
       (gramFreshDirtyTaggedCorePortEquiv p W π hd hne z)).1∈gramIntrinsicDirtyOriginalEdges new ↔
         (gramIntrinsicTaggedCorePort_original z).1∈gramIntrinsicDirtyOriginalEdges old := by
-  rw [gramFreshDirtyTaggedCorePortEquiv_original]
-  exact gramFreshDirtyTaggedEndpoint_dirty_iff p W π hd z.1.val
-    (gramIntrinsicTaggedCorePort_original z)
+  grind [gramFreshDirtyTaggedCorePortEquiv_original, gramFreshDirtyTaggedEndpoint_dirty_iff]
 
 end Dirty
 
@@ -212,10 +210,8 @@ theorem gramMarkedDirtyTargetErasedRoot_forwardEndpoint :
 
 /-- The actual inverse dirty tag has literal old-last/target endpoint. -/
 theorem gramMarkedDirtyTargetErasedRoot_original :
-    gramIntrinsicTaggedCorePort_original zold=(Fin.last n,1) :=
-  gramFreshDirtyTaggedEndpoint_last_target_preimage (Q).1 (Q).2.val hdQ
-    (zold).1.val (gramIntrinsicTaggedCorePort_original zold)
-    (gramMarkedDirtyTargetErasedRoot_forwardEndpoint A hfull z hd hlong ht)
+    gramIntrinsicTaggedCorePort_original zold=(Fin.last n,1) := by
+  grind [gramFreshDirtyTaggedEndpoint_last_target_preimage, gramMarkedDirtyBoundaryErased_dirty, gramMarkedDirtyTargetErasedRoot_forwardEndpoint]
 
 /-- The independent dirty reader computes its output root from its old
 tag, then normalizes that actual root at last. On the genuine target

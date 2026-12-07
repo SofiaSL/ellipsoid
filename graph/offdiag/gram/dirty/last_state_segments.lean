@@ -68,9 +68,7 @@ theorem gramDirtyLastStateCanonicalRoot_length {n : ℕ}
 theorem gramDirtyLastStateCanonicalRoot_dirty {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n)
     (hd : Fin.last n∈gramIntrinsicDirtyOriginalEdges X.1.1) :
-    Fin.last n∈gramIntrinsicDirtyOriginalEdges (gramMinimalPattern X.1.2.val) := by
-  rw [X.1.2.property]
-  exact hd
+    Fin.last n∈gramIntrinsicDirtyOriginalEdges (gramMinimalPattern X.1.2.val) := by grind
 
 theorem gramDirtyLastState_nonloop {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n)
@@ -155,9 +153,7 @@ theorem gramDirtyLastStateReader_root_long {n : ℕ}
     (hl : 2 < gramIntrinsicTaggedCorePortPhysicalLength X.1.1 X.2.val)
     (π : Equiv.Perm (Fin 2)) :
     4 < gramIntrinsicTaggedCorePortPhysicalLength (gramDirtyLastStateReader X hd hl π).1.1
-      (gramDirtyLastStateReader X hd hl π).2.val := by
-  rw [gramDirtyLastStateReader_root_length]
-  omega
+      (gramDirtyLastStateReader X hd hl π).2.val := by grind [gramDirtyLastStateReader_root_length]
 
 theorem gramDirtyLastStateReader_all_core {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n)
@@ -288,8 +284,7 @@ theorem gramDirtyLastSourceState_reflected_long {n : ℕ}
     (hl : 2 < gramIntrinsicTaggedCorePortPhysicalLength X.1.1 X.2.val) :
     2 < gramIntrinsicTaggedCorePortPhysicalLength (gramActualTaggedLastSideReflection n X).1.1
       (gramActualTaggedLastSideReflection n X).2.val := by
-  rw [gramActualTaggedLastSideReflection_root_length]
-  exact hl
+  grind [gramActualTaggedLastSideReflection_root_length]
 
 noncomputable def gramDirtyLastSourceStateReader {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n)
@@ -334,8 +329,7 @@ theorem gramDirtyLastSourceStateReader_root_length :
 
 theorem gramDirtyLastSourceStateReader_root_long :
     4 < gramIntrinsicTaggedCorePortPhysicalLength (Z).1.1 (Z).2.val := by
-  rw [gramDirtyLastSourceStateReader_root_length]
-  omega
+  grind [gramDirtyLastSourceStateReader_root_length]
 
 theorem gramDirtyLastSourceStateReader_all_core
     (hfull : ∀v : GramIntrinsicDamagedVertex X.1.1,GramIntrinsicBridgeCore X.1.1 v) :

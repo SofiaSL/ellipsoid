@@ -50,13 +50,16 @@ def gramFactorOpenedSample {k : ℕ} (x : GramTraceFactor k) : Fin (k+1) :=
   · apply Fin.ext
     rfl
 
-inductive GramOpenedSampleStep {k : ℕ} (P : GramRawPairing k) :
-    Fin (k+1) → Fin (k+1) → Prop
-  | mate (x : GramWickSlot k) : GramOpenedSampleStep P
-      (gramFactorOpenedSample (P.val x).1) (gramFactorOpenedSample x.1)
+/-- Opened samples related through one Gram mate. -/
+abbrev GramOpenedSampleStep {k : ℕ} (P : GramRawPairing k) : Fin (k+1) → Fin (k+1) → Prop :=
+  MateSetoid.Step (fun x : GramWickSlot k => gramFactorOpenedSample x.1) P.val
+
+theorem GramOpenedSampleStep.mate {k : ℕ} {P : GramRawPairing k} (x : GramWickSlot k) :
+    GramOpenedSampleStep P (gramFactorOpenedSample (P.val x).1) (gramFactorOpenedSample x.1) :=
+  MateSetoid.Step.mate x
 
 def gramOpenedSampleSetoid {k : ℕ} (P : GramRawPairing k) : Setoid (Fin (k+1)) :=
-  Relation.EqvGen.setoid (GramOpenedSampleStep P)
+  MateSetoid.setoid (fun x : GramWickSlot k => gramFactorOpenedSample x.1) P.val
 
 /-- Folding each original opened factor recovers the actual closed sample
 coordinate. This direction holds for every actual pattern and matching. -/

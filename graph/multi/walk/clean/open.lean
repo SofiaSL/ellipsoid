@@ -219,9 +219,7 @@ variable {r : F→ℕ} {α : F→ Attachment R I} {N : ℕ}
 variable (X : RawCleanUnitState r α N) (i : Fin N)
 
 theorem openWriterCopyEq (hs : X.source i=X.target i) :
-    (X.mate i).val.1=(X.last i).val.1:=by
-  rw [mate_target,last_source]
-  exact hs.symm
+    (X.mate i).val.1=(X.last i).val.1 := by grind [mate_target, last_source]
 
 noncomputable def openWriterCopy : I:=(X.last i).val.1
 
@@ -254,9 +252,7 @@ theorem writeOpen_units (π : Equiv.Perm (Fin 2)) (j : Fin N) :
     (cleanActiveOpenWriterLabels_units r α X.length X.raw X.labels i j))
 
 theorem writeOpen_positive (π : Equiv.Perm (Fin 2)) :
-    0<(writeOpen X i hs π).units i:=by
-  rw [writeOpen_units,ite_eq_left rfl]
-  omega
+    0<(writeOpen X i hs π).units i := by grind [writeOpen_units]
 
 theorem writeOpen_source (π : Equiv.Perm (Fin 2)) (j : Fin N) :
     (writeOpen X i hs π).source j=X.source j:=
@@ -415,12 +411,8 @@ theorem openReadUpperCleanEquiv_sorted_zero : (T) (a 0)=openReadUpperCell X i hs
     rfl
 
 theorem openReadUpperCleanEquiv_sorted_one :
-    (T) (a 1)=cleanMate r up U (openReadUpperCell X i hs):=by
-  have hm:=openReadSortedOriginal_mate X i hs 0
-  have hc0:=openReadUpperCleanEquiv_sorted_zero X i hs
-  exact (congrArg (T) hm).symm.trans
-    ((openReadUpperCleanEquiv_mate X i hs (a 0)).symm.trans
-      (congrArg (cleanMate r up U) hc0))
+    (T) (a 1)=cleanMate r up U (openReadUpperCell X i hs) := by
+  grind [openReadSortedOriginal_mate, openReadUpperCleanEquiv_sorted_zero, openReadUpperCleanEquiv_mate]
 
 theorem openRead_fresh_address (j : Fin 2) :
     ((T) (a j)).val=openCleanFreshEdge X.length b (B).layout j:=by
@@ -674,9 +666,8 @@ theorem openReadLowerEndpoints_reindex :
   exact openReadLowerEndpoint_eq X i hu hs j
 
 theorem openReadLowerEndpoints_boundary :
-    FiniteOpenDoubleGap.sortedBoundary (openReadLowerEndpoints X i hu hs)=B:=by
-  rw [openReadLowerEndpoints_reindex]
-  exact FiniteOpenDoubleGap.sortedBoundary_reindex B (σ).symm
+    FiniteOpenDoubleGap.sortedBoundary (openReadLowerEndpoints X i hu hs)=B := by
+  grind [openReadLowerEndpoints_reindex, FiniteOpenDoubleGap.sortedBoundary_reindex]
 end LowerBoundary
 end EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState
 

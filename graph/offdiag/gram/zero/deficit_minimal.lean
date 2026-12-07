@@ -116,12 +116,7 @@ theorem gramZeroCoordinateBlockEquiv_mk {k : ℕ}
 def gramClassColorsToPairs {k d : ℕ} {p : GramWickPattern k}
     (L : GramCoordinateClassLabels p d) : GramNonTreeEdges p → (Fin 2 ↪ Fin d) :=
   fun e => ⟨fun u => L.val (Quotient.mk p.coordinate (e.val,u)),by
-    intro u v huv
-    fin_cases u <;> fin_cases v
-    · rfl
-    · exact False.elim (L.property e.val huv)
-    · exact False.elim (L.property e.val huv.symm)
-    · rfl⟩
+    exact injective_fin_two fun huv => L.property e.val huv⟩
 
 noncomputable def gramPairColorsToClasses {k d : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)

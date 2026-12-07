@@ -80,12 +80,7 @@ noncomputable def gramCleanPairLabels {k d : ℕ} (p : GramWickPattern k)
     (c : GramCoordinateClassLabels p d) (e : gramCleanAnchorEdges p) : Fin 2↪Fin d where
   toFun u := c.val (Quotient.mk p.coordinate (e.val,u))
   inj' := by
-    intro u v h
-    fin_cases u <;> fin_cases v
-    · rfl
-    · exact False.elim (c.property e.val h)
-    · exact False.elim (c.property e.val h.symm)
-    · rfl
+    exact injective_fin_two fun h => c.property e.val h
 
 noncomputable def gramDirtyPairLabels {k d : ℕ} (p : GramWickPattern k)
     (c : GramCoordinateClassLabels p d) : GramDirtyCoordinateClassLabels p d :=

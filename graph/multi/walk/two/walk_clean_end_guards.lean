@@ -306,11 +306,7 @@ theorem clean_goodEnd_fresh_outer_iff (j : Fin 2) :
     CleanGoodEnd r α up Q (E (.inr j),gramCorePathSidePerm (side j) 0)↔
       CleanRowPairGood r α low P₀ (cleanSelectedRow r α l b c hbc e f side j)
         (cleanSelectedRow r α l b c hbc e f side j.rev) := by
-  rw [cleanGoodEnd_eq_rowPair,clean_fresh_end_mate_state,
-    clean_fresh_end_row_state r α l b c hbc e f side π P j 0,
-    clean_fresh_end_row_state r α l b c hbc e f side π P j.rev 0]
-  simp only [ite_true]
-  exact clean_rowPairGood_old_iff r α l b c hbc e f side π P hP _ _
+  grind [cleanGoodEnd_eq_rowPair, clean_fresh_end_mate_state, clean_fresh_end_row_state, clean_rowPairGood_old_iff]
 
 include α in
 omit [Fintype R] [Fintype I] in

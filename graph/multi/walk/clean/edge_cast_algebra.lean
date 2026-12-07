@@ -197,9 +197,7 @@ noncomputable def cleanRunLabelsRawEqEquiv (N : ℕ) :
 include h in
 omit [Fintype R] [Fintype I] in
 @[simp] theorem noSingletonRows_rawEq_iff :
-    NoSingletonRows r α l Q↔NoSingletonRows r α l P:=by
-  cases h
-  rfl
+    NoSingletonRows r α l Q↔NoSingletonRows r α l P := by grind
 
 @[simp] theorem cleanGoodEnd_rawEq_iff (a : CleanEdge r l P) (t : Fin 2) :
     CleanGoodEnd r α l Q (cleanEdgeRawEqEquiv r l h a,t)↔CleanGoodEnd r α l P (a,t):=by

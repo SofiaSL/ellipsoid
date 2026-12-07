@@ -205,11 +205,7 @@ theorem gramOrderedLeadingInsert_attachments_empty_of_output {k n : ℕ}
     (hk : 0 < k) (hn : n ≤ k) (hn0 : 0 < n) (hq : 0 < k-n)
     (i : Fin (k-n)) (P : GramZeroDefectSlice n) (Q : GramMinimalConfiguration (k-n))
     (hA : gramIntrinsicCoreAttachments (gramOrderedLeadingInsert hk hn hn0 hq i P Q).1=∅) :
-    gramIntrinsicCoreAttachments Q.1=∅ := by
-  apply Finset.card_eq_zero.mp
-  have h := gramOrderedLeadingInsert_attachment_card hk hn hn0 hq i P Q
-  rw [hA,Finset.card_empty] at h
-  exact h.symm
+    gramIntrinsicCoreAttachments Q.1=∅ := by grind [gramOrderedLeadingInsert_attachment_card]
 
 private theorem gramLengthEquiv_attachments_empty_iff {k l : ℕ} (h : k=l)
     (Q : GramMinimalConfiguration k) :

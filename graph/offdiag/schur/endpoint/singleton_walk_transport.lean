@@ -116,8 +116,7 @@ private theorem singletonOtherSlot_chart (l : Fin j → ℕ) (b c : Fin j) (hc :
         ⟨0,by change 0 < 1;omega⟩⟩ :
         GlobalSlots (MultiWalkSource.degree (endpointSourceDegree j) (setLength l b k))) := by
   apply EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointTwoSelected.slot_ext
-  · change MultiWalkSource.OpenClean.factorForward l b k (.inl (.inr ⟨c,(e,u)⟩))=_
-    rw [MultiWalkSource.OpenClean.factorForward,dite_eq_right hc]
+  · rfl
   · rfl
 
 /-- Every four-port slot in an unselected path is unchanged, including

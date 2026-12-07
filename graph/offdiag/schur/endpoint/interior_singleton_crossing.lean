@@ -251,7 +251,6 @@ theorem slotChart_group (l : Fin j → ℕ) (b : Fin j) (n : ℕ)
         simp [setLength,ha] at he
       · change schurEndpointGroup _ ((Equiv.sumComm _ _)
           (MultiWalkSource.OpenClean.factorForward l b n (.inl (.inr ⟨a,e,u⟩)))) = none
-        rw [MultiWalkSource.OpenClean.factorForward,dite_eq_right ha]
         rfl
 
 private theorem singleton_group_old (l : Fin j → ℕ) (b : Fin j) (e : Fin n)
