@@ -52,6 +52,7 @@ For the sample `v : Fin m → Fin d → ℝ`, a labeling `s : S → Fin m`, `c :
 | `bookkeeping.lean` | Simp lemmas for `transpose`, `join`, `quotient` and boundary labels; `quotientBotIso` (the trivial quotient is the shape itself); `quotientQuotientIso` (a quotient of a quotient is a quotient); `sum_by_class` |
 | `combination.lean` | **Linear combinations:** `Term`, `Comb`, `Comb.matrix_mul` (exact products of combinations), `Comb.trace_matrix`, `Comb.integral_trace`, `Comb.transpose`; `Comb.CoordinateBoundary` makes every product and trace compatible, so **words** of any length expand by iterating `Comb.mul` (`coordinateBoundary_mul`); `Comb.measure_opNorm_ge_le` |
 | `counting.lean` | `card_setoid_le` (at most `n^n` partitions), `card_overlapPattern_le`; pinned labelings `card_pinned`, fibers `sum_card_fiber`, `card_le_mul_of_fiber_le`; the graph `Shape.graph`, **Euler** `card_le_card_support_add_one`, `isTree_iff`, `dimensionExponent_le` (`≤ |S| + 1` for connected shapes with edges of degree at least two) and `dimensionExponent_eq_of_isTree` (equality for trees with degree-two edges) |
+| `separator.lean` | **Vertex separators** (`IsVertexSeparator`, `Shape.IsSeparator`); **threshold rounding** `pow_le_prod_pow_of_walks` (no max-flow or Menger); the trace closure of `tr((AᵀA)^q)` (`IsClosure`, `IsPaired`); the **walk bound** `sum_labelCount_le` (`Σ n_v ≤ q·length + 1` along any walk between the boundaries) and the **separator bound** `separator_bound` on the label count: `w₀^{q−1} ∏ N_v^{n_v} ≤ (∏ N_v)^q (∏_{Iso} N_v)^q` |
 | `examples.lean` | `ofBipartite_matrix` (every `BipartiteShape` of `graph/cactus.lean` is a shape with the same matrix); `allMatrix_gramShape` (the Gram matrix `⟨vᵢ,vⱼ⟩²` is the all-labelings matrix of the four-cycle shape, so its split into off-diagonal and diagonal parts is an instance of `allMatrix_eq_sum_quotients`) |
 
 | `bridges.lean` | `ofFramed` (a `FramedShape` is a shape), `Iso.refl`, `Iso.trans`, `Shape.wrap` and `wrapIso` (the cactus wrap is the shape wrap), `stemShape` and `stemIso` (the cactus stem is the iterated wrap) |
@@ -59,7 +60,11 @@ For the sample `v : Fin m → Fin d → ℝ`, a labeling `s : S → Fin m`, `c :
 
 | `test_trace_word.lean` | **Test against the existing code:** `integral_matrixProduct_trace_overlap'` re-proves the horizontal trace-moment formula `integral_matrixProduct_trace_overlap` of `graph/trace/overlap.lean`, with the same statement, from `sum_overlapLabelings_value` and `integral_value`; `overlapMoment_eq` identifies the existing pattern moment with the library's edge-moment product of the quotient shape |
 
-`library.lean` imports everything except `examples`, `bridges`, `linear_maps` and `test_trace_word`, which connect the
+| `norm_bound.lean` | **The separator norm bound** (Ahn–Medarametla–Potechin): `trace_pow_labelMatrix` (trace of `(AᵀA)^q` as a sum over closures), `integral_prod_edgeProduct` and `prod_edgeMoment_le` (moments at arbitrary labels), **color coding** `Shape.sum_coloredMatrix`, `Shape.isPaired_of_prod_ne_zero`, `Shape.closureCount_le`, and `Shape.measure_opNorm_ge_le_separator` / `measure_opNorm_ge_le_minSeparator`: `P(‖M_τ‖ ≥ t) ≤ separatorMomentBound / t^{2q}`, which is `polylog · √(m^{|S|−|X_S|+|Iso_S|} d^{|C|−|X_C|+|Iso_C|} d^{−totalDegree})` to the power `2q`; `isProper_ofBipartite` |
+| `parity.lean` | **Parity** (Potechin–Turner–Venkat–Wein): `vertexDegree`, degrees add under quotients, the handshake `even_sum_vertexDegree_component`, `reachable_of_odd`, and `min_le_separator_weight` (connected boundaries give `w₀ = min m d`) |
+| `bipartite_norm.lean` | `opNorm_submatrix_le`, `opNorm_bipartite_le`, and `measure_opNorm_ge_le_bipartite`: the separator norm bound for the `d × d` matrices `BipartiteShape.matrix` of the proof |
+
+`library.lean` imports everything except `examples`, `bridges`, `linear_maps`, `test_trace_word`, and `norm_bound`, `parity`, `bipartite_norm` (which import `examples`), which connect the
 library to the main development.
 
 ## How the pieces fit
@@ -94,5 +99,3 @@ Every identity of the library is exact; the only inequalities are in `norm.lean`
   and the Wick formula handles products directly.
 * The Möbius inverse of `allMatrix_eq_sum_quotients`: the proof only ever needs the direction
   proved here.
-* General graph-matrix norm bounds in terms of separators: the trace method here applies to any
-  shape, but the combinatorial bound on its trace moments is left to each use, as in the proof.

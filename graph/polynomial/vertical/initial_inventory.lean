@@ -388,8 +388,6 @@ by
   apply Finset.sum_congr rfl
   intro q _
   congr 1
-  ext b
-  simp [rowGroups]
 
 theorem cols_sum (hshape : ∀ b,ProfileShape (τ b)) :
     (∑ c, (colGroups p c).card) = 2*(∑ b,(τ b).squares)+K := by
@@ -400,8 +398,6 @@ theorem cols_sum (hshape : ∀ b,ProfileShape (τ b)) :
       apply Finset.sum_congr rfl
       intro q _
       congr 1
-      ext b
-      simp [colGroups]
   rw [hh]
   have hcol (b : Fin K) : (τ b).interior+2=2*(τ b).squares+1 := by
     have h := ProfileShape.balance (hshape b)
