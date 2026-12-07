@@ -26,7 +26,7 @@ namespace EllipsoidFitting.Graph.InitialRootedWick
 open InitialWrapHermite InitialWrapSurvival OriginalEstimatesProof
 
 /-- Labelings of the root/source occurrences, with the constraints of `rootedConstraints`. -/
-abbrev Labeling {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) := OverlapLabeling (rootedConstraints τ) d m
+abbrev Labeling {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) := GraphMatrix.OverlapLabeling (rootedConstraints τ) d m
 
 namespace Labeling
 variable {K d m : ℕ} {τ : Fin K → FramedShape}
@@ -63,30 +63,31 @@ def mk' (square : RowOccurrence τ → Fin m) (circle : CircleOccurrence τ → 
     rintro _ _ (⟨b,u,v,huv,rfl,rfl⟩|⟨b,rfl,rfl⟩) h
     · exact huv (source_circle_injective b h)
     · exact outer_distinct b h
+  square_glue _ _ h := h.elim
   circle_glue := by
     rintro _ _ ⟨b,rfl,rfl⟩
     exact trace_boundary b
 
 theorem ext {l r : Labeling τ d m} (hs : l.square=r.square) (hc : l.circle=r.circle) : l=r :=
-  OverlapLabeling.ext hs hc
+  GraphMatrix.OverlapLabeling.ext hs hc
 
 /-- The overlap pattern of a rooted labeling. -/
-abbrev pattern (l : Labeling τ d m) : Pattern τ := OverlapLabeling.pattern l
+abbrev pattern (l : Labeling τ d m) : Pattern τ := GraphMatrix.OverlapLabeling.pattern l
 
 end Labeling
 
 /-- The labeling of a rooted pattern with an injective label of each class. -/
 abbrev Pattern.ofClassLabels {K d m : ℕ} {τ : Fin K → FramedShape} (p : Pattern τ)
     (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) : Labeling τ d m :=
-  OverlapPattern.ofClassLabels p s c
+  GraphMatrix.OverlapPattern.ofClassLabels p s c
 
 theorem Pattern.ofClassLabels_pattern {K d m : ℕ} {τ : Fin K → FramedShape} (p : Pattern τ)
     (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
-    (p.ofClassLabels s c).pattern=p := OverlapPattern.ofClassLabels_pattern p s c
+    (p.ofClassLabels s c).pattern=p := GraphMatrix.OverlapPattern.ofClassLabels_pattern p s c
 
 noncomputable abbrev classLabelingEquiv {K : ℕ} (τ : Fin K → FramedShape) (d m : ℕ) :
     (Σ p : Pattern τ,(Quotient p.square ↪ Fin m) × (Quotient p.circle ↪ Fin d)) ≃
-      Labeling τ d m := Graph.classLabelingEquiv _ d m
+      Labeling τ d m := GraphMatrix.classLabelingEquiv _ d m
 
 noncomputable local instance rootedClassLabelFintype {α : Type*} [Finite α]
     (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
@@ -98,7 +99,7 @@ theorem sum_labelings_eq_class_labels {K : ℕ} (τ : Fin K → FramedShape) (d 
     (∑ l : Labeling τ d m,F l.pattern)=
       ∑ p : Pattern τ,(m.descFactorial (Nat.card (Quotient p.square)) : ℝ)*
         (d.descFactorial (Nat.card (Quotient p.circle)) : ℝ)*F p := by
-  convert Graph.sum_labelings_eq_class_labels (rootedConstraints τ) d m F
+  convert GraphMatrix.sum_overlapLabelings_pattern (rootedConstraints τ) d m F
 
 def Labeling.numericCoordinate {K d m : ℕ} {τ : Fin K → FramedShape} (l : Labeling τ d m) :
     CopyFactor τ → Fin m × Fin d := fun x => (l.square (factorRow τ x),l.circle (factorCircle τ x))

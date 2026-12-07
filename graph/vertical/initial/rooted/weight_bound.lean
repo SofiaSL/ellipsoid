@@ -56,14 +56,15 @@ copy, the two outer ports of a copy are distinct, and each copy's outgoing port 
 incoming port. Unlike an overlap pattern on the whole wrapped shape, the root is not required to be
 distinct from the source. -/
 def rootedConstraints {K : ℕ} (τ : Fin K → FramedShape) :
-    OverlapConstraints (RowOccurrence τ) (CircleOccurrence τ) where
+    GraphMatrix.OverlapConstraints (RowOccurrence τ) (CircleOccurrence τ) where
   squareDistinct x y := ∃ b u v, u ≠ v ∧ x = Sum.inl ⟨b,u⟩ ∧ y = Sum.inl ⟨b,v⟩
   circleDistinct x y := (∃ b u v, u ≠ v ∧ x = sourceCircle τ b u ∧ y = sourceCircle τ b v) ∨
     ∃ b, x = outerCircle τ b 0 ∧ y = outerCircle τ b 1
+  squareGlue _ _ := False
   circleGlue x y := ∃ b, x = outerCircle τ b 1 ∧ y = outerCircle τ (nextIndex b) 0
 
 /-- A rooted overlap pattern. Both outer entry ports are retained. -/
-abbrev Pattern {K : ℕ} (τ : Fin K → FramedShape) := OverlapPattern (rootedConstraints τ)
+abbrev Pattern {K : ℕ} (τ : Fin K → FramedShape) := GraphMatrix.OverlapPattern (rootedConstraints τ)
 
 namespace Pattern
 variable {K : ℕ} {τ : Fin K → FramedShape}
@@ -85,7 +86,7 @@ theorem trace_boundary (p : Pattern τ) (b : Fin K) :
   p.circle_glue _ _ ⟨b,rfl,rfl⟩
 
 theorem ext {p q : Pattern τ} (hs : p.square=q.square) (hc : p.circle=q.circle) : p=q :=
-  OverlapPattern.ext hs hc
+  GraphMatrix.OverlapPattern.ext hs hc
 
 end Pattern
 

@@ -41,16 +41,26 @@ For the sample `v : Fin m → Fin d → ℝ`, a labeling `s : S → Fin m`, `c :
 | File | Content |
 |---|---|
 | `gaussian.lean` | Independence of coordinates; the moment of one edge, `edgeMoment`, and its Wick formula `edgeMoment_eq_pairings` (number of pairings of the Hermite slots with no pair inside one factor, times `d^(−Σk/2)`); `edgeMoment_singleton` (mean zero), `edgeMoment_of_odd`, `edgeMoment_nonneg` |
-| `shape.lean` | `eval_matrixPoly`, `matrix_transpose`, `Iso.matrix_eq` and `Iso.value_eq` (isomorphism invariance), `weight_join`, `weight_quotient`, `sum_matrix` |
+| `shape.lean` | `eval_matrixPoly`, `matrix_transpose`, `Iso.matrix_eq` and `Iso.value_eq` (isomorphism invariance), `weight_join`, `Shape.sigma` and `weight_sigma` (disjoint union of a family), `weight_quotient`, `sum_matrix` |
 | `partition.lean` | **All labelings are sums of injective ones:** `allMatrix_eq_sum_quotients` (`allMatrix τ = Σ_{πS,πC} matrix (τ.quotient πS πC)`, every coefficient one) and `allValue_eq_sum_quotients`; `sum_fun_eq_sum_setoid` |
+| `overlap_core.lean` | The generic overlap patterns, depending only on Mathlib; the main development's trace and rooted patterns (`graph/trace/overlap.lean`, `graph/vertical/initial/rooted/`) are instances of it |
 | `overlap.lean` | Overlap patterns with distinctness and gluing constraints; `classLabelingEquiv` (a labeling is its pattern plus injective class labels), `sum_overlapLabelings`, `sum_overlapLabelings_pattern` (descending factorials), `Shape.sum_overlapLabelings_matrix` |
 | `product.lean` | **Exact product:** `matrix_mul_eq_sum` (`M_α · M_β = Σ_γ M_{(α ⊔ β)/γ}` over the overlap patterns gluing the matched boundary); **exact trace:** `trace_matrix_eq_sum` (the trace is the sum of the values of the closures); compatibility lemmas to iterate both |
 | `moments.lean` | `integral_weight` (an injective labeling factors into edge moments), `integral_value` (`E[value] = (m)_{|S|}(d)_{|C|} ∏ edgeMoment`), `integral_matrix`, `integral_value_eq_zero_of_singleton`, `integral_value_eq_zero_of_odd`, `integral_allValue`, `integral_trace` |
 | `norm.lean` | `opNorm_sq_le_frobSq`, `frobSq_eq_trace`, **trace method** `opNorm_pow_le_trace` (`‖A‖^(2·2^j) ≤ tr((AᵀA)^(2^j))`), **Markov** `measure_opNorm_ge_le`, `isPolyFn_trace_pow`, and `Shape.measure_opNorm_ge_le` for graph matrices |
 | `deficit.lean` | `totalDegree`, `dimensionExponent` (`2|S| + |C| − totalDegree/2`), `pairingCount`, power counting `integral_value_le` and `integral_value_le_rpow` (`E[value] ≤ pairingCount · γ^{|S|} · d^{dimensionExponent}` when `m ≤ γd²`), `card_pairing_le` |
+| `bookkeeping.lean` | Simp lemmas for `transpose`, `join`, `quotient` and boundary labels; `quotientBotIso` (the trivial quotient is the shape itself); `quotientQuotientIso` (a quotient of a quotient is a quotient); `sum_by_class` |
+| `combination.lean` | **Linear combinations:** `Term`, `Comb`, `Comb.matrix_mul` (exact products of combinations), `Comb.trace_matrix`, `Comb.integral_trace`, `Comb.transpose`; `Comb.CoordinateBoundary` makes every product and trace compatible, so **words** of any length expand by iterating `Comb.mul` (`coordinateBoundary_mul`); `Comb.measure_opNorm_ge_le` |
+| `counting.lean` | `card_setoid_le` (at most `n^n` partitions), `card_overlapPattern_le`; pinned labelings `card_pinned`, fibers `sum_card_fiber`, `card_le_mul_of_fiber_le`; the graph `Shape.graph`, **Euler** `card_le_card_support_add_one`, `isTree_iff`, `dimensionExponent_le` (`≤ |S| + 1` for connected shapes with edges of degree at least two) and `dimensionExponent_eq_of_isTree` (equality for trees with degree-two edges) |
 | `examples.lean` | `ofBipartite_matrix` (every `BipartiteShape` of `graph/cactus.lean` is a shape with the same matrix); `allMatrix_gramShape` (the Gram matrix `⟨vᵢ,vⱼ⟩²` is the all-labelings matrix of the four-cycle shape, so its split into off-diagonal and diagonal parts is an instance of `allMatrix_eq_sum_quotients`) |
 
-`library.lean` imports everything except the examples.
+| `bridges.lean` | `ofFramed` (a `FramedShape` is a shape), `Iso.refl`, `Iso.trans`, `Shape.wrap` and `wrapIso` (the cactus wrap is the shape wrap), `stemShape` and `stemIso` (the cactus stem is the iterated wrap) |
+| `linear_maps.lean` | The constraint map `𝓛` as a shape operation (`constraintMap_allMatrix`), its adjoint `𝓛*` (`liftMap_sampleVector`), and the off-diagonal Gram matrix as a sample-all-labelings matrix of the four-cycle (`offdiagGram_eq`) |
+
+| `test_trace_word.lean` | **Test against the existing code:** `integral_matrixProduct_trace_overlap'` re-proves the horizontal trace-moment formula `integral_matrixProduct_trace_overlap` of `graph/trace/overlap.lean`, with the same statement, from `sum_overlapLabelings_value` and `integral_value`; `overlapMoment_eq` identifies the existing pattern moment with the library's edge-moment product of the quotient shape |
+
+`library.lean` imports everything except `examples`, `bridges`, `linear_maps` and `test_trace_word`, which connect the
+library to the main development.
 
 ## How the pieces fit
 
@@ -69,12 +79,14 @@ Every identity of the library is exact; the only inequalities are in `norm.lean`
 | Existing | In this library |
 |---|---|
 | `BipartiteShape`, `BipartiteShape.matrix` (`graph/cactus.lean`) | `ofBipartite`, `ofBipartite_matrix` |
-| `TraceOverlapPattern`, `InitialRootedWick.Pattern`, `GramWickPattern` | `OverlapPattern` of the matching constraints (`traceConstraints`, `productConstraints`, or custom ones) |
+| `TraceOverlapPattern`, `InitialRootedWick.Pattern` (now instances of `overlap_core.lean`), `GramWickPattern` | `OverlapPattern` of the matching constraints (`traceConstraints`, `productConstraints`, or custom ones) |
 | `traceClassLabelingEquiv`, `classLabelingEquiv` (rooted) | `classLabelingEquiv` |
 | `sum_traceOccurrenceLabelings`, `sum_labelings_eq_class_labels` | `sum_overlapLabelings_pattern` |
 | `integral_partitioned_product`, `integral_weight_ofClassLabels` | `integral_partitioned_product`, `Shape.integral_weight` |
 | `gramMatrix` and `offdiagGram` (`linalg/operators.lean`, `graph/compressed/mp_inverse_identity.lean`) | `gramShape`, `allMatrix_gramShape`, `allMatrix_eq_sum_quotients` |
 | The three `dimensionDeficit` definitions | `Shape.dimensionExponent` |
+| `FramedShape`, `FramedShape.wrap`, `FramedShape.stem` (`graph/cactus.lean`) | `ofFramed`, `wrapIso`, `stemIso` |
+| `constraintMap`, `liftMap` (`𝓛`, `𝓛*`) | `constraintMap_allMatrix`, `liftMap_sampleVector` |
 
 ## Not included
 
@@ -82,8 +94,5 @@ Every identity of the library is exact; the only inequalities are in `norm.lean`
   and the Wick formula handles products directly.
 * The Möbius inverse of `allMatrix_eq_sum_quotients`: the proof only ever needs the direction
   proved here.
-* Traces of words of more than two factors as a single statement: they follow by iterating
-  `matrix_mul_eq_sum` and closing with `trace_matrix_eq_sum`, using the compatibility lemmas of
-  `product.lean`.
 * General graph-matrix norm bounds in terms of separators: the trace method here applies to any
   shape, but the combinatorial bound on its trace moments is left to each use, as in the proof.

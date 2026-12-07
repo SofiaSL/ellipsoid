@@ -334,6 +334,38 @@ theorem weight_join (α β : Shape) (v : Fin m → Fin d → ℝ) (s : (join α 
     one_mul]
   rfl
 
+/-- The disjoint union of a finite family of shapes, without boundary: the vertices of a trace word
+before its boundaries are identified. -/
+abbrev sigma {ι : Type} [Fintype ι] [DecidableEq ι] (σ : ι → Shape) : Shape where
+  S := Σ i, (σ i).S
+  C := Σ i, (σ i).C
+  L := Empty
+  R := Empty
+  deg x y := if h : x.1 = y.1 then (σ y.1).deg (h ▸ x.2) y.2 else 0
+  left := Empty.elim
+  right := Empty.elim
+
+@[simp] theorem sigma_deg_self {ι : Type} [Fintype ι] [DecidableEq ι] (σ : ι → Shape) (i : ι)
+    (a : (σ i).S) (b : (σ i).C) : (sigma σ).deg ⟨i, a⟩ ⟨i, b⟩ = (σ i).deg a b :=
+  dite_eq_left (rfl : i = i)
+
+theorem sigma_deg_of_ne {ι : Type} [Fintype ι] [DecidableEq ι] (σ : ι → Shape) {i j : ι}
+    (h : i ≠ j) (a : (σ i).S) (b : (σ j).C) : (sigma σ).deg ⟨i, a⟩ ⟨j, b⟩ = 0 :=
+  dite_eq_right h
+
+/-- The weight of a labeling of a disjoint union is the product of the weights of its parts. -/
+theorem weight_sigma {ι : Type} [Fintype ι] [DecidableEq ι] (σ : ι → Shape)
+    (v : Fin m → Fin d → ℝ) (s : (sigma σ).S → Fin m) (c : (sigma σ).C → Fin d) :
+    (sigma σ).weight v s c = ∏ i, (σ i).weight v (fun a => s ⟨i, a⟩) (fun b => c ⟨i, b⟩) := by
+  change (∏ x : Σ i, (σ i).S, ∏ y : Σ i, (σ i).C, _) = _
+  rw [Fintype.prod_sigma]
+  refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun a _ => ?_
+  rw [Fintype.prod_sigma, Finset.prod_eq_single i]
+  · exact Finset.prod_congr rfl fun b _ => by rw [sigma_deg_self]
+  · intro j _ hj
+    exact Finset.prod_eq_one fun b _ => by rw [sigma_deg_of_ne σ (Ne.symm hj), edgeProduct_zero]
+  · exact fun h => (h (Finset.mem_univ i)).elim
+
 /-! ## Quotients -/
 
 /-- The quotient of a shape by identifications `πS` of its sample vertices and `πC` of its coordinate
