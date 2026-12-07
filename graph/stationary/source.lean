@@ -185,6 +185,38 @@ theorem circleSetoid_retained (r : F→ℕ) (c : F→ C) (n : ℕ) (U : Setoid C
     (a b : C) (h : U a b) : (circleSetoid r c n U P).r (.inl a) (.inl b):=
   Relation.EqvGen.rel _ _ (CircleStep.retained a b h)
 
+theorem circleSetoid_ind (r : F→ℕ) (c : F→ C) (n : ℕ) (U : Setoid C) (P : RawPairing r n)
+    (s : Setoid (PhysicalCircle C n)) (hm : ∀ z, s.r (factorCircle c n (P.val z).1) (factorCircle c n z.1))
+    (hr : ∀ x y, FreshClass.retainedRel U x y → s.r x y) : circleSetoid r c n U P ≤ s :=
+  Setoid.eqvGen_le fun _ _ h => by
+    cases h with
+    | mate z => exact hm z
+    | retained a b h => exact hr (.inl a) (.inl b) h
+
+theorem circleSetoid_retainedRel (r : F→ℕ) (c : F→ C) (n : ℕ) (U : Setoid C) (P : RawPairing r n)
+    (x y : PhysicalCircle C n) (h : FreshClass.retainedRel U x y) : (circleSetoid r c n U P).r x y := by
+  rcases x with a | _ <;> rcases y with b | _
+  · exact circleSetoid_retained r c n U P a b h
+  all_goals exact h.elim
+
+/-- Gluing a fresh pairing into an old one along a slot chart and a circle chart (fixing retained
+circles) labels the circle classes: the old classes, and those of the labels `κ`. -/
+theorem circleIsLabeled_of_glue {K L B : Type*} {q : Setoid K} {κ : K → L}
+    (r : F→ℕ) (fc : F→ C) (U : Setoid C) {n n' : ℕ} (P : RawPairing r n) (P' : RawPairing r n')
+    (S : GlobalSlots (degree r n) ⊕ B ≃ GlobalSlots (degree r n')) {Q : B → B} {cB : B → K}
+    (ρ : PhysicalCircle C n ⊕ K ≃ PhysicalCircle C n') (hρ : ∀ a, ρ (.inl (.inl a)) = .inl a)
+    (hold : ∀ z, P'.val (S (.inl z)) = S (.inl (P.val z)))
+    (hnew : ∀ z, P'.val (S (.inr z)) = S (.inr (Q z)))
+    (hcA : ∀ z, factorCircle fc n' (S (.inl z)).1 = ρ (.inl (factorCircle fc n z.1)))
+    (hcB : ∀ z, factorCircle fc n' (S (.inr z)).1 = ρ (.inr (cB z)))
+    (q_ind : ∀ s : Setoid K, (∀ z, s.r (cB (Q z)) (cB z)) → q ≤ s)
+    (hκ : ∀ z, κ (cB (Q z)) = κ (cB z)) (hfresh : ∀ i j, κ i = κ j → q.r i j) :
+    FreshClass.IsLabeled (circleSetoid r fc n U P) (circleSetoid r fc n' U P') ρ κ :=
+  .of_glue_retained S (c' := fun z => factorCircle fc n' z.1) hρ hold hnew hcA hcB
+    (circleSetoid_ind r fc n U P) (circleSetoid_mate r fc n U P) (circleSetoid_retainedRel r fc n U P)
+    (circleSetoid_ind r fc n' U P') (circleSetoid_mate r fc n' U P')
+    (circleSetoid_retainedRel r fc n' U P') q_ind hκ hfresh
+
 section Kernel
 variable (r : F→ℕ) (fc : F→ C) (U : Setoid C)
   (p : Fin (n+1)) (Q : GramRawPairing t) (P : RawPairing r n)
@@ -200,68 +232,15 @@ theorem quotientCircleLabel_new (c : GramCoordinateOccurrence t) :
     quotientCircleLabel (t:=t) r fc U p Q P (circleEquiv (t:=t) p (Sum.inr c)) = Sum.inr (Quotient.mk _ c) :=
   FreshClass.labelBy_fresh ..
 
-theorem circleSetoid_le_label :
-    circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P) ≤
-      Setoid.ker (quotientCircleLabel (t:=t) r fc U p Q P) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    obtain ⟨x,rfl⟩ := (slotEquiv (t:=t) r p).surjective z
-    cases x with
-    | inl z =>
-      change quotientCircleLabel (t:=t) r fc U p Q P
-        (factorCircle fc (n+t) ((rawInsert (t:=t) r p Q P).val (slotEquiv (t:=t) r p (Sum.inl z))).1) = _
-      rw [rawInsert_old,slotCircle_old,slotCircle_old,quotientCircleLabel_old,quotientCircleLabel_old]
-      exact congrArg Sum.inl (Quotient.sound (circleSetoid_mate r fc n U P z))
-    | inr z =>
-      change quotientCircleLabel (t:=t) r fc U p Q P
-        (factorCircle fc (n+t) ((rawInsert (t:=t) r p Q P).val (slotEquiv (t:=t) r p (Sum.inr z))).1) = _
-      rw [rawInsert_new,slotCircle_new,slotCircle_new,quotientCircleLabel_new,quotientCircleLabel_new]
-      exact congrArg Sum.inr (Quotient.sound (Relation.EqvGen.rel _ _ (GramCoordinateStep.mate z)))
-  | retained a b h=>
-    have h0:=quotientCircleLabel_old (t:=t) r fc U p Q P (Sum.inl a)
-    have h1:=quotientCircleLabel_old (t:=t) r fc U p Q P (Sum.inl b)
-    rw [circleEquiv_source] at h0 h1
-    change quotientCircleLabel (t:=t) r fc U p Q P (.inl a)=quotientCircleLabel (t:=t) r fc U p Q P (.inl b)
-    rw [h0,h1]
-    exact congrArg Sum.inl (Quotient.sound (circleSetoid_retained r fc n U P a b h))
-
-theorem circleSetoid_old_lift : circleSetoid r fc n U P ≤
-    Setoid.comap (fun c => circleEquiv (t:=t) p (Sum.inl c))
-      (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    have hg:=circleSetoid_mate r fc (n+t) U (rawInsert (t:=t) r p Q P)
-      (slotEquiv (t:=t) r p (Sum.inl z))
-    rw [rawInsert_old,slotCircle_old,slotCircle_old] at hg
-    exact hg
-  | retained a b h=>
-    change (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)).r
-      (circleEquiv (t:=t) p (.inl (.inl a))) (circleEquiv (t:=t) p (.inl (.inl b)))
-    rw [circleEquiv_source,circleEquiv_source]
-    exact circleSetoid_retained r fc (n+t) U (rawInsert (t:=t) r p Q P) a b h
-
-theorem circleSetoid_new_lift : gramCoordinateSetoid Q ≤
-    Setoid.comap (fun c => circleEquiv (t:=t) p (Sum.inr c))
-      (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) := by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z =>
-    have hg:=circleSetoid_mate r fc (n+t) U (rawInsert (t:=t) r p Q P)
-      (slotEquiv (t:=t) r p (Sum.inr z))
-    rw [rawInsert_new,slotCircle_new,slotCircle_new] at hg
-    exact hg
-
 /-- The insertion adds the classes of the inserted Gram word's coordinates. -/
 theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n U P)
     (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) (circleEquiv (t:=t) p)
     (Quotient.mk (gramCoordinateSetoid Q)) :=
-  ⟨circleSetoid_le_label (t:=t) r fc U p Q P, fun h=>circleSetoid_old_lift (t:=t) r fc U p Q P h,
-    fun _ _ h=>circleSetoid_new_lift (t:=t) r fc U p Q P (Quotient.exact h)⟩
+  circleIsLabeled_of_glue r fc U P _ (slotEquiv (t:=t) r p) _ (fun _ => rfl)
+    (rawInsert_old r p Q P) (rawInsert_new r p Q P) (slotCircle_old r fc p) (slotCircle_new r fc p)
+    (fun _ h => by unfold gramCoordinateSetoid; exact MateSetoid.le_iff.2 h)
+    (fun z => Quotient.sound (MateSetoid.rel_mate _ _ z))
+    (fun _ _ => Quotient.exact)
 
 noncomputable def circleQuotientEquiv :
     Quotient (circleSetoid r fc (n+t) U (rawInsert (t:=t) r p Q P)) ≃

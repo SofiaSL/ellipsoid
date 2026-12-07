@@ -259,6 +259,22 @@ theorem circleSetoid_retained (r : F → ℕ) (fc : F → C) (n m : ℕ) (U : Se
     (circleSetoid r fc n m U P).r (.inl a) (.inl b) :=
   Relation.EqvGen.rel _ _ (CircleStep.retained a b h)
 
+theorem circleSetoid_ind (r : F → ℕ) (fc : F → C) (n m : ℕ) (U : Setoid C)
+    (P : RawPairing r n m) (s : Setoid (PhysicalCircle C n m))
+    (hm : ∀ z, s.r (factorCircle fc n m (P.val z).1) (factorCircle fc n m z.1))
+    (hr : ∀ x y, FreshClass.retainedRel U x y → s.r x y) : circleSetoid r fc n m U P ≤ s :=
+  Setoid.eqvGen_le fun _ _ h => by
+    cases h with
+    | mate z => exact hm z
+    | retained a b h => exact hr (.inl a) (.inl b) h
+
+theorem circleSetoid_retainedRel (r : F → ℕ) (fc : F → C) (n m : ℕ) (U : Setoid C)
+    (P : RawPairing r n m) (x y : PhysicalCircle C n m) (h : FreshClass.retainedRel U x y) :
+    (circleSetoid r fc n m U P).r x y := by
+  rcases x with a | _ <;> rcases y with b | _
+  · exact circleSetoid_retained r fc n m U P a b h
+  all_goals exact h.elim
+
 theorem freshLabel_mate (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2))
     (z : GramWickSlot 2) :
     gramCorePathNewCoordinateLabel π (gramFactorCoordinate ((gramCorePathNewRawPairing side π).val z).1)=
@@ -307,74 +323,23 @@ noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+1) (m+1)) :
       .inr (gramCorePathNewCoordinateLabel π c) :=
   FreshClass.labelBy_fresh ..
 
-theorem circleSetoid_le_label :
-    circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P) ≤
-      Setoid.ker (quotientCircleLabel r fc U p q π P) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    obtain ⟨z,rfl⟩:=(slotEquiv r p q).surjective z
-    cases z with
-    | inl z=>
-      change quotientCircleLabel r fc U p q π P
-        (factorCircle fc (n+1) (m+1) ((rawInsert r p q side π P).val (slotEquiv r p q (.inl z))).1)=_
-      rw [rawInsert_old,slotCircle_old,slotCircle_old,quotientCircleLabel_old,quotientCircleLabel_old]
-      exact congrArg Sum.inl (Quotient.sound (circleSetoid_mate r fc n m U P z))
-    | inr z=>
-      change quotientCircleLabel r fc U p q π P
-        (factorCircle fc (n+1) (m+1) ((rawInsert r p q side π P).val (slotEquiv r p q (.inr z))).1)=_
-      rw [rawInsert_new,slotCircle_new,slotCircle_new,quotientCircleLabel_new,quotientCircleLabel_new]
-      exact congrArg Sum.inr (freshLabel_mate side π z)
-  | retained a b h=>
-    have ha:=quotientCircleLabel_old r fc U p q π P (.inl a)
-    have hb:=quotientCircleLabel_old r fc U p q π P (.inl b)
-    rw [circleEquiv_source] at ha hb
-    change quotientCircleLabel r fc U p q π P (.inl a)=quotientCircleLabel r fc U p q π P (.inl b)
-    rw [ha,hb]
-    exact congrArg Sum.inl (Quotient.sound (circleSetoid_retained r fc n m U P a b h))
-
-theorem circleSetoid_old_lift : circleSetoid r fc n m U P ≤
-    Setoid.comap (fun c=>circleEquiv p q (.inl c))
-      (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    have hh:=circleSetoid_mate r fc (n+1) (m+1) U (rawInsert r p q side π P)
-      (slotEquiv r p q (.inl z))
-    rw [rawInsert_old,slotCircle_old,slotCircle_old] at hh
-    exact hh
-  | retained a b h=>
-    change (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)).r
-      (circleEquiv p q (.inl (.inl a))) (circleEquiv p q (.inl (.inl b)))
-    rw [circleEquiv_source,circleEquiv_source]
-    exact circleSetoid_retained r fc (n+1) (m+1) U (rawInsert r p q side π P) a b h
-
-theorem circleSetoid_new_lift : gramCoordinateSetoid (gramCorePathNewRawPairing side π) ≤
-    Setoid.comap (fun c=>circleEquiv p q (.inr c))
-      (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    have hh:=circleSetoid_mate r fc (n+1) (m+1) U (rawInsert r p q side π P)
-      (slotEquiv r p q (.inr z))
-    rw [rawInsert_new,slotCircle_new,slotCircle_new] at hh
-    exact hh
-
 /-- The insertion adds the two fresh coordinate classes, labeled by their colors. -/
 theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n m U P)
     (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) (circleEquiv p q)
-    (gramCorePathNewCoordinateLabel π) := by
-  refine ⟨circleSetoid_le_label r fc U p q side π P,
-    fun h=>circleSetoid_old_lift r fc U p q side π P h, fun a b he=>?_⟩
-  apply circleSetoid_new_lift r fc U p q side π P
-  have ha:=freshCoordinate_normalize side π a
-  rw [he] at ha
-  exact (gramCoordinateSetoid (gramCorePathNewRawPairing side π)).trans ha
-    ((gramCoordinateSetoid (gramCorePathNewRawPairing side π)).symm
-      (freshCoordinate_normalize side π b))
+    (gramCorePathNewCoordinateLabel π) :=
+  .of_glue_retained (slotEquiv r p q) (q := gramCoordinateSetoid (gramCorePathNewRawPairing side π))
+    (c' := fun z => factorCircle fc (n+1) (m+1) z.1) (fun _ => rfl)
+    (rawInsert_old r p q side π P) (rawInsert_new r p q side π P)
+    (slotCircle_old r fc p q) (slotCircle_new r fc p q)
+    (circleSetoid_ind r fc n m U P) (circleSetoid_mate r fc n m U P)
+    (circleSetoid_retainedRel r fc n m U P) (circleSetoid_ind r fc (n+1) (m+1) U _)
+    (circleSetoid_mate r fc (n+1) (m+1) U _) (circleSetoid_retainedRel r fc (n+1) (m+1) U _)
+    (fun _ h => by unfold gramCoordinateSetoid; exact MateSetoid.le_iff.2 h)
+    (freshLabel_mate side π) (fun a b he => by
+      have ha := freshCoordinate_normalize side π a
+      rw [he] at ha
+      exact (gramCoordinateSetoid _).trans ha
+        ((gramCoordinateSetoid _).symm (freshCoordinate_normalize side π b)))
 
 /-- The actual generated circle quotient, with its complete old factor
 and two fresh proper coordinate colors separated literally. -/

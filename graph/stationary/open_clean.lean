@@ -154,74 +154,20 @@ noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+2)) :
       .inr (gramCorePathNewCoordinateLabel π c) :=
   FreshClass.labelBy_fresh ..
 
-theorem circleSetoid_le_label :
-    circleSetoid r fc (n+2) U (cleanRawInsert r L side π P) ≤
-      Setoid.ker (quotientCircleLabel r fc U L π P) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    obtain ⟨z,rfl⟩:=(cleanSlotEquiv r L).surjective z
-    cases z with
-    | inl z=>
-      change quotientCircleLabel r fc U L π P
-        (factorCircle fc (n+2) ((cleanRawInsert r L side π P).val (cleanSlotEquiv r L (.inl z))).1)=_
-      rw [cleanRawInsert_old,slotCircle_old,slotCircle_old,quotientCircleLabel_old,quotientCircleLabel_old]
-      exact congrArg Sum.inl (Quotient.sound (circleSetoid_mate r fc n U P z))
-    | inr z=>
-      change quotientCircleLabel r fc U L π P
-        (factorCircle fc (n+2) ((cleanRawInsert r L side π P).val (cleanSlotEquiv r L (.inr z))).1)=_
-      rw [cleanRawInsert_new,slotCircle_new,slotCircle_new,quotientCircleLabel_new,quotientCircleLabel_new]
-      exact congrArg Sum.inr (EllipsoidFitting.Graph.StationaryTwoWalkSource.freshLabel_mate side π z)
-  | retained a b h=>
-    have ha:=quotientCircleLabel_old r fc U L π P (.inl a)
-    have hb:=quotientCircleLabel_old r fc U L π P (.inl b)
-    rw [circleEquiv_source] at ha hb
-    change quotientCircleLabel r fc U L π P (.inl a)=quotientCircleLabel r fc U L π P (.inl b)
-    rw [ha,hb]
-    exact congrArg Sum.inl (Quotient.sound (circleSetoid_retained r fc n U P a b h))
-
-theorem circleSetoid_old_lift : circleSetoid r fc n U P ≤
-    Setoid.comap (fun c=>circleEquiv L (.inl c))
-      (circleSetoid r fc (n+2) U (cleanRawInsert r L side π P)) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    have hh:=circleSetoid_mate r fc (n+2) U (cleanRawInsert r L side π P)
-      (cleanSlotEquiv r L (.inl z))
-    rw [cleanRawInsert_old,slotCircle_old,slotCircle_old] at hh
-    exact hh
-  | retained a b h=>
-    change (circleSetoid r fc (n+2) U (cleanRawInsert r L side π P)).r
-      (circleEquiv L (.inl (.inl a))) (circleEquiv L (.inl (.inl b)))
-    rw [circleEquiv_source,circleEquiv_source]
-    exact circleSetoid_retained r fc (n+2) U (cleanRawInsert r L side π P) a b h
-
-theorem circleSetoid_new_lift : gramCoordinateSetoid (gramCorePathNewRawPairing side π) ≤
-    Setoid.comap (fun c=>circleEquiv L (.inr c))
-      (circleSetoid r fc (n+2) U (cleanRawInsert r L side π P)) := by
-  apply Setoid.eqvGen_le
-  intro a b h
-  cases h with
-  | mate z=>
-    have hh:=circleSetoid_mate r fc (n+2) U (cleanRawInsert r L side π P)
-      (cleanSlotEquiv r L (.inr z))
-    rw [cleanRawInsert_new,slotCircle_new,slotCircle_new] at hh
-    exact hh
-
 /-- The insertion adds the two fresh coordinate classes, labeled by their colors. -/
 theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n U P)
     (circleSetoid r fc (n+2) U (cleanRawInsert r L side π P)) (circleEquiv L)
-    (gramCorePathNewCoordinateLabel π) := by
-  refine ⟨circleSetoid_le_label r fc U L side π P,
-    fun h=>circleSetoid_old_lift r fc U L side π P h, fun a b he=>?_⟩
-  apply circleSetoid_new_lift r fc U L side π P
-  have ha:=EllipsoidFitting.Graph.StationaryTwoWalkSource.freshCoordinate_normalize side π a
-  rw [he] at ha
-  exact (gramCoordinateSetoid (gramCorePathNewRawPairing side π)).trans ha
-    ((gramCoordinateSetoid (gramCorePathNewRawPairing side π)).symm
-      (EllipsoidFitting.Graph.StationaryTwoWalkSource.freshCoordinate_normalize side π b))
+    (gramCorePathNewCoordinateLabel π) :=
+  circleIsLabeled_of_glue (q := gramCoordinateSetoid (gramCorePathNewRawPairing side π))
+    r fc U P _ (cleanSlotEquiv r L) _ (fun _ => rfl)
+    (cleanRawInsert_old r L side π P) (cleanRawInsert_new r L side π P)
+    (slotCircle_old r fc L) (slotCircle_new r fc L)
+    (fun _ h => by unfold gramCoordinateSetoid; exact MateSetoid.le_iff.2 h)
+    (EllipsoidFitting.Graph.StationaryTwoWalkSource.freshLabel_mate side π) (fun a b he => by
+      have ha := EllipsoidFitting.Graph.StationaryTwoWalkSource.freshCoordinate_normalize side π a
+      rw [he] at ha
+      exact (gramCoordinateSetoid _).trans ha
+        ((gramCoordinateSetoid _).symm (EllipsoidFitting.Graph.StationaryTwoWalkSource.freshCoordinate_normalize side π b)))
 
 /-- The actual generated circle quotient, with its complete old factor
 and two fresh proper coordinate colors separated literally. -/

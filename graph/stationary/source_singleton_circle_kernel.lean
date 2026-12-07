@@ -527,62 +527,21 @@ theorem terminalCircleLabel_old (v : PhysicalCircle C n) :
     terminalCircleLabel r c U b π P (terminalCircleSection C n v)=Quotient.mk _ v:=by
   rw [terminalCircleLabel,terminalCircleCollapse_section]
 
-theorem terminalCircleSetoid_le_label : circleSetoid r c (n+1) U (terminalRawInsert r b hb π P)≤
-    Setoid.ker (terminalCircleLabel r c U b π P):=by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    obtain ⟨v,rfl⟩:=(terminalSlotEquiv r b hb π).surjective z
-    cases v with
-    | inl z=>
-      change Quotient.mk _ (terminalCircleCollapse c b π
-        (factorCircle c (n+1) ((terminalRawInsert r b hb π P).val (terminalSlotEquiv r b hb π (.inl z))).1))=_
-      rw [terminalRawInsert_old,terminalSlotCircle_old_collapse r c b hb π]
-      change Quotient.mk _ (factorCircle c n (P.val z).1)=
-        Quotient.mk _ (terminalCircleCollapse c b π (factorCircle c (n+1) (terminalSlotEquiv r b hb π (.inl z)).1))
-      rw [terminalSlotCircle_old_collapse r c b hb π]
-      exact Quotient.sound (circleSetoid_mate r c n U P z)
-    | inr z=>
-      change Quotient.mk _ (terminalCircleCollapse c b π
-        (factorCircle c (n+1) ((terminalRawInsert r b hb π P).val (terminalSlotEquiv r b hb π (.inr z))).1))=_
-      rw [terminalRawInsert_new,terminalSlotCircle_new_collapse r c b hb π]
-      change Quotient.mk _ (Sum.inl (c (b (π.symm (gramFactorCoordinate (gramOneLoopRawPairing.val z).1).2))))=
-        Quotient.mk _ (terminalCircleCollapse c b π (factorCircle c (n+1) (terminalSlotEquiv r b hb π (.inr z)).1))
-      rw [terminalSlotCircle_new_collapse r c b hb π,terminalLocalRaw_coordinate]
-  | retained x y h=>
-    change Quotient.mk _ (terminalCircleCollapse c b π (.inl x))=
-      Quotient.mk _ (terminalCircleCollapse c b π (.inl y))
-    rw [terminalCircleCollapse_source,terminalCircleCollapse_source]
-    exact Quotient.sound (circleSetoid_retained r c n U P x y h)
-
-theorem terminalCircleSetoid_old_lift : circleSetoid r c n U P≤
-    Setoid.comap (terminalCircleSection C n) (circleSetoid r c (n+1) U (terminalRawInsert r b hb π P)):=by
-  let G:=circleSetoid r c (n+1) U (terminalRawInsert r b hb π P)
-  have hat (z : GlobalSlots (degree r n)) : G.r
-      (terminalCircleSection C n (factorCircle c n z.1))
-      (factorCircle c (n+1) (terminalSlotEquiv r b hb π (.inl z)).1):=by
-    have h:=terminalCircleCollapse_section_related r c U b hb π P
-      (factorCircle c (n+1) (terminalSlotEquiv r b hb π (.inl z)).1)
-    rw [terminalSlotCircle_old_collapse r c b hb π] at h
-    exact h
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    have h:=circleSetoid_mate r c (n+1) U (terminalRawInsert r b hb π P)
-      (terminalSlotEquiv r b hb π (.inl z))
-    rw [terminalRawInsert_old] at h
-    exact G.trans (hat (P.val z)) (G.trans h (G.symm (hat z)))
-  | retained x y h=>
-    change G.r (terminalCircleSection C n (.inl x)) (terminalCircleSection C n (.inl y))
-    rw [terminalCircleSection_source,terminalCircleSection_source]
-    exact circleSetoid_retained r c (n+1) U (terminalRawInsert r b hb π P) x y h
-
 noncomputable def terminalCircleQuotientEquiv :
     Quotient (circleSetoid r c (n+1) U (terminalRawInsert r b hb π P))≃Quotient (circleSetoid r c n U P):=
   FreshClass.collapseEquiv (terminalCircleCollapse_section c b π)
-    (terminalCircleSetoid_le_label r c U b hb π P) (terminalCircleSetoid_old_lift r c U b hb π P)
+    (FreshClass.collapse_le_of_glue (terminalSlotEquiv r b hb π) (c' := fun z => factorCircle c (n+1) z.1)
+      (terminalCircleCollapse_source c b π) (terminalRawInsert_old r b hb π P)
+      (terminalRawInsert_new r b hb π P) (terminalSlotCircle_old_collapse r c b hb π)
+      (fun z => by rw [terminalSlotCircle_new_collapse r c b hb π,
+        terminalSlotCircle_new_collapse r c b hb π,terminalLocalRaw_coordinate])
+      (circleSetoid_mate r c n U P) (circleSetoid_retainedRel r c n U P)
+      (circleSetoid_ind r c (n+1) U _))
+    (FreshClass.collapse_old_of_glue (terminalSlotEquiv r b hb π) (c' := fun z => factorCircle c (n+1) z.1)
+      terminalCircleSection_source
+      (terminalRawInsert_old r b hb π P) (terminalSlotCircle_old_collapse r c b hb π)
+      (terminalCircleCollapse_section_related r c U b hb π P) (circleSetoid_ind r c n U P)
+      (circleSetoid_mate r c (n+1) U _) (circleSetoid_retainedRel r c (n+1) U _))
     (terminalCircleCollapse_section_related r c U b hb π P)
 
 end Kernel
@@ -613,62 +572,21 @@ theorem singletonCircleLabel_old (v : PhysicalCircle C n) :
     singletonCircleLabel r c U e π P (singletonCircleSection e v)=Quotient.mk _ v:=by
   rw [singletonCircleLabel,singletonCircleCollapse_section]
 
-theorem singletonCircleSetoid_le_label : circleSetoid r c (n+1) U (singletonRawInsert r e π P)≤
-    Setoid.ker (singletonCircleLabel r c U e π P):=by
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    obtain ⟨v,rfl⟩:=(singletonSlotEquiv r e π).surjective z
-    cases v with
-    | inl z=>
-      change Quotient.mk _ (singletonCircleCollapse e π
-        (factorCircle c (n+1) ((singletonRawInsert r e π P).val (singletonSlotEquiv r e π (.inl z))).1))=_
-      rw [singletonRawInsert_old,singletonSlotCircle_old_collapse]
-      change Quotient.mk _ (factorCircle c n (P.val z).1)=
-        Quotient.mk _ (singletonCircleCollapse e π (factorCircle c (n+1) (singletonSlotEquiv r e π (.inl z)).1))
-      rw [singletonSlotCircle_old_collapse]
-      exact Quotient.sound (circleSetoid_mate r c n U P z)
-    | inr z=>
-      change Quotient.mk _ (singletonCircleCollapse e π
-        (factorCircle c (n+1) ((singletonRawInsert r e π P).val (singletonSlotEquiv r e π (.inr z))).1))=_
-      rw [singletonRawInsert_new,singletonSlotCircle_new_collapse]
-      change Quotient.mk _ (Sum.inr (e,(gramFactorCoordinate (gramOneLoopRawPairing.val z).1).2))=
-        Quotient.mk _ (singletonCircleCollapse e π (factorCircle c (n+1) (singletonSlotEquiv r e π (.inr z)).1))
-      rw [singletonSlotCircle_new_collapse,terminalLocalRaw_coordinate]
-  | retained x y h=>
-    change Quotient.mk _ (singletonCircleCollapse e π (.inl x))=
-      Quotient.mk _ (singletonCircleCollapse e π (.inl y))
-    rw [singletonCircleCollapse_source,singletonCircleCollapse_source]
-    exact Quotient.sound (circleSetoid_retained r c n U P x y h)
-
-theorem singletonCircleSetoid_old_lift : circleSetoid r c n U P≤
-    Setoid.comap (singletonCircleSection e) (circleSetoid r c (n+1) U (singletonRawInsert r e π P)):=by
-  let G:=circleSetoid r c (n+1) U (singletonRawInsert r e π P)
-  have hat (z : GlobalSlots (degree r n)) : G.r
-      (singletonCircleSection e (factorCircle c n z.1))
-      (factorCircle c (n+1) (singletonSlotEquiv r e π (.inl z)).1):=by
-    have h:=singletonCircleCollapse_section_related r c U e π P
-      (factorCircle c (n+1) (singletonSlotEquiv r e π (.inl z)).1)
-    rw [singletonSlotCircle_old_collapse] at h
-    exact h
-  apply Setoid.eqvGen_le
-  intro x y h
-  cases h with
-  | mate z=>
-    have h:=circleSetoid_mate r c (n+1) U (singletonRawInsert r e π P)
-      (singletonSlotEquiv r e π (.inl z))
-    rw [singletonRawInsert_old] at h
-    exact G.trans (hat (P.val z)) (G.trans h (G.symm (hat z)))
-  | retained x y h=>
-    change G.r (singletonCircleSection e (.inl x)) (singletonCircleSection e (.inl y))
-    rw [singletonCircleSection_source,singletonCircleSection_source]
-    exact circleSetoid_retained r c (n+1) U (singletonRawInsert r e π P) x y h
-
 noncomputable def singletonCircleQuotientEquiv :
     Quotient (circleSetoid r c (n+1) U (singletonRawInsert r e π P))≃Quotient (circleSetoid r c n U P):=
   FreshClass.collapseEquiv (singletonCircleCollapse_section e π)
-    (singletonCircleSetoid_le_label r c U e π P) (singletonCircleSetoid_old_lift r c U e π P)
+    (FreshClass.collapse_le_of_glue (singletonSlotEquiv r e π) (c' := fun z => factorCircle c (n+1) z.1)
+      (singletonCircleCollapse_source e π) (singletonRawInsert_old r e π P)
+      (singletonRawInsert_new r e π P) (singletonSlotCircle_old_collapse r c e π)
+      (fun z => by rw [singletonSlotCircle_new_collapse,singletonSlotCircle_new_collapse,
+        terminalLocalRaw_coordinate])
+      (circleSetoid_mate r c n U P) (circleSetoid_retainedRel r c n U P)
+      (circleSetoid_ind r c (n+1) U _))
+    (FreshClass.collapse_old_of_glue (singletonSlotEquiv r e π) (c' := fun z => factorCircle c (n+1) z.1)
+      (singletonCircleSection_source e)
+      (singletonRawInsert_old r e π P) (singletonSlotCircle_old_collapse r c e π)
+      (singletonCircleCollapse_section_related r c U e π P) (circleSetoid_ind r c n U P)
+      (circleSetoid_mate r c (n+1) U _) (circleSetoid_retainedRel r c (n+1) U _))
     (singletonCircleCollapse_section_related r c U e π P)
 
 end Kernel
