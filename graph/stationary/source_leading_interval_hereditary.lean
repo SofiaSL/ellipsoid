@@ -271,8 +271,10 @@ theorem closed_cover (I : Site n) (r N : Fin (I.length+1)) (hrN : r.val ≤ N.va
 
 end Cover
 
+/-- Two closed zero-deficit subsites covering `I` (overlapping when `r < N`, adjacent when
+`r = N`) give a zero-deficit `I`. -/
 theorem leading_cover (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (I : Site n) (r N : Fin (I.length+1))
-    (hr0 : 0 < r.val) (hrN : r.val < N.val) (hN : 0 < N.val) (hr : r.val < I.length)
+    (hr0 : 0 < r.val) (hrN : r.val ≤ N.val) (hN : 0 < N.val) (hr : r.val < I.length)
     (P : RawPairing dgr n) (hp : GramProper dgr fc V P)
     (hfirst : Closed dgr (subsite I 0 N hN) P)
     (hsecond : Closed dgr (subsite I r (Fin.last I.length) hr) P)
@@ -280,8 +282,8 @@ theorem leading_cover (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (I : Site n) 
     (hδsecond : gramDimensionDeficit
       (pattern dgr fc V (subsite I r (Fin.last I.length) hr) P hp hsecond)=0) :
     gramDimensionDeficit (pattern dgr fc V I P hp
-      (closed_cover dgr I r N (Nat.le_of_lt hrN) hN hr P hfirst hsecond))=0 := by
-  let hU := closed_cover dgr I r N (Nat.le_of_lt hrN) hN hr P hfirst hsecond
+      (closed_cover dgr I r N hrN hN hr P hfirst hsecond))=0 := by
+  let hU := closed_cover dgr I r N hrN hN hr P hfirst hsecond
   let U := pattern dgr fc V I P hp hU
   let W := pairing dgr fc V I P hp hU
   let a : Fin I.length := ⟨0,I.length_pos⟩
@@ -355,101 +357,18 @@ theorem leading_cover (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (I : Site n) 
     apply Fin.ext
     change (0+(W.val.val z).1.1.val)%I.length=(W.val.val z).1.1.val
     simp only [zero_add,Nat.mod_eq_of_lt (W.val.val z).1.1.isLt]
-  have hz := gramLocalGeneratedInterval_overlap_zero_deficit U W I.length_pos a hNle
-    hr0 hrN hNle (Nat.le_refl I.length) hAN hCN hfull hδA hδC
-  rw [gramLocalGeneratedInterval_full_deficit U W (minimal dgr fc V I P hp hU)
-    I.length_pos a hfull] at hz
-  exact hz
-
-theorem leading_adjacent_cover (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (I : Site n) (r : Fin (I.length+1))
-    (hr0 : 0 < r.val) (hr : r.val < I.length)
-    (P : RawPairing dgr n) (hp : GramProper dgr fc V P)
-    (hfirst : Closed dgr (subsite I 0 r hr0) P)
-    (hsecond : Closed dgr (subsite I r (Fin.last I.length) hr) P)
-    (hδfirst : gramDimensionDeficit (pattern dgr fc V (subsite I 0 r hr0) P hp hfirst)=0)
-    (hδsecond : gramDimensionDeficit
-      (pattern dgr fc V (subsite I r (Fin.last I.length) hr) P hp hsecond)=0) :
-    gramDimensionDeficit (pattern dgr fc V I P hp
-      (closed_cover dgr I r r (Nat.le_refl r.val) hr0 hr P hfirst hsecond))=0 := by
-  let hU := closed_cover dgr I r r (Nat.le_refl r.val) hr0 hr P hfirst hsecond
-  let U := pattern dgr fc V I P hp hU
-  let W := pairing dgr fc V I P hp hU
-  let a : Fin I.length := ⟨0,I.length_pos⟩
-  have hNle : r.val ≤ I.length := by have h := r.isLt;omega
-  have hAstart : subsitePureStart I 0 r hr0=a := by apply Fin.ext;rfl
-  have hCstart : subsitePureStart I r (Fin.last I.length) hr=
-      gramChronologicalEdgeAt I.length_pos a r.val := by
-    apply Fin.ext
-    change r.val=(0+r.val)%I.length
-    simp only [zero_add,Nat.mod_eq_of_lt hr]
-  have hAlen : (subsite I 0 r hr0).length=r.val := by
-    change (I.start+r.val)-(I.start+0)=r.val
-    omega
-  have hClen : (subsite I r (Fin.last I.length) hr).length=I.length-r.val := by
-    change (I.start+I.length)-(I.start+r.val)=I.length-r.val
-    omega
-  have hA0 := closed_subsite_pure dgr I 0 r hr0 P hU hfirst
-  rw [hAstart] at hA0
-  have hAN : GramLocalIntervalMateClosed I.length_pos a hNle W.val := by
-    change GramLocalIntervalMateClosed I.length_pos a hNle (raw dgr I P hU)
-    simpa only [hAlen] using hA0
-  have hC0 := closed_subsite_pure dgr I r (Fin.last I.length) hr P hU hsecond
-  rw [hCstart] at hC0
-  have hCN : GramLocalIntervalMateClosed I.length_pos
-      (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) W.val := by
-    change GramLocalIntervalMateClosed I.length_pos
-      (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) (raw dgr I P hU)
-    simpa only [hClen] using hC0
-  have hrawA := (gramLocalClosedRawPairing_start_congr I.length_pos
-    (subsitePureStart I 0 r hr0) a (subsite_length_le I 0 r hr0) (raw dgr I P hU)
-    (closed_subsite_pure dgr I 0 r hr0 P hU hfirst) hA0 hAstart).symm.trans
-      (raw_subsite dgr I 0 r hr0 P hU hfirst)
-  have hrawC := (gramLocalClosedRawPairing_start_congr I.length_pos
-    (subsitePureStart I r (Fin.last I.length) hr) (gramChronologicalEdgeAt I.length_pos a r.val)
-    (subsite_length_le I r (Fin.last I.length) hr) (raw dgr I P hU)
-    (closed_subsite_pure dgr I r (Fin.last I.length) hr P hU hsecond) hC0 hCstart).symm.trans
-      (raw_subsite dgr I r (Fin.last I.length) hr P hU hsecond)
-  have hAP := gramLocalClosedRawPairing_heq_of_length_eq I.length_pos a hAlen
-    (subsite_length_le I 0 r hr0) hNle W.val hA0 hAN
-  have hCP := gramLocalClosedRawPairing_heq_of_length_eq I.length_pos
-    (gramChronologicalEdgeAt I.length_pos a r.val) hClen
-    (subsite_length_le I r (Fin.last I.length) hr) (Nat.sub_le I.length r.val) W.val hC0 hCN
-  have hδA : gramDimensionDeficit
-      (gramLocalGeneratedIntervalPattern U W I.length_pos a hNle hAN)=0 := by
-    have he := gramDimensionDeficit_eq_of_minimal_raw_heq
-      (pattern dgr fc V (subsite I 0 r hr0) P hp hfirst)
-      (gramLocalGeneratedIntervalPattern U W I.length_pos a hNle hAN)
-      (pairing dgr fc V (subsite I 0 r hr0) P hp hfirst)
-      (gramLocalGeneratedIntervalPairing U W I.length_pos a hNle hAN)
-      (minimal dgr fc V (subsite I 0 r hr0) P hp hfirst)
-      (gramLocalGeneratedInterval_minimal U W I.length_pos a hNle hAN)
-      hAlen ((heq_of_eq hrawA).symm.trans hAP)
-    exact he.symm.trans hδfirst
-  have hδC : gramDimensionDeficit (gramLocalGeneratedIntervalPattern U W I.length_pos
-      (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) hCN)=0 := by
-    have he := gramDimensionDeficit_eq_of_minimal_raw_heq
-      (pattern dgr fc V (subsite I r (Fin.last I.length) hr) P hp hsecond)
-      (gramLocalGeneratedIntervalPattern U W I.length_pos
-        (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) hCN)
-      (pairing dgr fc V (subsite I r (Fin.last I.length) hr) P hp hsecond)
-      (gramLocalGeneratedIntervalPairing U W I.length_pos
-        (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) hCN)
-      (minimal dgr fc V (subsite I r (Fin.last I.length) hr) P hp hsecond)
-      (gramLocalGeneratedInterval_minimal U W I.length_pos
-        (gramChronologicalEdgeAt I.length_pos a r.val) (Nat.sub_le I.length r.val) hCN)
-      hClen ((heq_of_eq hrawC).symm.trans hCP)
-    exact he.symm.trans hδsecond
-  have hfull : GramLocalIntervalMateClosed I.length_pos a (Nat.le_refl I.length) W.val := by
-    intro z _
-    refine Finset.mem_image.mpr ⟨(W.val.val z).1.1,Finset.mem_univ _,?_⟩
-    apply Fin.ext
-    change (0+(W.val.val z).1.1.val)%I.length=(W.val.val z).1.1.val
-    simp only [zero_add,Nat.mod_eq_of_lt (W.val.val z).1.1.isLt]
-  have hz := gramLocalGeneratedInterval_append_zero_deficit U W I.length_pos a
-    (Nat.le_refl I.length) hNle hr0 hr hAN hCN hδA hδC
-  rw [gramLocalGeneratedInterval_full_deficit U W (minimal dgr fc V I P hp hU)
-    I.length_pos a hfull] at hz
-  exact hz
+  rcases Nat.lt_or_ge r.val N.val with hlt | hge
+  · have hz := gramLocalGeneratedInterval_overlap_zero_deficit U W I.length_pos a hNle
+      hr0 hlt hNle (Nat.le_refl I.length) hAN hCN hfull hδA hδC
+    rw [gramLocalGeneratedInterval_full_deficit U W (minimal dgr fc V I P hp hU)
+      I.length_pos a hfull] at hz
+    exact hz
+  · obtain rfl : r = N := Fin.ext (le_antisymm hrN hge)
+    have hz := gramLocalGeneratedInterval_append_zero_deficit U W I.length_pos a
+      (Nat.le_refl I.length) hNle hr0 hr hAN hCN hδA hδC
+    rw [gramLocalGeneratedInterval_full_deficit U W (minimal dgr fc V I P hp hU)
+      I.length_pos a hfull] at hz
+    exact hz
 
 theorem LeadingAt.span (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (P : RawPairing dgr n)
     (hp : GramProper dgr fc V P) (I J : Site n)
@@ -476,19 +395,10 @@ theorem LeadingAt.span (dgr : F→ℕ) (fc : F→ C) (V : Setoid C) (P : RawPair
     have hsecond : LeadingAt dgr fc V P hp (subsite U r (Fin.last U.length) hr) := by
       rw [span_subsite_second]
       exact hJ
-    by_cases he : r.val=N.val
-    · have her : r=N := Fin.ext he
-      have hfirstR : LeadingAt dgr fc V P hp (subsite U 0 r hr0) := by
-        simpa only [her] using hfirst
-      obtain ⟨hA,hδA⟩ := hfirstR
-      obtain ⟨hC,hδC⟩ := hsecond
-      refine ⟨closed_cover dgr U r r (Nat.le_refl _) hr0 hr P hA hC,?_⟩
-      exact leading_adjacent_cover dgr fc V U r hr0 hr P hp hA hC hδA hδC
-    · have hrN' : r.val < N.val := by omega
-      obtain ⟨hA,hδA⟩ := hfirst
-      obtain ⟨hC,hδC⟩ := hsecond
-      refine ⟨closed_cover dgr U r N hrN hN hr P hA hC,?_⟩
-      exact leading_cover dgr fc V U r N hr0 hrN' hN hr P hp hA hC hδA hδC
+    obtain ⟨hA,hδA⟩ := hfirst
+    obtain ⟨hC,hδC⟩ := hsecond
+    exact ⟨closed_cover dgr U r N hrN hN hr P hA hC,
+      leading_cover dgr fc V U r N hr0 hrN hN hr P hp hA hC hδA hδC⟩
 
 section Actual
 variable (dgr : F→ℕ) (fc : F→ C) (V : Setoid C)

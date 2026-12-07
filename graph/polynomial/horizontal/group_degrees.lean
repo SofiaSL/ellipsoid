@@ -130,15 +130,14 @@ noncomputable def labeledWordTable {j : ℕ} (hj : 0< j) (z : HorizontalLabeledW
 noncomputable def labeledWordCoefficient {j : ℕ} (z : HorizontalLabeledWord f j d m) :=
   ∏ a, |f (z.1 a).val|
 
-/-- The fixed-table slice of one independent word/labeling sum is exactly
-the positive group kernel, including the local square root of the Fourier weight. -/
-theorem labeledWord_kernel {j : ℕ} (hj : 0< j) (F : FourierIndex d m) :
+/-- The fixed-table slice of one independent word/labeling sum, with any word weight `v`, is
+exactly the group kernel, including the local square root of the Fourier weight. -/
+theorem labeledWord_kernel_of_weight {j : ℕ} (hj : 0< j) (v : (Fin j → f.support) → ℝ)
+    (F : FourierIndex d m) :
     (∑ z : HorizontalLabeledWord f j d m,
-      if labeledWordTable hj z=F then labeledWordCoefficient z * Real.sqrt (fourierWeight F) else 0) =
-      groupKernel wordShape (fun w => (TerminalChain.word_fourier_geometry hj w).1)
-        (fun w : Fin j → f.support => ∏ l, |f (w l).val|) F := by
+      if labeledWordTable hj z=F then v z.1 * Real.sqrt (fourierWeight F) else 0) =
+      groupKernel wordShape (fun w => (TerminalChain.word_fourier_geometry hj w).1) v F := by
   let h (w : Fin j → f.support) : ∀ x y, (wordShape w).index x y ≤ 2 := (TerminalChain.word_fourier_geometry hj w).1
-  let v := fun w : Fin j → f.support => ∏ l, |f (w l).val|
   let X := fun (w : Fin j → f.support) (L : (wordShape w).Labeling d m) =>
     (wordShape w).placedIndex (h w) L.1 L.2
   have hp (w : Fin j → f.support) :
@@ -171,6 +170,15 @@ theorem labeledWord_kernel {j : ℕ} (hj : 0< j) (F : FourierIndex d m) :
   intro L _
   change (if X w L = F then v w * _ else 0) = _
   split_ifs <;> simp
+
+/-- The fixed-table slice of one independent word/labeling sum is exactly
+the positive group kernel, including the local square root of the Fourier weight. -/
+theorem labeledWord_kernel {j : ℕ} (hj : 0< j) (F : FourierIndex d m) :
+    (∑ z : HorizontalLabeledWord f j d m,
+      if labeledWordTable hj z=F then labeledWordCoefficient z * Real.sqrt (fourierWeight F) else 0) =
+      groupKernel wordShape (fun w => (TerminalChain.word_fourier_geometry hj w).1)
+        (fun w : Fin j → f.support => ∏ l, |f (w l).val|) F :=
+  labeledWord_kernel_of_weight hj (fun w => ∏ l, |f (w l).val|) F
 
 /-- The product of the original absolute tree coefficients is exactly the
 product of the coefficients of its native source and full tail groups. -/

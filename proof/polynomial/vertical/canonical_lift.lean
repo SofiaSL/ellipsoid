@@ -265,14 +265,18 @@ private theorem norm_sq_average {α : Type*} [Fintype α] (p : α → ℝ) (X : 
   exact (pow_le_pow_left₀ (norm_nonneg _) h 2).trans hs
 
 /-- One fresh canonical wrap turns a bound on the Frobenius energy of its
-compensated passive sources into a squared operator-norm bound. -/
-theorem wrap_family_operator_energy {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 0< q) (hq' : q<1)
+compensated passive sources into a squared norm bound, given a bound `K` for the squared norm of
+a `q`-mask average of its masked pieces. -/
+theorem wrap_family_energy_of_inner {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 0< q) (hq' : q<1)
     (hd : 0< d) (hm : m≤ d^2) (τ : ι → FramedShape) (w : ι → ℝ) (B : ℝ)
     (hB : ∀ n ≤ m,∀c : Fin d → Bool,
       let Y := passiveFamily (n:=n) τ (fun h => w h*wrapMaskWeight p q (τ h)) c
-      (∫v,frobInner (Y v) (Y v) ∂gaussianSample d n)≤ B) :
+      (∫v,frobInner (Y v) (Y v) ∂gaussianSample d n)≤ B) (K : ℝ) (hK : 0 ≤ K)
+    (hinner : ∀ (b : Fin m → Bool) (v : RowStat d m),
+      let A := fun c : Fin d → Bool => ∑h,(w h*wrapMaskWeight p q (τ h)) • maskedWrap (τ h) b c v
+      ‖∑c,maskMass q c • A c‖^2 ≤ K*∑c,maskMass q c*‖A c‖^2) :
     (∫v : RowStat d m,‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2 ∂gaussianSample d m)≤
-      Real.sqrt (2^45/(d:ℝ))*B := by
+      K*(Real.sqrt (2^45/(d:ℝ))*B) := by
   classical
   let μ := gaussianSample d m
   let W := fun h => w h*wrapMaskWeight p q (τ h)
@@ -328,20 +332,36 @@ theorem wrap_family_operator_energy {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 0<
     intro i j
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
     exact IsPolyFn.sum _ (fun h _ => ((τ h).wrap.toShape.matrix_isPolyFn i j).smul _)
-  have ht (v : RowStat d m) : ‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2≤∑b : Fin m → Bool,maskMass p b*U b v := by
-    rw [heq]
+  have ht (v : RowStat d m) : ‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2≤K*(∑b : Fin m → Bool,maskMass p b*U b v) := by
+    rw [heq,Finset.mul_sum]
     apply (norm_sq_average _ _ (maskMass_nonneg hp.le hp'.le) (maskMass_sum p)).trans
     apply Finset.sum_le_sum
     intro b _
+    rw [mul_left_comm]
     apply mul_le_mul_of_nonneg_left _ (maskMass_nonneg hp.le hp'.le b)
-    exact (norm_sq_average _ _ (maskMass_nonneg hq.le hq'.le) (maskMass_sum q)).trans
-      (Finset.sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (hn b c v) (maskMass_nonneg hq.le hq'.le c))
+    exact (hinner b v).trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun c _ =>
+      mul_le_mul_of_nonneg_left (hn b c v) (maskMass_nonneg hq.le hq'.le c)) hK)
   apply (integral_mono (integrable_polynomial_matrix_norm_pow _ hpA 2)
-    (integrable_finsetSum _ (fun b _ => (hiU b).const_mul _)) ht).trans
+    ((integrable_finsetSum _ (fun b _ => (hiU b).const_mul _)).const_mul _) ht).trans
+  rw [integral_const_mul]
+  apply mul_le_mul_of_nonneg_left _ hK
   rw [integral_finsetSum _ (fun b _ => (hiU b).const_mul _)]
   simp_rw [integral_const_mul]
   apply (Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left (hu b) (maskMass_nonneg hp.le hp'.le b)).trans_eq
   rw [←Finset.sum_mul,maskMass_sum,one_mul]
+
+/-- One fresh canonical wrap turns a bound on the Frobenius energy of its
+compensated passive sources into a squared operator-norm bound. -/
+theorem wrap_family_operator_energy {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 0< q) (hq' : q<1)
+    (hd : 0< d) (hm : m≤ d^2) (τ : ι → FramedShape) (w : ι → ℝ) (B : ℝ)
+    (hB : ∀ n ≤ m,∀c : Fin d → Bool,
+      let Y := passiveFamily (n:=n) τ (fun h => w h*wrapMaskWeight p q (τ h)) c
+      (∫v,frobInner (Y v) (Y v) ∂gaussianSample d n)≤ B) :
+    (∫v : RowStat d m,‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2 ∂gaussianSample d m)≤
+      Real.sqrt (2^45/(d:ℝ))*B :=
+  (wrap_family_energy_of_inner hp hp' hq hq' hd hm τ w B hB 1 zero_le_one fun _ _ =>
+    (norm_sq_average _ _ (maskMass_nonneg hq.le hq'.le) (maskMass_sum q)).trans_eq
+      (one_mul _).symm).trans_eq (one_mul _)
 
 /-- Decoupling costs one inverse mask probability for the fresh row and two
 for the fresh physical columns. Each loss is polynomial in the degree cap. -/

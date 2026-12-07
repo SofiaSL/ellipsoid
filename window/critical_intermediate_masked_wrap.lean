@@ -148,76 +148,16 @@ theorem wrap_family_two_column_energy {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 
       let Y := passiveFamily (n:=n) τ (fun h => w h*wrapMaskWeight p q (τ h)) c
       (∫v,frobInner (Y v) (Y v) ∂gaussianSample d n)≤ B) :
     (∫v : RowStat d m,‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2 ∂gaussianSample d m)≤
-      (4*q^2)*(Real.sqrt (2^45/(d:ℝ))*B) := by
-  classical
-  let μ := gaussianSample d m
-  let W := fun h => w h*wrapMaskWeight p q (τ h)
-  have hmasks (b : Fin m → Bool) : ∃k,∃f : Fin k ↪ Fin m,∀r,b r=true ↔ r∈Set.range f := by
-    obtain ⟨k,f,hf⟩ := exists_passiveSampleEmbedding (fun r => !(b r))
-    exact ⟨k,f,fun r => by simpa only [Bool.not_eq_false'] using hf r⟩
-  choose n e he using fun b : Fin m → Bool => exists_passiveSampleEmbedding b
-  choose k f hf using hmasks
-  let Y (b : Fin m → Bool) (c : Fin d → Bool) (v : RowStat d (n b)) := passiveFamily τ W c v
-  let Z (b : Fin m → Bool) (c : Fin d → Bool) (v : RowStat d m) :=
-    ‖centeredMeasuredSum (symmetricPart (Y b c (fun i => v (e b i)))) (fun j => v (f b j))‖^2
-  have hZ (b : Fin m → Bool) (c : Fin d → Bool) : Integrable (Z b c) μ ∧ (∫v,Z b c v ∂μ)≤ Real.sqrt (2^45/(d:ℝ))*B := by
-    have hdj (i j) : e b i≠f b j := by
-      intro h
-      have hp := (he b _).mpr ⟨i,rfl⟩
-      have ha := (hf b _).mpr ⟨j,h.symm⟩
-      rw [hp] at ha;contradiction
-    have hk : k b≤ m := by simpa using Fintype.card_le_of_embedding (f b)
-    have hn : n b≤ m := by simpa using Fintype.card_le_of_embedding (e b)
-    have hY : polyEntries (Y b c) := passiveFamily_poly τ W c
-    have hS : polyEntries (fun t => symmetricPart (Y b c t)) := fun i j =>
-      ((hY i j).add (hY j i)).smul _
-    have hsym (t : RowStat d (n b)) : (symmetricPart (Y b c t)).IsSymm := by
-      simp only [symmetricPart,Matrix.IsSymm,Matrix.transpose_smul,Matrix.transpose_add,Matrix.transpose_transpose,add_comm]
-    have hz (t : RowStat d (n b)) (i : Fin d) : symmetricPart (Y b c t) i i=0 := by
-      simp only [symmetricPart,Y,passiveFamily,Matrix.smul_apply,Matrix.add_apply,Matrix.transpose_apply,Matrix.sum_apply,
-        maskedShape_zero _ _ _ _ i i (Or.inr (Or.inr rfl)),smul_zero,Finset.sum_const_zero,add_zero]
-    obtain ⟨hi,hh⟩ := selected_centered_measured_energy hd (hk.trans hm) (e b) (f b) hdj _ hS hsym hz
-    refine ⟨hi,hh.trans (mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _))⟩
-    exact (integral_mono (poly_frob hS hS).integrable (poly_frob hY hY).integrable (fun v => symmetricPart_energy _)).trans (hB _ hn c)
-  let A (b : Fin m → Bool) (c : Fin d → Bool) (v : RowStat d m) := ∑h,W h • maskedWrap (τ h) b c v
-  have heq (v : RowStat d m) : (∑h,w h • (τ h).wrap.toShape.matrix v)=
-      ∑b : Fin m → Bool, maskMass p b • ∑c : Fin d → Bool,maskMass q c • A b c v := by
-    simp_rw [wrap_eq_masked_average hp hp' hq hq' _ v]
-    simp only [A,W,Finset.smul_sum,smul_smul]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro b _
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun h _ => by ring_nf
-  have hn (b : Fin m → Bool) (c : Fin d → Bool) (v : RowStat d m) : ‖A b c v‖^2≤ Z b c v := by
-    dsimp only [A,Z,Y]
-    rw [masked_family_centered τ W b c (e b) (f b) (he b) (hf b)]
-    exact pow_le_pow_left₀ (norm_nonneg _) (projector_contraction ..) 2
-  let U (b : Fin m → Bool) (v : RowStat d m) := ∑c : Fin d → Bool,maskMass q c*Z b c v
-  have hiU b : Integrable (U b) μ := integrable_finsetSum _ fun c _ => (hZ b c).1.const_mul _
-  have hu b : (∫v,U b v ∂μ)≤ Real.sqrt (2^45/(d:ℝ))*B := by
-    rw [show (∫v,U b v ∂μ)=_ from integral_finsetSum _ (fun c _ => (hZ b c).1.const_mul _)]
-    simp_rw [integral_const_mul]
-    apply (Finset.sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (hZ b c).2 (maskMass_nonneg hq.le hq'.le c)).trans_eq
-    rw [←Finset.sum_mul,maskMass_sum,one_mul]
-  have hpA : polyEntries (fun v : RowStat d m => ∑h,w h • (τ h).wrap.toShape.matrix v) := by
-    intro i j
-    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
-    exact IsPolyFn.sum _ (fun h _ => ((τ h).wrap.toShape.matrix_isPolyFn i j).smul _)
-  have ht (v : RowStat d m) : ‖∑h,w h • (τ h).wrap.toShape.matrix v‖^2≤(4*q^2)*(∑b : Fin m → Bool,maskMass p b*U b v) := by
-    rw [heq,Finset.mul_sum]
-    apply (norm_sq_average _ _ (maskMass_nonneg hp.le hp'.le) (maskMass_sum p)).trans
-    apply Finset.sum_le_sum
-    intro b _
-    rw [mul_left_comm]
-    apply mul_le_mul_of_nonneg_left _ (maskMass_nonneg hp.le hp'.le b)
-    have hzero (c : Fin d→Bool) (i j : Fin d) (hc : ¬ (c i=true ∧ c j=true)) : A b c v i j=0 := by
+      (4*q^2)*(Real.sqrt (2^45/(d:ℝ))*B) :=
+  wrap_family_energy_of_inner hp hp' hq hq' hd hm τ w B hB _ (by positivity) fun b v => by
+    intro A
+    have hzero (c : Fin d→Bool) (i j : Fin d) (hc : ¬ (c i=true ∧ c j=true)) : A c i j=0 := by
       simp [A,maskedWrap,Matrix.sum_apply]
       intro hi hj
       exact (hc ⟨hi,hj⟩).elim
-    have hdiag (c : Fin d→Bool) (i : Fin d) : A b c v i i=0 := by
+    have hdiag (c : Fin d→Bool) (i : Fin d) : A c i i=0 := by
       simp [A,maskedWrap,Matrix.sum_apply]
-    have hsym : (∑c,maskMass q c • A b c v).IsSymm := by
+    have hsym : (∑c,maskMass q c • A c).IsSymm := by
       ext i j
       simp only [Matrix.transpose_apply,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,A]
       apply Finset.sum_congr rfl;intro c _;congr 1
@@ -225,16 +165,7 @@ theorem wrap_family_two_column_energy {p q : ℝ} (hp : 0< p) (hp' : p<1) (hq : 
       unfold maskedWrap
       by_cases hi : c i=true <;> by_cases hj : c j=true <;> by_cases hij : i=j <;>
         simp [hi,hj,hij,Ne.symm,mul_comm]
-    exact (masked_operator_square hq.le hq'.le hd (fun c => A b c v) hzero hdiag hsym).trans
-      (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (hn b c v) (maskMass_nonneg hq.le hq'.le c)) (by positivity))
-  apply (integral_mono (integrable_polynomial_matrix_norm_pow _ hpA 2)
-    ((integrable_finsetSum _ (fun b _ => (hiU b).const_mul _)).const_mul _) ht).trans
-  rw [integral_const_mul]
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  rw [integral_finsetSum _ (fun b _ => (hiU b).const_mul _)]
-  simp_rw [integral_const_mul]
-  apply (Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left (hu b) (maskMass_nonneg hp.le hp'.le b)).trans_eq
-  rw [←Finset.sum_mul,maskMass_sum,one_mul]
+    exact masked_operator_square hq.le hq'.le hd A hzero hdiag hsym
 
 /-- Each positive outer stem costs only four powers of the vertex cap in
 squared norm because its two output endpoints are distinct. -/

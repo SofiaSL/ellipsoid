@@ -64,40 +64,8 @@ private noncomputable def wordCell {d m j : ℕ} {f : DerivationTree →₀ ℝ}
 private theorem wordCell_sum {d m j : ℕ} {f : DerivationTree →₀ ℝ} (hj : 0 < j)
     (v : (Fin j → f.support) → ℝ) (F : FourierIndex d m) :
     (∑ z : HorizontalLabeledWord f j d m, wordCell hj v F z) =
-    groupKernel wordShape (fun w => (TerminalChain.word_fourier_geometry hj w).1) v F := by
-  let h (w : Fin j → f.support) : ∀ x y, (wordShape w).index x y ≤ 2 := (TerminalChain.word_fourier_geometry hj w).1
-  let X := fun (w : Fin j → f.support) (L : (wordShape w).Labeling d m) =>
-    (wordShape w).placedIndex (h w) L.1 L.2
-  have hp (w : Fin j → f.support) :
-      (∑ i : Fin d, ∑ k : Fin d, (wordShape w).matrixFourier (h w) i k F) =
-        ∑ L : (wordShape w).Labeling d m, if X w L=F then (1:ℝ) else 0 := by
-    simp only [matrixFourier_coeff,matchingLabelings,Finset.card_filter,Nat.cast_sum]
-    conv_lhs => enter [2,i]; rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro L _
-    simp [ite_and,X]
-  have hsum :
-      (∑ i : Fin d, ∑ k : Fin d, ∑ w, v w * (wordShape w).matrixFourier (h w) i k F) =
-      ∑ w, ∑ L : (wordShape w).Labeling d m, if X w L=F then v w else 0 := by
-    conv_lhs => enter [2,i]; rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro w _
-    simp_rw [←Finset.mul_sum]
-    rw [hp,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro L _
-    split_ifs <;> simp
-  change _ = (∑ i, ∑ k, ∑ w, v w * (wordShape w).matrixFourier (h w) i k F) * _
-  rw [hsum,Fintype.sum_sigma,Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro w _
-  rw [Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro L _
-  change (if X w L = F then v w * _ else 0) = _
-  split_ifs <;> simp
+    groupKernel wordShape (fun w => (TerminalChain.word_fourier_geometry hj w).1) v F :=
+  EllipsoidFitting.Graph.OriginalEstimatesProof.labeledWord_kernel_of_weight hj v F
 
 def sectorAcceptsMask {d m n : ℕ} {f : DerivationTree →₀ ℝ} {C flip : Fin 4 → Bool} (P : GroupMask f n)
     (l : HorizontalLabeledSector (n:=n) f C flip d m) := ∀ u, P u (sectorGroup l u).1
