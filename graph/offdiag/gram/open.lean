@@ -181,14 +181,6 @@ noncomputable def gramOpenCleanOriginalSlotEquiv (L : FiniteOpenDoubleGap.Layout
   (Equiv.sumCongr (NoSource.slotEquiv n).symm (Equiv.refl _)).trans
     ((OpenClean.cleanSlotEquiv NoSource.sourceDegree L).trans (NoSource.slotEquiv (n+2)))
 
-theorem gramOpenCleanOriginalSlot_old_factor (L : FiniteOpenDoubleGap.Layout n) (z : GramWickSlot n) :
-    (gramOpenCleanOriginalSlotEquiv L (.inl z)).1=
-      (FiniteOpenDoubleGap.old L z.1.1,z.1.2) := rfl
-
-theorem gramOpenCleanOriginalSlot_new_factor (L : FiniteOpenDoubleGap.Layout n) (z : GramWickSlot 2) :
-    (gramOpenCleanOriginalSlotEquiv L (.inr z)).1=
-      (FiniteOpenDoubleGap.edgeEquiv L (.inr z.1.1),z.1.2) := rfl
-
 theorem gramOpenCleanRawPairing_old (B : FiniteOpenDoubleGap.Boundary n)
     (π : Equiv.Perm (Fin 2)) (P : GramRawPairing n) (z : GramWickSlot n) :
     (gramOpenCleanRawPairing B π P).val (gramOpenCleanOriginalSlotEquiv B.layout (.inl z))=

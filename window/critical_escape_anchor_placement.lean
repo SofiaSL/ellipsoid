@@ -13,8 +13,7 @@ namespace EllipsoidFitting.Window.ProfileEscape
 open Quantitative EllipsoidFitting.Graph ProperRecursion HorizontalJoin OriginalEstimatesProof
   OriginalEstimatesProof.ActualMixedCollision OriginalEstimatesProof.CorePhysical
   HorizontalChainMoments HorizontalPins VerticalTailVariance
-open private groupConstant placementConstant groupNumerator placement_of_volume_powers
-  signed_volume_price_with_heads from window.critical_escape_sparse_volume
+open private groupConstant placementConstant groupNumerator placement_of_volume_powers signed_volume_price_with_heads from window.critical_escape_sparse_volume
 
 /-- Select the complete tail of each copy in the chosen set. -/
 def tailAnchored (A : Finset (Fin 4)) (u : ProfileGroup) : Prop := u.2 = false ∧ u.1 ∈ A

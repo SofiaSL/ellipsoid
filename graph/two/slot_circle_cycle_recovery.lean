@@ -138,10 +138,6 @@ noncomputable def lift (P : Pairing R) : QuarticCycle.Pairing R:=by
     exact P.property.2 z.1 (congrArg Prod.fst h)
 
 omit [Fintype R] in
-theorem lift_apply (P : Pairing R) (z : QuarticCycle.Slot R) :
-    (lift P).val z=(P.val z.1,z.2):=rfl
-
-omit [Fintype R] in
 theorem lift_commutes (P : Pairing R) (z : QuarticCycle.Slot R) :
     (lift P).val (QuarticCycle.flip z)=QuarticCycle.flip ((lift P).val z):=rfl
 

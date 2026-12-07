@@ -345,9 +345,6 @@ noncomputable def wholeCopyQuotientEquiv (l : Fin j→ℕ) (P : SchurEndpointRaw
     induction q using Quotient.inductionOn with
     | h b=>rfl
 
-theorem wholeCopyQuotientEquiv_apply (l : Fin j→ℕ) (P : SchurEndpointRawPairing l) (z : Slot l) :
-    wholeCopyQuotientEquiv l P (Quotient.mk _ z)=Quotient.mk _ (slotCopy l z):=rfl
-
 theorem wholeCopyQuotient_card (l : Fin j→ℕ) (P : SchurEndpointRawPairing l) :
     Nat.card (Quotient (wholeSlotSetoid l P))=Nat.card (Quotient (endpointCopySetoid l P)) :=
   Nat.card_congr (wholeCopyQuotientEquiv l P)

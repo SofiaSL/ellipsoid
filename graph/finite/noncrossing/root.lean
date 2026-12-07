@@ -405,14 +405,6 @@ noncomputable def rootLayoutEquiv {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k) :
   (Equiv.sumCongr (rootClassPositionEquiv r hk) (nonrootPositionsEquiv r hk).symm).trans
     (Equiv.sumCompl (fun x : Fin k => r.r (rootIndex hk) x))
 
-theorem rootLayoutEquiv_inl {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k)
-    (i : Fin (rootMemberCount r hk)) :
-    rootLayoutEquiv r hk (Sum.inl i)=rootMember r hk i := rfl
-
-theorem rootLayoutEquiv_inr {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k)
-    (i : Fin (rootMemberCount r hk)) (j : Fin (rootGapLength r hk i)) :
-    rootLayoutEquiv r hk (Sum.inr ⟨i,j⟩)=rootGapEmbedding r hk i j := rfl
-
 theorem sum_rootGapLength {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k) :
     (∑ i : Fin (rootMemberCount r hk),rootGapLength r hk i)=k-rootMemberCount r hk := by
   have hh := Nat.card_congr (rootLayoutEquiv r hk)
@@ -453,11 +445,6 @@ noncomputable def rootGapQuotientMap {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k)
     (i : Fin (rootMemberCount r hk)) : Quotient (rootGapSetoid r hk i) → Quotient r :=
   Quotient.lift (fun j => Quotient.mk r (rootGapEmbedding r hk i j))
     (by intro a b hab;exact Quotient.sound hab)
-
-theorem rootGapQuotientMap_mk {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k)
-    (i : Fin (rootMemberCount r hk)) (j : Fin (rootGapLength r hk i)) :
-    rootGapQuotientMap r hk i (Quotient.mk (rootGapSetoid r hk i) j)=
-      Quotient.mk r (rootGapEmbedding r hk i j) := rfl
 
 noncomputable def rootGapQuotientSumMap {k : ℕ} (r : Setoid (Fin k)) (hk : 0 < k) :
     (Σ i : Fin (rootMemberCount r hk),Quotient (rootGapSetoid r hk i)) → Quotient r :=

@@ -253,35 +253,6 @@ theorem gramTaggedShortCore_scalar_budget (n δ R : ℕ) (hδ : 1 ≤ δ)
         (64*((2*n+3 : ℕ) : ℝ))^R ≤ (2048*((n+1 : ℕ) : ℝ))^(184*δ) := by
   exact_mod_cast gramTaggedShortCore_scalar_budget_nat n δ R hδ hδn hR
 
-theorem gramActualTaggedShortCore_complexity_mass_le (n δ d m : ℕ) (hδ : 1 ≤ δ)
-    (hδn : δ ≤ 4*n+4) (hd : 0 < d) (hm : (m : ℝ)/(d : ℝ)^2 ≤ 1)
-    (R : GramActualTaggedShortCoreScheme δ → ℕ) (hR : ∀S,R S ≤ 70*δ) :
-    (∑S : GramActualTaggedShortCoreScheme δ,gramMinimalColorWeight S.1.2.val d m*
-      (64*((2*n+3 : ℕ) : ℝ))^(R S)) ≤
-      (d : ℝ)^(2-(δ : ℤ))*(2048*((n+1 : ℕ) : ℝ))^(184*δ) := by
-  let C : ℝ:=64*((2*n+3 : ℕ) : ℝ)
-  let W : ℝ:=(d : ℝ)^(2-(δ : ℤ))
-  have hC : 1 ≤ C:=by dsimp [C];have h : (0 : ℝ) ≤ n:=Nat.cast_nonneg n;push_cast;nlinarith
-  have hW : 0 ≤ W:=zpow_nonneg (Nat.cast_nonneg d) _
-  have hpoint (S : GramActualTaggedShortCoreScheme δ) :
-      gramMinimalColorWeight S.1.2.val d m*C^(R S) ≤ W*C^(70*δ):=
-    mul_le_mul (gramActualShortCoreScheme_weight_le hd hm S.1)
-      (pow_le_pow_right₀ hC (hR S)) (pow_nonneg (by linarith : 0 ≤ C) _) hW
-  have hcard : (Nat.card (GramActualTaggedShortCoreScheme δ) : ℝ) ≤
-      (((56*δ)*(56*δ+1)*(4*(56*δ+1))^(112*δ) : ℕ) : ℝ):=by
-    exact_mod_cast gramActualTaggedShortCoreScheme_card_le δ
-  calc
-    _≤∑_S : GramActualTaggedShortCoreScheme δ,W*C^(70*δ):=
-      Finset.sum_le_sum (fun S _=>hpoint S)
-    _=(Nat.card (GramActualTaggedShortCoreScheme δ) : ℝ)*(W*C^(70*δ)):=by
-      rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.card_eq_fintype_card]
-    _≤((((56*δ)*(56*δ+1)*(4*(56*δ+1))^(112*δ) : ℕ) : ℝ))*(W*C^(70*δ)):=
-      mul_le_mul_of_nonneg_right hcard (mul_nonneg hW (pow_nonneg (by linarith : 0 ≤ C) _))
-    _=W*((((56*δ)*(56*δ+1)*(4*(56*δ+1))^(112*δ) : ℕ) : ℝ)*C^(70*δ)):=by ring
-    _≤ W*(2048*((n+1 : ℕ) : ℝ))^(184*δ):=
-      mul_le_mul_of_nonneg_left (gramTaggedShortCore_scalar_budget n δ (70*δ) hδ hδn le_rfl) hW
-    _=_:=rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

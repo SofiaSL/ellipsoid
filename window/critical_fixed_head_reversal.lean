@@ -12,8 +12,7 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 open Quantitative CorePhysical ActualMixedCollision EllipsoidFitting.Graph.HorizontalJoin BipartiteShape HorizontalPins
 open EllipsoidFitting.Window.ShortCollision
-open private sigma_fin_eq orientedSquareEquiv_block orientedCircleEquiv_block orientedSquareEquiv_val
-  orientedCircleEquiv_val from graph.recovered
+open private sigma_fin_eq orientedSquareEquiv_block orientedCircleEquiv_block orientedSquareEquiv_val orientedCircleEquiv_val from graph.recovered
 open private isoTranspose from window.critical_confined_block_reversal
 open private slot_groups from graph.polynomial.horizontal.chain_pairs
 open private circleMap_block from graph.polynomial.horizontal.chain

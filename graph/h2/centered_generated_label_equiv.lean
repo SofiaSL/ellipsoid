@@ -329,14 +329,6 @@ noncomputable def h2NumericCircleClassLabel {k d m : ℕ} (l : H2TraceLabels k d
     (P : CenteredH2TracePairing l.val) : Quotient (h2CircleSetoid P.val)→ Fin d:=
   Quotient.lift (fun b=>(l.val.1 b).1) (fun _ _ h=>h2CircleSetoid_le_numeric l P h)
 
-theorem h2NumericRowClassLabel_apply {k d m : ℕ} (l : H2TraceLabels k d m)
-    (P : CenteredH2TracePairing l.val) (b : Fin k) :
-    h2NumericRowClassLabel l P (h2RowClass P.val b)=l.val.2 b:=rfl
-
-theorem h2NumericCircleClassLabel_apply {k d m : ℕ} (l : H2TraceLabels k d m)
-    (P : CenteredH2TracePairing l.val) (b : Fin k) :
-    h2NumericCircleClassLabel l P (h2CircleClass P.val b)=(l.val.1 b).1:=rfl
-
 end EllipsoidFitting.Graph.H2Covariance
 
 end

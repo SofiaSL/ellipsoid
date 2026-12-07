@@ -275,14 +275,6 @@ theorem sum_marked_centering_signs {α ι C : Type*} {color : α → ι}
       exact_mod_cast hz
     simpa only [hd,ite_false] using hr
 
-theorem sum_centering_signs {α ι C : Type*} {color : α → ι} [Fintype C]
-    (copy : α → C) (P : Pairing color) :
-    (∑ selected ∈ (Finset.univ : Finset C).powerset,
-      if SelectedCopiesIsolated copy P selected then (-1 : ℝ)^selected.card else 0) =
-      if isolatedCopies copy P = ∅ then 1 else 0 := by
-  simpa only [Finset.disjoint_iff_inter_eq_empty,Finset.univ_inter] using
-    sum_marked_centering_signs copy P Finset.univ
-
 theorem sum_marked_pairings_eq_surviving {α ι C Q : Type*}
     [Fintype α] [Fintype C] {color : α → ι}
     (copy : α → C) (coordinate : α → Q) (marked : Finset C)
@@ -311,21 +303,6 @@ theorem sum_marked_pairings_eq_surviving {α ι C Q : Type*}
           split_ifs <;> simp
       _ = _ := by rw [sum_marked_centering_signs]; split_ifs <;> simp
   · simp [hp]
-
-/-- The centering sum cancels every isolated copy even when pairings are
-additionally restricted by a numeric-coordinate partition. -/
-theorem sum_selected_pairings_eq_surviving {α ι C Q : Type*}
-    [Fintype α] [Fintype C] {color : α → ι}
-    (copy : α → C) (coordinate : α → Q) (weight : Pairing color → ℝ) :
-    (∑ selected ∈ (Finset.univ : Finset C).powerset,(-1 : ℝ)^selected.card *
-      ∑ P : Pairing color,
-        if PreservesPartition coordinate P ∧ SelectedCopiesIsolated copy P selected
-          then weight P else 0) =
-    ∑ P : Pairing color,
-      if PreservesPartition coordinate P ∧ isolatedCopies copy P = ∅
-        then weight P else 0 := by
-  simpa only [Finset.disjoint_iff_inter_eq_empty,Finset.univ_inter] using
-    sum_marked_pairings_eq_surviving copy coordinate Finset.univ weight
 
 theorem crossing_of_no_isolated {α ι C : Type*} [Fintype C] {color : α → ι}
     (copy : α → C) (P : Pairing color) (h : isolatedCopies copy P = ∅) (c : C) :

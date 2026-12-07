@@ -16,8 +16,7 @@ open EllipsoidFitting.Graph Quantitative ProperRecursion OriginalEstimatesProof 
   HorizontalSpaceSupport SchurRotation ProjectedIdentityRotation HorizontalMPEvolution
   RemainingScaffold.VerticalLong.SingleHitDefect MPInsertion.GaussianIBP MPForcedRecurrence
 
-open private radial_scalar_on_gates near_trial_gates source_energy_good_at near_projected_inverse_gate
-  from window.near_optimal_window
+open private radial_scalar_on_gates near_trial_gates source_energy_good_at near_projected_inverse_gate from window.near_optimal_window
 
 private theorem family_inputs {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
     {m : ℕ → ℕ} {c : ℕ → ℕ → ℝ} (fam : IsCalibratedHorizontalFamily hε hu m c) :

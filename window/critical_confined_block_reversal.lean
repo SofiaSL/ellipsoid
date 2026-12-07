@@ -190,9 +190,6 @@ end Transport
 section Survivors
 open CorePhysical ActualMixedCollision HorizontalJoin
 
-private theorem fpe_val {q : ℕ} (i : Fin (2*q)) (j : Fin (0+2)) :
-    (finProdFinEquiv (i, j)).val = j.val + (0+2) * i.val := rfl
-
 end Survivors
 
 end EllipsoidFitting.Window.ShortCollision

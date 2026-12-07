@@ -376,16 +376,6 @@ noncomputable def orientationFiberEquiv (A : Type*) (s : Shape) :
   (splitOrientationFiber A s).trans
     (Equiv.prodCongr (Equiv.vectorEquivFin A s.1) (tailOrientationFiberEquiv A s.2))
 
-theorem orientationFiberEquiv_initial (s : Shape) (g : OrientationFiber A s) (k : Fin s.1) :
-    (orientationFiberEquiv A s g).1 k=
-      List.Vector.get (⟨g.val.1,g.property.1⟩ : List.Vector A s.1) k := rfl
-
-theorem tailOrientationFiberEquiv_cons (n : ℕ) (ns : List ℕ) (a : A)
-    (g : List.Vector A n) (q : TailFiber A ns) :
-    tailOrientationFiberEquiv A (n::ns)
-      ⟨(a,g.val)::q.val,by simp only [List.map_cons,g.property,q.property]⟩=
-      ((a,(Equiv.vectorEquivFin A n) g),tailOrientationFiberEquiv A ns q) := rfl
-
 def tailLetterCount : List ℕ→ℕ
   | [] => 0
   | n::ns => 1+n+tailLetterCount ns

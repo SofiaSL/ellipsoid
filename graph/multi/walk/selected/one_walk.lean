@@ -63,11 +63,6 @@ noncomputable def factorForward (l : I→ℕ) (b : I) (n : ℕ) :
     StationaryGramSource.Factor (RetainedFactor (F:=F) l b) n→
       MultiWalkSource.Factor F I (setLength l b n) := factorEquiv l b n
 
-/-- A factor of another walk keeps its walk and its position. -/
-theorem factorForward_other (l : I→ℕ) (b : I) (n : ℕ) {c : I} (e : Fin (setLength l b 0 c))
-    (u : Fin 4) : factorForward (F:=F) l b n (.inl (.inr ⟨c,(e,u)⟩))=
-      .inr ⟨c,(⟨e.val,(walkLengths l b n).lt_of_retained e.isLt⟩,u)⟩ := rfl
-
 theorem factorEquiv_degree (r : F→ℕ) (l : I→ℕ) (b : I) (n : ℕ)
     (x : StationaryGramSource.Factor (RetainedFactor (F:=F) l b) n) :
     MultiWalkSource.degree r (setLength l b n) (factorEquiv l b n x)=

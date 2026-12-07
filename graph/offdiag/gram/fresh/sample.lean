@@ -112,12 +112,6 @@ def gramFreshNewSlot (n : ℕ) (π : Equiv.Perm (Fin 2)) :
     GramWickSlot 1 ↪ GramWickSlot (n+2) :=
   (Function.Embedding.inr).trans (gramFreshSlotEquiv n π).toEmbedding
 
-theorem gramFreshOldSlot_apply (n : ℕ) (π : Equiv.Perm (Fin 2)) (x : GramWickSlot (n+1)) :
-    gramFreshOldSlot n π x=gramFreshSlotEquiv n π (.inl x) := rfl
-
-theorem gramFreshNewSlot_apply (n : ℕ) (π : Equiv.Perm (Fin 2)) (x : GramWickSlot 1) :
-    gramFreshNewSlot n π x=gramFreshSlotEquiv n π (.inr x) := rfl
-
 theorem gramFreshSlotEquiv_old (n : ℕ) (π : Equiv.Perm (Fin 2)) (x : GramWickSlot (n+1)) :
     gramFreshSlotEquiv n π (.inl x)=gramFreshSlotSwitch n π
       (gramFactorSlot (x.1.1.castSucc,x.1.2)) := rfl

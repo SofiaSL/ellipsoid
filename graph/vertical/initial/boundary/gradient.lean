@@ -62,9 +62,6 @@ theorem eq_C_eval_of_mem_chaos_zero {σ : Type*} [Fintype σ]
   change MvPolynomial.C c=P at hc
   rw [←hc,MvPolynomial.eval_C]
 
-theorem rowNumberOperator_eq_sum_creation_pderiv (r : Fin m) (P : SamplePoly d m) :
-    rowNumberOperator r P=∑a : Fin d,creationOperator d (r,a) (MvPolynomial.pderiv (r,a) P) := rfl
-
 end EllipsoidFitting.Graph.VerticalLongNormalOccupied
 
 end

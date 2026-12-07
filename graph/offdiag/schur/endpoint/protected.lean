@@ -24,20 +24,6 @@ open InitialWrapHermite
 open SchurSourcePhysical.Stationary (setLength)
 variable {j d m : ℕ}
 
-private def protectedSigmaFiberEquiv {A : Type*} (B : A→ Type*) (a : A) :
-    {x : Sigma B //x.1=a}≃B a where
-  toFun x := x.property ▸ x.val.2
-  invFun x := ⟨⟨a,x⟩,rfl⟩
-  left_inv x := by rcases x with ⟨⟨b,x⟩,h⟩;cases h;rfl
-  right_inv x := rfl
-
-private def protectedConstantSubtypeEquiv (A : Type*) {p : Prop} (hp : p) :
-    {_x : A //p}≃A where
-  toFun x := x.val
-  invFun x := ⟨x,hp⟩
-  left_inv x := by apply Subtype.ext;rfl
-  right_inv x := rfl
-
 theorem protectedProfileNoneCount_ofFn {N : ℕ}
     (f : Fin N→ ProtectedSingletonProfileToken m) :
     protectedProfileNoneCount (List.ofFn f)=FiniteOptionWord.noneCount f := by

@@ -80,14 +80,6 @@ def Leading (r : F→ℕ) (J : Site n) (P : RawPairing r n) : Prop:=
 
 def NoLeading (r : F→ℕ) (P : RawPairing r n) : Prop:=∀J : Site n,¬Leading r J P
 
-theorem deficit_eq_pattern (r : F→ℕ) (fc : F→ C) (U : Setoid C)
-    (J : Site n) (P : RawPairing r n) (hp : GramProper r fc U P) (h : Closed r J P) :
-    deficit r J P h=gramDimensionDeficit (pattern r fc U J P hp h):=rfl
-
-theorem leading_iff (r : F→ℕ) (fc : F→ C) (U : Setoid C)
-    (J : Site n) (P : RawPairing r n) (hp : GramProper r fc U P) :
-    Leading r J P↔LeadingInterval.Leading r fc U J P hp:=Iff.rfl
-
 theorem noLeading_iff (r : F→ℕ) (fc : F→ C) (U : Setoid C)
     (P : RawPairing r n) (hp : GramProper r fc U P) :
     NoLeading r P↔LeadingInterval.NoLeading r fc U P hp:=Iff.rfl
@@ -101,12 +93,6 @@ noncomputable def NoLeadingWalk (r : F→ℕ) (l : I→ℕ) (P : RawPairing r l)
   StationaryGramSource.IntrinsicLeading.NoLeading (OpenClean.retainedDegree r l b)
     (OpenClean.selfRaw r l b P)
 
-theorem noLeadingWalk_iff (r : F→ℕ) (l : I→ℕ) (P : RawPairing r l) (b : I)
-    (fc : OpenClean.RetainedFactor (F:=F) l b→ C) (U : Setoid C)
-    (hp : StationaryGramSource.LeadingInterval.GramProper (OpenClean.retainedDegree r l b)
-      fc U (OpenClean.selfRaw r l b P)) :
-    NoLeadingWalk r l P b↔StationaryGramSource.LeadingInterval.NoLeading
-      (OpenClean.retainedDegree r l b) fc U (OpenClean.selfRaw r l b P) hp:=Iff.rfl
 end EllipsoidFitting.Graph.MultiWalkSource
 
 end

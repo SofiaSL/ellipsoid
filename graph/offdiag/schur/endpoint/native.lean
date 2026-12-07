@@ -324,12 +324,6 @@ open StationaryGramSource.LeadingInterval
 open VerticalRootPairGramWick.FreeInterval (IndependentLeadingGapArray)
 variable {j d m : ℕ}
 
-private theorem nativeOtherSlotLength_source {F : Type} (r : F→ℕ)
-    {n n' : ℕ} (h : n=n') (f : F) (u : Fin (r f)) :
-    slotLengthEquiv r h ⟨.inl f,u⟩=⟨.inl f,u⟩ := by
-  cases h
-  rfl
-
 /-- The complete genuine old-slot embedding, including every retained
 source factor and every unchanged unselected Gram ordinal. -/
 noncomputable def nativeArrayOldMultiWalkSlots (l : Fin j→ℕ) (b : Fin j)

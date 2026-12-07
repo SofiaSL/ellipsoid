@@ -58,8 +58,6 @@ noncomputable def goodChart (D : Data X R) : Slot D≃{x : X //D.row x∉D.badRo
         ((D.chart r.val r.property).apply_symm_apply ⟨x.val,rfl⟩)
     exact Subtype.ext hval⟩
 
-theorem goodChart_val (D : Data X R) (z : Slot D) : (goodChart D z).val=original D z:=rfl
-
 theorem original_chart_symm (D : Data X R) (x : {x : X //D.row x∉D.badRows}) :
     original D ((goodChart D).symm x)=x.val:=congrArg Subtype.val ((goodChart D).apply_symm_apply x)
 

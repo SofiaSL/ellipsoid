@@ -14,8 +14,7 @@ namespace EllipsoidFitting.Window.ProfileEscape
 open Quantitative EllipsoidFitting.Graph ProperRecursion VerticalTailVariance ShortCollision
 open private relu_nonlinear_weighted_abs from graph.polynomial.horizon
 open private reciprocal_modes from window.critical_remainder_first_centering
-open private mark moment mark_add mark_mul moment_sum moment_monomial moment_C_mul moment_nonneg
-  moment_powers root_cost_moments tree_moments offspring_moments from window.retained_cost_moment
+open private mark moment mark_add mark_mul moment_sum moment_monomial moment_C_mul moment_nonneg moment_powers root_cost_moments tree_moments offspring_moments from window.retained_cost_moment
 
 private noncomputable def offspringCubeBound (K : ℕ) : ℝ :=
   10^13+128*(1+Real.log (12*(K:ℝ)+2))

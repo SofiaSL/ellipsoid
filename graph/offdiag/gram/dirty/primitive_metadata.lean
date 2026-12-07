@@ -268,31 +268,6 @@ theorem gramDirtyLastPrimitiveTags_root {n : ℕ}
       _ _ (gramDirtyLastStateReaderTaggedPortEquiv_root u.2.val
         u.2.property.2.1 u.2.property.2.2 u.1)
 
-/-- This is a lift of the proved actual scalar family, not an assumed
-reconstruction on independently supplied labeled outputs. -/
-noncomputable def gramDirtyLastPrimitiveLabelsEquiv (n : ℕ) {N : ℕ} (i : Fin N) :
-    (Σu : Equiv.Perm (Fin 2) × GramDirtyEnabledLastState n,
-      NumericRootedLabels (GramIntrinsicTaggedCorePort u.2.val.1.1) i u.2.val.2.val) ≃
-    (ΣX : GramDirtyLongLastState n,
-      NumericRootedLabels (GramIntrinsicTaggedCorePort X.val.1.1) i X.val.2.val) :=
-  numericRootedLabelSigmaEquiv i (gramDirtyLastPrimitiveEquiv n)
-    (fun u=>GramIntrinsicTaggedCorePort u.2.val.1.1)
-    (fun X=>GramIntrinsicTaggedCorePort X.val.1.1)
-    (fun u=>u.2.val.2.val) (fun X=>X.val.2.val)
-    (fun u=>gramDirtyLastPrimitiveTags u) (fun u=>gramDirtyLastPrimitiveTags_root u)
-
-theorem gramDirtyLastPrimitiveLabelsEquiv_fst (n : ℕ) {N : ℕ} (i : Fin N)
-    (u : Σa : Equiv.Perm (Fin 2) × GramDirtyEnabledLastState n,
-      NumericRootedLabels (GramIntrinsicTaggedCorePort a.2.val.1.1) i a.2.val.2.val) :
-    (gramDirtyLastPrimitiveLabelsEquiv n i u).1=gramDirtyLastPrimitiveEquiv n u.1 := rfl
-
-theorem gramDirtyLastPrimitiveLabelsEquiv_label (n : ℕ) {N : ℕ} (i : Fin N)
-    (u : Σa : Equiv.Perm (Fin 2) × GramDirtyEnabledLastState n,
-      NumericRootedLabels (GramIntrinsicTaggedCorePort a.2.val.1.1) i a.2.val.2.val)
-    (j : Fin N) :
-    (gramDirtyLastPrimitiveLabelsEquiv n i u).2.val j=
-      gramDirtyLastPrimitiveTags u.1 (u.2.val j) := rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

@@ -209,11 +209,6 @@ noncomputable def localLeading (r : F→ℕ) (fc : F→ C) (U : Setoid C) (I : S
     (hδ : gramDimensionDeficit (pattern r fc U I P hp h)=0) : GramZeroDefectSlice I.length:=
   ⟨⟨pattern r fc U I P hp h,⟨pairing r fc U I P hp h,minimal r fc U I P hp h⟩⟩,hδ⟩
 
-theorem localLeading_raw (r : F→ℕ) (fc : F→ C) (U : Setoid C) (I : Site n)
-    (P : RawPairing r n) (hp : GramProper r fc U P) (h : Closed r I P)
-    (hδ : gramDimensionDeficit (pattern r fc U I P hp h)=0) :
-    gramMinimalConfigurationRaw (localLeading r fc U I P hp h hδ).val=raw r I P h:=rfl
-
 noncomputable def graftSite (p : Fin (n+1)) (ht : 0< t) : Site (n+t):=
   ⟨(),⟨(⟨p.val,by change p.val< n+t+1;have h:=p.isLt;omega⟩,
     ⟨p.val+t,by change p.val+t< n+t+1;have h:=p.isLt;omega⟩),by dsimp;omega⟩⟩

@@ -45,9 +45,6 @@ noncomputable def gramMinimalCore {k : ℕ} (A : GramPatternConfiguration k) :
   ⟨gramMinimalPattern A.2,gramMinimalPairing A.2,
     gramMinimalPattern_eq_of_pairing_eq (gramMinimalPairing A.2) A.2 rfl⟩
 
-theorem gramMinimalCore_raw {k : ℕ} (A : GramPatternConfiguration k) :
-    (gramMinimalCore A).2.val.val=A.2.val := rfl
-
 theorem gramMinimalCore_le {k : ℕ} (A : GramPatternConfiguration k) :
     (gramMinimalCore A).1.sample ≤ A.1.sample ∧
       (gramMinimalCore A).1.coordinate ≤ A.1.coordinate :=
@@ -164,10 +161,6 @@ theorem gramLabeledConfigurationData_injective {k d m : ℕ} :
 def gramMinimalLabelsToConfiguration {k d m : ℕ}
     (X : GramMinimalLabeledConfiguration k d m) : GramLabeledConfiguration k d m :=
   ⟨gramClassLabelsToLabeling X.2,gramClassLabelsPairing X.2 X.1.2.val⟩
-
-theorem gramMinimalLabelsToConfiguration_raw {k d m : ℕ}
-    (X : GramMinimalLabeledConfiguration k d m) :
-    (gramMinimalLabelsToConfiguration X).2.val=gramMinimalConfigurationRaw X.1 := rfl
 
 theorem gramMinimalLabelsToConfiguration_injective {k d m : ℕ} :
     Function.Injective (gramMinimalLabelsToConfiguration (k := k) (d := d) (m := m)) := by

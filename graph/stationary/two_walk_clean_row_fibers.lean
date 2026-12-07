@@ -676,16 +676,6 @@ noncomputable def oldRowFiberEquiv (v : PhysicalRow R n m) :
       (rowEquiv e f (.inl v)) :=
   (isExtension r a e f side π P hP).oldFiberEquiv v
 
-theorem oldRowFiber_card (v : PhysicalRow R n m) :
-    Nat.card (RowFiber r a
-      (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
-      (rowEquiv e f (.inl v)))=Nat.card (RowFiber r a P v) :=
-  (isExtension r a e f side π P hP).oldFiber_card v
-
-theorem freshRowFiber_card (k : Fin 2) : Nat.card (RowFiber r a
-    (rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P)
-    (rowEquiv e f (.inr k)))=2 := by
-  rw [(isExtension r a e f side π P hP).freshFiber_card k,Nat.card_fin]
 end Fibers
 
 end EllipsoidFitting.Graph.StationaryTwoWalkSource

@@ -313,17 +313,6 @@ noncomputable def gramOrderedLeadingErase {k n : ℕ} (hk : 0< k) (hn : n≤ k) 
     gramMinimalConfigurationRaw (gramOrderedLeadingErase hk hn hn0 hq i A hclose hc) =
       (gramOrderedLeadingEraseRaw (k:=k) (n:=n) hk hn hn0 hq i (gramMinimalConfigurationRaw A) hc).2 := rfl
 
-theorem gramOrderedLeadingErase_sample_iff {k n : ℕ} (hk : 0< k) (hn : n≤ k) (hn0 : 0< n) (hq : 0< k-n)
-    (i : Fin (k-n)) (A : GramMinimalConfiguration k)
-    (hclose : A.1.sample.r
-      (gramChronologicalEdgeAt hk (gramOrderedLeadingStart hk hn hn0 hq i) n)
-      (gramOrderedLeadingStart hk hn hn0 hq i))
-    (hc : GramLocalIntervalMateClosed hk (gramOrderedLeadingStart hk hn hn0 hq i) hn
-      (gramMinimalConfigurationRaw A)) (x y : Fin (k-n)) :
-    (gramOrderedLeadingErase hk hn hn0 hq i A hclose hc).1.sample.r x y ↔
-      A.1.sample.r (gramOrderedLeadingRetainedEdge hk hn hn0 hq i x)
-        (gramOrderedLeadingRetainedEdge hk hn hn0 hq i y) := Iff.rfl
-
 theorem gramOrderedLeadingErase_rebuild {k n : ℕ} (hk : 0< k) (hn : n≤ k) (hn0 : 0< n) (hq : 0< k-n)
     (i : Fin (k-n)) (A : GramMinimalConfiguration k)
     (hclose : A.1.sample.r

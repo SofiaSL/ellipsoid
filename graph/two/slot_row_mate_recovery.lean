@@ -228,10 +228,6 @@ noncomputable def closedFiberMatching (P : Wick.Pairing (id : V→ V))
   have hg : ∀v,g (g v)=v:=fun v=>Subtype.ext (P.property.1 v.val)
   exact ⟨⟨g,g,hg,hg⟩,hg,fun v h=>P.property.2 v.val (congrArg Subtype.val h)⟩
 
-theorem closedFiberMatching_val (P : Wick.Pairing (id : V→ V))
-    (f : V→ C) (hP : ∀v,f (P.val v)=f v) (c : C) (v : {v : V //f v=c}) :
-    ((closedFiberMatching P f hP c).val v).val=P.val v.val:=rfl
-
 theorem closedFiberPairSetoid_eq_comap (P T : Wick.Pairing (id : V→ V))
     (f : V→ C) (hP : ∀v,f (P.val v)=f v) (hT : ∀v,f (T.val v)=f v) (c : C) :
     pairSetoid (closedFiberMatching P f hP c) (closedFiberMatching T f hT c)=

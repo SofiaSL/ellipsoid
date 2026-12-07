@@ -619,13 +619,6 @@ noncomputable def refinement (P Q R : α → Prop)
     ((Equiv.subtypeEquiv E (fun x => (hR x).symm)).trans
       (Equiv.subtypeSubtypeEquivSubtypeInter Q R))
 
-theorem refinement_val (P Q R : α → Prop)
-    (E : (β × {a : α // P a}) ≃ {a : α // Q a})
-    (hR : ∀ x, R (E x).val ↔ R x.2.val)
-    (x : β × {a : α // P a ∧ R a}) :
-    (refinement P Q R E hR x).val =
-      (E (x.1,⟨x.2.val,x.2.property.1⟩)).val := rfl
-
 noncomputable def sourceCases (A C : α → Prop) :
     (β × {a : α // A a}) ≃
       (β × {a : α // A a ∧ C a}) ⊕ (β × {a : α // A a ∧ ¬ C a}) :=

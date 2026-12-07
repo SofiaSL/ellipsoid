@@ -180,24 +180,6 @@ theorem integral_partially_centered_hermiteCopyProduct_eq_subsets
       exact hermiteCopyProduct_isPolyFn color coordinate copy c
     · exact IsPolyFn.const _
 
-/-- Actual finite Gaussian inclusion-exclusion for these Hermite copies. -/
-theorem integral_centered_hermiteCopyProduct_eq_subsets
-    {α ι C : Type*} [Fintype α] [Fintype ι] [Fintype C] {d m : ℕ}
-    (color : α → ι) (coordinate : ι → Fin m × Fin d) (copy : ι → C) :
-    (∫ v : Fin m → Fin d → ℝ,
-      ∏ c : C, (hermiteCopyProduct color coordinate copy c v -
-        ∫ w : Fin m → Fin d → ℝ,
-          hermiteCopyProduct color coordinate copy c w ∂gaussianSample d m)
-      ∂gaussianSample d m) =
-    ∑ selected ∈ (Finset.univ : Finset C).powerset,(-1 : ℝ)^selected.card *
-      ((∏ c ∈ selected,∫ w : Fin m → Fin d → ℝ,
-          hermiteCopyProduct color coordinate copy c w ∂gaussianSample d m) *
-        (∫ v : Fin m → Fin d → ℝ,
-          ∏ c ∈ (Finset.univ : Finset C) \ selected,
-            hermiteCopyProduct color coordinate copy c v ∂gaussianSample d m)) := by
-  simpa only [Finset.sdiff_self,Finset.prod_empty,mul_one] using
-    integral_partially_centered_hermiteCopyProduct_eq_subsets color coordinate copy Finset.univ
-
 /-- The exact compensated-subfactor formula: every marked group must have
 an actual mate outside itself, while unmarked factors remain arbitrary.
 This is valid for a squared Hermite product minus its actual mean times an

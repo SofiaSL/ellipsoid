@@ -87,9 +87,6 @@ theorem gramRestrictedGapWeight_false (n d m : ℕ) (P : GramRootedLeadingWord n
 noncomputable def gramRestrictedGapCoefficient (clean : Bool) (n d m : ℕ) : ℝ :=
   ∑C : GramRestrictedGapDecoration clean n,gramRestrictedGapWeight clean n d m C
 
-theorem gramRestrictedGapCoefficient_true (n d m : ℕ) :
-    gramRestrictedGapCoefficient true n d m=gramIndependentGapDecorationCoefficient n d m := rfl
-
 theorem gramRestrictedGapCoefficient_false (n d m : ℕ) :
     gramRestrictedGapCoefficient false n d m=gramSampleAttachmentCoefficient n d m := by
   unfold gramRestrictedGapCoefficient

@@ -91,13 +91,6 @@ noncomputable def gramLeadingClosedIntervalPairing {k n : ℕ} (p : GramWickPatt
     GramPatternPairing (gramLocalClosedPattern p hk a hn) :=
   gramLocalClosedPairing p W hk a hn (gramLeadingClosedInterval_boundary p W hk hδ a hn hclosed) hclosed
 
-theorem gramLeadingClosedIntervalPairing_raw {k n : ℕ} (p : GramWickPattern k)
-    (W : GramPatternPairing p) (hk : 0 < k) (hδ : gramDimensionDeficit p=0)
-    (a : Fin k) (hn : n ≤ k)
-    (hclosed : GramLocalIntervalMateClosed hk a hn W.val) :
-    (gramLeadingClosedIntervalPairing p W hk hδ a hn hclosed).val=
-      gramLocalClosedRawPairing hk a hn W.val hclosed := rfl
-
 theorem gramLeadingClosedInterval_minimal_zero_deficit {k n : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p) (hk : 0 < k) (hδ : gramDimensionDeficit p=0)
     (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n)

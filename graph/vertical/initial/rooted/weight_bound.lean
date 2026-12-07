@@ -133,37 +133,6 @@ integer deficit; no lower bound on this deficit is assumed.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.InitialRootedWick
 
-/-- Exact Gaussian normalization for the actual rooted row/circle class
-counts, retaining a possibly negative integer dimension deficit. -/
-theorem normalized_class_powers_identity {K d m : ℕ} {τ : Fin K → FramedShape}
-    (p : Pattern τ) (hd : 0 < d) :
-    (m : ℝ)^Nat.card (Quotient p.square) * (d : ℝ)^Nat.card (Quotient p.circle) *
-        (d : ℝ)⁻¹^(2*(∑ b : Fin K,((τ b).squares+1))) =
-      ((m : ℝ)/(d : ℝ)^2)^Nat.card (Quotient p.square) *
-        (d : ℝ)^(1-dimensionDeficit p) := by
-  let R := Nat.card (Quotient p.square)
-  let C := Nat.card (Quotient p.circle)
-  let S := ∑ b : Fin K,((τ b).squares+1)
-  have hdR : (d : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hd
-  have hmd : (m : ℝ)=((m : ℝ)/(d : ℝ)^2)*(d : ℝ)^2 :=
-    (div_mul_cancel₀ (m : ℝ) (pow_ne_zero 2 hdR)).symm
-  have hexp : (1-dimensionDeficit p : ℤ)=
-      ((2*R+C : ℕ) : ℤ)-((2*S : ℕ) : ℤ) := by
-    dsimp only [dimensionDeficit,R,C,S]
-    push_cast
-    ring
-  change (m : ℝ)^R*(d : ℝ)^C*(d : ℝ)⁻¹^(2*S)=
-    ((m : ℝ)/(d : ℝ)^2)^R*(d : ℝ)^(1-dimensionDeficit p)
-  rw [hexp,zpow_natCast_sub_natCast₀ hdR]
-  calc
-    (m : ℝ)^R*(d : ℝ)^C*(d : ℝ)⁻¹^(2*S) =
-        ((m : ℝ)/(d : ℝ)^2)^R*((d : ℝ)^(2*R+C)/(d : ℝ)^(2*S)) := by
-      conv_lhs => rw [hmd,mul_pow,←pow_mul]
-      rw [pow_add]
-      simp only [div_eq_mul_inv,inv_pow]
-      ring
-    _ = _ := rfl
-
 end EllipsoidFitting.Graph.InitialRootedWick
 
 end

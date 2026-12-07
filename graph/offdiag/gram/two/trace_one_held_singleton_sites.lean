@@ -119,10 +119,6 @@ noncomputable def oneHeldTerminalPrimitiveEquiv :
   Equiv.ofBijective terminalPrimitiveOutput
     ⟨terminalPrimitiveOutput_injective,terminalPrimitiveOutput_surjective⟩
 
-theorem oneHeldTerminalPrimitiveEquiv_raw (X : TerminalPrimitiveInput n ell d m) :
-    (oneHeldTerminalPrimitiveEquiv X).val.1=StationaryGramSource.terminalRawInsert
-      (retainedDegree ell) (terminalBoundary ell) (fun _=>rfl) X.1 X.2.1.1 := rfl
-
 /-- The properness certificate is derived from this SAME numerical word. -/
 theorem oneHeldWordGramProper (W : OneHeldWord n ell d m) :
     GramProper (retainedDegree ell) (retainedFactorCircle ell) ⊥ W.1 :=

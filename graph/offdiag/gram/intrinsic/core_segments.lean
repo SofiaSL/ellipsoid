@@ -90,11 +90,6 @@ noncomputable def gramIntrinsicCoreDartCoordinates {k : ℕ} (p : GramWickPatter
       ⟨(v.val,((gramIntrinsicCoreNeighborBool p v).symm b).val),
         ((gramIntrinsicCoreNeighborBool p v).symm b).property⟩ := rfl
 
-/-- The fixed pair at an interior vertex never changes that original vertex. -/
-theorem gramIntrinsicCoreDartCoordinates_internal_fst {k : ℕ} (p : GramWickPattern k)
-    (v : GramIntrinsicCoreInternalVertex p) (b : Bool) :
-    ((gramIntrinsicCoreDartCoordinates p).symm (Sum.inr (v,b))).fst=v.val := rfl
-
 noncomputable def gramIntrinsicCoreBoundaryDartEquiv {k : ℕ} (p : GramWickPattern k) :
     GramIntrinsicCoreBoundaryDart p ≃
       (Σ v : gramIntrinsicCoreAttachments p,(gramIntrinsicCoreGraph p).neighborSet v.val) where

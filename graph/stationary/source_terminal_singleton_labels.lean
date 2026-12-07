@@ -91,10 +91,6 @@ theorem singletonLabelsSplit_old_circle
   change X.2 ((singletonCircleQuotientEquiv r fc U e π P).symm (Quotient.mk _ v))=_
   rw [singletonCircleQuotient_symm_old]
 
-theorem singletonLabelsMerge_circle_at (Y : NumericalLabels r a fc U n P d m) (v : Fin m)
-    (c : PhysicalCircle C (n+1)) :
-    (singletonLabelsMerge r a fc U e π P (Y,v)).2 (Quotient.mk _ c)=
-      Y.2 (Quotient.mk _ (singletonCircleCollapse e π c)):=rfl
 end Labels
 end EllipsoidFitting.Graph.StationaryGramSource
 
@@ -263,9 +259,6 @@ noncomputable def terminalRowEquiv (R : Type) (n : ℕ) :
     PhysicalRow R n⊕Fin 1≃PhysicalRow R (n+1):=
   (Equiv.sumAssoc R (Fin (n+1)) (Fin 1)).trans
     (Equiv.sumCongr (Equiv.refl R) finSumFinEquiv)
-
-theorem terminalRowEquiv_source (v : R) :
-    terminalRowEquiv R n (.inl (.inl v))=.inl v:=rfl
 
 theorem terminalRowEquiv_walk (v : Fin (n+1)) :
     terminalRowEquiv R n (.inl (.inr v))=.inr v.castSucc:=by
@@ -597,10 +590,6 @@ theorem terminalLabelsSplit_old_circle
   change X.2 ((terminalCircleQuotientEquiv r fc U b hb π P).symm (Quotient.mk _ v))=_
   rw [terminalCircleQuotient_symm_old]
 
-theorem terminalLabelsMerge_circle_at (Y : NumericalLabels r a fc U n P d m) (v : Fin m)
-    (c : PhysicalCircle C (n+1)) :
-    (terminalLabelsMerge r a fc U b hb ha hex π P (Y,v)).2 (Quotient.mk _ c)=
-      Y.2 (Quotient.mk _ (terminalCircleCollapse fc b π c)):=rfl
 end Labels
 end EllipsoidFitting.Graph.StationaryGramSource
 

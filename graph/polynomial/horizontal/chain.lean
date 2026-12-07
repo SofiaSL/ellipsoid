@@ -145,11 +145,6 @@ noncomputable def horizontalCopyCircleEquiv : (Σ i, HorizontalCopyCircle ts fli
       ((Equiv.sigmaAssoc (fun i j => A (finProdFinEquiv (i,j)))).symm.trans
         (Equiv.sigmaCongrLeft (β:=A) blocks))
 
-theorem horizontalCopyCircleEquiv_apply (i : Fin c) (x : HorizontalCopyCircle ts flip i) :
-    horizontalCopyCircleEquiv ts flip ⟨i,x⟩ =
-      circleMap ts (horizontalSourceShape ts flip) (horizontalTailShapes ts flip) flip
-        (recoveredFactorIso ts flip) i x := rfl
-
 private theorem circleMap_block (i : Fin c) (a : HorizontalCopyCircle ts flip i) :
     (horizontalCopyCircleEquiv ts flip ⟨i,a⟩).1 = finProdFinEquiv (i,if flip i then a.1.rev else a.1) := by
   have he (τ : Fin (n+2) → BipartiteShape) (b : Bool) (z : CircleOccurrence τ) :

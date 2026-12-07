@@ -403,9 +403,6 @@ theorem integral_distinct_rows_mul (i j : Fin m) (hij : i≠j)
 noncomputable def singleCenteredRow (x : Fin d → ℝ) : Mat d:=
   (d : ℝ) • vecMulVec x x-(1 : Mat d)
 
-theorem centeredRow_eq_single (v : Fin m → Fin d → ℝ) (i : Fin m) :
-    centeredRow v i=singleCenteredRow (v i):=rfl
-
 theorem singleCenteredRow_entry_continuous (a b : Fin d) :
     Continuous (fun x : Fin d → ℝ=>singleCenteredRow x a b):=by
   unfold singleCenteredRow

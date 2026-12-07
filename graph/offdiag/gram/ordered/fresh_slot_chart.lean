@@ -220,10 +220,6 @@ theorem gramOrderedFreshSlotEquiv_new_incoming (i : Fin (n+1)) (π : Equiv.Perm 
     rw [Equiv.apply_symm_apply,gramOrderedFreshOldStart_last]
   simp only [hi]
 
-theorem gramOrderedFreshRawInsert_configuration (i : Fin (n+1)) (π : Equiv.Perm (Fin 2))
-    (Q : GramMinimalConfiguration (n+1)) :
-    gramOrderedFreshRawInsert i π (gramMinimalConfigurationRaw Q)=
-      gramMinimalConfigurationRaw (gramOrderedFreshInsert i π Q):=rfl
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

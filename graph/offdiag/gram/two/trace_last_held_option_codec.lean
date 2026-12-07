@@ -603,13 +603,6 @@ theorem oneHeldLeftReflection_full_gate_iff (W : OneHeldWord n ell d m)
     (and_congr (oneHeldLeftReflection_noLeading_iff W)
       (oneHeldLeftReflection_otherCyclicNoLeading_iff _ W))
 
-private def lastHeldSigmaWordFiberEquiv (N : ℕ) :
-    {W : (Σn : ℕ,OneHeldWord n ell d m) //W.1=N}≃OneHeldWord N ell d m where
-  toFun W:=W.property ▸ W.val.2
-  invFun W:=⟨⟨N,W⟩,rfl⟩
-  left_inv W:=by rcases W with ⟨⟨n,W⟩,h⟩;cases h;rfl
-  right_inv W:=rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath
 
 end

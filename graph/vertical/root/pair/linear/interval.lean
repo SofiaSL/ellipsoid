@@ -68,14 +68,6 @@ def subsite (I : LinearSite l) (a z : Fin (I.length+1)) (haz : a.val < z.val) : 
     omega⟩),by dsimp;omega⟩⟩
 
 omit [Fintype B] in
-theorem subsite_start (I : LinearSite l) (a z : Fin (I.length+1)) (haz : a.val < z.val) :
-    (subsite I a z haz).start=I.start+a.val := rfl
-
-omit [Fintype B] in
-theorem subsite_stop (I : LinearSite l) (a z : Fin (I.length+1)) (haz : a.val < z.val) :
-    (subsite I a z haz).stop=I.start+z.val := rfl
-
-omit [Fintype B] in
 theorem subsite_length (I : LinearSite l) (a z : Fin (I.length+1)) (haz : a.val < z.val) :
     (subsite I a z haz).length=z.val-a.val := by
   change (I.start+z.val)-(I.start+a.val)=z.val-a.val

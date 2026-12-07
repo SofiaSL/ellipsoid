@@ -40,12 +40,6 @@ noncomputable def hitShapeGapEquiv (h : ℕ) : HitShape h ≃ (Fin (h+1)→ℕ) 
     ((Equiv.prodCongr (Equiv.refl ℕ) (Equiv.vectorEquivFin ℕ h)).trans
       (Fin.consEquiv (fun _ : Fin (h+1)=>ℕ)))
 
-theorem hitShapeGapEquiv_zero (h : ℕ) (s : HitShape h) :
-    hitShapeGapEquiv h s 0=s.val.1 := rfl
-
-theorem hitShapeGapEquiv_succ (h : ℕ) (s : HitShape h) (k : Fin h) :
-    hitShapeGapEquiv h s k.succ=List.Vector.get (⟨s.val.2,s.property⟩ : List.Vector ℕ h) k := rfl
-
 theorem hitShapeGapEquiv_symm_initial (h : ℕ) (u : Fin (h+1)→ℕ) :
     ((hitShapeGapEquiv h).symm u).val.1=u 0 := rfl
 

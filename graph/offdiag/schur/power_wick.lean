@@ -41,17 +41,6 @@ theorem diagonalSchurPowerChannel_traceFree (v : Fin m → Fin d → ℝ) (l : �
   intro j _
   ring
 
-/-- A mixed endpoint is the actual norm-vector coupling, not an extra
-independent weight or a substituted mean-one sample. -/
-theorem diagonalSchurPowerChannel_mixed (v : Fin m → Fin d → ℝ) (l : ℕ)
-    (a : Fin d) :
-    ((traceFreeDiagonalCoordinates v)ᵀ*ᵥ((offdiagGram v)^l*ᵥsampleNormVector v)) a=
-      diagonalSchurPowerChannel v l (some a) none := rfl
-
-theorem diagonalSchurPowerChannel_scalar (v : Fin m → Fin d → ℝ) (l : ℕ) :
-    sampleNormVector v ⬝ᵥ ((offdiagGram v)^l*ᵥsampleNormVector v)=
-      diagonalSchurPowerChannel v l none none := rfl
-
 def schurPathRootSamples {l : ℕ} (A : Fin (l+1) → Fin m) : Fin 2 → Fin m :=
   ![A 0,A (Fin.last l)]
 
