@@ -323,23 +323,14 @@ closure, sample-kernel or minimum premise is supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-private theorem corePath_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  by_cases h : j=0
-  · exact Or.inl h
-  · right
-    apply Fin.ext
-    have hn : j.val≠0 := fun hh => h (Fin.ext hh)
-    have hj := j.isLt
-    omega
-
 theorem corePath_fin_two_other (j l : Fin 2) (h : l≠j) :
     l=if j=0 then 1 else 0 := by grind
 
 private theorem corePath_state_injective {X : Type*} (S T : X) (hne : S≠T) :
     Function.Injective (fun t : Fin 2 => if t=0 then S else T) := by
   intro i j h
-  rcases corePath_fin_two_cases i with rfl|rfl <;>
-    rcases corePath_fin_two_cases j with rfl|rfl <;> simp_all
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one i with rfl|rfl <;>
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> simp_all
 
 /-- The fresh slot chart covers precisely the actual two deleted edges. -/
 private theorem corePath_fresh_slot_cover {k : ℕ} (L : FiniteDoubleGap.Layout k)
@@ -379,7 +370,7 @@ theorem gramCorePathFreshMate_exists {k : ℕ} (L : FiniteDoubleGap.Layout k)
     simp only [gramCorePathNewStateSlot_apply,gramCorePathNewSlot_factor,
       gramCorePathNewSlotEquiv_apply,gramEndpointSlot_edge]
     rw [hB]
-    rcases corePath_fin_two_cases j with rfl|rfl
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
     · rw [FiniteDoubleGap.edgeEquiv_left]
       exact Finset.mem_insert_self _ _
     · rw [FiniteDoubleGap.edgeEquiv_right]

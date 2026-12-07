@@ -86,12 +86,6 @@ private theorem cleanCodeZeroHitGapEquiv_fixedProfile_val (l : Fin j→ℕ)
     (cleanCodeZeroHitGapEquiv_fixedProfile l c).val.val=
       (cleanCodeZeroHitGapEquiv c.val).val := rfl
 
-private theorem sum_ite_subtype {A : Type*} [Fintype A] (p : A→ Prop)
-    [DecidablePred p] (f : A→ℝ) : (∑a : A,if p a then f a else 0)=∑a : {a // p a},f a.val := by
-  calc
-    _=∑a∈Finset.univ.filter p,f a:=(Finset.sum_filter (s:=Finset.univ) p f).symm
-    _=_:=Finset.sum_subtype _ (fun a=>by simp) f
-
 noncomputable local instance round71CircleCodeProfile (l : Fin j→ℕ) :
     Fintype {c : CleanStreamCode endpointDegree endpointAttach N // cleanStreamProfile c=l}:=Fintype.ofFinite _
 noncomputable local instance round71CircleGapProfile (l : Fin j→ℕ) :
@@ -139,7 +133,7 @@ theorem sum_cleanProfile_eq_zeroHitSkeleton (l : Fin j→ℕ)
       _=∑g : {g : MarkedCleanGapCode endpointDegree endpointAttach N // markedGapProfile g=l},
           if markedSkeletonHitProfile (eraseMarkedGapCode g.val)=0 then
             K g.val.1*k^markedSkeletonFreshCount (eraseMarkedGapCode g.val) else 0 :=
-        (sum_ite_subtype
+        (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath.SingletonJoin.bridge_sum_ite_subtype
           (fun g : {g : MarkedCleanGapCode endpointDegree endpointAttach N // markedGapProfile g=l}=>
             markedSkeletonHitProfile (eraseMarkedGapCode g.val)=0)
           (fun g=>K g.val.1*k^markedSkeletonFreshCount (eraseMarkedGapCode g.val))).symm
@@ -163,7 +157,7 @@ theorem sum_cleanProfile_eq_zeroHitSkeleton (l : Fin j→ℕ)
           simp
         simp only [C,hh,hz,ite_true,pow_zero,one_mul]
       · simp only [C,hh,ite_false,mul_zero,zero_mul]
-    _=_:=sum_ite_subtype _ _
+    _=_:=EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath.SingletonJoin.bridge_sum_ite_subtype _ _
 
 abbrev BoundedZeroHitSkeleton (j N M : ℕ) :=
   {s : BoundedMarkedGapSkeleton (endpointSourceDegree j) (endpointSourceAttachment j) N M //

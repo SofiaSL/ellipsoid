@@ -150,17 +150,12 @@ variable {F R I : Type} [Fintype R] [Fintype I]
 
 private theorem finTwo_eq_or_rev (u v : Fin 2) : u=v ∨ u=v.rev := by
   fin_cases u <;> fin_cases v <;> decide
-private theorem finTwoPerm_rev (e : Equiv.Perm (Fin 2)) (t : Fin 2) : e t.rev=(e t).rev := by
-  apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwo_eq_rev_of_ne
-  intro h
-  have he:=e.injective h
-  fin_cases t <;> norm_num at he
 private theorem finTwoPerm_eq_of_apply_eq (e f : Equiv.Perm (Fin 2)) (t : Fin 2) (h : e t=f t) : e=f := by
   apply Equiv.ext
   intro u
   rcases finTwo_eq_or_rev u t with rfl|rfl
   · exact h
-  · rw [finTwoPerm_rev,finTwoPerm_rev,h]
+  · rw [EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwoPerm_rev,EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwoPerm_rev,h]
 
 section Strand
 variable (r : F → ℕ) (α : F → Attachment R I) (l : I → ℕ) (P : RawPairing r l)
@@ -205,7 +200,7 @@ private theorem directedStep_direction {a b : CleanEdge r l P}
   obtain ⟨t,hG,hn⟩:=h
   have hc:=clean_cell_neighbor_partners r α l P a b t hn hG.1 hG.2.1
   apply finTwoPerm_eq_of_apply_eq _ _ t.rev
-  exact hc.2.trans (finTwoPerm_rev (cleanCellData r l P a).2 t).symm
+  exact hc.2.trans (EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwoPerm_rev (cleanCellData r l P a).2 t).symm
 
 theorem cleanStrandStep_copy {a b : CleanEdge r l P}
     (h : CleanStrandStep r α l P a b) : a.val.1=b.val.1 := by
@@ -312,7 +307,7 @@ theorem cleanStrandStep_position {a b : CleanEdge r l P}
       simpa only [ht,ite_false] using hh
 
 omit [Fintype I] in
-private theorem originalEdge_eq_of_copy_index {a b : Edge l}
+theorem originalEdge_eq_of_copy_index {a b : Edge l}
     (hc : a.1=b.1) (hi : a.2.val=b.2.val) : a=b := by
   rcases a with ⟨i,e⟩
   rcases b with ⟨j,f⟩

@@ -231,7 +231,7 @@ theorem wishartError_eq_centeredRow_sum (hm : m≠0) (v : Fin m → Fin d → �
   field_simp [hm0]
   ring
 
-private theorem frob_sum_left {A : Type*} [Fintype A] (f : A → Mat d) (Z : Mat d) :
+theorem frob_sum_left {A : Type*} [Fintype A] (f : A → Mat d) (Z : Mat d) :
     frobInner (∑i,f i) Z=∑i,frobInner (f i) Z:=by
   simp only [frobInner_eq_sum,Matrix.sum_apply,Finset.sum_mul]
   calc

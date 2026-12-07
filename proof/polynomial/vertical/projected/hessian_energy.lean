@@ -239,16 +239,10 @@ open Quantitative ProperRecursion OriginalEstimatesProof GaussianPolynomialEnerg
   HorizontalSpaceSupport
 variable {d m n : ℕ}
 
-private theorem stem_succ_right (τ : FramedShape) (j : ℕ) :
-    FramedShape.stem (j+1) τ=FramedShape.stem j τ.wrap := by
-  induction j with
-  | zero => rfl
-  | succ j ih => change (FramedShape.stem (j+1) τ).wrap=(FramedShape.stem j τ.wrap).wrap;rw [ih]
-
 theorem stem_eq_frame (j : ℕ) (τ : FramedShape) : frameOf (boundarySourceDepth j) τ=FramedShape.stem j τ := by
   cases j with
   | zero => rfl
-  | succ j => exact (stem_succ_right τ j).symm
+  | succ j => exact (EllipsoidFitting.Graph.VerticalLongNormalOccupied.root_stem_succ τ j).symm
 
 end EllipsoidFitting.Graph.RemainingScaffold.VerticalLong.SingleHitDefect
 

@@ -101,11 +101,6 @@ noncomputable def Pattern.canonicalPairing {K : ℕ} {τ : Fin K → FramedShape
   · exact congrArg (Fintype.equivFin (Quotient p.square)) (congrArg Prod.fst (W.property x))
   · exact congrArg (Fintype.equivFin (Quotient p.circle)) (congrArg Prod.snd (W.property x))
 
-private theorem rootCoordinate_fst {d m : ℕ} (τ : FramedShape) (a : Fin m)
-    (c : Fin (τ.interior+2) ↪ Fin d) (i j : Fin d) (u : Fin 4) :
-    (extraCoordinate τ a c i j u).1=a := by
-  fin_cases u <;> rfl
-
 /-- Every marked root has a literal positive slot in another copy at its
 sample label. This includes both repeated and all fresh sectors. -/
 theorem marked_root_has_external_sample_slot {B : Type*} {d m : ℕ}
@@ -125,7 +120,7 @@ theorem marked_root_has_external_sample_slot {B : Type*} {d m : ℕ}
       τ k a s c i j W b hk (hij b) (hmarked b)
     refine ⟨W.val.val (rootSlot τ k b u r),?_,hcopy⟩
     exact (congrArg Prod.fst (W.property (rootSlot τ k b u r))).trans
-      (rootCoordinate_fst (τ b) (a b) (c b) (i b) (j b) u)
+      (EllipsoidFitting.Graph.InitialWrapSurvival.extraCoordinate_fst (τ b) (a b) (c b) (i b) (j b) u)
 
 /-- Every numerical row occurrence has an equal-sample occurrence in a
 strictly different copy; merely being a distinct row is insufficient. -/
@@ -162,7 +157,7 @@ theorem mixed_row_has_external_same_sample {B : Type*} {d m : ℕ}
       have hs : a b=s b q := by
         have hh := congrArg Prod.fst (W.property (sourceRowSlot τ k b q u))
         rw [hv] at hh
-        exact (rootCoordinate_fst (τ b) (a b) (c b) (i b) (j b) v.1).symm.trans hh
+        exact (EllipsoidFitting.Graph.InitialWrapSurvival.extraCoordinate_fst (τ b) (a b) (c b) (i b) (j b) v.1).symm.trans hh
       obtain ⟨z,hz,hzcopy⟩ := marked_root_has_external_sample_slot
         τ k a s c i j W hshape hij hmarked b
       refine ⟨factorRow τ z.1,(sampleRowLabel_factorRow τ a s c i j z.1).trans

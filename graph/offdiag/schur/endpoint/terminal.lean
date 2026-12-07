@@ -519,11 +519,6 @@ theorem endpointTerminalLayer_normalized_card_le
     Nat.cast_mul] using (show ((Nat.card (BoundedNatProfile (Fin j) (B-j))*C : ℕ) : ℝ) ≤
       (2^(400*B)*(32*j)^j*(4*B)^(j+322*u) : ℕ) by exact_mod_cast hnat)
 
-private theorem endpointTerminal_succ_le_two_pow (B : ℕ) : B+1 ≤2^B := by
-  induction B with
-  | zero => norm_num
-  | succ B ih => rw [pow_succ];omega
-
 /-- All original sectors and every live run index are actual finite
 carriers. This spends only a constant-to-size factor, preserving the
 quadratic baseline j scale of the genuine raw count. -/
@@ -549,7 +544,7 @@ theorem endpointTerminalLayers_normalized_sum_le
   have hnat : 2^j*(B+1)*C ≤ 2^(402*B)*(32*j)^j*(4*B)^(j+322*u) := by
     calc
       _ ≤ 2^B*2^B*C := Nat.mul_le_mul_right _
-        (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hB) (endpointTerminal_succ_le_two_pow B))
+        (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hB) (EllipsoidFitting.Graph.MatchingEdges.AlternatingSlots.Canonical.queue_succ_le_two_pow B))
       _ = _ := by
         dsimp [C]
         have hpow : (2 : ℕ)^B*2^B*2^(400*B)=2^(402*B) := by

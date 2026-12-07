@@ -148,8 +148,7 @@ local notation "hU" => openReadUpperLength_eq Y i same
 local notation "hr" => readOpen_writeOpen_raw X i hs π
 local notation "T" => cleanActiveOpenWriterCleanEquiv r α X.length X.raw X.labels i
 
-private theorem readWrittenLowerLength : openReadLength Y i=setLength X.length b n:=(hL).trans hC
-local notation "hLow" => readWrittenLowerLength X i hs π
+local notation "hLow" => EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState.leftRawLowerLength X i hs π
 
 private theorem readWrittenBaseRaw : rawLengthCast r hL Q₀=X.raw:=hr
 local notation "hRaw" => readWrittenBaseRaw X i hs π

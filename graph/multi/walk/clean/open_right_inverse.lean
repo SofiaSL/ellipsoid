@@ -158,7 +158,7 @@ local notation "hL" => openReadLength_writeOpen X i hs π
 local notation "hC" => setLength_current X.length b
 local notation "hU" => openReadUpperLength_eq Y i same
 
-private theorem leftRawLowerLength : openReadLength Y i=setLength X.length b n:=(hL).trans hC
+theorem leftRawLowerLength : openReadLength Y i=setLength X.length b n:=(hL).trans hC
 local notation "hLow" => leftRawLowerLength X i hs π
 
 theorem readOpen_writeOpen_raw :

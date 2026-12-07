@@ -500,7 +500,7 @@ private theorem variance_one_positive_lower {R x : ℝ} (hR : 1 ≤ R) (hx : 2*R
     exact (mul_le_mul_of_nonneg_left ih (by linarith)).trans
       (variance_one_positive_growth hR hx n).2
 
-private theorem varianceChebyshev_eval_negate (v x : ℝ) (n : ℕ) :
+theorem varianceChebyshev_eval_negate (v x : ℝ) (n : ℕ) :
     (varianceChebyshev v n).eval (-x)=(-1 : ℝ)^n*(varianceChebyshev v n).eval x := by
   induction n using Nat.twoStepInduction with
   | zero => simp

@@ -226,26 +226,11 @@ namespace EllipsoidFitting.Graph.RadialMatrixMoment
 open CompressedLiftGram RemainingScaffold
 variable {d : ℕ}
 
-theorem frobInner_symmetric_sandwich {S A : Mat d}
-    (hS : S.IsSymm) (hA : A.IsSymm) (a b c e : ℕ) :
-    frobInner (S^a*A*S^b) (S^c*A*S^e)=
-      (S^(a+c)*A*S^(b+e)*A).trace := by
-  have ht (k : ℕ) : (S^k)ᵀ=S^k := by rw [Matrix.transpose_pow,hS.eq]
-  calc
-    _ = (S^b*(A*S^a*S^c*A*S^e)).trace := by
-      rw [frobInner,Matrix.transpose_mul,Matrix.transpose_mul,ht,ht,hA.eq]
-      simp only [Matrix.mul_assoc]
-    _ = (A*S^a*S^c*A*S^e*S^b).trace := Matrix.trace_mul_comm _ _
-    _ = (A*(S^(a+c)*A*S^(b+e))).trace := by
-      rw [pow_add S a c,add_comm b e,pow_add S e b]
-      simp only [Matrix.mul_assoc]
-    _ = _ := Matrix.trace_mul_comm _ _
-
 theorem trace_square_mul_even_nonneg {S A : Mat d}
     (hS : S.IsSymm) (hA : A.IsSymm) (p : ℕ) :
     0 ≤ (A^2*S^(2*p)).trace := by
   have he : frobInner (S^p*A) (S^p*A)=(A^2*S^(2*p)).trace := by
-    have hh := frobInner_symmetric_sandwich hS hA p 0 p 0
+    have hh := EllipsoidFitting.Graph.RemainingScaffold.t2_frobInner_sandwich hS hA p 0 p 0
     simp only [pow_zero,Matrix.mul_one,zero_add,show p+p=2*p by omega] at hh
     apply hh.trans
     rw [pow_two,Matrix.trace_mul_comm (A*A) (S^(2*p))]
@@ -256,7 +241,7 @@ theorem trace_square_mul_even_nonneg {S A : Mat d}
 theorem even_sandwich_frob_le {S A : Mat d} (hS : S.IsSymm) (hA : A.IsSymm)
     {a p : ℕ} (ha : a≤ p) :
     frobInner (S^(p-a)*A*S^a) (S^(p-a)*A*S^a) ≤ (A^2*S^(2*p)).trace := by
-  rw [frobInner_symmetric_sandwich hS hA,
+  rw [EllipsoidFitting.Graph.RemainingScaffold.t2_frobInner_sandwich hS hA,
     show p-a+(p-a)=2*(p-a) by omega,show a+a=2*a by omega]
   exact (trace_sandwich_le hS hA ha).trans_eq (Matrix.trace_mul_comm _ _)
 
@@ -276,7 +261,7 @@ theorem abs_trace_sandwich_le {S A : Mat d} (hS : S.IsSymm) (hA : A.IsSymm)
   · have hj' : j=2*a := by dsimp [a]; omega
     have he : (S^(2*p-j)*A*S^j*A).trace=
         frobInner (S^(p-a)*A*S^a) (S^(p-a)*A*S^a) := by
-      rw [frobInner_symmetric_sandwich hS hA,
+      rw [EllipsoidFitting.Graph.RemainingScaffold.t2_frobInner_sandwich hS hA,
         show 2*p-j=(p-a)+(p-a) by omega,show j=a+a by omega]
     rw [he,abs_of_nonneg (frobInner_self_nonneg _)]
     exact even_sandwich_frob_le hS hA ha
@@ -286,7 +271,7 @@ theorem abs_trace_sandwich_le {S A : Mat d} (hS : S.IsSymm) (hA : A.IsSymm)
     let Y := S^(p-(a+1))*A*S^(a+1)
     have he : (S^(2*p-j)*A*S^j*A).trace=frobInner X Y := by
       dsimp only [X,Y]
-      rw [frobInner_symmetric_sandwich hS hA,
+      rw [EllipsoidFitting.Graph.RemainingScaffold.t2_frobInner_sandwich hS hA,
         show 2*p-j=(p-a)+(p-(a+1)) by omega,show j=a+(a+1) by omega]
     have hX : frobInner X X ≤ (A^2*S^(2*p)).trace := even_sandwich_frob_le hS hA ha
     have hY : frobInner Y Y ≤ (A^2*S^(2*p)).trace := even_sandwich_frob_le hS hA ha'

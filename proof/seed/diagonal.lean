@@ -79,20 +79,6 @@ theorem scaffold_calR_rotate (U : Rotation d) (v : Fin s → Fin d → ℝ) :
 
 open Quantitative ProperRecursion GramRankOne MPInverse CompressedLiftGram
 
-private theorem seedBounds_qfBound_of_norm {n : ℕ} {M : Mat n} {B : ℝ}
-    (hM : M.IsSymm) (hB : ‖M‖≤ B) : QFBound M B := by
-  by_cases hn : n=0
-  · subst n
-    refine ⟨hM,?_⟩
-    intro x
-    simp
-  let : Nonempty (Fin n):=Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hn)
-  have hsa : IsSelfAdjoint M := (isHermitian_iff_isSymm.mpr hM).isSelfAdjoint
-  have h : QFBound (cfc (id : ℝ→ℝ) M) B :=
-    QFBound_cfc hM fun x hx=>by
-      simpa only [id_eq,Real.norm_eq_abs] using (spectrum.norm_le_norm_of_mem hx).trans hB
-  simpa only [cfc_id ℝ M hsa] using h
-
 /-- On the rough trace-free Gram window the inverse has norm at most 100,
 and the row fluctuation bound gives a dimension-linear energy bound. -/
 theorem seed_calR_energy_le {d m : ℕ} (hd : d ≠ 0) (v : Fin m → Fin d → ℝ) {γ : ℝ}
@@ -109,7 +95,7 @@ theorem seed_calR_energy_le {d m : ℕ} (hd : d ≠ 0) (v : Fin m → Fin d → 
     change frobInner (calR v) (liftMap v ((gramMatrix v)⁻¹*ᵥeta v))=_
     rw [frobInner_liftMap_right,constraintMap_calR v hM]
   rw [hEf]
-  have hh:=(seedBounds_qfBound_of_norm (gramMatrix_isSymm v).inv hMinv).2 (eta v)
+  have hh:=(EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm (gramMatrix_isSymm v).inv hMinv).2 (eta v)
   exact (le_abs_self _).trans (hh.trans (by linarith only [he]))
 
 theorem seed_calR_energy_trace_bounds {d m : ℕ} (hd : 128≤ d)

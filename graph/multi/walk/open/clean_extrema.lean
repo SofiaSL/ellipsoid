@@ -274,8 +274,6 @@ open CompressedLiftGram.SchurSourcePhysical (gramChronologicalNeighbor)
 open CompressedLiftGram.SchurSourcePhysical.Stationary (setLength openCleanSelectedOriginalEdge)
 variable {F R I : Type} [Fintype R] [Fintype I] {n : ℕ}
 
-private theorem finTwo_zero_or_one (u : Fin 2) : u=0 ∨u=1:=by
-  fin_cases u <;> simp
 section Pendant
 variable (ρ : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ) (b : I)
   (B : FiniteOpenDoubleGap.Boundary n) (π : Equiv.Perm (Fin 2))
@@ -388,7 +386,7 @@ theorem clean_pendant_fresh_old_step_iff (j : Fin 2) (a : CleanEdge ρ low P₀)
     let u : Fin 2:=(gramCorePathSidePerm (B.side j)).symm t
     have ht : t=gramCorePathSidePerm (B.side j) u:=(Equiv.apply_symm_apply _ _).symm
     rw [ht] at hr hG
-    rcases finTwo_zero_or_one u with hu|hu
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one u with hu|hu
     · rw [hu] at hr hG
       rw [clean_fresh_end_row_state ρ α l b B π P j _] at hr
       simp only [ite_true] at hr
@@ -447,7 +445,7 @@ theorem clean_pendant_fresh_step_false
   rw [ht,hv,clean_fresh_end_row_state ρ α l b B π P i u,
     clean_fresh_end_row_state ρ α l b B π P j v] at hr
   have hij : i≠j:=fun he=>hne (congrArg (fun z=>E (.inr z)) he)
-  rcases finTwo_zero_or_one u with hu|hu <;> rcases finTwo_zero_or_one v with hw|hw
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one u with hu|hu <;> rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one v with hw|hw
     <;> simp only [hu,hw,ite_true,show (1 : Fin 2)≠0 by decide,ite_false] at hr
   · exact hij (selectedRow_injective ρ α l b B P hP anchor ha hrows
       (oldRowMap_injective (R:=R) l b B hr))

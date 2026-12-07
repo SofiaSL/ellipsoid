@@ -130,15 +130,6 @@ theorem mpSeriesRootFunctional_mixed_derivative_square_abs_le
             mul_le_mul_of_nonneg_left hnorm (by positivity)
       _=_:=by ring)
 
-private theorem mixedCore_rootFunctional_C_mul (p : ℝ[X]) (S : PowerSeries ℝ) (a : ℝ) :
-    mpSeriesRootFunctional p (PowerSeries.C a*S)=a*mpSeriesRootFunctional p S := by
-  unfold mpSeriesRootFunctional
-  simp only [PowerSeries.coeff_C_mul]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  ring
-
 /-- Literal rescaling of the cyclic functional, including the original
 k rooting multiplier. -/
 theorem mpSeriesRootFunctional_rescaled_mixed (p : ℝ[X]) (M : ℕ→ℝ)
@@ -156,6 +147,6 @@ theorem mpSeriesRootFunctional_rescaled_mixed (p : ℝ[X]) (M : ℕ→ℝ)
     simp only [map_mul,map_pow,PowerSeries.rescale_X,mul_pow]
     rw [←map_pow]
     ring
-  rw [←mixedCore_rootFunctional_C_mul,←he,mpSeriesRootFunctional_rescale ha p _]
+  rw [←EllipsoidFitting.Graph.CompressedLiftGram.gramSeriesRootFunctional_C_mul,←he,mpSeriesRootFunctional_rescale ha p _]
 
 end EllipsoidFitting.Graph.MPInverse

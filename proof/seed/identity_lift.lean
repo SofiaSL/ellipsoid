@@ -101,9 +101,6 @@ theorem offdiagInverseProjection_one_eq {d s : ℕ} (v : Fin s → Fin d → ℝ
 theorem t10_cs {n : ℕ} (a b : Fin n → ℝ) : (a ⬝ᵥ b) ^ 2 ≤ (a ⬝ᵥ a) * (b ⬝ᵥ b) := by
   simpa only [dotProduct, pow_two] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ a b
 
-private theorem t10_dot_self_nonneg {n : ℕ} (a : Fin n → ℝ) : 0 ≤ a ⬝ᵥ a := by
-  simpa using dotProduct_star_self_nonneg a
-
 /-- Both sides of the quadratic form of a matrix on the window. -/
 theorem t10_window_qf {s : ℕ} {A : Mat s} {z : ℝ}
     (hA : QFBound (A - (1 + z) • (1 : Mat s)) (2 * Real.sqrt z * (1001 / 1000 : ℝ)))
@@ -131,7 +128,7 @@ private theorem t10_window_sq_le {s : ℕ} {A : Mat s} {z : ℝ} (hz : 1 / 4 ≤
     (A *ᵥ x) ⬝ᵥ (A *ᵥ x) ≤ 7 / 2 * (x ⬝ᵥ (A *ᵥ x)) := by
   have hR : 0 ≤ 2 * Real.sqrt z * (1001 / 1000 : ℝ) := by positivity
   have hgap := t10_window_gap hz hz1
-  have hx := t10_dot_self_nonneg x
+  have hx := EllipsoidFitting.dot_self_nonneg x
   have hnorm := MiddleTailSourceVariance.norm_le_of_qfBound hA hR
   have hn2 : ‖A - (1 + z) • (1 : Mat s)‖ ^ 2 ≤ (2 * Real.sqrt z * (1001 / 1000 : ℝ)) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) hnorm 2
@@ -238,7 +235,7 @@ private theorem t10_vector_core {s : ℕ} (T : Mat s) (u c : Fin s → ℝ) {d :
     simp only [dotProduct_smul, smul_dotProduct, smul_eq_mul] at h
     linear_combination h
   have hcs : (u ⬝ᵥ c) ^ 2 ≤ (u ⬝ᵥ u) * (c ⬝ᵥ c) := t10_cs u c
-  have hC : 0 ≤ c ⬝ᵥ c := t10_dot_self_nonneg c
+  have hC : 0 ≤ c ⬝ᵥ c := EllipsoidFitting.dot_self_nonneg c
   have hd0 : 0 < d := by linarith
   refine t10_scalar_core hd hC ?_ ?_ hcs hU1 hU2
   · have h := mul_le_mul_of_nonneg_left hlb hd0.le
@@ -302,7 +299,7 @@ theorem trace_projPerp_one_bounds {d s : ℕ} (hd : 0 < d) (v : Fin s → Fin d 
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hi ⊢
     linear_combination (d : ℝ) * hi - (sampleNormVector v ⬝ᵥ c * sampleNormVector v i) * hdd
   have hlb : (1 / 100 : ℝ) * (c ⬝ᵥ c) ≤ c ⬝ᵥ (traceFreeGram v *ᵥ c) :=
-    le_trans (mul_le_mul_of_nonneg_right (t10_window_gap hz hz1) (t10_dot_self_nonneg c))
+    le_trans (mul_le_mul_of_nonneg_right (t10_window_gap hz hz1) (EllipsoidFitting.dot_self_nonneg c))
       (t10_window_qf hT c).1
   have hsq := t10_window_sq_le hz hz1 hT c
   exact t10_vector_core (traceFreeGram v) (sampleNormVector v) c hd1 hTc hlb hsq hU1 hU2
@@ -348,7 +345,7 @@ theorem t10_diag_constraint_sq_le {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin 
     rw [hP]; exact t10_constraint_diagonal v y hy
   have hDg : traceFreeDiagonalFeatureGram v = P * Pᵀ := by
     rw [hP]; exact t10_diagGram_eq v
-  have hy0 := t10_dot_self_nonneg y
+  have hy0 := EllipsoidFitting.dot_self_nonneg y
   have hD : ∀ x : Fin s → ℝ, (Pᵀ *ᵥ x) ⬝ᵥ (Pᵀ *ᵥ x) ≤
       2 * (2 * Real.sqrt z * (1001 / 1000 : ℝ)) * (x ⬝ᵥ x) := by
     intro x
@@ -366,7 +363,7 @@ theorem t10_diag_constraint_sq_le {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin 
   have hcs := t10_cs (Pᵀ *ᵥ (P *ᵥ y)) y
   rw [← he] at hcs
   have hq := hD (P *ᵥ y)
-  have hw0 := t10_dot_self_nonneg (P *ᵥ y)
+  have hw0 := EllipsoidFitting.dot_self_nonneg (P *ᵥ y)
   rcases hw0.lt_or_eq with hpos | hzero
   · have h1 : ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) * ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) ≤
         ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) * (2 * (2 * Real.sqrt z * (1001 / 1000 : ℝ)) * (y ⬝ᵥ y)) := by
@@ -388,7 +385,7 @@ theorem t10_lift_frob_le {d s : ℕ} (v : Fin s → Fin d → ℝ)
   rw [hGc] at hlb
   generalize (offdiagGram v)⁻¹ *ᵥ w = c at hlb ⊢
   have hcs := t10_cs c w
-  have hw0 := t10_dot_self_nonneg w
+  have hw0 := EllipsoidFitting.dot_self_nonneg w
   rcases le_or_gt (c ⬝ᵥ w) 0 with h | h
   · linarith
   · have h' : (c ⬝ᵥ w) * (c ⬝ᵥ w) ≤ (c ⬝ᵥ w) * (100 * (w ⬝ᵥ w)) := by
@@ -408,7 +405,7 @@ theorem offdiagInverseProjection_diagonal_qfBound {d s : ℕ} (v : Fin s → Fin
     refine ⟨Matrix.IsSymm.ext (fun i => i.elim0), fun x => ?_⟩
     simp [dotProduct]
   have hsz : Real.sqrt z ≤ 7 / 8 := sqrt_aspect_le_seven_eighths hz1
-  have hy0 := t10_dot_self_nonneg y
+  have hy0 := EllipsoidFitting.dot_self_nonneg y
   have hGlb := offdiagGram_loewnerLB_of_mp_window v hz hz1 hG
   have hww := t10_diag_constraint_sq_le hd.ne' v hT hG y hy
   have hL : offdiagInverseProjection v (Matrix.diagonal y) =

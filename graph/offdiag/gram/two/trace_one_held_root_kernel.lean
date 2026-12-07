@@ -32,7 +32,7 @@ private theorem slot_zero (z : GramWickSlot k) : (⟨z.1,0⟩ : GramWickSlot k) 
   subst v
   rfl
 
-private theorem exists_rightMate (P : Raw k ell) (z : LeftCrossAnchor P) :
+theorem exists_rightMate (P : Raw k ell) (z : LeftCrossAnchor P) :
     ∃w : GramWickSlot ell, P.val (.inl z.val) = .inr w := by
   cases h : P.val (.inl z.val) with
   | inr w => exact ⟨w,rfl⟩

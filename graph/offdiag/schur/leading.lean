@@ -53,7 +53,7 @@ open InitialWrapHermite StationaryGramSource.LeadingInterval
 open VerticalRootPairGramWick.FreeInterval (IndependentLeadingGapArray)
 variable {I : Type} [Fintype I] {n t : ℕ}
 
-private theorem embedded_closed_iff {F G : Type} {n N : ℕ}
+theorem embedded_closed_iff {F G : Type} {n N : ℕ}
     (dgr : F → ℕ) (dgr' : G → ℕ) (I : Site n) (J : Site N)
     (P : StationaryGramSource.RawPairing dgr n) (Q : StationaryGramSource.RawPairing dgr' N)
     (H : GlobalSlots (StationaryGramSource.degree dgr n) ↪GlobalSlots (StationaryGramSource.degree dgr' N))
@@ -73,7 +73,7 @@ private theorem embedded_closed_iff {F G : Type} {n N : ℕ}
     rw [hslot,hslot,hm,E.apply_symm_apply]
     exact congrArg H hw
 
-private theorem embedded_raw {F G : Type} {n N : ℕ}
+theorem embedded_raw {F G : Type} {n N : ℕ}
     (dgr : F → ℕ) (dgr' : G → ℕ) (I : Site n) (J : Site N)
     (P : StationaryGramSource.RawPairing dgr n) (Q : StationaryGramSource.RawPairing dgr' N)
     (H : GlobalSlots (StationaryGramSource.degree dgr n) ↪GlobalSlots (StationaryGramSource.degree dgr' N))

@@ -44,14 +44,6 @@ private theorem slot_ext {d : F→ℕ} (x y : GlobalSlots d)
   subst v
   rfl
 
-omit [Fintype I] in
-private theorem edge_ext {l : I→ℕ} (x y : Edge l)
-    (hc : x.1=y.1) (hv : x.2.val=y.2.val) : x=y := by
-  rcases x with ⟨i,x⟩
-  rcases y with ⟨j,y⟩
-  change i=j at hc
-  subst j
-  exact congrArg (Sigma.mk i) (Fin.ext hv)
 
 omit [Fintype I] in
 private theorem source_or_gram (r : F→ℕ) (l : I→ℕ) (z : GlobalSlots (degree r l)) :
@@ -98,11 +90,11 @@ theorem oldEdge_reference_cast (l k : I→ℕ) (b : I)
     (a : Edge (setLength l b n)) :
     edgeLengthCast hup (openCleanOldEdge l b L a)=
       openCleanOldEdge k b L (edgeLengthCast hlow a) := by
-  apply edge_ext
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index
   · rw [edgeLengthCast_copy]
     change a.1=(edgeLengthCast hlow a).1
     rw [edgeLengthCast_copy]
-  · rw [edgeLengthCast_position]
+  · rw [EllipsoidFitting.Graph.MultiWalkSource.edgeLengthCast_index]
     rcases a with ⟨j,e⟩
     change (openCleanOldEdgeFiber l b L j e).val=
       (openCleanOldEdgeFiber k b L j (finCongr (congrFun hlow j) e)).val
@@ -119,10 +111,10 @@ private theorem freshEdge_reference_cast (l k : I→ℕ) (b : I)
     (L : FiniteOpenDoubleGap.Layout n)
     (hup : setLength l b (n+2)=setLength k b (n+2)) (j : Fin 2) :
     edgeLengthCast hup (openCleanFreshEdge l b L j)=openCleanFreshEdge k b L j := by
-  apply edge_ext
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index
   · rw [edgeLengthCast_copy]
     rfl
-  · rw [edgeLengthCast_position]
+  · rw [EllipsoidFitting.Graph.MultiWalkSource.edgeLengthCast_index]
     rfl
 
 omit [Fintype I] in

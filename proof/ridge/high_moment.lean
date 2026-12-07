@@ -155,7 +155,7 @@ theorem pow_le_of_logConvex {n : ℕ} (a : ℕ → ℝ) (h0 : ∀ k, 0 ≤ a k)
     (hL j 0 (by omega))
 
 /-- `⟨G^p D G^q, G^p' D G^q'⟩ = Tr(G^(p+p') D G^(q+q') D)` for symmetric `G`, `D`. -/
-private theorem t2_frobInner_sandwich {d : ℕ} {G D : Mat d} (hG : G.IsSymm) (hD : D.IsSymm)
+theorem t2_frobInner_sandwich {d : ℕ} {G D : Mat d} (hG : G.IsSymm) (hD : D.IsSymm)
     (p q p' q' : ℕ) :
     frobInner (G ^ p * D * G ^ q) (G ^ p' * D * G ^ q') =
       (G ^ (p + p') * D * G ^ (q + q') * D).trace := by
@@ -209,15 +209,6 @@ theorem trace_sandwich_le {d : ℕ} {G D : Mat d} (hG : G.IsSymm) (hD : D.IsSymm
     _ = _ := h00
 
 /-! ### Helpers for `frob_pow_add_sub_pow_le` -/
-
-theorem t3_frob_add_le_two {d : ℕ} (A B : Mat d) :
-    frobInner (A + B) (A + B) ≤ 2 * frobInner A A + 2 * frobInner B B := by
-  simp only [frobInner_eq_sum, Matrix.add_apply]
-  calc
-    _ ≤ ∑ i, ∑ j, (2 * (A i j * A i j) + 2 * (B i j * B i j)) :=
-      Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => by
-        nlinarith [sq_nonneg (A i j - B i j)]))
-    _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
 
 private theorem t3_frob_mul_le {d : ℕ} (X Y : Mat d) :
     frobInner (X * Y) (X * Y) ≤ frobInner X X * frobInner Y Y := by
@@ -464,7 +455,7 @@ theorem frob_pow_add_sub_pow_le {d : ℕ} {G D : Mat d} (hG : G.IsSymm) (hD : D.
   have hsplit : (G + D) ^ n - G ^ n = L n + (P n - L n) := by
     rw [← hP]; abel
   rw [hsplit]
-  have h := t3_frob_add_le_two (L n) (P n - L n)
+  have h := EllipsoidFitting.Graph.RemainingScaffold.row_frob_add_energy_le (L n) (P n - L n)
   linarith
 
 /-! ## One row -/

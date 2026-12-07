@@ -88,15 +88,12 @@ namespace EllipsoidFitting.Graph.VerticalInverse
 
 variable {d m : ℕ}
 
-private theorem dot_self_nonneg (x : Fin d → ℝ) : 0 ≤ x ⬝ᵥ x :=
-  Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
-
 noncomputable def sampleSquaredNormSum (v : Fin m → Fin d → ℝ) : ℝ :=
   ∑ i, v i ⬝ᵥ v i
 
 theorem sampleSquaredNormSum_nonneg (v : Fin m → Fin d → ℝ) :
     0 ≤ sampleSquaredNormSum v :=
-  Finset.sum_nonneg (fun _ _ => dot_self_nonneg _)
+  Finset.sum_nonneg (fun _ _ => EllipsoidFitting.dot_self_nonneg _)
 
 private theorem rankOne_quadratic (a x : Fin d → ℝ) :
     x ⬝ᵥ (vecMulVec a a *ᵥ x)=(a ⬝ᵥ x)^2 := by
@@ -121,7 +118,7 @@ theorem liftMap_qfBound_of_abs_le (v : Fin m → Fin d → ℝ) (w : Fin m → �
   apply (liftMap_qfBound v w).mono
   calc
     _ ≤ ∑ i,B*(v i ⬝ᵥ v i) := Finset.sum_le_sum
-      (fun i _ => mul_le_mul_of_nonneg_right (hw i) (dot_self_nonneg _))
+      (fun i _ => mul_le_mul_of_nonneg_right (hw i) (EllipsoidFitting.dot_self_nonneg _))
     _ = _ := (Finset.mul_sum _ _ _).symm
 
 /-- Control an inverse error only after both the actual constraint map and

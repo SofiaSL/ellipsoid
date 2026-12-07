@@ -93,16 +93,13 @@ theorem angularDiagLift_isSymm {d s : ℕ} (θ : Fin s → Fin d → ℝ) (e : F
   rw [LinearMap.comp_apply]
   exact offdiagLift_isSymm θ _
 
-private theorem u10_dot_self_nonneg {d : ℕ} (x : Fin d → ℝ) : 0 ≤ x ⬝ᵥ x := by
-  simpa using dotProduct_star_self_nonneg x
-
 private theorem u10_sqrt_inv_mul_self {r : ℝ} (h0 : 0 ≤ r) :
     (Real.sqrt r)⁻¹ * (Real.sqrt r)⁻¹ = r⁻¹ := by
   rw [← mul_inv, Real.mul_self_sqrt h0]
 
 private theorem u10_vecMulVec_unitRows {d s : ℕ} (v : Fin s → Fin d → ℝ) (a : Fin s) :
     vecMulVec (unitRows v a) (unitRows v a) = (v a ⬝ᵥ v a)⁻¹ • vecMulVec (v a) (v a) := by
-  have hsq := u10_sqrt_inv_mul_self (u10_dot_self_nonneg (v a))
+  have hsq := u10_sqrt_inv_mul_self (EllipsoidFitting.dot_self_nonneg (v a))
   ext i j
   simp only [unitRows, vecMulVec_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply]
   rw [← hsq]
@@ -132,8 +129,8 @@ theorem gramMatrix_eq_radial_mul_angular {d s : ℕ} (v : Fin s → Fin d → �
       (Real.sqrt (v a ⬝ᵥ v a))⁻¹ * (Real.sqrt (v b ⬝ᵥ v b))⁻¹ * (v a ⬝ᵥ v b) := by
     simp only [unitRows, smul_dotProduct, dotProduct_smul, smul_eq_mul]
     ring
-  rw [hθ, mul_pow, mul_pow, inv_pow, inv_pow, Real.sq_sqrt (u10_dot_self_nonneg (v a)),
-    Real.sq_sqrt (u10_dot_self_nonneg (v b))]
+  rw [hθ, mul_pow, mul_pow, inv_pow, inv_pow, Real.sq_sqrt (EllipsoidFitting.dot_self_nonneg (v a)),
+    Real.sq_sqrt (EllipsoidFitting.dot_self_nonneg (v b))]
   have ha := hv a
   have hb := hv b
   field_simp
@@ -165,7 +162,7 @@ private theorem u10_constraintMap_eq {d s : ℕ} (v : Fin s → Fin d → ℝ)
     constraintMap v H =
       Matrix.diagonal (fun a => v a ⬝ᵥ v a) *ᵥ constraintMap (unitRows v) H := by
   funext a
-  have hsq := u10_sqrt_inv_mul_self (u10_dot_self_nonneg (v a))
+  have hsq := u10_sqrt_inv_mul_self (EllipsoidFitting.dot_self_nonneg (v a))
   simp only [Matrix.mulVec_diagonal, constraintMap_apply, unitRows, Matrix.mulVec_smul,
     dotProduct_smul, smul_dotProduct, smul_eq_mul]
   rw [← mul_assoc (Real.sqrt (v a ⬝ᵥ v a))⁻¹, hsq, ← mul_assoc, mul_inv_cancel₀ (hv a), one_mul]
@@ -311,8 +308,8 @@ private theorem u11_sq_le_of_loewnerLB {n : ℕ} {A : Mat n} {c : ℝ} (hA : Loe
   have h1 := hA.2 w
   rw [hw] at h1
   have hcs := t10_cs w p
-  have hw0 := u10_dot_self_nonneg w
-  have hp0 := u10_dot_self_nonneg p
+  have hw0 := EllipsoidFitting.dot_self_nonneg w
+  have hp0 := EllipsoidFitting.dot_self_nonneg p
   rcases hw0.lt_or_eq with hpos | hzero
   · have h2 : 0 ≤ c * (w ⬝ᵥ w) := mul_nonneg hc.le hw0
     have h3 : (c * (w ⬝ᵥ w)) ^ 2 ≤ (w ⬝ᵥ p) ^ 2 := pow_le_pow_left₀ h2 h1 2
@@ -345,13 +342,13 @@ private theorem u11_P_sq_le {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d → 
     {P : Matrix (Fin s) (Fin d) ℝ} (hDg : traceFreeDiagonalFeatureGram v = P * Pᵀ)
     (y : Fin d → ℝ) :
     (P *ᵥ y) ⬝ᵥ (P *ᵥ y) ≤ 2 * (2 * Real.sqrt z * (1001 / 1000 : ℝ)) * (y ⬝ᵥ y) := by
-  have hy0 := u10_dot_self_nonneg y
+  have hy0 := EllipsoidFitting.dot_self_nonneg y
   have he : (P *ᵥ y) ⬝ᵥ (P *ᵥ y) = (Pᵀ *ᵥ (P *ᵥ y)) ⬝ᵥ y := by
     rw [Matrix.dotProduct_mulVec (P *ᵥ y) P y, ← Matrix.mulVec_transpose]
   have hcs := t10_cs (Pᵀ *ᵥ (P *ᵥ y)) y
   rw [← he] at hcs
   have hq := u11_PT_sq_le hd v hT hG hDg (P *ᵥ y)
-  have hw0 := u10_dot_self_nonneg (P *ᵥ y)
+  have hw0 := EllipsoidFitting.dot_self_nonneg (P *ᵥ y)
   rcases hw0.lt_or_eq with hpos | hzero
   · have h1 : ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) * ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) ≤
         ((P *ᵥ y) ⬝ᵥ (P *ᵥ y)) * (2 * (2 * Real.sqrt z * (1001 / 1000 : ℝ)) * (y ⬝ᵥ y)) := by
@@ -370,7 +367,7 @@ private theorem u11_odip_frob_le {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d
     frobInner (offdiagInverseProjection v (Matrix.diagonal y))
       (offdiagInverseProjection v (Matrix.diagonal y)) ≤ 400 * (y ⬝ᵥ y) := by
   have hsz : Real.sqrt z ≤ 7 / 8 := sqrt_aspect_le_seven_eighths hz1
-  have hy0 := u10_dot_self_nonneg y
+  have hy0 := EllipsoidFitting.dot_self_nonneg y
   have hGlb := offdiagGram_loewnerLB_of_mp_window v hz hz1 hG
   have hww := t10_diag_constraint_sq_le hd v hT hG y hy
   have hL : offdiagInverseProjection v (Matrix.diagonal y) =
@@ -623,10 +620,6 @@ theorem angularProxy_trace_le :
 
 /-! ### Helpers (u12) for `angularProxy_qfBound_of_average` -/
 
-private theorem u12_frobInner_sub_left {d : ℕ} (A B C : Mat d) :
-    frobInner (A - B) C = frobInner A C - frobInner B C := by
-  rw [frobInner_comm, frobInner_sub_right, frobInner_comm C A, frobInner_comm C B]
-
 theorem u12_frobInner_neg_neg {d : ℕ} (A : Mat d) :
     frobInner (-A) (-A) = frobInner A A := by
   rw [frobInner_eq_sum, frobInner_eq_sum]
@@ -698,13 +691,6 @@ private theorem u12_center_sq_le {d : ℕ} (hd : d ≠ 0) (u : Fin d → ℝ) :
   have := div_nonneg (sq_nonneg (∑ i, u i)) hdR.le
   linarith
 
-private theorem u12_dot_add_le {n : ℕ} (a b : Fin n → ℝ) :
-    (a + b) ⬝ᵥ (a + b) ≤ 2 * (a ⬝ᵥ a) + 2 * (b ⬝ᵥ b) := by
-  simp only [dotProduct, Pi.add_apply, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_le_sum
-  intro i _
-  nlinarith [sq_nonneg (a i - b i)]
-
 private theorem u12_dot_add3_le {n : ℕ} (p q r : Fin n → ℝ) :
     (p + q + r) ⬝ᵥ (p + q + r) ≤ 3 * (p ⬝ᵥ p) + 3 * (q ⬝ᵥ q) + 3 * (r ⬝ᵥ r) := by
   simp only [dotProduct, Pi.add_apply, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -723,7 +709,7 @@ private theorem u12_mulVec_sq_le_frob {d : ℕ} (A : Mat d) (z : Fin d → ℝ) 
 private theorem u12_frobInner_projPerp_comm {d s : ℕ} (v : Fin s → Fin d → ℝ)
     (hM : IsUnit (gramMatrix v).det) (X Y : Mat d) :
     frobInner (projPerp v X) Y = frobInner X (projPerp v Y) := by
-  rw [projPerp_apply, projPerp_apply, u12_frobInner_sub_left, frobInner_sub_right,
+  rw [projPerp_apply, projPerp_apply, EllipsoidFitting.Graph.GramRankOne.frob_sub_left, frobInner_sub_right,
     frobInner_projS_comm v hM]
 
 /-- u12: the coefficient of the projected identity in `Ξ(x)`. -/
@@ -860,10 +846,10 @@ private theorem u12_coercive {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d →
       exact Finset.sum_congr rfl fun b _ => mul_comm _ _
     have h := u11_PT_sq_le hd v hT hG (t10_diagGram_eq v) (u12_w v x)
     have hsz : Real.sqrt z ≤ 7 / 8 := sqrt_aspect_le_seven_eighths hz1
-    have hw0 := u10_dot_self_nonneg (u12_w v x)
+    have hw0 := EllipsoidFitting.dot_self_nonneg (u12_w v x)
     rw [hPT]
     nlinarith [mul_le_mul_of_nonneg_right hsz hw0]
-  have hadd := u12_dot_add_le (tfDiag (u12_Xi v x)) (tfDiag (liftMap v (u12_w v x)))
+  have hadd := EllipsoidFitting.Graph.RemainingScaffold.row_vector_add_energy_le (tfDiag (u12_Xi v x)) (tfDiag (liftMap v (u12_w v x)))
   rw [← hxdec] at hadd
   have hDn : 0 ≤ frobInner (diagonalPart (u12_Xi v x)) (diagonalPart (u12_Xi v x)) :=
     frobInner_self_nonneg _
@@ -916,7 +902,7 @@ private theorem u12_Xi_surj {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d → 
     rw [htf, dotProduct_zero] at hF
     have hco := u12_coercive hd v hz hz1 hT hG hM htr x hs
     rw [← hF, mul_zero] at hco
-    exact dotProduct_self_eq_zero.mp (le_antisymm hco (u10_dot_self_nonneg x))
+    exact dotProduct_self_eq_zero.mp (le_antisymm hco (EllipsoidFitting.dot_self_nonneg x))
   obtain ⟨x, hxb⟩ := (LinearMap.injective_iff_surjective.mp hinj) b
   have hs : ∑ i, x i = 0 := by
     have h := hsumF x
@@ -939,8 +925,8 @@ private theorem u12_Xi_inv_bound {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d
   have hco := u12_coercive hd v hz hz1 hT hG hM htr x hx
   rw [← hF] at hco
   have hcs := t10_cs x (tfDiag (u12_Xi v x))
-  have hX0 := u10_dot_self_nonneg x
-  have hA0 := u10_dot_self_nonneg (tfDiag (u12_Xi v x))
+  have hX0 := EllipsoidFitting.dot_self_nonneg x
+  have hA0 := EllipsoidFitting.dot_self_nonneg (tfDiag (u12_Xi v x))
   rcases hX0.lt_or_eq with hpos | hzero
   · have h2 : (x ⬝ᵥ x) * (x ⬝ᵥ x) ≤
         (1000 * (x ⬝ᵥ tfDiag (u12_Xi v x))) * (1000 * (x ⬝ᵥ tfDiag (u12_Xi v x))) :=
@@ -1011,10 +997,10 @@ private theorem u12_beta_bound {d s : ℕ} (hd : d ≠ 0) (v : Fin s → Fin d �
       5 * (u' ⬝ᵥ u') := by
     have h := t10_diag_constraint_sq_le hd v hT hG u' hu'0
     have hsz : Real.sqrt z ≤ 7 / 8 := sqrt_aspect_le_seven_eighths hz1
-    have hu0 := u10_dot_self_nonneg u'
+    have hu0 := EllipsoidFitting.dot_self_nonneg u'
     nlinarith [mul_le_mul_of_nonneg_right hsz hu0]
-  have hL0 := u10_dot_self_nonneg (constraintMap v (Matrix.diagonal u'))
-  have hu'0' := u10_dot_self_nonneg u'
+  have hL0 := EllipsoidFitting.dot_self_nonneg (constraintMap v (Matrix.diagonal u'))
+  have hu'0' := EllipsoidFitting.dot_self_nonneg u'
   have h2' : ((gramMatrix v)⁻¹ *ᵥ constraintMap v (Matrix.diagonal u')) ⬝ᵥ
       ((gramMatrix v)⁻¹ *ᵥ constraintMap v (Matrix.diagonal u')) ≤
       100 ^ 2 * (constraintMap v (Matrix.diagonal u') ⬝ᵥ constraintMap v (Matrix.diagonal u')) :=
@@ -1025,11 +1011,6 @@ private theorem u12_projPerp_isSymm {d s : ℕ} (v : Fin s → Fin d → ℝ) (X
     (hX : X.IsSymm) : (projPerp v X).IsSymm := by
   rw [projPerp_apply, projS_apply]
   exact hX.sub (liftMap_isSymm v _)
-
-private theorem u12_dot_sq_mulVec {d : ℕ} (Q : Mat d) (hQ : Q.IsSymm) (z : Fin d → ℝ) :
-    z ⬝ᵥ ((Q ^ 2) *ᵥ z) = (Q *ᵥ z) ⬝ᵥ (Q *ᵥ z) := by
-  rw [pow_two, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose,
-    hQ.eq]
 
 private theorem u12_projPerp_diagonal_mulVec {d s : ℕ} (v : Fin s → Fin d → ℝ)
     (y z : Fin d → ℝ) (j : Fin d) :
@@ -1109,7 +1090,7 @@ private theorem u12_W_quad {d s : ℕ} (hd : 2 ≤ d) (v : Fin s → Fin d → �
         ∑ j, (∑ i, twoValuedPattern d (π i) *
           (projPerp v (Matrix.diagonal (Pi.single i 1)) *ᵥ z) j) ^ 2 := by
     intro π
-    rw [u12_dot_sq_mulVec _ (u12_projPerp_isSymm v _ (Matrix.isSymm_diagonal _))]
+    rw [EllipsoidFitting.Graph.CompressedLiftGram.symmetric_square_quadratic _ (u12_projPerp_isSymm v _ (Matrix.isSymm_diagonal _))]
     simp only [dotProduct, ← pow_two]
     apply Finset.sum_congr rfl
     intro j _
@@ -1225,10 +1206,10 @@ theorem angularProxy_qfBound_of_average :
       ∑ a, (angularDiagLift (unitRows v) (Pi.single a 1) *ᵥ y) ⬝ᵥ
         (angularDiagLift (unitRows v) (Pi.single a 1) *ᵥ y) := by
     rw [angularProxy, Matrix.sum_mulVec, dotProduct_sum]
-    exact Finset.sum_congr rfl (fun a _ => u12_dot_sq_mulVec _ (hsymC a) y)
+    exact Finset.sum_congr rfl (fun a _ => EllipsoidFitting.Graph.CompressedLiftGram.symmetric_square_quadratic _ (hsymC a) y)
   have hnn : 0 ≤ y ⬝ᵥ (angularProxy (unitRows v) *ᵥ y) := by
     rw [hquad]
-    exact Finset.sum_nonneg (fun a _ => u10_dot_self_nonneg _)
+    exact Finset.sum_nonneg (fun a _ => EllipsoidFitting.dot_self_nonneg _)
   rw [abs_of_nonneg hnn, hquad]
   -- the pointwise splitting
   have hdec : ∀ a, angularDiagLift (unitRows v) (Pi.single a 1) *ᵥ y =
@@ -1282,7 +1263,7 @@ theorem angularProxy_qfBound_of_average :
       128 * (y ⬝ᵥ y) := by
     refine (u12_mulVec_sq_le_frob _ y).trans ?_
     rw [t11_frob_projPerp_one v hM]
-    exact mul_le_mul_of_nonneg_right htrb.2 (u10_dot_self_nonneg y)
+    exact mul_le_mul_of_nonneg_right htrb.2 (EllipsoidFitting.dot_self_nonneg y)
   have hc2 : ∑ a, u12_c v (x a) ^ 2 ≤ 226 ^ 2 * ((200000 * 1000000) * 128) := by
     have htf0 : ∑ i, tfDiag (projPerp v (1 : Mat d)) i = 0 := u11_tfDiag_sum hd0 _
     have h1 := hκ _ htf0
@@ -1310,11 +1291,11 @@ theorem angularProxy_qfBound_of_average :
       (projPerp v (1 : Mat d) *ᵥ y)) ≤
       226 ^ 2 * ((200000 * 1000000) * 128) * (128 * (y ⬝ᵥ y)) := by
     rw [← Finset.sum_mul]
-    exact mul_le_mul hc2 hY2 (u10_dot_self_nonneg _) (by norm_num)
+    exact mul_le_mul hc2 hY2 (EllipsoidFitting.dot_self_nonneg _) (by norm_num)
   have hsum := Finset.sum_le_sum (fun a (_ : a ∈ Finset.univ) => hterm a)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
     ← Finset.mul_sum] at hsum
-  have hy0 := u10_dot_self_nonneg y
+  have hy0 := EllipsoidFitting.dot_self_nonneg y
   have hry : 0 ≤ r * (y ⬝ᵥ y) := mul_nonneg hr hy0
   nlinarith [hsum, hS1, hS2, hS3, hry, hy0]
 

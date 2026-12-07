@@ -60,7 +60,7 @@ theorem centeredPath_failure_le {m : ℕ → ℕ}
   · intro v hv
     have hg : spectralGate v γ := by by_contra hn; exact hv (fun g => (hn g).elim)
     have hnorm : r < ‖centeredPath v γ L‖ :=
-      lt_of_not_ge fun hn => hv (fun _ => qfBound_of_symmetric_operatorNorm
+      lt_of_not_ge fun hn => hv (fun _ => EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm
         (centeredPath_isSymm v γ L) hn)
     exact (pow_le_pow_left₀ hr.le hnorm.le (2*p)).trans (by simpa [clippedPath, hg] using htrace v)
   · refine (div_le_div_of_nonneg_right hmoment (pow_nonneg hr.le _)).trans ?_

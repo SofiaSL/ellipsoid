@@ -92,41 +92,6 @@ theorem noLeading_iff (r : F→ℕ) (fc : F→ C) (U : Setoid C)
     (P : RawPairing r n) (hp : GramProper r fc U P) :
     NoLeading r P↔LeadingInterval.NoLeading r fc U P hp:=Iff.rfl
 
-theorem embedded_closed_iff (r : F→ℕ) (s : G→ℕ)
-    (J : Site n) (K : Site N) (P : RawPairing r n) (Q : RawPairing s N)
-    (H : GlobalSlots (degree r n)↪GlobalSlots (degree s N))
-    (E : GramWickSlot K.length≃GramWickSlot J.length)
-    (hslot : ∀z,slot s K z=H (slot r J (E z)))
-    (hm : ∀z,Q.val (H z)=H (P.val z)) : Closed s K Q↔Closed r J P := by
-  constructor
-  · intro h z
-    obtain ⟨w,hw⟩:=h (E.symm z)
-    refine ⟨E w,?_⟩
-    rw [hslot,hslot,hm] at hw
-    have hh:=H.injective hw
-    simpa only [E.apply_symm_apply] using hh
-  · intro h z
-    obtain ⟨w,hw⟩:=h (E z)
-    refine ⟨E.symm w,?_⟩
-    rw [hslot,hslot,hm,E.apply_symm_apply]
-    exact congrArg H hw
-
-theorem embedded_raw (r : F→ℕ) (s : G→ℕ)
-    (J : Site n) (K : Site N) (P : RawPairing r n) (Q : RawPairing s N)
-    (H : GlobalSlots (degree r n)↪GlobalSlots (degree s N))
-    (hL : K.length=J.length)
-    (hslot : ∀z,slot s K z=H (slot r J (gramWickSlotLengthCast hL z)))
-    (hm : ∀z,Q.val (H z)=H (P.val z)) (h : Closed r J P) (h' : Closed s K Q) :
-    gramRawLengthCast hL (raw s K Q h')=raw r J P h := by
-  let E:=gramWickSlotLengthCast hL
-  apply Wick.Pairing.ext
-  intro z
-  obtain ⟨w,rfl⟩:=E.surjective z
-  have hh:=raw_original s K Q h' w
-  rw [hslot,hslot,hm] at hh
-  have he:=H.injective hh
-  rw [gramRawLengthCast_mate]
-  exact slot_injective r J (he.trans (raw_original r J P h (E w)).symm)
 end EllipsoidFitting.Graph.StationaryGramSource.IntrinsicLeading
 
 namespace EllipsoidFitting.Graph.MultiWalkSource
@@ -174,7 +139,7 @@ theorem embedded_deficit (r : F→ℕ) (s : G→ℕ)
     (hslot : ∀z,slot s K z=H (slot r J (gramWickSlotLengthCast hL z)))
     (hm : ∀z,Q.val (H z)=H (P.val z)) (h : Closed r J P) (h' : Closed s K Q) :
     deficit s K Q h'=deficit r J P h := by
-  have hr:=embedded_raw r s J K P Q H hL hslot hm h h'
+  have hr:=EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical.Stationary.embedded_raw r s J K P Q H hL hslot hm h h'
   change rawDeficit (raw s K Q h')=rawDeficit (raw r J P h)
   exact (rawDeficit_lengthCast hL (raw s K Q h')).symm.trans (congrArg rawDeficit hr)
 
@@ -185,7 +150,7 @@ theorem embedded_leading_iff (r : F→ℕ) (s : G→ℕ)
     (hslot : ∀z,slot s K z=H (slot r J (gramWickSlotLengthCast hL z)))
     (hm : ∀z,Q.val (H z)=H (P.val z)) :
     Leading s K Q↔Leading r J P := by
-  have hc:=embedded_closed_iff r s J K P Q H (gramWickSlotLengthCast hL) hslot hm
+  have hc:=EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical.Stationary.embedded_closed_iff r s J K P Q H (gramWickSlotLengthCast hL) hslot hm
   constructor
   · rintro ⟨h',hδ⟩
     exact ⟨hc.mp h',(embedded_deficit r s J K P Q H hL hslot hm (hc.mp h') h').symm.trans hδ⟩

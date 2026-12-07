@@ -295,7 +295,7 @@ theorem intermediate_signed_root_good {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
   have hnorm : ‖rootSingleCombinedRawResponse H v (aspect d (m d)) T‖ ≤
       (d:ℝ)^(-(3/40:ℝ)) + 1/(degree ε d:ℝ)^4 := by
     rw [←hN];exact hb.trans (add_le_add (hsub.trans hrad) hpre)
-  apply qfBound_of_symmetric_operatorNorm _ hnorm
+  apply EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm _ hnorm
   have he := root_response_eq_prefix H v (aspect d (m d)) L
   rw [hN] at he
   rw [he]

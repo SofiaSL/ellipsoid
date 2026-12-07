@@ -237,7 +237,7 @@ private theorem taggedRetainedEdge_ambient
   rfl
 
 omit π in
-private theorem taggedOldEdge_selected
+theorem taggedOldEdge_selected
     (z : GramIntrinsicTaggedCorePort old) (ha : A.Selected (gramIntrinsicTaggedCorePort_original z)) :
     gramIntrinsicTaggedCorePortPhysicalEdge old z=
       (Subtype.mk s(oldB,oldS) hab : GramIntrinsicCorePhysicalEdge old) := by

@@ -69,7 +69,7 @@ theorem intermediate_propagated_energies {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/
   have htotal : (∑ j, (frobInner (F j) (F j)+(U j ⬝ᵥ U j)+frobInner (Z j) (Z j))) ≤ q := h.1
   rw [Finset.sum_add_distrib,Finset.sum_add_distrib] at htotal
   have f0 := Finset.sum_nonneg (s:=Finset.univ) (fun (j : Fin (T+1)) _ => frobInner_self_nonneg (F j))
-  have u0 := Finset.sum_nonneg (s:=Finset.univ) (fun (j : Fin (T+1)) _ => vector_energy_nonneg (U j))
+  have u0 := Finset.sum_nonneg (s:=Finset.univ) (fun (j : Fin (T+1)) _ => EllipsoidFitting.dot_self_nonneg (U j))
   have z0 := Finset.sum_nonneg (s:=Finset.univ) (fun (j : Fin (T+1)) _ => frobInner_self_nonneg (Z j))
   have cap (a E : ℝ) (ha0 : 0 ≤ a) (ha : a ≤ 4*P^2) (hE : E ≤ q) (hE0 : 0 ≤ E) :
       a*(T+1:ℝ)^4*E ≤ (2*P*1282^2*(d:ℝ)^(-(3/40:ℝ)))^2 := by

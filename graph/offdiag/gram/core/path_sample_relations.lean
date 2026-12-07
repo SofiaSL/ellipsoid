@@ -399,7 +399,7 @@ noncomputable def oldSection (A : GramCorePathBoundary p B S) (i : Fin k) : Fin 
     if i=A.layout.rightGap ∧ A.side 1=0 then FiniteDoubleGap.right A.layout else
       FiniteDoubleGap.old A.layout i
 
-private theorem side_zero_or_one (s : Fin 2) : s=0 ∨ s=1 := by
+theorem side_zero_or_one (s : Fin 2) : s=0 ∨ s=1 := by
   fin_cases s <;> simp
 
 theorem side_zero_of_ne_one (s : Fin 2) (hs : s≠1) : s=0 := by

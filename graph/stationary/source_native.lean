@@ -41,16 +41,6 @@ theorem leadingRawOldSlots_source (dgr : F → ℕ) (n : ℕ) (p : Fin (n+1))
   | zero=>exact slotLengthEquiv_source dgr (Nat.add_zero n).symm f a
   | succ t=>exact StationaryGramSource.slotEquiv_source dgr p f a
 
-private theorem originalSlot_ext {dgr : F → ℕ} {N : ℕ} (z w : GlobalSlots (degree dgr N))
-    (hf : z.1=w.1) (ho : z.2.val=w.2.val) : z=w:=by
-  rcases z with ⟨z,a⟩
-  rcases w with ⟨w,b⟩
-  change z=w at hf
-  subst w
-  have he : a=b:=Fin.ext ho
-  subst b
-  rfl
-
 theorem leadingRawOldSlots_gram (dgr : F → ℕ) (n : ℕ) (p : Fin (n+1))
     (t : ℕ) (Q : GramRootedLeadingWord t) (e : Fin n) (u : Fin 4) :
     leadingRawOldSlots dgr n p t Q (gramSlot dgr e u)=gramSlot dgr (oldEdge (t:=t) p e) u:=by
@@ -63,7 +53,7 @@ theorem leadingRawOldSlots_gram (dgr : F → ℕ) (n : ℕ) (p : Fin (n+1))
     change e.val=(if e.val < p.val then e.val else e.val+0)
     simp
   | succ t=>
-    apply originalSlot_ext
+    apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
     · change (StationaryGramSource.slotEquiv (t:=t+1) dgr p (.inl (gramSlot dgr e u))).1=_
       rw [StationaryGramSource.slotEquiv_old_factor]
       exact StationaryGramSource.factorEquiv_old p e u
@@ -198,7 +188,7 @@ theorem forestNativeOldSlots (z : GlobalSlots (degree dgr (forestResidualLength 
   | inr f=>
     rcases f with ⟨e,u⟩
     have hz : (⟨.inr (e,u),a⟩ : GlobalSlots (degree dgr (forestResidualLength dgr fc V P hp)))=gramSlot dgr e u:=by
-      apply originalSlot_ext
+      apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
       · rfl
       · have ha:=a.isLt
         change a.val < 1 at ha
@@ -257,16 +247,6 @@ theorem leadingRawGraft_new_mate (dgr : F → ℕ) (L : ℕ) (p : Fin (L+1)) (t 
   | zero => exact Fin.elim0 z.1.1
   | succ t => exact rawInsert_new dgr p (gramMinimalConfigurationRaw C.val) P z
 
-private theorem mixedSlot_ext {dgr : F → ℕ} {L : ℕ}
-    (x y : GlobalSlots (degree dgr L)) (hf : x.1=y.1) (hv : x.2.val=y.2.val) : x=y := by
-  rcases x with ⟨x,a⟩
-  rcases y with ⟨y,b⟩
-  change x=y at hf
-  subst y
-  have he : a=b := Fin.ext hv
-  subst b
-  rfl
-
 theorem newEdge_val (L : ℕ) (p : Fin (L+1)) {t : ℕ} (e : Fin t) :
     (newEdge p e).val=p.val+e.val:=rfl
 
@@ -276,7 +256,7 @@ theorem leadingRawNewSlot_gram (dgr : F → ℕ) (L : ℕ) (p : Fin (L+1)) (t : 
   cases t with
   | zero => exact Fin.elim0 z.1.1
   | succ t =>
-    apply mixedSlot_ext
+    apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
     · exact (StationaryGramSource.slotEquiv_new_factor dgr p z).trans (StationaryGramSource.factorEquiv_new p z.1.1 z.1.2)
     · change z.2.val=0
       have hz:=z.2.isLt
@@ -440,16 +420,6 @@ namespace LeadingInterval
 open VerticalRootPairGramWick.FreeInterval VerticalRootPairGramWick.ProtectedFreeEar
 variable {F C : Type} {n : ℕ}
 
-private theorem originalSlot_ext_source_native_forest_raw_rebuild {dgr : F → ℕ} {L : ℕ} (x y : GlobalSlots (degree dgr L))
-    (hf : x.1=y.1) (ho : x.2.val=y.2.val) : x=y:=by
-  rcases x with ⟨f,a⟩
-  rcases y with ⟨g,b⟩
-  change f=g at hf
-  subst g
-  have h : a=b:=Fin.ext ho
-  subst b
-  rfl
-
 private theorem leadingWordOfPositive_mate {t : ℕ} (ht : 0< t) (Q : GramZeroDefectSlice t)
     (z : GramWickSlot t) : rootedLeadingMate t (leadingWordOfPositive ht Q) z=
       (gramMinimalConfigurationRaw Q.val).val z:=by
@@ -497,7 +467,7 @@ theorem forestNativeLocalSlot_eq (I : MaximalSite dgr fc V P hp) (z : GramWickSl
       (congrArg (fun a : ℕ=>a+z.1.1.val) hs)
   change slotLengthEquiv dgr (forestNativeLengthEq dgr fc V P hp) (gramSlot dgr e z.1.2)=_
   rw [slotLengthEquiv_gram]
-  apply originalSlot_ext_source_native_forest_raw_rebuild
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · apply congrArg Sum.inr
     apply Prod.ext
     · apply Fin.ext

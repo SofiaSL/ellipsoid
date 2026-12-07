@@ -216,12 +216,6 @@ namespace EllipsoidFitting.Graph.StationaryTwoWalkSource
 open InitialWrapHermite CompressedLiftGram
 variable {F R : Type} {n m : ℕ}
 
-private theorem two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  have hj:=j.isLt
-  by_cases h:j.val=0
-  · exact Or.inl (Fin.ext h)
-  · right;apply Fin.ext;change j.val=1;omega
-
 @[simp] theorem rowEquiv_old_source (e : Fin n) (f : Fin m) (v : R) :
     rowEquiv e f (.inl (.inl v))=.inl v := rfl
 @[simp] theorem rowEquiv_old_left (e : Fin n) (f : Fin m) (i : Fin (n+1)) :
@@ -265,7 +259,7 @@ theorem crossMates_of_left (r : F→ℕ) (e : Fin n) (f : Fin m) (side : Fin 2�
     rw [hv u,hv w,huw]
   have hs : Function.Surjective v:=Finite.surjective_of_injective hi
   intro j u
-  rcases two_cases j with rfl|rfl
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
   · exact ⟨v u,hv u⟩
   · obtain ⟨w,rfl⟩:=hs u
     refine ⟨w,?_⟩
@@ -323,7 +317,7 @@ theorem slotRow_old_selected (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
     factorRow a (n+1) (m+1)
       (slotEquiv r (endpointIndex e (side 0)) (endpointIndex f (side 1))
         (.inl (selectedSlot r e f side j u))).1=rowEquiv e f (.inr j) := by
-  rcases two_cases j with rfl|rfl
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
   · simpa [selectedSlot] using slotRow_old_endpoint_left r a e e f side (side 0) u
   · simpa [selectedSlot] using slotRow_old_endpoint_right r a e f f side (side 1) u
 
@@ -341,7 +335,7 @@ theorem slotRow_old_not_selected (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
     | inl x=>simp only [factorRow,hg,Sum.map_inl,id_eq,rowEquiv_old_source]
     | inr x=>
       rcases x with ⟨j,t⟩
-      rcases two_cases j with rfl|rfl <;> fin_cases t
+      rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> fin_cases t
       all_goals simp [factorRow,hg,walkEndpoint,oldPosition_zero,oldPosition_last]
   | inr g=>
     have hv : v=⟨0,by change 0<1;omega⟩:=by
@@ -383,7 +377,7 @@ theorem slotRow_new_endpoint (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
     (p : Fin (n+1)) (q : Fin (m+1)) (j s u : Fin 2) :
     factorRow a (n+1) (m+1) (slotEquiv r p q (.inr (gramEndpointSlot (j,s) u))).1=
       .inr (if j=0 then .inl (endpointIndex p s) else .inr (endpointIndex q s)) := by
-  rcases two_cases j with rfl|rfl <;> fin_cases s <;> fin_cases u <;> rfl
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> fin_cases s <;> fin_cases u <;> rfl
 
 theorem slotRow_new_state (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
     (e : Fin n) (f : Fin m) (side : Fin 2→ Fin 2) (j t u : Fin 2) :
@@ -393,7 +387,7 @@ theorem slotRow_new_state (r : F→ℕ) (a : F→ R ⊕ (Fin 2×Fin 2))
       if t=0 then rowEquiv e f (.inl (factorRow a n m (selectedSlot r e f side j u).1))
       else rowEquiv e f (.inr j) := by
   rw [gramCorePathNewSlotEquiv_apply,slotRow_new_endpoint]
-  rcases two_cases j with rfl|rfl
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
   · simp only [selectedSlot]
     rw [factorRow_endpoint,new_endpointIndex]
     split_ifs <;> rfl
@@ -435,14 +429,14 @@ theorem selected_rows_related (j k u v : Fin 2) :
   have hsame : ∀j u v,factorRow a n m (selectedSlot r e f side j u).1=
       factorRow a n m (selectedSlot r e f side j v).1 := by
     intro j u v
-    rcases two_cases j with rfl|rfl <;> simp [selectedSlot,factorRow_endpoint]
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> simp [selectedSlot,factorRow_endpoint]
   by_cases hjk : j=k
   · subst k
     rw [hsame j u v]
   · obtain ⟨w,hw⟩:=hP j u
     have hg:=rowSetoid_mate r a n m P (selectedSlot r e f side j u)
     rw [hw] at hg
-    have hi : (if j=0 then 1 else 0)=k := by rcases two_cases j with rfl|rfl <;> rcases two_cases k with rfl|rfl <;> simp_all
+    have hi : (if j=0 then 1 else 0)=k := by rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one k with rfl|rfl <;> simp_all
     rw [hi,hsame k w v] at hg
     exact (rowSetoid _ _ _ _ _).symm hg
 
@@ -470,7 +464,7 @@ theorem rowSetoid_le_label :
       change quotientRowLabel r a e f P (factorRow a _ _
         ((rawInsert r (endpointIndex e (side 0)) (endpointIndex f (side 1)) side π P).val (slotEquiv r (endpointIndex e (side 0)) (endpointIndex f (side 1)) (.inr (gramCorePathNewSlotEquiv side ((j,t),u))))).1)=_
       rw [rawInsert_new,gramCorePathNewRawPairing_apply]
-      rcases two_cases j with rfl|rfl
+      rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
       all_goals
         simp only [gramCorePathNewMate,ite_eq_right (by decide : (1:Fin 2)≠0),ite_true]
         rw [slotRow_new_state,slotRow_new_state]
@@ -491,7 +485,7 @@ theorem fresh_rows_related (j k : Fin 2) :
     simp only [gramCorePathNewMate,ite_true] at hg
     rw [slotRow_new_state,slotRow_new_state] at hg
     simp only [show (1:Fin 2)≠0 by decide,ite_false] at hg
-    rcases two_cases j with rfl|rfl <;> rcases two_cases k with rfl|rfl <;> first | exact hg | exact (rowSetoid _ _ _ _ _).symm hg | contradiction
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one k with rfl|rfl <;> first | exact hg | exact (rowSetoid _ _ _ _ _).symm hg | contradiction
 
 theorem old_selected_rows_related (j k u v : Fin 2) :
     (rowSetoid r a (n+1) (m+1)
@@ -501,7 +495,7 @@ theorem old_selected_rows_related (j k u v : Fin 2) :
   have hsame : ∀j u v,factorRow a n m (selectedSlot r e f side j u).1=
       factorRow a n m (selectedSlot r e f side j v).1 := by
     intro j u v
-    rcases two_cases j with rfl|rfl <;> simp [selectedSlot,factorRow_endpoint]
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> simp [selectedSlot,factorRow_endpoint]
   by_cases hjk : j=k
   · subst k
     rw [hsame j u v]
@@ -511,7 +505,7 @@ theorem old_selected_rows_related (j k u v : Fin 2) :
     simp only [gramCorePathNewMate,ite_true] at hg
     rw [slotRow_new_state,slotRow_new_state] at hg
     simp only [ite_true] at hg
-    rcases two_cases j with rfl|rfl <;> rcases two_cases k with rfl|rfl
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one k with rfl|rfl
     · contradiction
     · simpa only [hsame 0 u 0,hsame 1 v (π 0)] using (rowSetoid _ _ _ _ _).symm hg
     · simpa only [hsame 1 u (π 0),hsame 0 v 0] using hg

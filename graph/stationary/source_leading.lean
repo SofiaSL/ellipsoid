@@ -202,16 +202,6 @@ namespace LeadingInterval
 open VerticalRootPairGramWick.FreeInterval
 variable {F R C : Type} {n t : ℕ}
 
-theorem originalSlot_ext_source_leading_parser {r : F→ℕ} {N : ℕ} (z w : GlobalSlots (degree r N))
-    (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w:=by
-  rcases z with ⟨z,a⟩
-  rcases w with ⟨w,b⟩
-  change z=w at hf
-  subst w
-  have he : a=b:=Fin.ext hv
-  subst b
-  rfl
-
 /-- The supplied leading word is recovered, rather than recorded as an
 extra matching or generated-kernel assumption. -/
 noncomputable def localLeading (r : F→ℕ) (fc : F→ C) (U : Setoid C) (I : Site n)
@@ -236,7 +226,7 @@ theorem graftSite_slot (r : F→ℕ) (p : Fin (n+1)) (ht : 0< t)
     (w : GramWickSlot (graftSite p ht).length) :
     slot r (graftSite p ht) w=StationaryGramSource.slotEquiv (t:=t) r p
       (.inr (gramWickSlotLengthCast (graftSite_length p ht) w)):=by
-  apply originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [StationaryGramSource.slotEquiv_new_factor,StationaryGramSource.factorEquiv_new]
     apply congrArg Sum.inr
     apply Prod.ext
@@ -358,7 +348,7 @@ theorem beforeGraftSite_slot (r : F→ℕ) (I : Site n) (p : Fin (n+1)) (hp : I.
     (w : GramWickSlot (beforeGraftSite (t:=t) I p hp).length) :
     slot r (beforeGraftSite (t:=t) I p hp) w=StationaryGramSource.slotEquiv (t:=t) r p
       (.inl (slot r I (gramWickSlotLengthCast (beforeGraftSite_length (t:=t) I p hp) w))):=by
-  apply originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [StationaryGramSource.slotEquiv_old_factor]
     change (factor (beforeGraftSite (t:=t) I p hp) w.1)=
       StationaryGramSource.factorEquiv p (.inl (.inr (edge I (gramWickSlotLengthCast (beforeGraftSite_length (t:=t) I p hp) w).1.1,(gramWickSlotLengthCast (beforeGraftSite_length (t:=t) I p hp) w).1.2)))
@@ -396,7 +386,7 @@ theorem afterGraftSite_slot (r : F→ℕ) (I : Site n) (p : Fin (n+1)) (hp : p.v
     (w : GramWickSlot (afterGraftSite (t:=t) I p hp).length) :
     slot r (afterGraftSite (t:=t) I p hp) w=StationaryGramSource.slotEquiv (t:=t) r p
       (.inl (slot r I (gramWickSlotLengthCast (afterGraftSite_length (t:=t) I p hp) w))):=by
-  apply originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [StationaryGramSource.slotEquiv_old_factor]
     change (factor (afterGraftSite (t:=t) I p hp) w.1)=
       StationaryGramSource.factorEquiv p (.inl (.inr (edge I (gramWickSlotLengthCast (afterGraftSite_length (t:=t) I p hp) w).1.1,(gramWickSlotLengthCast (afterGraftSite_length (t:=t) I p hp) w).1.2)))
@@ -442,7 +432,7 @@ theorem aroundGraftSite_slot_old (r : F→ℕ) (I : Site n) (p : Fin (n+1))
     (hl : I.start≤ p.val) (hr : p.val≤ I.stop) (w : GramWickSlot I.length) :
     slot r (aroundGraftSite (t:=t) I) (aroundGraftSlotEquiv I p hl hr (.inl w))=
       StationaryGramSource.slotEquiv (t:=t) r p (.inl (slot r I w)):=by
-  apply originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [StationaryGramSource.slotEquiv_old_factor]
     change (factor (aroundGraftSite (t:=t) I) (aroundGraftSlotEquiv I p hl hr (.inl w)).1)=
       StationaryGramSource.factorEquiv p (.inl (.inr (edge I (w).1.1,(w).1.2)))
@@ -466,7 +456,7 @@ theorem aroundGraftSite_slot_new (r : F→ℕ) (I : Site n) (p : Fin (n+1))
     (hl : I.start≤ p.val) (hr : p.val≤ I.stop) (w : GramWickSlot t) :
     slot r (aroundGraftSite (t:=t) I) (aroundGraftSlotEquiv I p hl hr (.inr w))=
       StationaryGramSource.slotEquiv (t:=t) r p (.inr w):=by
-  apply originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [StationaryGramSource.slotEquiv_new_factor,StationaryGramSource.factorEquiv_new]
     apply congrArg Sum.inr
     apply Prod.ext
@@ -515,7 +505,7 @@ theorem aroundGraftSite_closed_iff (r : F→ℕ) (I : Site n) (p : Fin (n+1))
       refine ⟨E (.inr (Q.val w)),?_⟩
       rw [aroundGraftSite_slot_new,aroundGraftSite_slot_new,rawInsert_new]
 
-private theorem rawCast_unmap_mate {L N : ℕ} (h : L=N) (Q : GramRawPairing L) (z : GramWickSlot N) :
+theorem rawCast_unmap_mate {L N : ℕ} (h : L=N) (Q : GramRawPairing L) (z : GramWickSlot N) :
     gramWickSlotLengthCast h.symm ((gramRawLengthCast h Q).val z)=Q.val (gramWickSlotLengthCast h.symm z):=by
   cases h
   rfl

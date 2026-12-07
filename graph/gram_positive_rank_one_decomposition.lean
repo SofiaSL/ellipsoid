@@ -39,7 +39,7 @@ variable {d m : ℕ}
 
 /-! Frobenius-inner-product helpers. -/
 
-private theorem frobInner_smul_right (c : ℝ) (A B : Mat d) :
+theorem frobInner_smul_right (c : ℝ) (A B : Mat d) :
     frobInner A (c • B) = c * frobInner A B := by
   rw [frobInner_comm, frobInner_smul_left, frobInner_comm B A]
 
@@ -62,7 +62,7 @@ theorem frobInner_centered_one (hd : d ≠ 0) (v : Fin m → Fin d → ℝ) (i :
   simp [eta, constraintMap_one_apply]
 
 /-- `⟨x xᵀ, y yᵀ⟩ = ⟨x, y⟩²`. -/
-private theorem frobInner_vecMulVec_self (x y : Fin d → ℝ) :
+theorem frobInner_vecMulVec_self (x y : Fin d → ℝ) :
     frobInner (vecMulVec x x) (vecMulVec y y) = (x ⬝ᵥ y) ^ 2 := by
   rw [frobInner_eq_sum, sq, dotProduct, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_

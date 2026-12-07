@@ -246,23 +246,13 @@ theorem frob_eq_offdiag_add_diagonal (X Y : Mat d) :
 noncomputable def diagonalFeatureGram (v : Fin m → Fin d → ℝ) : Mat m :=
   Matrix.of fun i j => ∑ a,(v i a)^2*(v j a)^2
 
-private theorem frob_rankOnes (x y : Fin d → ℝ) :
-    frobInner (vecMulVec x x) (vecMulVec y y)=(x ⬝ᵥ y)^2 := by
-  rw [frobInner_eq_sum,sq,dotProduct,Finset.sum_mul_sum]
-  apply Finset.sum_congr rfl
-  intro a _
-  apply Finset.sum_congr rfl
-  intro b _
-  simp only [vecMulVec_apply]
-  ring
-
 /-- Removing the diagonal coordinates subtracts their full actual Gram. -/
 theorem offdiagGram_add_diagonalFeatureGram (v : Fin m → Fin d → ℝ) :
     offdiagGram v+diagonalFeatureGram v=gramMatrix v := by
   ext i j
   have h := frob_eq_offdiag_add_diagonal
     (vecMulVec (v i) (v i)) (vecMulVec (v j) (v j))
-  rw [frob_rankOnes,frob_diagonalPart] at h
+  rw [EllipsoidFitting.frobInner_vecMulVec_self,frob_diagonalPart] at h
   simpa only [offdiagGram,diagonalFeatureGram,Matrix.add_apply,Matrix.of_apply,
     offdiagFeature,gramMatrix_apply,vecMulVec_apply,pow_two] using h.symm
 

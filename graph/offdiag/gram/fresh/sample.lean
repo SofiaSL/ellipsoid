@@ -276,11 +276,6 @@ private theorem freshSlotCases {k : ℕ} (x : GramWickSlot k) :
   · exact .inr ⟨e,0,rfl⟩
   · exact .inr ⟨e,1,rfl⟩
 
-private theorem freshNextLast (n : ℕ) : nextIndex (Fin.last n)=(0 : Fin (n+1)) := by
-  apply Fin.ext
-  change (n+1)%(n+1)=0
-  exact Nat.mod_self _
-
 theorem freshNextOldLast (n : ℕ) :
     nextIndex (Fin.castSucc (Fin.last n))=Fin.last (n+1) := by
   apply Fin.ext
@@ -322,7 +317,7 @@ def gramFreshCoordinateCollapse (n : ℕ) (π : Equiv.Perm (Fin 2))
   · simp only [gramFreshOldSlot_outgoing,gramOutgoingSlot_sample]
   · by_cases he : e=Fin.last n
     · subst e
-      simp only [gramFreshOldSlot_incoming_last,gramIncomingSlot_sample,freshNextLast]
+      simp only [gramFreshOldSlot_incoming_last,gramIncomingSlot_sample,EllipsoidFitting.Graph.OriginalEstimatesProof.nextIndex_last]
       rfl
     · simp only [gramFreshOldSlot_incoming_other n π e he,gramIncomingSlot_sample,freshNextOther n e he]
 

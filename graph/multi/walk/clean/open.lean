@@ -75,7 +75,7 @@ theorem cleanActiveOpenWriterCleanEquiv_copy (c : CleanEdge r l P) :
 theorem cleanActiveOpenWriterCleanEquiv_position (c : CleanEdge r l P) :
     ((T) c).val.2.val=c.val.2.val:=by
   change (cleanEdgeRawEqEquiv r low _ (cleanEdgeLengthCast r _ P c)).val.2.val=_
-  rw [cleanEdgeRawEqEquiv_val,cleanEdgeLengthCast_val,edgeLengthCast_position]
+  rw [cleanEdgeRawEqEquiv_val,cleanEdgeLengthCast_val,EllipsoidFitting.Graph.MultiWalkSource.edgeLengthCast_index]
 
 theorem cleanActiveOpenWriterCleanEquiv_mate (c : CleanEdge r l P) :
     cleanMate r low Q ((T) c)=(T) (cleanMate r l P c):=by
@@ -106,7 +106,7 @@ local notation "anchor" => cleanActiveOpenWriterNormalizedAnchor r α l P E i hc
 
 theorem cleanActiveOpenWriterNormalizedAnchor_selected (j : Fin 2) :
     (anchor j).val=openCleanSelectedOriginalEdge l b B j:=by
-  apply originalEdge_eq_of_copy_value
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index
   · exact (cleanActiveOpenWriterCleanEquiv_copy r α l P E i (a j)).trans
       (cleanActiveAnchor_copy r α l P E i hcopy (σ j))
   · exact cleanActiveOpenWriterCleanEquiv_position r α l P E i (a j)

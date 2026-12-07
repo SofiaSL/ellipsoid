@@ -120,11 +120,6 @@ theorem rawEraseClean_rebuild (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
     rawInsert r l b L side π (rawEraseClean r l b L side π U hnew)=U:=by
   unfold rawInsert rawEraseClean
   rw [Equiv.symm_apply_apply,StationaryGramSource.OpenClean.rawEraseClean_rebuild,Equiv.apply_symm_apply]
-private theorem finTwoPerm_rev (η : Equiv.Perm (Fin 2)) (t : Fin 2) : η t.rev=(η t).rev:=by
-  apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.finTwo_eq_rev_of_ne
-  intro h
-  have he:=η.injective h
-  fin_cases t <;> norm_num at he
 theorem cleanFreshMates_of_cleanCell (U : MultiWalkSource.RawPairing r up)
     (a : CleanEdge r up U) (ha : a.val=leftEdge)
     (hb : (cleanMate r up U a).val=rightEdge) :

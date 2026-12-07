@@ -36,7 +36,7 @@ noncomputable def residualMass (X : State N) (d m : ℕ) (a a' : SourceFactor) :
 noncomputable def pointedMass (X : State N) (d m : ℕ) (a a' : SourceFactor) : ℝ :=
   (A X : ℝ)⁻¹*residualMass X d m a a'
 
-private theorem fresh_card : Nat.card (Fresh d m) = m*d.descFactorial 2 := by
+theorem fresh_card : Nat.card (Fresh d m) = m*d.descFactorial 2 := by
   rw [Nat.card_prod,Nat.card_fin,Nat.card_eq_fintype_card,
     Fintype.card_embedding_eq,Fintype.card_fin,Fintype.card_fin]
 

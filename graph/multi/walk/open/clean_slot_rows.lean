@@ -177,7 +177,7 @@ private theorem slotEquiv_other_port (r : F→ℕ) (l : I→ℕ) (b : I)
         ⟨0,by change 0<1;omega⟩⟩=
       EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.portSlot r (setLength l b n)
         ⟨j,⟨e.val,by simpa only [setLength_other l b j n hj] using e.isLt⟩⟩ w:=by
-  apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.retainedSlot_ext
+  apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.slot_ext
   · rfl
   · rfl
 

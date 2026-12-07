@@ -18,7 +18,7 @@ open Quantitative EllipsoidFitting.Graph ProperRecursion HorizontalJoin Original
 namespace ProfileEscape
 
 open private energy_from_fourth gram_levels_lt from window.critical_quarter_collision_energy
-open private energy_integrable energy_three backtrack_budget from window.critical_window_tasks
+open private energy_three backtrack_budget from window.critical_window_tasks
 
 /-- The full random collision satisfies a squared Frobenius estimate at every
 location on the escape horizon when both schedule cutoffs grow below the
@@ -94,10 +94,10 @@ theorem calibrated_collision_energy_below_one_fortieth {ε : ℝ} (hε : 0 < ε)
   let E := semicircleCollision (d:=d) (m:=m d) f s
   let Q := fun (X : (Fin (m d) → Fin d → ℝ) → Mat d) v => frobInner (X v) (X v)
   have hcal : (m d:ℝ)/(d:ℝ)^2 = aspect d (m d)/2 := by unfold aspect; ring
-  have hIa : Integrable (Q A) μ := energy_integrable (random_poly f h₁)
+  have hIa : Integrable (Q A) μ := EllipsoidFitting.Graph.DerivativeFourier.Secondary.integrable_frob (random_poly f h₁)
   have hIb : Integrable (Q B) μ :=
-    energy_integrable (backtrackNormCorrection_isPolyFn hd (hd.trans_le hm) hcal f h₁)
-  have hIe : Integrable (Q E) μ := energy_integrable (semicircleCollision_isPolyFn f s)
+    EllipsoidFitting.Graph.DerivativeFourier.Secondary.integrable_frob (backtrackNormCorrection_isPolyFn hd (hd.trans_le hm) hcal f h₁)
+  have hIe : Integrable (Q E) μ := EllipsoidFitting.Graph.DerivativeFourier.Secondary.integrable_frob (semicircleCollision_isPolyFn f s)
   have hpoint v : Q E v ≤ 3*(Q A v+Q B v) := by
     have h := semicircleCollision_eq_three_sectors f h₁ v
     change E v = A v+B v at h

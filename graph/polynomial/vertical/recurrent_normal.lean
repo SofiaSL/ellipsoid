@@ -91,7 +91,7 @@ theorem normal_source_energy {d m D S T : ℕ} (hd : 0< d) {γ B : ℝ}
     exact hN.trans (mul_le_mul hc (source_slice_energy (D:=D) hd hγ hu hcal f hf hm b hb n p)
       (integral_nonneg (fun _ => frobInner_self_nonneg _)) (by dsimp only [W']; positivity))
   have htop := integral_mono_of_nonneg (Filter.Eventually.of_forall (fun v : Fin m → Fin d → ℝ =>
-    vector_energy_nonneg (normalSourceLinear v p H)))
+    EllipsoidFitting.dot_self_nonneg (normalSourceLinear v p H)))
     ((integrable_finsetSum (Finset.range (V+1)) (fun n _ => he n)).const_mul ((V+1:ℕ):ℝ))
     (Filter.Eventually.of_forall (fun v => by
       dsimp only

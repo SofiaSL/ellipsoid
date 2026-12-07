@@ -175,7 +175,7 @@ section
 namespace EllipsoidFitting.Graph.FiniteOpenDoubleGap
 variable {n : ℕ}
 
-private theorem layout_ext' {A B : Layout n}
+theorem layout_ext' {A B : Layout n}
     (hl : A.leftGap=B.leftGap) (hr : A.rightGap=B.rightGap) : A=B:=by
   cases A
   cases B

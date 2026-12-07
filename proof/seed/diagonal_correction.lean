@@ -48,10 +48,6 @@ noncomputable def unitRows {d s : ℕ} (v : Fin s → Fin d → ℝ) : Fin s →
 noncomputable def radialDeviation {d s : ℕ} (v : Fin s → Fin d → ℝ) : Fin s → ℝ :=
   fun a => 1 - (v a ⬝ᵥ v a)⁻¹
 
-private theorem frobInner_smul_right_local {d : ℕ} (c : ℝ) (A B : Mat d) :
-    frobInner A (c • B) = c * frobInner A B := by
-  rw [frobInner_comm, frobInner_smul_left, frobInner_comm B A]
-
 /-- The traceless rank-one form of a unit row is the traceless rank-one form of the row divided
 by its squared norm. -/
 theorem traceFreeRankOne_unitRows {d s : ℕ} (v : Fin s → Fin d → ℝ) (a : Fin s) :
@@ -73,7 +69,7 @@ theorem traceFreeGram_eq_radial_mul_angular {d s : ℕ} (hd : d ≠ 0) (v : Fin 
   ext a b
   rw [Matrix.mul_diagonal, Matrix.diagonal_mul, traceFreeGram_apply_eq_frob hd,
     traceFreeGram_apply_eq_frob hd, traceFreeRankOne_unitRows,
-    traceFreeRankOne_unitRows, frobInner_smul_left, frobInner_smul_right_local]
+    traceFreeRankOne_unitRows, frobInner_smul_left, EllipsoidFitting.frobInner_smul_right]
   have ha := hv a
   have hb := hv b
   field_simp

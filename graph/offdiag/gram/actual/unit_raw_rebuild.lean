@@ -31,15 +31,6 @@ open OriginalEstimatesProof
 noncomputable local instance actualErasureChartQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
-private theorem erasureSide_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  by_cases h : j=0
-  · exact Or.inl h
-  · right
-    apply Fin.ext
-    have hn : j.val≠0 := fun hh => h (Fin.ext hh)
-    have hj := j.isLt
-    omega
-
 noncomputable def gramCorePathRetainedSide {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
     (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L})
@@ -82,7 +73,7 @@ theorem gramCorePathFreshSide_equal_gap {k : ℕ} (L : FiniteDoubleGap.Layout k)
   have hnot := gramTwoCleanNeighbors_equal_gap_sample_ne L p W hmin B N hne X hneighbors hN hg
   change sx 0=0 ∧ sx 1=1
   constructor
-  · rcases erasureSide_fin_two_cases (sx 0) with h0|h0
+  · rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (sx 0) with h0|h0
     · exact h0
     · exfalso
       apply hnot
@@ -90,7 +81,7 @@ theorem gramCorePathFreshSide_equal_gap {k : ℕ} (L : FiniteDoubleGap.Layout k)
       change gramSampleEndpointClass p (FiniteDoubleGap.edgeEquiv L (.inr (0 : Fin 2)),sx 0)=X at hs
       rw [FiniteDoubleGap.edgeEquiv_left,h0] at hs
       simpa [gramSampleEndpointClass,FiniteDoubleGap.next_left,hg] using hs
-  · rcases erasureSide_fin_two_cases (sx 1) with h1|h1
+  · rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (sx 1) with h1|h1
     · exfalso
       apply hnot
       have hs := gramCorePathFreshBoundarySide_sample L p W N hN X A 1

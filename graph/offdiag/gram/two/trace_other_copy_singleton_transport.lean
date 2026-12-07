@@ -548,15 +548,13 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath
 open InitialWrapHermite OriginalEstimatesProof
 variable {n ell d m : ℕ}
-private theorem nativeSiteTerminalDegree (ell : ℕ) (u : Fin 2) :
-    retainedDegree ell (terminalBoundary ell u)=1 := rfl
 noncomputable def nativeSiteRawInsert (i : Fin (n+1)) (π : Equiv.Perm (Fin 2)) (P : NativeRaw n ell) : NativeRaw (n+1) ell :=
   if hi : i.val < n then StationaryGramSource.singletonRawInsert (retainedDegree ell) ⟨i.val,hi⟩ π P
-  else StationaryGramSource.terminalRawInsert (retainedDegree ell) (terminalBoundary ell) (nativeSiteTerminalDegree ell) π P
+  else StationaryGramSource.terminalRawInsert (retainedDegree ell) (terminalBoundary ell) (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath.terminalBoundary_degree (ell := ell)) π P
 noncomputable def nativeSiteSlotEquiv (i : Fin (n+1)) (π : Equiv.Perm (Fin 2)) :
     NativeSlots n ell⊕GramWickSlot 1≃NativeSlots (n+1) ell :=
   if hi : i.val < n then StationaryGramSource.singletonSlotEquiv (retainedDegree ell) ⟨i.val,hi⟩ π
-  else StationaryGramSource.terminalSlotEquiv (retainedDegree ell) (terminalBoundary ell) (nativeSiteTerminalDegree ell) π
+  else StationaryGramSource.terminalSlotEquiv (retainedDegree ell) (terminalBoundary ell) (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.ProtectedPath.terminalBoundary_degree (ell := ell)) π
 
 theorem nativeSiteRawInsert_old (i : Fin (n+1)) (π : Equiv.Perm (Fin 2)) (P : NativeRaw n ell) (z : NativeSlots n ell) :
     (nativeSiteRawInsert i π P).val (nativeSiteSlotEquiv i π (.inl z))=

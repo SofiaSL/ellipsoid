@@ -239,7 +239,7 @@ variable {d : ℕ}
 /-! ### Elementary helpers -/
 
 /-- `x ⬝ᵥ x ≥ 0` for real vectors. -/
-private lemma dot_self_nonneg (x : Fin d → ℝ) : 0 ≤ x ⬝ᵥ x := by
+lemma dot_self_nonneg (x : Fin d → ℝ) : 0 ≤ x ⬝ᵥ x := by
   simpa using dotProduct_star_self_nonneg x
 
 /-- `x ⬝ᵥ x > 0` for nonzero real vectors. -/

@@ -114,26 +114,17 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-private theorem endpointChart_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  by_cases h : j=0
-  · exact Or.inl h
-  · right
-    apply Fin.ext
-    have hn : j.val≠0 := fun hh => h (Fin.ext hh)
-    have hj := j.isLt
-    omega
-
 noncomputable def gramEndpointAtIndex {k : ℕ} (i : Fin k) (s : Fin 2) : GramSampleEndpoint k :=
   if s=0 then (i,0) else (gramPrevIndex i,1)
 
 @[simp] theorem gramEndpointAtIndex_index {k : ℕ} (i : Fin k) (s : Fin 2) :
     gramSampleEndpointIndex (gramEndpointAtIndex i s)=i := by
-  rcases endpointChart_fin_two_cases s with rfl|rfl <;>
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one s with rfl|rfl <;>
     simp [gramEndpointAtIndex,gramSampleEndpointIndex]
 
 @[simp] theorem gramEndpointAtIndex_side {k : ℕ} (i : Fin k) (s : Fin 2) :
     (gramEndpointAtIndex i s).2=s := by
-  rcases endpointChart_fin_two_cases s with rfl|rfl <;> simp [gramEndpointAtIndex]
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one s with rfl|rfl <;> simp [gramEndpointAtIndex]
 
 def gramCorePathGap {k : ℕ} (L : FiniteDoubleGap.Layout k) (j : Fin 2) : Fin k :=
   if j=0 then L.leftGap else L.rightGap
@@ -180,8 +171,8 @@ noncomputable def gramCorePathChartEndpointEmbedding {k : ℕ} (L : FiniteDouble
       have ho := gramCorePathChartEndpoint_ordered L s hequal
       omega
     intro i j h
-    rcases endpointChart_fin_two_cases i with rfl|rfl <;>
-      rcases endpointChart_fin_two_cases j with rfl|rfl
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one i with rfl|rfl <;>
+      rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
     · rfl
     · exact False.elim (hne h)
     · exact False.elim (hne h.symm)
@@ -204,10 +195,10 @@ theorem gramCorePathChartEndpoint_image {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (hequal : L.leftGap=L.rightGap → s 0=1 ∧ s 1=0) (j : Fin 2) :
     gramCorePathOldEndpoint L (gramCorePathChartEndpoint L s j)=
       gramOppositeEndpoint (FiniteDoubleGap.edgeEquiv L (.inr j),gramCorePathSidePerm (s j) 1) := by
-  rcases endpointChart_fin_two_cases j with rfl|rfl
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
   · change gramCorePathOldEndpoint L (gramEndpointAtIndex L.leftGap (s 0))=
       gramOppositeEndpoint (FiniteDoubleGap.left L,gramCorePathSidePerm (s 0) 1)
-    rcases endpointChart_fin_two_cases (s 0) with h0|h0
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (s 0) with h0|h0
     · have hne : L.leftGap≠L.rightGap := by
         intro hg
         have hh := (hequal hg).1
@@ -225,7 +216,7 @@ theorem gramCorePathChartEndpoint_image {k : ℕ} (L : FiniteDoubleGap.Layout k)
       rw [gramCorePathOld_prev_left]
   · change gramCorePathOldEndpoint L (gramEndpointAtIndex L.rightGap (s 1))=
       gramOppositeEndpoint (FiniteDoubleGap.right L,gramCorePathSidePerm (s 1) 1)
-    rcases endpointChart_fin_two_cases (s 1) with h1|h1
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (s 1) with h1|h1
     · rw [h1]
       simp [gramEndpointAtIndex,gramCorePathOldEndpoint,gramCorePathSidePerm_one,
         gramOppositeEndpoint,FiniteDoubleGap.next_right]
@@ -264,15 +255,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 noncomputable local instance physicalBoundaryMateQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
-private theorem physicalBoundary_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  by_cases h : j=0
-  · exact Or.inl h
-  · right
-    apply Fin.ext
-    have hn : j.val≠0 := fun hh => h (Fin.ext hh)
-    have hj := j.isLt
-    omega
-
 theorem gramCorePathFreshBoundaryIndex_edge {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
     (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L})
@@ -284,7 +266,7 @@ theorem gramCorePathFreshBoundaryIndex_edge {k : ℕ} (L : FiniteDoubleGap.Layou
     rw [hN,Finset.card_pair (FiniteDoubleGap.left_ne_right L)]
   have he : FiniteDoubleGap.edgeEquiv L (.inr j)∈gramIntrinsicCleanBlockEdges p N := by
     rw [hN]
-    rcases physicalBoundary_fin_two_cases j with rfl|rfl
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
     · rw [FiniteDoubleGap.edgeEquiv_left]
       exact Finset.mem_insert_self _ _
     · rw [FiniteDoubleGap.edgeEquiv_right]
@@ -317,7 +299,7 @@ theorem gramCorePathFreshBoundaryIndex_other {k : ℕ} (L : FiniteDoubleGap.Layo
     gramCorePathFreshBoundaryIndex L p W N hN X A (if j=0 then 1 else 0)=
       if gramCorePathFreshBoundaryIndex L p W N hN X A j=0 then 1 else 0 := by
   have hj : (if j=0 then (1 : Fin 2) else 0)≠j := by
-    rcases physicalBoundary_fin_two_cases j with rfl|rfl <;> norm_num
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl <;> norm_num
   apply EllipsoidFitting.Graph.CompressedLiftGram.corePath_fin_two_other
   exact fun h => hj (gramCorePathFreshBoundaryIndex_injective L p W N hN X A h)
 

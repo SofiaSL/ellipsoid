@@ -77,14 +77,14 @@ length is summed before any absolute value is taken. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-private theorem singletonForest_power_coeff_zero (M : PowerSeries ℝ) (γ : ℝ)
+theorem singletonForest_power_coeff_zero (M : PowerSeries ℝ) (γ : ℝ)
     (k r : ℕ) (hkr : k < r) :
     PowerSeries.coeff k ((PowerSeries.C γ*PowerSeries.X*M)^r)=0 := by
   have he : (PowerSeries.C γ*PowerSeries.X*M)^r=
       PowerSeries.X^r*(PowerSeries.C γ*M)^r := by rw [←mul_pow];congr 1;ring
   rw [he,PowerSeries.coeff_X_pow_mul',ite_eq_right (by omega)]
 
-private theorem singletonForest_subst_coeff (M F : PowerSeries ℝ) (γ : ℝ)
+theorem singletonForest_subst_coeff (M F : PowerSeries ℝ) (γ : ℝ)
     (k L : ℕ) (hk : k ≤ L) :
     PowerSeries.coeff k (F.subst (PowerSeries.C γ*PowerSeries.X*M))=
       ∑ r ∈ Finset.range (L+1),PowerSeries.coeff r F*
@@ -102,7 +102,7 @@ private theorem singletonForest_subst_coeff (M F : PowerSeries ℝ) (γ : ℝ)
   change PowerSeries.coeff r F*PowerSeries.coeff k ((PowerSeries.C γ*PowerSeries.X*M)^r)=0
   rw [singletonForest_power_coeff_zero M γ k r hkr,mul_zero]
 
-private theorem singletonForest_mul_subst_coeff (M B F : PowerSeries ℝ) (γ : ℝ) (k : ℕ) :
+theorem singletonForest_mul_subst_coeff (M B F : PowerSeries ℝ) (γ : ℝ) (k : ℕ) :
     PowerSeries.coeff k (B*F.subst (PowerSeries.C γ*PowerSeries.X*M))=
       ∑ r ∈ Finset.range (k+1),PowerSeries.coeff r F*
         PowerSeries.coeff k (B*(PowerSeries.C γ*PowerSeries.X*M)^r) := by

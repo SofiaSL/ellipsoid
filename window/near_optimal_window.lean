@@ -1388,7 +1388,7 @@ private theorem near_source_qf_failure {ε : ℝ} (S : ℕ → ℕ) {d m : ℕ} 
     · intro j hj
       have hn' : ‖evaluateFramed v (properHorizontalChain f j.val)‖ ≤ d :=
         le_of_not_gt (fun h => hn (Set.mem_iUnion.mpr ⟨j, Set.mem_iUnion.mpr ⟨hj, h⟩⟩))
-      have h := RemainingScaffold.RadialCoefficientTransfer.qfBound_of_symmetric_operatorNorm
+      have h := EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm
         (evaluateFramed_horizontal_isSymm f j.val v) hn'
       exact (h.smul _).mono (mul_le_mul_of_nonneg_right (activationCoefficients_abs_le _ _) (Nat.cast_nonneg d))
   have hγ : 0 ≤ aspect d m := by unfold aspect; positivity

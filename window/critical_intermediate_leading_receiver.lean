@@ -118,7 +118,7 @@ theorem leading_receiver_of_positive_stems {ε a : ℝ} (hε : 0 < ε) (hu : ε 
   have hs (j) : (Y j).IsSymm := familyWrap_isSymm v _ _ j
   have hJ := (qfBound_typeB v hg.1 hg.2 h.2.1 Y hs (fun i=>familyWrap_offDiag v _ _ i) L (by dsimp [R];positivity) hbase hE hT0 hT1).2
   have hplus (j : ℕ) (hj : j< L) : QFBound ((-1:ℝ)^(j+1) • Y (j+1)) ((d:ℝ)^(-a)) := by
-    have hq := qfBound_of_symmetric_operatorNorm (hs (j+1)) (h.1.1.2 j (by change j≤ L+2;omega))
+    have hq := EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm (hs (j+1)) (h.1.1.2 j (by change j≤ L+2;omega))
     simpa only [abs_pow,abs_neg,abs_one,one_pow,one_mul] using hq.smul ((-1:ℝ)^(j+1))
   have hZ : QFBound (alternatingSeries Y L) ((L:ℝ)*(d:ℝ)^(-a)+(d:ℝ)^(-(1/12:ℝ))) := by
     rw [alternatingSeries,Finset.sum_range_succ']

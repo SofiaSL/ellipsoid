@@ -70,16 +70,6 @@ def portSlot (r : F→ℕ) (l : I→ℕ) (a : Edge l) (w : Fin 4) :
     GlobalSlots (MultiWalkSource.degree r l):=
   ⟨.inr ⟨a.1,(a.2,w)⟩,⟨0,by change 0<1;omega⟩⟩
 
-omit [Fintype I] in
-theorem retainedSlot_ext {r : F→ℕ} {l : I→ℕ}
-    (z w : GlobalSlots (MultiWalkSource.degree r l)) (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w:=by
-  rcases z with ⟨z,a⟩
-  rcases w with ⟨w,b⟩
-  change z=w at hf
-  subst w
-  have he : a=b:=Fin.ext hv
-  subst b
-  rfl
 
 omit [Fintype I] in
 private theorem slotEquiv_other_port (r : F→ℕ) (l : I→ℕ) (b c : I) (hbc : b≠c)
@@ -89,7 +79,7 @@ private theorem slotEquiv_other_port (r : F→ℕ) (l : I→ℕ) (b c : I) (hbc 
         ⟨0,by change 0<1;omega⟩⟩=
       portSlot r (setLengths l b c n m)
         ⟨j,⟨e.val,by simpa only [setLengths_other l b c j n m hjb hjc] using e.isLt⟩⟩ w:=by
-  apply retainedSlot_ext
+  apply EllipsoidFitting.Graph.MultiWalkSource.TwoWalk.slot_ext
   · rfl
   · rfl
 

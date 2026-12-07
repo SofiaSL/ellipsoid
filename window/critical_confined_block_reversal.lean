@@ -18,27 +18,11 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Window.ShortCollision
 open EllipsoidFitting.Graph Quantitative OriginalEstimatesProof
 
-private theorem column_sum (t : DerivationTree) (c : Fin (Cactus.encode t).toShape.circles) :
-    (∑ s : Fin (Cactus.encode t).toShape.squares, (Cactus.encode t).toShape.index s c) =
-      if c.val < 2 then 1 else 2 := by
-  have hc : c.val < (Cactus.encode t).interior + 2 := c.isLt
-  have hcol := Cactus.encode_regularColumns t c.val
-  simp [FramedShape.column, FramedShape.value, hc] at hcol
-  simp [FramedShape.toShape]
-  convert hcol using 1; congr!
-
 private theorem boundary_cases {t : DerivationTree} (c : Fin (Cactus.encode t).toShape.circles)
     (hc : c.val < 2) :
     c = (Cactus.encode t).toShape.left ∨ c = (Cactus.encode t).toShape.right := by
   have hv : c.val = 0 ∨ c.val = 1 := by omega
   exact hv.imp (fun hv => Fin.ext hv) (fun hv => Fin.ext hv)
-
-private theorem left_ne_right (t : DerivationTree) :
-    (Cactus.encode t).toShape.left ≠ (Cactus.encode t).toShape.right := by
-  intro h
-  have hv := congrArg Fin.val h
-  change 0 = 1 at hv
-  omega
 
 /-- If all incidences of one block embed in the partner's corresponding
 coordinates with at least their original multiplicities, a common opposite
@@ -127,7 +111,7 @@ theorem block_reversed_of_incidence_embedding {k : ℕ} (ts : Fin k → Derivati
     have hh : (∑ a, B.index (s a) (c x)) = ∑ b, B.index b (c x) :=
       Function.Bijective.sum_comp ⟨s.injective, hsurj⟩ (fun b => B.index b (c x))
     simp_rw [hedge] at hh
-    rw [column_sum, column_sum, ite_eq_left hx] at hh
+    rw [EllipsoidFitting.Graph.OriginalEstimatesProof.encoded_column_sum, EllipsoidFitting.Graph.OriginalEstimatesProof.encoded_column_sum, ite_eq_left hx] at hh
     split_ifs at hh with hh' <;> omega
   let sq : Fin A.squares ≃ Fin B.squares := Equiv.ofBijective s ⟨s.injective, hsurj⟩
   let ci : Fin A.circles ≃ Fin B.circles := Equiv.ofBijective c ⟨c.injective, hcsurj⟩
@@ -146,8 +130,8 @@ theorem block_reversed_of_incidence_embedding {k : ℕ} (ts : Fin k → Derivati
         | exact (hzx (h1.trans h2.symm)).elim
         | exact (hxy (h2.trans h3.symm)).elim
     rw [← hzy, hz]
-  have hAlr := left_ne_right (ts i)
-  have hBlr := left_ne_right (ts j)
+  have hAlr := EllipsoidFitting.Graph.OriginalEstimatesProof.encoded_boundaries_ne (ts i)
+  have hBlr := EllipsoidFitting.Graph.OriginalEstimatesProof.encoded_boundaries_ne (ts j)
   have hlv (t : DerivationTree) : (Cactus.encode t).toShape.left.val < 2 := by
     change (0 : ℕ) < 2; decide
   have hrv (t : DerivationTree) : (Cactus.encode t).toShape.right.val < 2 := by

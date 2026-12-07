@@ -30,10 +30,6 @@ open OriginalEstimatesProof ProperRecursion Quantitative VerticalRawEvaluation
 
 open Quantitative ProperRecursion
 
-theorem mixed_frob_sub_left {d : ℕ} (X Y Z : Mat d) :
-    frobInner (X-Y) Z=frobInner X Z-frobInner Y Z := by
-  rw [frobInner_comm,frobInner_sub_right,frobInner_comm Z X,frobInner_comm Z Y]
-
 open OriginalEstimatesProof ProperRecursion Quantitative VerticalRawEvaluation VerticalTailVariance
 
 variable {ε : ℝ}

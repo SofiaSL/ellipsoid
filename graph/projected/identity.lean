@@ -322,21 +322,12 @@ namespace EllipsoidFitting.Graph.ProjectedIdentityRotation
 
 variable {d m : ℕ}
 
-private theorem traceRemoval_sub_left (X Y Z : Mat d) :
-    frobInner (X-Y) Z = frobInner X Z-frobInner Y Z := by
-  rw [frobInner_comm, frobInner_sub_right, frobInner_comm Z X,
-    frobInner_comm Z Y]
-
-private theorem traceRemoval_smul_right (c : ℝ) (X Y : Mat d) :
-    frobInner X (c • Y) = c*frobInner X Y := by
-  rw [frobInner_comm, frobInner_smul_left, frobInner_comm Y X]
-
 /-- Removing the scalar identity component is an exact orthogonal subtraction. -/
 theorem frobInner_remove_scalar_identity (X : Mat d) (c : ℝ) :
     frobInner (X-c • (1 : Mat d)) (X-c • (1 : Mat d)) =
       frobInner X X-2*c*X.trace+c^2*(d : ℝ) := by
-  rw [traceRemoval_sub_left, frobInner_sub_right, traceRemoval_smul_right,
-    frobInner_smul_left, frobInner_sub_right, traceRemoval_smul_right,
+  rw [EllipsoidFitting.Graph.GramRankOne.frob_sub_left, frobInner_sub_right, EllipsoidFitting.frobInner_smul_right,
+    frobInner_smul_left, frobInner_sub_right, EllipsoidFitting.frobInner_smul_right,
     frobInner_one_left, frobInner_one_right, frobInner_one_one]
   ring
 
@@ -442,16 +433,6 @@ theorem truncatedTraceFreeIdentity_entry_abs_le (v : Fin m  →  Fin d  →  ℝ
   have hab := sq_abs (truncatedTraceFreeIdentity v a b)
   nlinarith
 
-theorem frobInner_vecMulVec_self_same (z : Fin d  →  ℝ) :
-    frobInner (vecMulVec z z) (vecMulVec z z) = (z ⬝ᵥ z)^2 := by
-  rw [frobInner_eq_sum, sq, dotProduct, Finset.sum_mul_sum]
-  apply Finset.sum_congr rfl
-  intro a _
-  apply Finset.sum_congr rfl
-  intro b _
-  simp only [vecMulVec_apply]
-  ring
-
 theorem frobInner_vecMulVec_same_eq_quadratic (X : Mat d) (z : Fin d  →  ℝ) :
     frobInner X (vecMulVec z z) = z ⬝ᵥ (X *ᵥ z) := by
   simp only [frobInner_eq_sum, vecMulVec_apply, Matrix.mulVec, dotProduct,
@@ -469,7 +450,7 @@ theorem truncatedTraceFreeIdentity_quadratic_abs_le
   have hz : 0  ≤  z ⬝ᵥ z := by simpa using dotProduct_star_self_nonneg z
   have hcs := CompressedLiftGram.frobInner_sq_le_self_mul_self
     (truncatedTraceFreeIdentity v) (vecMulVec z z)
-  rw [frobInner_vecMulVec_same_eq_quadratic, frobInner_vecMulVec_self_same] at hcs
+  rw [frobInner_vecMulVec_same_eq_quadratic, EllipsoidFitting.Graph.WishartProjection.frob_rankOne_self] at hcs
   have hm := mul_le_mul_of_nonneg_right (truncatedTraceFreeIdentity_frob_le v)
     (sq_nonneg (z ⬝ᵥ z))
   have hs : |z ⬝ᵥ (truncatedTraceFreeIdentity v *ᵥ z)|^2  ≤  (64*(z ⬝ᵥ z))^2 := by

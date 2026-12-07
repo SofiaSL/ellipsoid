@@ -125,7 +125,7 @@ theorem rawEraseClean_rebuild (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
   rw [Equiv.symm_apply_apply,StationaryTwoWalkSource.rawEraseClean_rebuild,Equiv.apply_symm_apply]
 theorem finTwo_eq_rev_of_ne (u v : Fin 2) (h : u≠v) : u=v.rev:=by
   fin_cases u <;> fin_cases v <;> simp_all
-private theorem finTwoPerm_rev (η : Equiv.Perm (Fin 2)) (t : Fin 2) : η t.rev=(η t).rev:=by
+theorem finTwoPerm_rev (η : Equiv.Perm (Fin 2)) (t : Fin 2) : η t.rev=(η t).rev:=by
   apply finTwo_eq_rev_of_ne
   intro h
   have he:=η.injective h

@@ -35,15 +35,11 @@ theorem frob_sub_left (X Y Z : Mat d) :
     frobInner (X-Y) Z=frobInner X Z-frobInner Y Z := by
   rw [frobInner_comm,frobInner_sub_right,frobInner_comm Z X,frobInner_comm Z Y]
 
-private theorem frob_smul_right (a : ℝ) (X Y : Mat d) :
-    frobInner X (a • Y)=a*frobInner X Y := by
-  rw [frobInner_comm,frobInner_smul_left,frobInner_comm Y X]
-
 private theorem frob_sub_smul_one (X Y : Mat d) (a b : ℝ) :
     frobInner (X-a • (1 : Mat d)) (Y-b • (1 : Mat d))=
       frobInner X Y-b*frobInner X 1-a*frobInner 1 Y+a*b*(d : ℝ) := by
-  rw [frob_sub_left,frobInner_sub_right,frob_smul_right,frobInner_smul_left,
-    frobInner_sub_right,frob_smul_right,frobInner_one_one]
+  rw [frob_sub_left,frobInner_sub_right,EllipsoidFitting.frobInner_smul_right,frobInner_smul_left,
+    frobInner_sub_right,EllipsoidFitting.frobInner_smul_right,frobInner_one_one]
   ring
 
 /-- The direct traceless form and the fluctuation-corrected centered form

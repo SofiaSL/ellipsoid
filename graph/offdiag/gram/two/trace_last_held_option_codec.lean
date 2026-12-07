@@ -241,7 +241,7 @@ theorem reflectedPathSite_slot (I : Site n) (z : GramWickSlot (reflectedPathSite
 theorem reflectedPathSite_closed_iff (I : Site n) (P : NativeRaw n ell) :
     Closed (retainedDegree ell) (reflectedPathSite I) (nativeRawReflect P)  ↔ 
       Closed (retainedDegree ell) I P :=
-  StationaryGramSource.IntrinsicLeading.embedded_closed_iff
+  EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical.Stationary.embedded_closed_iff
     (retainedDegree ell) (retainedDegree ell) I (reflectedPathSite I) P (nativeRawReflect P)
     nativeSlotReflection.toEmbedding
     ((gramWickSlotLengthCast (reflectedPathSite_length I)).trans (gramSlotReflection I.length))

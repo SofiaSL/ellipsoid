@@ -82,7 +82,7 @@ theorem containing_outside_leading (r : F→ℕ) (fc : F→ C) (U : Setoid C)
     Function.Embedding.inl.trans (cleanSlotEquiv r B.layout).toEmbedding
   have hslot (w : GramWickSlot K.length) : slot r K w=H (slot r J (E w)) := by
     change slot r K w=cleanSlotEquiv r B.layout (.inl (slot r J (E w)))
-    apply EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.originalSlot_ext_source_leading_parser
+    apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
     · rw [cleanSlotEquiv_old_factor]
       change Sum.inr (edge K w.1.1,w.1.2)=cleanFactorEquiv B.layout (.inl (.inr (edge J (E w).1.1,(E w).1.2)))
       rw [cleanFactorEquiv_old]
@@ -185,7 +185,7 @@ theorem exists_retained_interval (r : F→ℕ) (L : FiniteOpenDoubleGap.Layout n
     omega
   refine ⟨J,hL,?_⟩
   intro w
-  apply EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [cleanSlotEquiv_old_factor]
     change Sum.inr (edge I w.1.1,w.1.2)=cleanFactorEquiv L (.inl (.inr
       (edge J (gramWickSlotLengthCast hL w).1.1,(gramWickSlotLengthCast hL w).1.2)))
@@ -392,7 +392,7 @@ theorem translated_outside_leading (r : F→ℕ) (fc : F→ C) (U : Setoid C)
     Function.Embedding.inl.trans (cleanSlotEquiv r B.layout).toEmbedding
   have hslot (w : GramWickSlot I.length) : slot r I w=H (slot r J (E w)) := by
     change slot r I w=cleanSlotEquiv r B.layout (.inl (slot r J (E w)))
-    apply EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.originalSlot_ext_source_leading_parser
+    apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
     · rw [cleanSlotEquiv_old_factor]
       change Sum.inr (edge I w.1.1,w.1.2)=
         cleanFactorEquiv B.layout (.inl (.inr (edge J (E w).1.1,(E w).1.2)))

@@ -665,12 +665,6 @@ private noncomputable def doubleLeadingAnchoredEquiv (N R : ℕ) (u v : Fin 4) :
   left_inv X:=by apply Subtype.ext;apply Subtype.ext;rfl
   right_inv X:=by apply Subtype.ext;rfl
 
-private theorem twoCopy_sum_fintype_eq {X : Type*} {FX GX : Fintype X} (f : X→ℝ) :
-    (∑x∈@Finset.univ X FX,f x)=(∑x∈@Finset.univ X GX,f x) := by
-  have h : FX=GX := Subsingleton.elim _ _
-  cases h
-  rfl
-
 /-- The two leading and two singleton readers share the SAME actual
 proper numerical word and literal held mate. This is only a repacking. -/
 theorem doubleLeadingReciprocalMass_eq_anchoredTwoCopy (N R : ℕ) (u v : Fin 4) :
@@ -682,7 +676,7 @@ theorem doubleLeadingReciprocalMass_eq_anchoredTwoCopy (N R : ℕ) (u v : Fin 4)
   unfold doubleLeadingReciprocalMass anchoredTwoCopyGaussianMass twoCopyGaussianNormalizer
   rw [←hs]
   apply congrArg (fun x : ℝ=>(d : ℝ)⁻¹^(2*(N+R+2))*x)
-  exact twoCopy_sum_fintype_eq (fun Y : DoubleLeadingResidual N R d m u v=>
+  exact EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.enumeration_sum_eq (fun Y : DoubleLeadingResidual N R d m u v=>
     (leftCrossingCount Y.val.val.1 : ℝ)⁻¹)
 
 /-- Finite Fubini uses only the two true triangle supports. It is applied

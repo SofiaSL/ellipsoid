@@ -196,7 +196,7 @@ noncomputable def factorChart (l : Fin j → ℕ) (b : Fin j) (n : ℕ) :
     StationaryGramSource.Factor (Retained l b) n ≃ SchurEndpointFactor (setLength l b n) :=
   (MultiWalkSource.OpenClean.factorEquiv l b n).trans (Equiv.sumComm _ _)
 
-private theorem sumComm_degree (L : Fin j → ℕ)
+theorem sumComm_degree (L : Fin j → ℕ)
     (f : MultiWalkSource.Factor (SchurCyclicRoot j) (Fin j) L) :
     schurEndpointDegree L ((Equiv.sumComm _ _) f) =
       MultiWalkSource.degree (endpointSourceDegree j) L f := by
@@ -284,7 +284,7 @@ theorem singleton_endpoint_mate_group (l : Fin j → ℕ) (b : Fin j) (e : Fin n
   rw [←he,StationaryGramSource.singletonRawInsert_old,slotChart_group,singleton_group_old]
   rw [←slotChart_endpoint l b n a t v,rawChart_mate,slotChart_group]
 
-private theorem crosses_iff_endpoint_mates (L : Fin j → ℕ) (P : SchurEndpointRawPairing L) :
+theorem crosses_iff_endpoint_mates (L : Fin j → ℕ) (P : SchurEndpointRawPairing L) :
     EverySchurEndpointGroupCrosses P ↔
       ∀a : Fin j,∃t v : Fin 2,
         schurEndpointGroup L (P.val (endpointSlot L a t v)).1 ≠ some a := by

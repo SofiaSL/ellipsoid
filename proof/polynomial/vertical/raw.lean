@@ -168,7 +168,7 @@ theorem rawInputEntry_nonneg {d m : ℕ} (H : FramedCombination) (v : Fin m → 
     (L : ℕ) (j : Fin (L+1)) : 0≤ rawInputEntry H v γ L j := by
   unfold rawInputEntry
   exact add_nonneg (add_nonneg (add_nonneg (add_nonneg (frobInner_self_nonneg _)
-    (vector_energy_nonneg _)) (frobInner_self_nonneg _)) (frobInner_self_nonneg _)) (frobInner_self_nonneg _)
+    (EllipsoidFitting.dot_self_nonneg _)) (frobInner_self_nonneg _)) (frobInner_self_nonneg _)) (frobInner_self_nonneg _)
 
 theorem rawInputEntry_integrable {d m : ℕ} (H : FramedCombination) (hH : H∈horizontalSpace) (γ : ℝ) (L : ℕ) (j : Fin (L+1)) :
     Integrable (fun v => rawInputEntry H v γ L j) (gaussianSample d m) := by
@@ -285,7 +285,7 @@ private theorem component_le_entry {d m : ℕ} (H : FramedCombination) (v : Fin 
   intro E
   unfold rawInputEntry at hj
   obtain ⟨hf,hn,hz,hp,hb⟩ := And.intro (frobInner_self_nonneg (finiteCoefficientComponent H v γ L j))
-    (And.intro (vector_energy_nonneg (normalComponent H v L j)) (And.intro (frobInner_self_nonneg (centeredComponent H v L j))
+    (And.intro (EllipsoidFitting.dot_self_nonneg (normalComponent H v L j)) (And.intro (frobInner_self_nonneg (centeredComponent H v L j))
     (And.intro (frobInner_self_nonneg (principalCreatedSource H v j)) (frobInner_self_nonneg (centeredDefectSource H v j)))))
   dsimp only [E]
   exact ⟨by linarith,by linarith,by linarith,by linarith,by linarith⟩

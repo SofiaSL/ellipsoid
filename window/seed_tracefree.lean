@@ -66,7 +66,7 @@ private theorem averaged_bad_majorant {d m : ℕ} (hd : 2 ≤ d) (v : Fin m → 
   have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hann : 0 ≤ ((d:ℝ)-1)/N := div_nonneg (by linarith) hN.le
   have hq (π) : QFBound ((R π)^2) (‖R π‖^2) :=
-    RadialCoefficientTransfer.qfBound_of_symmetric_operatorNorm ((hsym π).pow 2) (norm_pow_le' _ (by decide))
+    EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm ((hsym π).pow 2) (norm_pow_le' _ (by decide))
   have hg : QFBound (diagResidualAverage v) (((d:ℝ)-1)/N*S) :=
     (abs_of_nonneg hann) ▸ ((QFBound.sum Finset.univ (fun π _ => hq π)).smul (((d:ℝ)-1)/N))
   have hrad := lt_of_not_ge (fun hh => hbad (hg.mono hh))

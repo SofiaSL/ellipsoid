@@ -70,7 +70,7 @@ theorem projected_created_sub_aspect {d m L : ℕ} (v : Fin m → Fin d → ℝ)
     intro j hj
     have ho : ‖Y (j+1)‖≤ r := (sq_le_sq₀ (norm_nonneg _) hr).mp (hh (.inr ⟨j,hj⟩))
     simpa only [abs_pow,abs_neg,abs_one,one_pow,one_mul] using
-      (qfBound_of_symmetric_operatorNorm (hs _) ho).smul ((-1:ℝ)^(j+1))
+      (EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm (hs _) ho).smul ((-1:ℝ)^(j+1))
   have hγ : |1-γ|≤1 := by rw [abs_of_nonneg (by linarith only [hu] : 0≤1-γ)];linarith only [hg]
   have hZ : QFBound ((1-γ) • Z) ((L:ℝ)*r) := (hz.smul _).mono
     ((mul_le_mul_of_nonneg_right hγ (by positivity)).trans_eq (one_mul _))

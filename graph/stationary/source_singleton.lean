@@ -518,11 +518,11 @@ theorem singletonCircleCollapse_new (e : Fin n) (π : Equiv.Perm (Fin 2)) (u : F
   rw [←h]
   simp only [singletonCircleCollapse,Equiv.symm_apply_apply]
 
-private theorem singletonFactorCircle_outgoing (c : F→ C) {k : ℕ} (a : Fin k) (u : Fin 2) :
+theorem singletonFactorCircle_outgoing (c : F→ C) {k : ℕ} (a : Fin k) (u : Fin 2) :
     factorCircle c k (.inr (gramOutgoingSlot a u).1)=.inr (a,u):=by
   fin_cases u <;> rfl
 
-private theorem singletonFactorCircle_incoming (c : F→ C) {k : ℕ} (a : Fin k) (u : Fin 2) :
+theorem singletonFactorCircle_incoming (c : F→ C) {k : ℕ} (a : Fin k) (u : Fin 2) :
     factorCircle c k (.inr (gramIncomingSlot a u).1)=.inr (a,u):=by
   fin_cases u <;> norm_num [factorCircle,gramIncomingSlot,gramCoordinateRightFactor,
     gramCoordinateFlipFactor,gramCoordinateLeftFactor,gramFactorSlot]

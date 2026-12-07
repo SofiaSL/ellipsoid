@@ -407,7 +407,6 @@ theorem calibrated_measured_stem_gates {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
       simpa only [sq_abs,←pow_mul,←measuredTerminal_eval] using hh)
 
 open GramRankOne
-open private frobInner_smul_right from graph.gram_positive_rank_one_decomposition
 
 open MPInverse
 

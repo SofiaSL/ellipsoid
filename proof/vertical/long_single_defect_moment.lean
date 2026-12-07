@@ -242,12 +242,6 @@ theorem jointCreated_rootDefect_squareSlice (H : FramedCombination)
         jointCreatedOperator (stemSourcePolynomial (framedSquareSlice H n) j) := by
   rw [rootReturnDefectPolynomial_squareSlice H hrow hcol, map_smul]
 
-private theorem stem_succ_eq (τ : FramedShape) (j : ℕ) :
-    FramedShape.stem (j+1) τ = FramedShape.stem j τ.wrap := by
-  induction j with
-  | zero => rfl
-  | succ j ih => change (FramedShape.stem (j+1) τ).wrap = (FramedShape.stem j τ.wrap).wrap; rw [ih]
-
 theorem stemSourcePolynomial_eq_sourceMap (H : FramedCombination) (j : ℕ) :
     stemSourcePolynomial (d:=d) (m:=m) H j =
       framedPolynomial d m (sourceMap H (FreshBoundaryCovariance.boundarySourceDepth j)) := by
@@ -256,7 +250,7 @@ theorem stemSourcePolynomial_eq_sourceMap (H : FramedCombination) (j : ℕ) :
   simp only [Finsupp.linearCombination_apply,Finsupp.sum,stemSourcePolynomial]
   cases j with
   | zero => rfl
-  | succ j => simp only [FreshBoundaryCovariance.boundarySourceDepth,Function.comp_apply,sourceShape,stem_succ_eq]
+  | succ j => simp only [FreshBoundaryCovariance.boundarySourceDepth,Function.comp_apply,sourceShape,EllipsoidFitting.Graph.VerticalLongNormalOccupied.root_stem_succ]
 
 noncomputable def centeredDefectSourceLinear (v : Fin m → Fin d → ℝ) (j : ℕ) :
     FramedCombination →ₗ[ℝ] Mat d :=

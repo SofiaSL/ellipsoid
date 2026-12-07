@@ -33,7 +33,7 @@ namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
 open Quantitative ProperRecursion HorizontalJoin
 
-private theorem poly_sub {d m : ℕ}
+theorem poly_sub {d m : ℕ}
     {f g : (Fin m → Fin d → ℝ) → ℝ} (hf : IsPolyFn f) (hg : IsPolyFn g) :
     IsPolyFn (fun v => f v-g v) := by
   simpa only [sub_eq_add_neg,neg_mul,one_mul] using hf.add (hg.smul (-1))

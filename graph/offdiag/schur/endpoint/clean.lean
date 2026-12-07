@@ -371,12 +371,6 @@ noncomputable def stateResidualSectorKernel (X : State j N)
   if Cross X ∧ AllNoLeading (endpointSourceDegree j) X.length X.raw
   then stateSignedSectorKernel X S d m else 0
 
-private theorem fresh_card : Nat.card (TwoTraceLeading.FlatTwoPath.CleanNumeric.Fresh d m)=m*d.descFactorial 2 := by
-  change Nat.card (Fin m × (Fin 2 ↪ Fin d))=m*d.descFactorial 2
-  rw [Nat.card_prod,Nat.card_fin]
-  congr 1
-  rw [Nat.card_eq_fintype_card,Fintype.card_embedding_eq,Fintype.card_fin,Fintype.card_fin]
-
 /-- Both actual incidences contribute one edge, even in the OPEN branch.
 This is not a copywise independent profile assumption. -/
 private theorem unitEquiv_total_length (X : State j N) (i : Fin N)
@@ -411,7 +405,7 @@ theorem unitEquiv_signedSectorKernel (X : State j N) (S : Finset (Fin j))
   have hcard :
       (Nat.card (Numeric ((unitEquiv i) (π,X)).val S d m) : ℝ)=
         (Nat.card (Numeric X S d m) : ℝ)*(m : ℝ)*(d.descFactorial 2 : ℝ) := by
-    rw [unitEquiv_numeric_card,fresh_card,Nat.cast_mul,Nat.cast_mul]
+    rw [unitEquiv_numeric_card,EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.FlatTwoPath.CleanNumeric.fresh_card,Nat.cast_mul,Nat.cast_mul]
     ring
   have hpow : 2*((∑b : Fin j,((unitEquiv i) (π,X)).val.length b)+j)=
       2*((∑b : Fin j,X.length b)+j)+4 := by

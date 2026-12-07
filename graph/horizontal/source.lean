@@ -86,7 +86,7 @@ namespace EllipsoidFitting.Graph.HorizontalSourceMoments
 open Quantitative ProperRecursion OriginalEstimatesProof OriginalEstimatesProof.CorePhysical
 open VerticalMPCollision
 
-private theorem qfBound_of_symmetric_norm {n : ℕ} {M : Mat n} {B : ℝ}
+theorem qfBound_of_symmetric_norm {n : ℕ} {M : Mat n} {B : ℝ}
     (hM : M.IsSymm) (hB : ‖M‖ ≤ B) : QFBound M B := by
   by_cases hn : n=0
   · subst n

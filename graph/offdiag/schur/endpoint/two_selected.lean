@@ -47,16 +47,11 @@ noncomputable def factorChart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n
       SchurEndpointFactor (setLengths l b c n k) :=
   (MultiWalkSource.TwoWalk.factorEquiv l b c hbc n k).trans (Equiv.sumComm _ _)
 
-private theorem sumComm_degree (L : Fin j → ℕ)
-    (f : MultiWalkSource.Factor (SchurCyclicRoot j) (Fin j) L) :
-    schurEndpointDegree L ((Equiv.sumComm _ _) f)=
-      MultiWalkSource.degree (endpointSourceDegree j) L f := by cases f <;> rfl
-
 theorem factorChart_degree (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ)
     (f : StationaryTwoWalkSource.Factor (RetainedFactor l b c) n k) :
     schurEndpointDegree (setLengths l b c n k) (factorChart l b c hbc n k f)=
       StationaryTwoWalkSource.degree (retainedDegree l b c) n k f :=
-  (sumComm_degree (setLengths l b c n k) _).trans
+  (EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.sumComm_degree (setLengths l b c n k) _).trans
     (MultiWalkSource.TwoWalk.factorEquiv_degree (endpointSourceDegree j) l b c hbc n k f)
 
 noncomputable def slotChart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ) :

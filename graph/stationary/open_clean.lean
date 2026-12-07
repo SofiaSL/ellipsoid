@@ -470,16 +470,6 @@ theorem containsEdge_iff (I : LeadingInterval.Site N) (e : Fin N) :
     change I.start+(e.val-I.start)=e.val
     omega
 
-private theorem originalSlot_ext {r : F→ℕ} {M : ℕ}
-    (z w : GlobalSlots (degree r M)) (hf : z.1=w.1) (hv : z.2.val=w.2.val) : z=w := by
-  rcases z with ⟨z,a⟩
-  rcases w with ⟨w,b⟩
-  change z=w at hf
-  subst w
-  have he : a=b := Fin.ext hv
-  subst b
-  rfl
-
 /-- Every actual mate of a Gaussian factor on a closed interval remains
 on an actual edge of that same interval. -/
 theorem closed_mate_contains (r : F→ℕ) (I : LeadingInterval.Site N)
@@ -490,7 +480,7 @@ theorem closed_mate_contains (r : F→ℕ) (I : LeadingInterval.Site N)
   obtain ⟨i,hi⟩:=he
   let w : GramWickSlot I.length:=⟨(i,u),0⟩
   have hw : LeadingInterval.slot r I w=z := by
-    apply originalSlot_ext
+    apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
     · change Sum.inr (LeadingInterval.edge I i,u)=z.1
       rw [hi,hz]
     · have hd : degree r N z.1=1 := congrArg (degree r N) hz

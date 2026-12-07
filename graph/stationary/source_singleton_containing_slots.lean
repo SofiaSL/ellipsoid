@@ -29,15 +29,6 @@ open InitialWrapHermite CompressedLiftGram
 namespace LeadingInterval
 open VerticalRootPairGramWick.FreeInterval VerticalRootPairGramWick.FreeLinearInterval
 variable {F C : Type} {n : ℕ}
-private theorem rawOriginalSlot_ext {dgr : F → ℕ} {L : ℕ} (z w : GlobalSlots (degree dgr L))
-    (hf : z.1=w.1) (ho : z.2.val=w.2.val) : z=w:=by
-  rcases z with ⟨f,a⟩
-  rcases w with ⟨g,b⟩
-  change f=g at hf
-  subst g
-  have he : a=b:=Fin.ext ho
-  subst b
-  rfl
 
 section Actual
 variable (dgr : F → ℕ) (fc : F → C) (V : Setoid C) (P : RawPairing dgr n) (hp : GramProper dgr fc V P)
@@ -167,7 +158,7 @@ theorem forestRetainedSlotMap_range_iff (z : GlobalSlots (degree dgr n)) :
   | inr f=>
     rcases f with ⟨e,u⟩
     have hz : (⟨.inr (e,u),a⟩ : GlobalSlots (degree dgr n))=gramSlot dgr e u:=by
-      apply rawOriginalSlot_ext
+      apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
       · rfl
       · have ha:=a.isLt
         change a.val < 1 at ha
@@ -189,7 +180,7 @@ theorem forestRetainedSlotMap_range_iff (z : GlobalSlots (degree dgr n)) :
         fun hh=>h ((removed_gramSlot_port_iff dgr fc V P hp e 0 u).mp hh)
       obtain ⟨i,hi⟩:=(forestRetainedEmbedding_range_iff dgr fc V P hp e).mpr hn
       refine ⟨gramSlot dgr i u,?_⟩
-      apply rawOriginalSlot_ext
+      apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
       · change Sum.inr (forestRetainedEmbedding dgr fc V P hp i,u)=Sum.inr (e,u)
         rw [hi]
       · rfl

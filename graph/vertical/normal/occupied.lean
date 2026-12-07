@@ -427,9 +427,6 @@ noncomputable def normalComponent (H : FramedCombination) (v : Fin m → Fin d �
     (N : ℕ) (j : Fin (N + 1)) : Fin m → ℝ :=
   if j.val = 0 then signedNormalOccupiedSampleWeight H v else normalStemSampleWeight H v (j.val - 1)
 
-theorem vector_energy_nonneg (w : Fin m → ℝ) : 0 ≤ w ⬝ᵥ w :=
-  Finset.sum_nonneg (fun _ _ => mul_self_nonneg _)
-
 theorem frob_neg_self (M : Mat d) : frobInner (-M) (-M) = frobInner M M := by
   simp only [frobInner_eq_sum, Matrix.neg_apply, neg_mul_neg]
 
@@ -463,11 +460,11 @@ theorem normalOccupiedRawResponse_frob_le_component_sum
       (4 * primitiveFrobConstant ^ 2) * (N + 1 : ℝ) ^ 4 *
         ∑ j : Fin (N + 1), normalComponent H v N j ⬝ᵥ normalComponent H v N j := by
   let B : ℝ := ∑ j : Fin (N + 1), normalComponent H v N j ⬝ᵥ normalComponent H v N j
-  have hB : 0 ≤ B := Finset.sum_nonneg (fun _ _ => vector_energy_nonneg _)
+  have hB : 0 ≤ B := Finset.sum_nonneg (fun _ _ => EllipsoidFitting.dot_self_nonneg _)
   have hi : frobInner (normalInitial H v) (normalInitial H v) ≤ 4 * B := by
     have hs := Finset.single_le_sum (s := Finset.univ)
       (f := fun j : Fin (N + 1) => normalComponent H v N j ⬝ᵥ normalComponent H v N j)
-      (fun _ _ => vector_energy_nonneg _) (Finset.mem_univ (0 : Fin (N + 1)))
+      (fun _ _ => EllipsoidFitting.dot_self_nonneg _) (Finset.mem_univ (0 : Fin (N + 1)))
     have hvec : signedNormalOccupiedSampleWeight H v ⬝ᵥ signedNormalOccupiedSampleWeight H v ≤ B := by
       simpa only [B, normalComponent, Fin.val_zero, ite_true] using hs
     rw [normalInitial, frob_neg_self]
@@ -477,7 +474,7 @@ theorem normalOccupiedRawResponse_frob_le_component_sum
     let j : Fin (N + 1) := ⟨r + 1, by omega⟩
     have hs := Finset.single_le_sum (s := Finset.univ)
       (f := fun j : Fin (N + 1) => normalComponent H v N j ⬝ᵥ normalComponent H v N j)
-      (fun _ _ => vector_energy_nonneg _) (Finset.mem_univ j)
+      (fun _ _ => EllipsoidFitting.dot_self_nonneg _) (Finset.mem_univ j)
     have hvec : normalStemSampleWeight H v r ⬝ᵥ normalStemSampleWeight H v r ≤ B := by
       simpa only [B, normalComponent, j, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel] using hs
     rw [normalForcing, frob_neg_self]

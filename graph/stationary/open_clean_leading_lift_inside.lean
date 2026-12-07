@@ -162,14 +162,6 @@ theorem restrictToSite_endpointIndex_val (B : Boundary n) (J : Site n)
     (B.endpoint j).1.val+(B.endpoint j).2.val-J.start
   omega
 
-private theorem layout_ext {k : ℕ} (L M : Layout k)
-    (hl : L.leftGap=M.leftGap) (hr : L.rightGap=M.rightGap) : L=M := by
-  cases L
-  cases M
-  cases hl
-  cases hr
-  rfl
-
 theorem restrictToCompressed_layout (B : Boundary n) (I : Site (n+2))
     (h0 : ContainsEdge I (left B.layout)) (h1 : ContainsEdge I (right B.layout))
     (hgap : B.layout.leftGap≠B.layout.rightGap)
@@ -177,7 +169,7 @@ theorem restrictToCompressed_layout (B : Boundary n) (I : Site (n+2))
       (ContainingInterval.compressedSite B.layout I h0 h1 hgap) (B.endpoint j).1) :
     (B.restrictToSite (ContainingInterval.compressedSite B.layout I h0 h1 hgap) hB).layout=
       ContainingInterval.localLayout B.layout I h0 h1 hgap := by
-  apply layout_ext
+  apply EllipsoidFitting.Graph.FiniteOpenDoubleGap.layout_ext'
   · apply Fin.ext
     exact restrictToSite_endpointIndex_val B _ hB 0
   · apply Fin.ext
@@ -271,7 +263,7 @@ private theorem inside_slot_old
   let J:=compressedSite B.layout I h0 h1 hgap
   let L:=(B.restrictToSite J hB).layout
   let hl:=compressedSite_length B.layout I h0 h1 hgap
-  apply EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [cleanSlotEquiv_old_factor]
     change Sum.inr (edge I (gramWickSlotLengthCast hl (gramOpenCleanOriginalSlotEquiv L (.inl z))).1.1,
       (gramWickSlotLengthCast hl (gramOpenCleanOriginalSlotEquiv L (.inl z))).1.2)=
@@ -300,7 +292,7 @@ private theorem inside_slot_new (z : GramWickSlot 2) :
   let J:=compressedSite B.layout I h0 h1 hgap
   let L:=(B.restrictToSite J hB).layout
   let hl:=compressedSite_length B.layout I h0 h1 hgap
-  apply EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.originalSlot_ext_source_leading_parser
+  apply EllipsoidFitting.Graph.StationaryGramSource.terminalSlot_ext
   · rw [cleanSlotEquiv_new_factor,cleanFactorEquiv_new]
     change Sum.inr (edge I (gramWickSlotLengthCast hl (gramOpenCleanOriginalSlotEquiv L (.inr z))).1.1,
       (gramWickSlotLengthCast hl (gramOpenCleanOriginalSlotEquiv L (.inr z))).1.2)=

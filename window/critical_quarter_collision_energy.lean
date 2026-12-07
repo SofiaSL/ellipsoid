@@ -17,7 +17,7 @@ open private initial_volume_of_cutoff from window.critical_escape_uncentered_edg
 open private suffix_fourth_le_bounded_add_volume from window.critical_escape_localized_tail
 open private suffix_low_le_volume_strata from window.critical_escape_anchored_edge
 open private young_pair from window.critical_horizontal_pair
-open private energy_integrable energy_three backtrack_budget from window.critical_window_tasks
+open private energy_three backtrack_budget from window.critical_window_tasks
 
 /-- A fourth trace estimate gives an energy estimate through the ambient dimension
 and a free scalar. Both integrals are against the original Gaussian law. -/
@@ -25,7 +25,7 @@ private theorem energy_from_fourth {d m : ℕ} (A : (Fin m → Fin d → ℝ) �
     (hA : ∀ i j, IsPolyFn (fun v => A v i j)) {T : ℝ} (r : ℝ)
     (hT : (∫ v, (((A v)*(A v).transpose)^2).trace ∂gaussianSample d m) ≤ T) :
     2*r*(∫ v, frobInner (A v) (A v) ∂gaussianSample d m) ≤ r^2*d+T := by
-  have hI := energy_integrable hA
+  have hI := EllipsoidFitting.Graph.DerivativeFourier.Secondary.integrable_frob hA
   have hJ : Integrable (fun v => (((A v)*(A v).transpose)^2).trace) (gaussianSample d m) := by
     apply (IsPolyFn.trace_pow (fun i j => ?_) 2).integrable
     simp only [Matrix.mul_apply,Matrix.transpose_apply]

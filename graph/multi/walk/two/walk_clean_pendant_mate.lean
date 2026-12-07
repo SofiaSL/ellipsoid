@@ -32,14 +32,6 @@ open CompressedLiftGram.SchurSourcePhysical.TwoWalk (setLengths cleanOldEdge cle
   cleanFreshEdge cleanFreshEdge_zero cleanFreshEdge_one)
 variable {F I : Type} [Fintype I] {n k : ℕ}
 
-omit [Fintype I] in
-private theorem reference_edge_ext {l : I→ℕ} {a d : Edge l}
-    (hc : a.1=d.1) (hp : a.2.val=d.2.val) : a=d:=by
-  rcases a with ⟨a,x⟩
-  rcases d with ⟨d,y⟩
-  change a=d at hc
-  subst d
-  exact congrArg (Sigma.mk a) (Fin.ext hp)
 
 section Reference
 variable (r : F→ℕ) (l l' : I→ℕ) (b c : I) (hbc : b≠c)
@@ -52,11 +44,11 @@ omit [Fintype I] in
 theorem cleanOldEdge_lengthCast (a : Edge (setLengths l b c n k)) :
     edgeLengthCast hup (cleanOldEdge l b c hbc p q a)=
       cleanOldEdge l' b c hbc p q (edgeLengthCast hlow a):=by
-  apply reference_edge_ext
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index
   · rw [edgeLengthCast_copy]
     change a.1=(edgeLengthCast hlow a).1
     rw [edgeLengthCast_copy]
-  rw [edgeLengthCast_position]
+  rw [EllipsoidFitting.Graph.MultiWalkSource.edgeLengthCast_index]
   rcases a with ⟨j,a⟩
   change (cleanOldEdgeFiber l b c hbc p q j a).val=
     (cleanOldEdgeFiber l' b c hbc p q j (Fin.cast (congrFun hlow j) a)).val
@@ -325,8 +317,6 @@ open InitialWrapHermite CompressedLiftGram
 open CompressedLiftGram.SchurSourcePhysical (gramChronologicalNeighbor gramChronologicalNeighbor_ne)
 open CompressedLiftGram.SchurSourcePhysical.TwoWalk (setLengths cleanSelectedOriginalEdge)
 variable {F R I : Type} [Fintype R] [Fintype I] {n k : ℕ}
-private theorem finTwo_zero_or_one (u : Fin 2) : u=0 ∨u=1:=by
-  fin_cases u <;> simp
 section Pendant
 variable (ρ : F→ℕ) (α : F→ Attachment R I) (l : I→ℕ) (b c : I) (hbc : b≠c)
   (e : Fin n) (f : Fin k) (side : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2))
@@ -440,7 +430,7 @@ theorem clean_pendant_fresh_old_step_iff (j : Fin 2) (a : CleanEdge ρ low P₀)
     let u : Fin 2:=(gramCorePathSidePerm (side j)).symm t
     have ht : t=gramCorePathSidePerm (side j) u:=(Equiv.apply_symm_apply _ _).symm
     rw [ht] at hr hG
-    rcases finTwo_zero_or_one u with hu|hu
+    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one u with hu|hu
     · rw [hu] at hr hG
       rw [clean_fresh_end_row_state ρ α l b c hbc e f side π P j 0] at hr
       simp only [ite_true] at hr
@@ -498,7 +488,7 @@ theorem clean_pendant_fresh_step_false (i j : Fin 2) :
   rw [ht,hv,clean_fresh_end_row_state ρ α l b c hbc e f side π P i u,
     clean_fresh_end_row_state ρ α l b c hbc e f side π P j v] at hr
   have hij : i≠j:=fun he=>hne (congrArg (fun z=>E (.inr z)) he)
-  rcases finTwo_zero_or_one u with hu|hu <;> rcases finTwo_zero_or_one v with hw|hw
+  rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one u with hu|hu <;> rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one v with hw|hw
     <;> simp only [hu,hw,ite_true,show (1 : Fin 2)≠0 by decide,ite_false] at hr
   · exact hij (selectedRow_injective ρ α l b c hbc e f side
       (oldRowMap_injective (R:=R) l b c hbc e f hr))

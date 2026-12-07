@@ -334,12 +334,6 @@ theorem random_poly {d m s : ℕ} (f : DerivationTree →₀ ℝ) (hs : 0< s) (i
     (randomCollisionLevel_isPolyFn (d:=d) (m:=m) (n:=n) f false i j).add
       (randomCollisionLevel_isPolyFn (d:=d) (m:=m) (n:=n) f true i j)
 
-private theorem energy_integrable {d m : ℕ} {X : (Fin m → Fin d → ℝ) → Mat d}
-    (hX : ∀ i j, IsPolyFn (fun v => X v i j)) :
-    Integrable (fun v => frobInner (X v) (X v)) (gaussianSample d m) := by
-  simp only [frobInner_eq_sum]
-  exact (IsPolyFn.sum _ fun i _ => IsPolyFn.sum _ fun j _ => (hX i j).mul (hX i j)).integrable
-
 private theorem backtrack_budget {ε : ℝ} (hε : 0<ε) (hu : ε<1/2) (C : ℝ) (hC : 0< C) :
     ∀ᶠ d : ℕ in atTop, ∀ s : ℕ, s≤2*(12*degree ε d+2) → C*(s:ℝ)^2/d ≤ 1 := by
   have ht := (pow_div_dimension hu 2 (t:=1) (by unfold exponent; push_cast; linarith)).trans_tendsto

@@ -322,14 +322,6 @@ private theorem boundaryForcingOf_add_fullFresh (H : FramedCombination) (B C : F
     boundaryForcingOf H (fun τ=>B τ+C τ) n=boundaryForcingOf H B n+boundaryForcingOf H C n := by
   cases n <;> simp only [boundaryForcingOf,smul_add,Finset.sum_add_distrib] <;> abel
 
-private theorem forcingPrimitive_add_fullFresh (i j : Mat d) (E F : ℕ → Mat d) (n : ℕ) :
-    forcingPrimitive (i+j) (fun r=>E r+F r) n=forcingPrimitive i E n+forcingPrimitive j F n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [forcingPrimitive_succ,ih,forcingPrimitive_succ,forcingPrimitive_succ]
-    abel
-
 private theorem fullFreshSectorResponse_add (H : FramedCombination)
     (v : Fin m → Fin d → ℝ) (γ : ℝ) (T : ℕ) (B C : FramedShape → Mat d) :
     fullFreshSectorResponse H v γ T (fun τ=>B τ+C τ)=
@@ -338,7 +330,7 @@ private theorem fullFreshSectorResponse_add (H : FramedCombination)
       fun n=>boundaryForcingOf H B n+boundaryForcingOf H C n :=
     funext (boundaryForcingOf_add_fullFresh H B C)
   simp only [fullFreshSectorResponse,boundaryInitialOf_add_fullFresh,he,
-    rawPrimitiveConvolution,forcingPrimitive_add_fullFresh,map_add,smul_add,Finset.sum_add_distrib]
+    rawPrimitiveConvolution,EllipsoidFitting.Graph.VerticalLongFiniteCoefficients.forcingPrimitive_add,map_add,smul_add,Finset.sum_add_distrib]
 
 /-- The full fresh response has exactly the original leading boundary,
 pair remainder and other-fresh profiles, at the same primitive cutoff. -/

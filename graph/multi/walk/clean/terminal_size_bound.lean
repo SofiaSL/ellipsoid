@@ -170,14 +170,6 @@ theorem cleanStrandFirstEdge_injective : Function.Injective (cleanStrandFirstEdg
     ((congrArg (Quotient.mk (cleanStrandSetoid r α l P)) h).trans
       (cleanStrandFirstEdge_class r α l P s))
 
-omit [Fintype I] in
-private theorem edge_ext_copy_index {a b : Edge l} (hc : a.1=b.1)
-    (hp : a.2.val=b.2.val) : a=b := by
-  rcases a with ⟨i,e⟩
-  rcases b with ⟨j,f⟩
-  change i=j at hc
-  subst j
-  exact congrArg (Sigma.mk i) (Fin.ext hp)
 
 noncomputable def originalPredecessor (a : Edge l) (_ha : a.2.val≠0) : Edge l:=
   ⟨a.1,⟨a.2.val-1,by have hi:=a.2.isLt;omega⟩⟩
@@ -191,7 +183,7 @@ theorem originalPredecessor_neighbor (a : Edge l) (ha : a.2.val≠0) :
   simp only [gramChronologicalNeighbor,show (1 : Fin 2)≠0 by decide,ite_false]
   split_ifs with h
   · apply congrArg some
-    apply edge_ext_copy_index l
+    apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index l
     · rfl
     · exact hp
   · exact (h hlt).elim
@@ -254,7 +246,7 @@ theorem cleanStrandStartCode_injective : Function.Injective (cleanStrandStartCod
     hq.trans ((congrArg (cleanStartCodeCoordinates r α l P) hs).trans ht.symm)
   apply cleanStrandFirstEdge_injective r α l P
   apply Subtype.ext
-  exact edge_ext_copy_index l (congrArg Prod.fst he) (congrArg Prod.snd he)
+  exact EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index l (congrArg Prod.fst he) (congrArg Prod.snd he)
 
 end Code
 end EllipsoidFitting.Graph.MultiWalkSource

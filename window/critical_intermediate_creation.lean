@@ -112,7 +112,7 @@ theorem calibrated_signed_created_good {ε : ℝ} (hε : 0 < ε) (hu : ε < 1/2)
   apply ((hi.div_const (r^4)).measure_le_integral (.of_forall fun _ => by positivity)
     (s:={v | ¬QFBound (X v) r}) (fun v hv => (one_le_div (pow_pos hr 4)).mpr
       (pow_le_pow_left₀ hr.le (le_of_lt (lt_of_not_ge fun hn => hv
-        (RadialCoefficientTransfer.qfBound_of_symmetric_operatorNorm (signedCreated_symm H v L) hn))) 4))).trans
+        (EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm (signedCreated_symm H v L) hn))) 4))).trans
   rw [integral_div]
   apply ENNReal.ofReal_le_ofReal
   apply (div_le_div_of_nonneg_right hm (pow_pos hr 4).le).trans

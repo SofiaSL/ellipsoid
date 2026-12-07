@@ -268,31 +268,13 @@ theorem nativeGap_endpoint_mate_group (g total n : ℕ) (hg : g ≤ n+1)
   rw [←EndpointInterior.slotChart_endpoint l b n a t v,EndpointInterior.rawChart_mate,
     EndpointInterior.slotChart_group]
 
-private theorem nativeCrosses_iff_endpoint_mates (L : Fin j→ℕ) (P : SchurEndpointRawPairing L) :
-    EverySchurEndpointGroupCrosses P ↔∀a : Fin j,∃t v : Fin 2,
-      schurEndpointGroup L (P.val (endpointSlot L a t v)).1 ≠ some a := by
-  constructor
-  · intro h a
-    obtain ⟨⟨f,v⟩,hf,hout⟩ := h a
-    cases f with
-    | inl f=>change (none : Option (Fin j))=some a at hf;cases hf
-    | inr f=>
-      rcases f with ⟨c,t⟩
-      change some c=some a at hf
-      have hc : c=a := Option.some.inj hf
-      subst c
-      exact ⟨t,v,hout⟩
-  · intro h a
-    obtain ⟨t,v,hout⟩ := h a
-    exact ⟨endpointSlot L a t v,rfl,hout⟩
-
 theorem nativeGap_crosses_iff (g total n : ℕ) (hg : g ≤ n+1)
     (A : IndependentLeadingGapArray g total)
     (P : StationaryGramSource.RawPairing (EndpointInterior.retainedDegree l b) n) :
     EverySchurEndpointGroupCrosses (EndpointInterior.rawChart l b (n+total)
       (leadingRawGapArrayInsert (EndpointInterior.retainedDegree l b) g total n hg A P)) ↔
       EverySchurEndpointGroupCrosses (EndpointInterior.rawChart l b n P) := by
-  rw [nativeCrosses_iff_endpoint_mates,nativeCrosses_iff_endpoint_mates]
+  rw [EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates,EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates]
   simp_rw [nativeGap_endpoint_mate_group]
 
 private theorem nativeRawLengthCast_crosses_iff {n n' : ℕ} (h : n=n')
@@ -352,43 +334,11 @@ private theorem nativeOtherSlot_ext {F : Type} {r : F→ℕ}
   subst v
   rfl
 
-private theorem nativeRawOldSlots_source {F : Type} (r : F→ℕ)
-    (n : ℕ) (p : Fin (n+1)) (t : ℕ) (Q : GramRootedLeadingWord t)
-    (f : F) (u : Fin (r f)) :
-    leadingRawOldSlots r n p t Q ⟨.inl f,u⟩=⟨.inl f,u⟩ := by
-  cases t with
-  | zero=>change slotLengthEquiv r (Nat.add_zero n).symm ⟨.inl f,u⟩=⟨.inl f,u⟩
-          cases Nat.add_zero n
-          rfl
-  | succ t=>exact StationaryGramSource.slotEquiv_source r p f u
-
 private theorem nativeOtherSlotLength_source {F : Type} (r : F→ℕ)
     {n n' : ℕ} (h : n=n') (f : F) (u : Fin (r f)) :
     slotLengthEquiv r h ⟨.inl f,u⟩=⟨.inl f,u⟩ := by
   cases h
   rfl
-
-private theorem nativeArrayOldSlots_source {F : Type} (r : F→ℕ)
-    (g total n : ℕ) (hg : g ≤ n+1) (A : IndependentLeadingGapArray g total)
-    (f : F) (u : Fin (r f)) :
-    leadingArrayOldSlots r g total n hg A ⟨.inl f,u⟩=⟨.inl f,u⟩ := by
-  induction g generalizing total n with
-  | zero=>cases total with
-    | zero=>exact nativeOtherSlotLength_source r (Nat.add_zero n).symm f u
-    | succ total=>exact Empty.elim A
-  | succ g ih=>
-    change (Σs : Fin (total+1),GramRootedLeadingWord s.val ×
-      IndependentLeadingGapArray g (total-s.val)) at A
-    rcases A with ⟨s,Q,T⟩
-    let p : Fin (n+1) := ⟨g,by omega⟩
-    let h := length_comp n total s.val (by have hh:=s.isLt;omega)
-    let E := leadingRawOldSlots r n p s.val Q
-    let H := leadingArrayOldSlots r g (total-s.val) (n+s.val) (by omega) T
-    change slotLengthEquiv r h (H (E ⟨.inl f,u⟩))=_
-    have hE : E ⟨.inl f,u⟩=⟨.inl f,u⟩ := nativeRawOldSlots_source r n p s.val Q f u
-    have hH : H ⟨.inl f,u⟩=⟨.inl f,u⟩ := ih (total-s.val) (n+s.val) (by omega) T
-    exact (congrArg (slotLengthEquiv r h) ((congrArg H hE).trans hH)).trans
-      (nativeOtherSlotLength_source r h f u)
 
 /-- The complete genuine old-slot embedding, including every retained
 source factor and every unchanged unselected Gram ordinal. -/
@@ -476,7 +426,7 @@ theorem nativeArrayOldMultiWalkSlots_other_fourPort (l : Fin j→ℕ) (b c : Fin
   have hback : E0.symm w=z :=
     (congrArg E0.symm hlo.symm).trans (E0.symm_apply_apply z)
   have hsource : H z=z' :=
-    nativeArrayOldSlots_source (EndpointInterior.retainedDegree l b) g total n hg A
+    EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.leadingArrayOldSlots_source (EndpointInterior.retainedDegree l b) g total n hg A
       (.inr ⟨c,(a0,u)⟩) ⟨0,by change 0 < 1;omega⟩
   change E1 (H (E0.symm w))=_
   exact (congrArg (fun v=>E1 (H v)) hback).trans

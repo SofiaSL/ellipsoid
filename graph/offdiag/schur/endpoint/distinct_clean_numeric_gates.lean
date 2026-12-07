@@ -235,29 +235,10 @@ theorem clean_endpoint_mate_group (a : Fin j) (t v : Fin 2) :
     slotChart_group,clean_group_old]
   rw [←slotChart_endpoint l b c hbc n k a t v,rawChart_mate,slotChart_group]
 
-theorem crosses_iff_endpoint_mates (L : Fin j → ℕ) (Q : SchurEndpointRawPairing L) :
-    EverySchurEndpointGroupCrosses Q ↔
-      ∀a : Fin j,∃t v : Fin 2,
-        schurEndpointGroup L (Q.val (endpointSlot L a t v)).1 ≠ some a := by
-  constructor
-  · intro h a
-    obtain ⟨⟨z,v⟩,hz,hout⟩ := h a
-    cases z with
-    | inl z => change (none : Option (Fin j))=some a at hz;cases hz
-    | inr z =>
-      rcases z with ⟨c,t⟩
-      change some c=some a at hz
-      have hc : c=a := Option.some.inj hz
-      subst c
-      exact ⟨t,v,hout⟩
-  · intro h a
-    obtain ⟨t,v,hout⟩ := h a
-    exact ⟨endpointSlot L a t v,rfl,hout⟩
-
 theorem clean_everyCross_iff :
     EverySchurEndpointGroupCrosses (rawInsert l b c hbc e f side π P) ↔
       EverySchurEndpointGroupCrosses (rawChart l b c hbc n k P) := by
-  rw [crosses_iff_endpoint_mates,crosses_iff_endpoint_mates]
+  rw [EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates,EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates]
   simp_rw [clean_endpoint_mate_group]
 end EndpointGroups
 

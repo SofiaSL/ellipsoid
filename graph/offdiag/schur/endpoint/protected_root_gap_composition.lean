@@ -43,54 +43,6 @@ actual independent-gap series. The k=0 coefficient is T, not G. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-private theorem protectedRoot_power_coeff_zero (T : PowerSeries ℝ) (γ : ℝ)
-    (n r : ℕ) (hnr : n < r) :
-    PowerSeries.coeff n ((PowerSeries.C γ*PowerSeries.X*T)^r)=0 := by
-  have he : (PowerSeries.C γ*PowerSeries.X*T)^r=
-      PowerSeries.X^r*(PowerSeries.C γ*T)^r := by rw [←mul_pow];congr 1;ring
-  rw [he,PowerSeries.coeff_X_pow_mul',ite_eq_right (by omega)]
-
-private theorem protectedRoot_subst_coeff (T F : PowerSeries ℝ) (γ : ℝ)
-    (n L : ℕ) (hn : n ≤ L) :
-    PowerSeries.coeff n (F.subst (PowerSeries.C γ*PowerSeries.X*T))=
-      ∑r ∈ Finset.range (L+1),PowerSeries.coeff r F*
-        PowerSeries.coeff n ((PowerSeries.C γ*PowerSeries.X*T)^r) := by
-  have hA : PowerSeries.constantCoeff (PowerSeries.C γ*PowerSeries.X*T)=0 := by simp
-  rw [PowerSeries.coeff_subst' (PowerSeries.HasSubst.of_constantCoeff_zero' hA)]
-  simp only [smul_eq_mul]
-  apply finsum_eq_sum_of_support_subset
-  intro r hr
-  by_contra hnot
-  have hnr : n < r := by
-    have hL : ¬r < L+1 := fun hh=>hnot (Finset.mem_range.mpr hh)
-    omega
-  apply hr
-  change PowerSeries.coeff r F*PowerSeries.coeff n ((PowerSeries.C γ*PowerSeries.X*T)^r)=0
-  rw [protectedRoot_power_coeff_zero T γ n r hnr,mul_zero]
-
-private theorem protectedRoot_mul_subst_coeff (T B F : PowerSeries ℝ) (γ : ℝ) (n : ℕ) :
-    PowerSeries.coeff n (B*F.subst (PowerSeries.C γ*PowerSeries.X*T))=
-      ∑r ∈ Finset.range (n+1),PowerSeries.coeff r F*
-        PowerSeries.coeff n (B*(PowerSeries.C γ*PowerSeries.X*T)^r) := by
-  rw [PowerSeries.coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  calc
-    _=∑a ∈ Finset.range (n+1),∑r ∈ Finset.range (n+1),
-      PowerSeries.coeff r F*(PowerSeries.coeff a B*
-        PowerSeries.coeff (n-a) ((PowerSeries.C γ*PowerSeries.X*T)^r)) := by
-      apply Finset.sum_congr rfl
-      intro a ha
-      rw [protectedRoot_subst_coeff T F γ (n-a) n (Nat.sub_le n a),Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro r hr
-      ring
-    _=∑r ∈ Finset.range (n+1),∑a ∈ Finset.range (n+1),
-      PowerSeries.coeff r F*(PowerSeries.coeff a B*
-        PowerSeries.coeff (n-a) ((PowerSeries.C γ*PowerSeries.X*T)^r)) := Finset.sum_comm
-    _=_ := by
-      apply Finset.sum_congr rfl
-      intro r hr
-      rw [PowerSeries.coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.mul_sum]
-
 /-- The positive retained-length kernel has its genuine extra root T. -/
 theorem protectedRoot_gap_kernel_identity (d m k : ℕ) (hk : 0 < k) :
     gramLocalTreeWeightSeries d m*(gramIndependentGapWeightSeries d m)^k=
@@ -116,7 +68,7 @@ theorem protectedRoot_gap_kernel_coeff (d m k n : ℕ) (hk : 0 < k) :
       ∑r ∈ Finset.range (n+1),(Nat.choose (k+r-1) (k-1) : ℝ)*
         (2*(m : ℝ)*(d : ℝ)⁻¹^2)^r*
           PowerSeries.coeff (n-r) ((gramLocalTreeWeightSeries d m)^(k+r+1)) := by
-  rw [protectedRoot_gap_kernel_identity d m k hk,protectedRoot_mul_subst_coeff]
+  rw [protectedRoot_gap_kernel_identity d m k hk,EllipsoidFitting.Graph.CompressedLiftGram.singletonForest_mul_subst_coeff]
   apply Finset.sum_congr rfl
   intro r hr
   rw [PowerSeries.coeff_mk]

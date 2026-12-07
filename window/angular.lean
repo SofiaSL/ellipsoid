@@ -67,10 +67,6 @@ theorem centeredPath_isSymm (v : Fin m → Fin d → ℝ) (γ : ℝ) (L : ℕ) :
     (centeredPath v γ L).IsSymm :=
   (liftMap_isSymm v _).sub (Matrix.isSymm_one.smul _)
 
-private theorem sub_poly {f g : (Fin m → Fin d → ℝ) → ℝ}
-    (hf : IsPolyFn f) (hg : IsPolyFn g) : IsPolyFn (fun v => f v - g v) := by
-  simpa only [sub_eq_add_neg, neg_one_mul] using hf.add (hg.smul (-1))
-
 private theorem sampleNorm_poly (i : Fin m) :
     IsPolyFn (fun v : Fin m → Fin d → ℝ => sampleNormVector v i) := by
   simp only [sampleNormVector_eq_constraint_one, constraintMap_apply, one_mulVec, dotProduct]
@@ -83,7 +79,7 @@ private theorem traceFreeGram_poly (hd : 0 < d) (i j : Fin m) :
     eq_sub_of_add_eq (gramMatrix_eq_traceFreeGram_add_rankOne hd.ne' v).symm
   simp only [eqn, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, vecMulVec_apply,
     gramMatrix_apply, dotProduct]
-  exact sub_poly ((IsPolyFn.sum _ fun a _ => (IsPolyFn.coord i a).mul (IsPolyFn.coord j a)).pow 2)
+  exact EllipsoidFitting.Graph.OriginalEstimatesProof.poly_sub ((IsPolyFn.sum _ fun a _ => (IsPolyFn.coord i a).mul (IsPolyFn.coord j a)).pow 2)
     (((sampleNorm_poly i).mul (sampleNorm_poly j)).smul _)
 
 private theorem centeredPath_poly (hd : 0 < d) (γ : ℝ) (L : ℕ) (i j : Fin d) :
@@ -104,7 +100,7 @@ private theorem centeredPath_poly (hd : 0 < d) (γ : ℝ) (L : ℕ) (i j : Fin d
   change IsPolyFn (fun v => verticalTraceFreePart (liftMap v (w v)) i j)
   simp only [verticalTraceFreePart, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
     Matrix.trace, Matrix.diag, div_eq_mul_inv]
-  exact sub_poly (hM i j) (((IsPolyFn.sum _ fun a _ => hM a a).mul
+  exact EllipsoidFitting.Graph.OriginalEstimatesProof.poly_sub (hM i j) (((IsPolyFn.sum _ fun a _ => hM a a).mul
     (IsPolyFn.const _)).mul (IsPolyFn.const _))
 
 theorem clippedTrace_integrable (hd : 0 < d) (γ : ℝ) (L p : ℕ) (hp : 0 < p) :

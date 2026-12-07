@@ -329,15 +329,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-private theorem markedGapInverse_record_transport {s t q : ℕ} (h : s=t)
-    (hq : 0< q) (i : Fin q) (C : GramIndependentGapDecoration s)
-    (Q : GramMinimalConfiguration q) :
-    gramOrderedGapInsert hq i t (Equiv.cast (congrArg GramIndependentGapDecoration h) C) Q=
-      gramMinimalConfigurationLengthEquiv (congrArg (fun n : ℕ => q+n) h)
-        (gramOrderedGapInsert hq i s C Q) := by
-  cases h
-  rfl
-
 /-- Every actual original source gap has its literal independent gap
 record and a proper retained minimum. At a dirty terminal source only the
 corner-leading factor is allowed; this restriction is proved from the
@@ -416,7 +407,7 @@ theorem exists_gramOriginalMarkedSourceGapInsert {k : ℕ}
         have hfinal : r+(L-1)=k := by dsimp only [t] at htotal;omega
         have hfull : gramMinimalConfigurationLengthEquiv hfinal
             (gramOrderedGapInsert hr i (L-1) D R)=A := by
-          have hrecord := markedGapInverse_record_transport htotal hr i
+          have hrecord := EllipsoidFitting.Graph.CompressedLiftGram.gapFirst_record_transport htotal hr i
             (gramIndependentGapPrepend h t U C) R
           change gramOrderedGapInsert hr i (L-1) D R=_ at hrecord
           rw [hrecord,gramMinimalConfigurationLengthEquiv_trans,

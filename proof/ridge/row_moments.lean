@@ -162,14 +162,14 @@ theorem ridgeRowDelta_coefficients {d m : ℕ} (v0 : Fin m → Fin d → ℝ) (i
   change a1 • (C-(q/(lam+s)) • ridgeMap v0 lam A)-a0 • C=_
   module
 
-private theorem row_vector_add_energy_le {d : ℕ} (u v : Fin d → ℝ) :
+theorem row_vector_add_energy_le {d : ℕ} (u v : Fin d → ℝ) :
     (u+v) ⬝ᵥ(u+v)≤2*(u ⬝ᵥu)+2*(v ⬝ᵥv) := by
   change (∑i,(u i+v i)*(u i+v i))≤_
   calc
     _≤∑i,(2*(u i)^2+2*(v i)^2) := Finset.sum_le_sum (fun i _=>by nlinarith [sq_nonneg (u i-v i)])
     _=_ := by simp only [Finset.sum_add_distrib,←Finset.mul_sum,dotProduct,pow_two]
 
-private theorem row_frob_add_energy_le {d : ℕ} (A B : Mat d) :
+theorem row_frob_add_energy_le {d : ℕ} (A B : Mat d) :
     frobInner (A+B) (A+B)≤2*frobInner A A+2*frobInner B B := by
   simp only [frobInner_eq_sum,Matrix.add_apply]
   calc
@@ -180,16 +180,6 @@ private theorem row_frob_add_energy_le {d : ℕ} (A B : Mat d) :
 private theorem row_frob_smul {d : ℕ} (a : ℝ) (C : Mat d) :
     frobInner (a • C) (a • C)=a^2*frobInner C C := by
   rw [frobInner_smul_left,frobInner_comm,frobInner_smul_left,frobInner_comm]
-  ring
-
-private theorem row_frob_rankOne {d : ℕ} (z : Fin d → ℝ) :
-    frobInner (vecMulVec z z) (vecMulVec z z)=(z ⬝ᵥz)^2 := by
-  simp only [frobInner_eq_sum,vecMulVec_apply,dotProduct,pow_two]
-  rw [Finset.sum_mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
   ring
 
 theorem ridgeRowDelta_directional_domination {d m : ℕ}
@@ -251,7 +241,7 @@ theorem ridgeRowDelta_frob_fourth_domination {d m : ℕ}
   have hC : 0≤ frobInner C C := frobInner_self_nonneg C
   have hYe : (frobInner Y Y)^2≤(z ⬝ᵥz)^4 := by
     have hh:=ridgeMap_frob_contraction v0 hlam (vecMulVec z z)
-    rw [row_frob_rankOne] at hh
+    rw [EllipsoidFitting.Graph.WishartProjection.frob_rankOne_self] at hh
     simpa only [←pow_mul] using pow_le_pow_left₀ hY hh 2
   have hCe : (frobInner C C)^2≤(d : ℝ)^2 :=
     pow_le_pow_left₀ hC ((ridgeResidual_frob_le_trace v0 hlam).trans

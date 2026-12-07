@@ -318,10 +318,6 @@ private theorem u7_integrable_iff {d : ℕ} (hd : 0 < d) {f : (Fin d → ℝ) �
     (Filter.Eventually.of_forall fun x => ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (u7_density_nonneg _ _), smul_eq_mul]
 
-private theorem u7_dot_self_nonneg {d : ℕ} (x : Fin d → ℝ) : 0 ≤ x ⬝ᵥ x := by
-  simp only [dotProduct]
-  exact Finset.sum_nonneg fun j _ => mul_self_nonneg (x j)
-
 private theorem u7_coord_sq_le {d : ℕ} (x : Fin d → ℝ) (i : Fin d) : (x i) ^ 2 ≤ x ⬝ᵥ x := by
   simp only [dotProduct, sq]
   exact Finset.single_le_sum (f := fun j => x j * x j) (fun j _ => mul_self_nonneg (x j))
@@ -338,10 +334,10 @@ private theorem u7_abs_coord_sq_le {d : ℕ} (x : Fin d → ℝ) (i : Fin d) :
   linarith [u7_coord_sq_le x i]
 
 private theorem u7_abs_dot_le {d : ℕ} (x : Fin d → ℝ) : |x ⬝ᵥ x| ≤ 1 + x ⬝ᵥ x := by
-  rw [abs_of_nonneg (u7_dot_self_nonneg x)]; linarith
+  rw [abs_of_nonneg (EllipsoidFitting.dot_self_nonneg x)]; linarith
 
 private theorem u7_abs_dot_sub_le {d : ℕ} (x : Fin d → ℝ) : |x ⬝ᵥ x - 1| ≤ 1 + x ⬝ᵥ x := by
-  rw [abs_le]; constructor <;> linarith [u7_dot_self_nonneg x]
+  rw [abs_le]; constructor <;> linarith [EllipsoidFitting.dot_self_nonneg x]
 
 /-- A bounded continuous function times a weight of size at most `1 + |x|²` is integrable. -/
 private theorem u7_integrable_weight {d : ℕ} {w ψ : (Fin d → ℝ) → ℝ} {C : ℝ}
@@ -694,19 +690,6 @@ theorem integral_radialCoeff_mul {d : ℕ} (hd : 3 ≤ d) (G : ℝ → ℝ) (hG 
   let L : Mat d →L[ℝ] ℝ := (Matrix.traceLinearMap (Fin d) ℝ ℝ).toContinuousLinearMap
   exact L.contDiff.comp hF
 
-/-- Derivative of `s ↦ Tr(A (B + g(s) A)ⁿ)`, keeping every ordered insertion position. -/
-private theorem u8_hasDerivAt_trace_power {d : ℕ} (A B : Mat d) {g : ℝ → ℝ} {g' t : ℝ}
-    (hg : HasDerivAt g g' t) (n : ℕ) :
-    HasDerivAt (fun s => (A * (B + g s • A) ^ n).trace)
-      (g' * ∑ j ∈ Finset.range n,
-        (A * (B + g t • A) ^ (n - 1 - j) * A * (B + g t • A) ^ j).trace) t := by
-  have hf := (hasDerivAt_const t B).add (hg.smul_const A)
-  have hp := RadialMatrixMoment.hasDerivAt_matrix_trace ((hasDerivAt_const t A).mul (hf.fun_pow' n))
-  convert hp using 1
-  simp only [zero_add, zero_mul, Matrix.trace_sum, Matrix.mul_smul, Matrix.smul_mul,
-    Matrix.trace_smul, Finset.mul_sum, Nat.pred_eq_sub_one, Matrix.mul_assoc, Pi.add_apply,
-    smul_eq_mul]
-
 /-! #### Sandwich inequalities -/
 
 private theorem u8_trace_sq_nonneg {d : ℕ} {A : Mat d} (hA : A.IsSymm) : 0 ≤ (A ^ 2).trace := by
@@ -816,7 +799,7 @@ private theorem u8_integral_stein_coord {Ω : Type*} [MeasurableSpace Ω] {μ : 
   have hd (t : ℝ) : deriv f t = ∑ k ∈ Finset.range n,
       (A i * (B0 + t • A i) ^ (n - 1 - k) * A i * (B0 + t • A i) ^ k).trace := by
     simpa only [one_mul, id_eq, f] using
-      (u8_hasDerivAt_trace_power (A i) B0 (hasDerivAt_id t) n).deriv
+      (EllipsoidFitting.Graph.RemainingScaffold.RadialMatrixMoment.hasDerivAt_trace_matrix_power_test (A i) B0 (hasDerivAt_id t) n).deriv
   convert hid f hf using 1
   · apply integral_congr_ae
     filter_upwards [] with z

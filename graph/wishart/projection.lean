@@ -123,9 +123,7 @@ theorem centeredRow_entry_isPolyFn (i : Fin m) (a b : Fin d) :
     (((IsPolyFn.coord i a).mul (IsPolyFn.coord i b)).smul (d : ℝ)).add
       ((IsPolyFn.const ((1 : Mat d) a b)).smul (-1))
 
-private theorem frob_smul_right (c : ℝ) (X Y : Mat d) : frobInner X (c • Y)=c*frobInner X Y:=by
-  rw [frobInner_comm,frobInner_smul_left,frobInner_comm Y X]
-private theorem frob_rankOne_self (x : Fin d → ℝ) :
+theorem frob_rankOne_self (x : Fin d → ℝ) :
     frobInner (vecMulVec x x) (vecMulVec x x)=(x ⬝ᵥx)^2:=by
   simp only [frobInner_eq_sum,Matrix.vecMulVec_apply,dotProduct,pow_two,Finset.sum_mul_sum]
   apply Finset.sum_congr rfl
@@ -141,7 +139,7 @@ theorem frob_centeredRow_self (v : Fin m → Fin d → ℝ) (i : Fin m) :
   have hr : rowRadius v i=(d : ℝ)*(v i ⬝ᵥv i):=by
     simp only [rowRadius,dotProduct,pow_two,Finset.mul_sum]
   simp only [centeredRow,EllipsoidFitting.Graph.GramRankOne.frob_sub_left,frobInner_sub_right,frobInner_smul_left,
-    frob_smul_right,frobInner_one_left,frobInner_one_right,
+    EllipsoidFitting.frobInner_smul_right,frobInner_one_left,frobInner_one_right,
     frob_rankOne_self,Matrix.trace_sub,Matrix.trace_smul,Matrix.trace_one,
     smul_eq_mul,trace_rankOne,Fintype.card_fin,hr]
   ring

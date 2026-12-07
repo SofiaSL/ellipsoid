@@ -282,17 +282,9 @@ namespace EllipsoidFitting.Graph.MultiWalkSource
 open CompressedLiftGram.SchurSourcePhysical.Stationary (setLength setLength_same)
 variable {F I : Type} [Fintype I]
 
-omit [Fintype I] in
-private theorem edge_eq_of_copy_val_eq {l : I→ℕ} {a b : Edge l}
-    (hc : a.1=b.1) (hv : a.2.val=b.2.val) : a=b:=by
-  rcases a with ⟨i,a⟩
-  rcases b with ⟨j,b⟩
-  change i=j at hc
-  subst j
-  exact congrArg (Sigma.mk i) (Fin.ext hv)
 
 omit [Fintype I] in
-private theorem edgeLengthCast_index {l k : I→ℕ} (h : l=k) (e : Edge l) :
+theorem edgeLengthCast_index {l k : I→ℕ} (h : l=k) (e : Edge l) :
     (edgeLengthCast h e).2.val=e.2.val:=by
   cases h
   rfl
@@ -308,7 +300,7 @@ include hcopy in
 omit [Fintype I] in
 theorem cleanOpen_pair_indices_ne : a.val.2.val≠(cleanMate r l P a).val.2.val:=by
   intro h
-  exact (cleanMate_relation r l P a).1 (edge_eq_of_copy_val_eq hcopy.symm h)
+  exact (cleanMate_relation r l P a).1 (EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index (l := _) hcopy.symm h)
 
 include hcopy in
 omit [Fintype I] in
@@ -386,7 +378,7 @@ theorem cleanOpenNormalizedCell_left :
       (⟨cleanOpenCopy r l P a,Fin.cast (setLength_same l (cleanOpenCopy r l P a)
         (cleanOpenLength r l P a+2)).symm (cleanOpenLeftPivot r l P a hcopy)⟩ :
         Edge (cleanOpenUpperLength r l P a))
-  apply edge_eq_of_copy_val_eq
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index (l := _)
   · change (if cleanOpenPivotA r l P a hcopy< cleanOpenPivotB r l P a hcopy
       then a else cleanMate r l P a).val.1=a.val.1
     by_cases h : cleanOpenPivotA r l P a hcopy< cleanOpenPivotB r l P a hcopy
@@ -435,7 +427,7 @@ theorem cleanOpenNormalizedCell_right :
       cleanOpenRightPivot r l P a hcopy:=
     FiniteOpenDoubleGap.removedPairLayout_right _ _ _
   rw [hr]
-  apply edge_eq_of_copy_val_eq
+  apply EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index (l := _)
   · change (cleanMate r l P z).val.1=a.val.1
     by_cases h : cleanOpenPivotA r l P a hcopy< cleanOpenPivotB r l P a hcopy
     · simpa only [z,ite_eq_left h] using hcopy
@@ -507,21 +499,13 @@ noncomputable def cleanActiveOpenWriterIndex (j : Fin 2) : Fin (l (A).val.1):=
     have h:=(anchor j).val.2.isLt
     simpa only [cleanActiveAnchor_copy r α l P E i hcopy j] using h⟩
 
-omit [Fintype I] in
-theorem originalEdge_eq_of_copy_value {k : I→ℕ} {c d : Edge k}
-    (hc : c.1=d.1) (hv : c.2.val=d.2.val) : c=d:=by
-  rcases c with ⟨j,c⟩
-  rcases d with ⟨k,d⟩
-  change j=k at hc
-  subst k
-  exact congrArg (Sigma.mk j) (Fin.ext hv)
 
 theorem cleanActiveOpenWriterIndex_injective :
     Function.Injective (cleanActiveOpenWriterIndex r α l P E i hcopy):=by
   intro j k h
   apply cleanActiveAnchor_injective r α l P E i
   apply Subtype.ext
-  exact originalEdge_eq_of_copy_value
+  exact EllipsoidFitting.Graph.MultiWalkSource.originalEdge_eq_of_copy_index (l := _)
     ((cleanActiveAnchor_copy r α l P E i hcopy j).trans
       (cleanActiveAnchor_copy r α l P E i hcopy k).symm) (congrArg Fin.val h)
 

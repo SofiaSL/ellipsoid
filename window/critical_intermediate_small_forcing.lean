@@ -27,7 +27,7 @@ noncomputable def smallInputEnergy {d m : ℕ} (H : FramedCombination) (v : Fin 
 
 private theorem small_input_nonneg {d m : ℕ} (H : FramedCombination) (v : Fin m → Fin d → ℝ)
     (γ : ℝ) (L : ℕ) (j : Fin (L+1)) : 0 ≤ smallInputEnergy H v γ L j :=
-  add_nonneg (add_nonneg (frobInner_self_nonneg _) (vector_energy_nonneg _)) (frobInner_self_nonneg _)
+  add_nonneg (add_nonneg (frobInner_self_nonneg _) (EllipsoidFitting.dot_self_nonneg _)) (frobInner_self_nonneg _)
 
 private theorem small_input_integrable {d m : ℕ} (H : FramedCombination) (hH : H ∈ horizontalSpace)
     (γ : ℝ) (L : ℕ) (j : Fin (L+1)) :

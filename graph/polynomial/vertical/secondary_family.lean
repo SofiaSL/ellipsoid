@@ -382,12 +382,6 @@ namespace EllipsoidFitting.Graph.DerivativeFourier
 
 variable {d m N : ℕ}
 
-private theorem card_coordinate_choice (hN : 1 ≤ N) (b : Bool) (C : Finset (Fin d)) (hc : C.card ≤ N) :
-    (select b C).card ≤ N*d^(Mask.bit b) := by
-  cases b
-  · simpa [select,Mask.bit] using hc
-  · simpa [select,Mask.bit] using Nat.mul_le_mul_right d hN
-
 private theorem card_row_choice (hN : 1 ≤ N) (hm : m≤ d^2) (b : Bool) (C : Finset (Fin m)) (hc : C.card≤ N) :
     (if b then (Finset.univ : Finset (Fin m)) else C).card ≤ N*d^(2*Mask.bit b) := by
   cases b
@@ -400,12 +394,12 @@ theorem card_secondaryBox {N : ℕ} (hN : 1≤ N) (hm : m≤ d^2) (fwd : Bool) (
   cases fwd
   · simp only [secondaryBox,Bool.false_eq_true,ite_false,card_box,Finset.card_singleton,mul_one]
     refine (Nat.mul_le_mul_right 16 (Nat.mul_le_mul (Nat.mul_le_mul
-      (card_row_choice hN hm _ _ hr) (card_coordinate_choice hN _ _ hc)) (card_coordinate_choice hN _ _ hc))).trans_eq ?_
+      (card_row_choice hN hm _ _ hr) (EllipsoidFitting.Graph.DerivativeFourier.card_select hN _ _ hc)) (EllipsoidFitting.Graph.DerivativeFourier.card_select hN _ _ hc))).trans_eq ?_
     simp only [SecondaryMask.reverse,Mask.reverse,pow_add]
     ring
   · simp only [secondaryBox,ite_true,card_box,Finset.card_singleton,mul_one]
     refine (Nat.mul_le_mul_right 16 (Nat.mul_le_mul (Nat.mul_le_mul
-      (card_row_choice hN hm _ _ hr) (card_coordinate_choice hN _ _ hc)) (card_coordinate_choice hN _ _ hc))).trans_eq ?_
+      (card_row_choice hN hm _ _ hr) (EllipsoidFitting.Graph.DerivativeFourier.card_select hN _ _ hc)) (EllipsoidFitting.Graph.DerivativeFourier.card_select hN _ _ hc))).trans_eq ?_
     simp only [SecondaryMask.forward,Mask.forward,pow_add]
     ring
 

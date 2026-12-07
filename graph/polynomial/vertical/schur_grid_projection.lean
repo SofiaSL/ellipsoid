@@ -415,7 +415,7 @@ theorem rotated_subsets_failure_le (hd : 0< d) (v : Fin m → Fin d → ℝ)
     perp_symmetric _ _ (Matrix.IsSymm.ext fun i j => mul_comm _ _)
   have he (g : Grid d) : frobInner (F g) (F g)≤1 := by
     have hh := frobInner_pythagoras v hG (Y g)
-    rw [show frobInner (Y g) (Y g)=(gridProbe g ⬝ᵥ gridProbe g)^2 from frobInner_vecMulVec_self_same _] at hh
+    rw [show frobInner (Y g) (Y g)=(gridProbe g ⬝ᵥ gridProbe g)^2 from EllipsoidFitting.Graph.WishartProjection.frob_rankOne_self _] at hh
     have h2 := pow_le_pow_left₀ (show 0≤ gridProbe g ⬝ᵥ gridProbe g by rw [←euclidean_sq];positivity) (hy g) 2
     dsimp only [F]
     linarith only [hh,h2,frobInner_self_nonneg (projS v (Y g))]

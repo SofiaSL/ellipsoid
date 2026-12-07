@@ -406,14 +406,6 @@ theorem terminalCircleCollapse_new (fc : F→ C) (b : Fin 2↪F) (π : Equiv.Per
   rw [←h]
   simp only [terminalCircleCollapse,Equiv.symm_apply_apply]
 
-private theorem terminalFactorCircle_outgoing (fc : F→ C) {k : ℕ} (e : Fin k) (u : Fin 2) :
-    factorCircle fc k (.inr (gramOutgoingSlot e u).1)=.inr (e,u):=by fin_cases u <;> rfl
-
-private theorem terminalFactorCircle_incoming (fc : F→ C) {k : ℕ} (e : Fin k) (u : Fin 2) :
-    factorCircle fc k (.inr (gramIncomingSlot e u).1)=.inr (e,u):=by
-  fin_cases u <;> norm_num [factorCircle,gramIncomingSlot,gramCoordinateRightFactor,
-    gramCoordinateFlipFactor,gramCoordinateLeftFactor,gramFactorSlot]
-
 theorem terminalFactorCircle_old_collapse (fc : F→ C) (b : Fin 2↪F) (π : Equiv.Perm (Fin 2))
     (f : Factor F n) :
     terminalCircleCollapse fc b π (factorCircle fc (n+1) (terminalFactorEquiv b π (.inl f)))=
@@ -422,7 +414,7 @@ theorem terminalFactorCircle_old_collapse (fc : F→ C) (b : Fin 2↪F) (π : Eq
   | inl f=>
     by_cases hf : f∈Set.range b
     · obtain ⟨u,rfl⟩:=hf
-      rw [terminalFactorEquiv_boundary,terminalFactorCircle_outgoing,terminalCircleCollapse_new,
+      rw [terminalFactorEquiv_boundary,EllipsoidFitting.Graph.StationaryGramSource.singletonFactorCircle_outgoing,terminalCircleCollapse_new,
         Equiv.symm_apply_apply]
       rfl
     · rw [terminalFactorEquiv_source_other b π f hf]
@@ -462,7 +454,7 @@ theorem terminalSlotCircle_new_collapse (r : F→ℕ) (fc : F→ C) (b : Fin 2�
         .inl (fc (b (π.symm (gramFactorCoordinate (gramIncomingSlot (0 : Fin 1) u).1).2)))
     rw [terminalSlotEquiv_new_incoming]
     change terminalCircleCollapse fc b π (factorCircle fc (n+1) (.inr (gramIncomingSlot (Fin.last n) u).1))=_
-    rw [terminalFactorCircle_incoming,terminalCircleCollapse_new,gramIncomingSlot_coordinate]
+    rw [EllipsoidFitting.Graph.StationaryGramSource.singletonFactorCircle_incoming,terminalCircleCollapse_new,gramIncomingSlot_coordinate]
 
 theorem terminalCircle_new_join (r : F→ℕ) (fc : F→ C) (U : Setoid C) (b : Fin 2↪F)
     (hb : ∀u,r (b u)=1) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (u : Fin 2) :
@@ -473,7 +465,7 @@ theorem terminalCircle_new_join (r : F→ℕ) (fc : F→ C) (U : Setoid C) (b : 
   rw [terminalRawInsert_boundary,Equiv.apply_symm_apply] at h
   change (circleSetoid r fc (n+1) U (terminalRawInsert r b hb π P)).r
     (factorCircle fc (n+1) (.inr (gramIncomingSlot (Fin.last n) u).1)) (.inl (fc (b (π.symm u)))) at h
-  rw [terminalFactorCircle_incoming] at h
+  rw [EllipsoidFitting.Graph.StationaryGramSource.singletonFactorCircle_incoming] at h
   rw [terminalCircleSection_source]
   exact (circleSetoid r fc (n+1) U (terminalRawInsert r b hb π P)).symm h
 

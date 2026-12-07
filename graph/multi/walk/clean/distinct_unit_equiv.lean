@@ -589,18 +589,15 @@ noncomputable def distinctReadWritePrimitiveCleanEquiv : CleanEdge r (Z).length 
   (cleanEdgeLengthCast r (distinctReadWritePrimitiveLengthEq X i hu hne) (Z).raw).trans
     (cleanEdgeRawEqEquiv r up (distinctReadWritePrimitiveRawEq X i hu hne))
 
-private theorem read_source_length : (Y).length b=n:=setLengths_left X.length b c hbc n k
-private theorem read_target_length : (Y).length c=k:=setLengths_right X.length b c n k
-
 /-- The complete original old-cell embedding is recovered, in original
 coordinates, from the actual reader's retained cells. -/
 theorem distinctReadWritePrimitiveCleanEquiv_old (a : CleanEdge r low P₀) :
     distinctReadWritePrimitiveCleanEquiv X i hu hne (distinctWriteOldEdge Y i hY π a)=T (.inl a):=by
   obtain ⟨hw,hh⟩:=oldEdge_of_chart Y i hY π b c hbc n k
-    (read_source_length X i hu hne) (read_target_length X i hu hne)
+    (EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState.read_source_length X i hu hne) (EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState.read_target_length X i hu hne)
     e f (read_last_chart X i hu hne) (read_mate_chart X i hu hne) a
   let hl : setLengths (Y).length b c n k=(Y).length:=by
-    rw [←read_source_length X i hu hne,←read_target_length X i hu hne]
+    rw [←EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState.read_source_length X i hu hne,←EllipsoidFitting.Graph.MultiWalkSource.RawCleanUnitState.read_target_length X i hu hne]
     exact setLengths_restore (Y).length b c
   have hd:=distinctRead_last_direction X i hu hne
   have hdv:=congrArg (fun η : Equiv.Perm (Fin 2)=>

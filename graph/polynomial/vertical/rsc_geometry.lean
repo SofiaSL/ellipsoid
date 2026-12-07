@@ -646,7 +646,7 @@ end Mask
 
 noncomputable def select (b : Bool) (C : Finset (Fin d)) := if b then Finset.univ else C
 
-private theorem card_select {N : ℕ} (hN : 1 ≤ N) (b : Bool) (C : Finset (Fin d)) (hc : C.card ≤ N) :
+theorem card_select {N : ℕ} (hN : 1 ≤ N) (b : Bool) (C : Finset (Fin d)) (hc : C.card ≤ N) :
     (select b C).card ≤ N * d^(Mask.bit b) := by
   cases b
   · simpa [select,Mask.bit] using hc

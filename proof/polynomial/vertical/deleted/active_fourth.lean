@@ -127,7 +127,7 @@ variable {d : ℕ}
 
 theorem offdiagRow_frob (x : Fin d → ℝ) :
     frobInner (offdiagRow x) (offdiagRow x)≤(x ⬝ᵥ x)^2 := by
-  rw [←frobInner_vecMulVec_self_same]
+  rw [←EllipsoidFitting.Graph.WishartProjection.frob_rankOne_self]
   simp only [frobInner_eq_sum,offdiagRow,offdiagProjection_apply,SeedAlgebra.seedOffDiag]
   apply Finset.sum_le_sum
   intro i _

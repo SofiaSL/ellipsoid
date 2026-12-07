@@ -41,14 +41,6 @@ noncomputable def wickCount (p : TraceOverlapPattern τ) : ℕ :=
 /-- Total Hermite index of a word. -/
 noncomputable def wordIndex (τ : Fin k → BipartiteShape) : ℕ := ∑ i, totalIndex (τ i)
 
-/-- A colored Wick pairing is a fixed-point-free involution, so the slot count is even. -/
-private theorem even_card_of_pairing {α ι : Type*} [Fintype α] {color : α → ι}
-    (P : Wick.Pairing color) : Even (Fintype.card α) := by
-  have hsupp : P.val.support = Finset.univ := Finset.eq_univ_of_forall fun x =>
-    Equiv.Perm.mem_support.mpr fun h => P.property.2 x (congrArg color h)
-  rw [even_iff_two_dvd, ← Finset.card_univ, ← hsupp]
-  exact Equiv.Perm.two_dvd_card_support (Equiv.ext P.property.1)
-
 /-- The Gaussian moment of one coordinate class, by the finite Wick formula. -/
 private theorem integral_class_eq_card_pairing (d : ℕ) (p : TraceOverlapPattern τ)
     (s : Quotient p.square) (c : Quotient p.circle) :
@@ -121,7 +113,7 @@ theorem overlapMoment_eq_wickCount {d : ℕ} (hd : 0 < d) (p : TraceOverlapPatte
   have heven : ∀ s c, Even (∑ a, classDegree p s c a) := by
     intro s c
     obtain ⟨P⟩ := (Nat.card_ne_zero.mp (hN s c)).1
-    have hP := even_card_of_pairing P
+    have hP := EllipsoidFitting.Graph.Wick.pairing_card_even P
     simpa only [Fintype.card_sigma, Fintype.card_fin] using hP
   have hn : 2 * (∑ s : Quotient p.square, ∑ c : Quotient p.circle,
       (∑ a, classDegree p s c a) / 2) = wordIndex τ := by

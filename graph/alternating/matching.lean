@@ -586,7 +586,7 @@ theorem boundedMixedQueueRecord_card_le [Finite X] (B A : ℕ) (hX : 1 ≤ Nat.c
       Nat.mul_le_mul_right _ (boundedQueueIndex_card_le B A)
     _ = _ := by ring
 
-private theorem queue_succ_le_two_pow (N : ℕ) : N+1 ≤ 2^N := by
+theorem queue_succ_le_two_pow (N : ℕ) : N+1 ≤ 2^N := by
   induction N with
   | zero => norm_num
   | succ N ih => rw [pow_succ]; omega

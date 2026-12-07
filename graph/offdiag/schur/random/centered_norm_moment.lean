@@ -633,16 +633,11 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 open GramRankOne OriginalEstimatesProof
 variable {d m : ℕ}
 
-private theorem randomCentered_poly_sub
-    {f g : (Fin m→ Fin d→ℝ)→ℝ} (hf : IsPolyFn f) (hg : IsPolyFn g) :
-    IsPolyFn (fun v=>f v-g v) :=by
-  simpa only [sub_eq_add_neg,neg_mul,one_mul] using hf.add (hg.smul (-1))
-
 theorem traceFreeDiagonalCoordinate_isPolyFn (i : Fin m) (a : Fin d) :
     IsPolyFn (fun v : Fin m→ Fin d→ℝ=>traceFreeDiagonalCoordinate v i a) :=by
   unfold traceFreeDiagonalCoordinate dotProduct
   simp only [div_eq_mul_inv]
-  exact randomCentered_poly_sub ((IsPolyFn.coord i a).pow 2)
+  exact EllipsoidFitting.Graph.OriginalEstimatesProof.poly_sub ((IsPolyFn.coord i a).pow 2)
     ((IsPolyFn.sum Finset.univ (fun c _=>(IsPolyFn.coord i c).mul
       (IsPolyFn.coord i c))).mul (IsPolyFn.const _))
 
@@ -664,7 +659,7 @@ theorem schurRandomTraceCenter_isPolyFn (p : ℝ[X]) :
 theorem schurRandomCenteredKernel_isPolyFn (p : ℝ[X]) (a b : Fin d) :
     IsPolyFn (fun v : Fin m→ Fin d→ℝ=>schurRandomCenteredKernel v p a b) :=by
   simp only [schurRandomCenteredKernel,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
-  exact randomCentered_poly_sub (traceFreeDiagonalSchurPolynomialKernel_isPolyFn p a b)
+  exact EllipsoidFitting.Graph.OriginalEstimatesProof.poly_sub (traceFreeDiagonalSchurPolynomialKernel_isPolyFn p a b)
     ((schurRandomTraceCenter_isPolyFn p).mul (IsPolyFn.const _))
 
 theorem schurRandomCenteredKernel_isSymm (p : ℝ[X]) (v : Fin m→ Fin d→ℝ) :

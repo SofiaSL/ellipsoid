@@ -430,14 +430,6 @@ private theorem u4_trace_abs_le {d m : ℕ} (v : Fin m → Fin d → ℝ) {lam :
   have hs := sq_abs (cappedDiagResidual v lam x).trace
   nlinarith only [hh, ha, hs]
 
-private theorem u4_vec_add_energy_le {d : ℕ} (u v : Fin d → ℝ) :
-    (u + v) ⬝ᵥ (u + v) ≤ 2 * (u ⬝ᵥ u) + 2 * (v ⬝ᵥ v) := by
-  change (∑ i, (u i + v i) * (u i + v i)) ≤ _
-  calc
-    _ ≤ ∑ i, (2 * (u i) ^ 2 + 2 * (v i) ^ 2) :=
-      Finset.sum_le_sum (fun i _ => by nlinarith [sq_nonneg (u i - v i)])
-    _ = _ := by simp only [Finset.sum_add_distrib, ← Finset.mul_sum, dotProduct, pow_two]
-
 private theorem u4_frob_smul {d : ℕ} (a : ℝ) (C : Mat d) :
     frobInner (a • C) (a • C) = a ^ 2 * frobInner C C := by
   rw [frobInner_smul_left, frobInner_comm, frobInner_smul_left, frobInner_comm]
@@ -537,7 +529,7 @@ private theorem u4_directional_domination {d m : ℕ} (v0 : Fin m → Fin d → 
   have hV : V ⬝ᵥ V ≤ y ⬝ᵥ y :=
     (matrix_mulVec_energy_le_frob _ y).trans (by nlinarith only [hR0, hy0])
   rw [hD, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec]
-  have hsum := u4_vec_add_energy_le (-u • Y) (w • V)
+  have hsum := EllipsoidFitting.Graph.RemainingScaffold.row_vector_add_energy_le (-u • Y) (w • V)
   simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul] at hsum
   change (-u • Y + w • V) ⬝ᵥ (-u • Y + w • V) ≤ 2 * (1 / lam) ^ 2 * (a ^ 2 * (Y ⬝ᵥ Y)) +
     2 * (8192 / lam) ^ 2 * (t ^ 4 * (y ⬝ᵥ y))
@@ -569,10 +561,10 @@ private theorem u4_frob_domination {d m : ℕ} (v0 : Fin m → Fin d → ℝ) (i
     simpa only [mul_pow, ← pow_mul] using hh
   have hYe : frobInner Y Y ≤ (z ⬝ᵥ z) ^ 2 :=
     (ridgeMap_frob_contraction v0 hlam (vecMulVec z z)).trans_eq
-      (frobInner_vecMulVec_self_same z)
+      (EllipsoidFitting.Graph.WishartProjection.frob_rankOne_self z)
   have hR0 : frobInner R R ≤ 1 := (u2_ridgeMap_diagonal_frob_le v0 hlam x).trans hx
   rw [hD]
-  have hs := t3_frob_add_le_two (-u • Y) (w • R)
+  have hs := EllipsoidFitting.Graph.RemainingScaffold.row_frob_add_energy_le (-u • Y) (w • R)
   rw [u4_frob_smul, u4_frob_smul, neg_sq] at hs
   change frobInner (-u • Y + w • R) (-u • Y + w • R) ≤
     2 * (1 / lam) ^ 2 * (a ^ 2 * (z ⬝ᵥ z) ^ 2) + 2 * (8192 / lam) ^ 2 * t ^ 4

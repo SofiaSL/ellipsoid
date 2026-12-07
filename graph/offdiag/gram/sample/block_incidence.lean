@@ -165,12 +165,6 @@ theorem gramBlockIncidence_card {k : ℕ} (p : GramWickPattern k)
   simpa only [GramBlockIncidence,Nat.card_eq_fintype_card,Fintype.card_sigma,Fintype.card_coe] using
     gramBlockSamples_card_sum p W hk hz
 
-theorem gramBlockIndex_card {k : ℕ} (p : GramWickPattern k) :
-    Nat.card (EllipsoidFitting.Graph.CompressedLiftGram.GramNonTreeEdges p)=k-(gramDiscoveryTreeEdges p).card := by
-  simp only [EllipsoidFitting.Graph.CompressedLiftGram.GramNonTreeEdges,Nat.card_eq_fintype_card,
-    Fintype.card_subtype_compl (fun e : Fin k => e∈gramDiscoveryTreeEdges p),
-    Fintype.card_fin,Fintype.card_coe]
-
 /-- The sample/block network has the genuine finite tree Euler count. This
 numerical identity and connectedness do not assume a noncrossing encoding. -/
 theorem gramBlockVertex_card {k : ℕ} (p : GramWickPattern k) (hk : 0< k) :
@@ -178,7 +172,7 @@ theorem gramBlockVertex_card {k : ℕ} (p : GramWickPattern k) (hk : 0< k) :
   have ht := gramDiscoveryTree_card p hk
   have hle : (gramDiscoveryTreeEdges p).card≤ k := by
     simpa only [Finset.card_univ,Fintype.card_fin] using Finset.card_le_univ (gramDiscoveryTreeEdges p)
-  rw [Nat.card_sum,gramBlockIndex_card]
+  rw [Nat.card_sum,EllipsoidFitting.Graph.CompressedLiftGram.gramNonTreeEdges_card]
   omega
 
 end EllipsoidFitting.Graph.CompressedLiftGram

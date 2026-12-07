@@ -617,8 +617,8 @@ local notation "π" => distinctReadLetter X i
 local notation "Y" => distinctRead X i hu hne
 local notation "hY" => distinctRead_distinct X i hu hne
 
-private theorem read_source_length : (Y).length b=n:=setLengths_left X.length b c hbc n k
-private theorem read_target_length : (Y).length c=k:=setLengths_right X.length b c n k
+theorem read_source_length : (Y).length b=n:=setLengths_left X.length b c hbc n k
+theorem read_target_length : (Y).length c=k:=setLengths_right X.length b c n k
 
 theorem read_last_chart : ((Y).last i).val=Sigma.mk b
     (Fin.cast (read_source_length X i hu hne).symm e):=

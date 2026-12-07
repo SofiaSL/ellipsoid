@@ -199,7 +199,7 @@ theorem clean_endpoint_mate_group (a : Fin j) (t v : Fin 2) :
 theorem clean_everyCross_iff :
     EverySchurEndpointGroupCrosses (rawInsert l b B π P) ↔
       EverySchurEndpointGroupCrosses (EndpointInterior.rawChart l b n P) := by
-  rw [EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointDistinct.crosses_iff_endpoint_mates,EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointDistinct.crosses_iff_endpoint_mates]
+  rw [EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates,EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointInterior.crosses_iff_endpoint_mates]
   simp_rw [clean_endpoint_mate_group]
 end EndpointGroups
 

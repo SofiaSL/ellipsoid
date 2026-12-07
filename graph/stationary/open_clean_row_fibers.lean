@@ -28,14 +28,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.StationaryGramSource.OpenClean
 open InitialWrapHermite CompressedLiftGram
 variable {F R : Type} {n : ℕ}
-private theorem openClean_fin_two_cases (j : Fin 2) : j=0 ∨ j=1 := by
-  by_cases h : j=0
-  · exact Or.inl h
-  · right
-    apply Fin.ext
-    have hn : j.val≠0 := fun hh=>h (Fin.ext hh)
-    have hj:=j.isLt
-    omega
 
 section Kernel
 variable (r : F→ℕ) (a : F→ R⊕Fin 2) (B : Boundary n)
@@ -99,7 +91,7 @@ theorem rowSetoid_le_label :
         ((cleanRawInsert r B.layout B.side π P).val
           (cleanSlotEquiv r B.layout (.inr (gramCorePathNewSlotEquiv B.side ((j,t),u))))).1)=_
       rw [cleanRawInsert_new,gramCorePathNewRawPairing_apply]
-      rcases openClean_fin_two_cases j with rfl|rfl
+      rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
       all_goals
         simp only [gramCorePathNewMate,ite_true,show (1:Fin 2)≠0 by decide,ite_false]
         rw [cleanSlotRow_new,cleanSlotRow_new]

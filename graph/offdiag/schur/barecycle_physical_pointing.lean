@@ -62,15 +62,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open MPInverse MPForcedRecurrence
 
-private theorem bareCycle_rootFunctional_C_mul (p : ℝ[X]) (S : PowerSeries ℝ) (a : ℝ) :
-    mpSeriesRootFunctional p (PowerSeries.C a*S)=a*mpSeriesRootFunctional p S := by
-  unfold mpSeriesRootFunctional
-  simp only [PowerSeries.coeff_C_mul]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  ring
-
 /-- This is the complete literal orientation sum with its genuine
 finite d proper pair count d(d-1), not a numerical independent-color model. -/
 theorem gramIndependentCycleWeightSeries_eq_physical_kernel
@@ -96,7 +87,7 @@ theorem gramActualPureSliceFunctional_eq_physical_pointing
   change (((2*ell : ℕ) : ℝ)⁻¹)*mpSeriesRootFunctional p
     (gramIndependentCycleWeightSeries ell d m)=_
   rw [gramIndependentCycleWeightSeries_eq_physical_kernel ell d m (by omega) hd hcal,
-    bareCycle_rootFunctional_C_mul]
+    EllipsoidFitting.Graph.CompressedLiftGram.gramSeriesRootFunctional_C_mul]
 
 /-- The physical bare-cycle weight cancels the full2ell response order;
 the unfunded cycle length retains its geometric decay. -/

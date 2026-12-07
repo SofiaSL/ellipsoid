@@ -413,15 +413,6 @@ variable {k ell n total : ℕ}
 abbrev RightCrossAnchor (P : Raw k ell) :=
   {z : GramWickSlot ell // copy (P.val (.inr z))=(0 : Fin 2)}
 
-private theorem leftCross_has_right_mate (P : Raw k ell) (z : LeftCrossAnchor P) :
-    ∃w : GramWickSlot ell,P.val (.inl z.val)=.inr w := by
-  have hz : copy (P.val (.inl z.val))=(1 : Fin 2) := (Finset.mem_filter.mp z.property).2
-  cases h : P.val (.inl z.val) with
-  | inl w=>
-    rw [h] at hz
-    exact False.elim ((by decide : (0 : Fin 2) ≠ 1) hz)
-  | inr w=>exact ⟨w,rfl⟩
-
 private theorem rightCross_has_left_mate (P : Raw k ell) (z : RightCrossAnchor P) :
     ∃w : GramWickSlot k,P.val (.inr z.val)=.inl w := by
   cases h : P.val (.inr z.val) with
@@ -432,8 +423,8 @@ private theorem rightCross_has_left_mate (P : Raw k ell) (z : RightCrossAnchor P
     exact False.elim ((by decide : (1 : Fin 2) ≠ 0) hz)
 
 noncomputable def leftAnchorRight (P : Raw k ell) (z : LeftCrossAnchor P) : RightCrossAnchor P := by
-  let w:=Classical.choose (leftCross_has_right_mate P z)
-  have hw : P.val (.inl z.val)=.inr w := Classical.choose_spec (leftCross_has_right_mate P z)
+  let w:=Classical.choose (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.exists_rightMate P z)
+  have hw : P.val (.inl z.val)=.inr w := Classical.choose_spec (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.exists_rightMate P z)
   refine ⟨w,?_⟩
   have hi : P.val (.inr w)=.inl z.val := by rw [←hw,P.property.1]
   rw [hi]
@@ -449,7 +440,7 @@ noncomputable def rightAnchorLeft (P : Raw k ell) (z : RightCrossAnchor P) : Lef
 
 @[simp] theorem leftAnchorRight_mate (P : Raw k ell) (z : LeftCrossAnchor P) :
     P.val (.inl z.val)=.inr (leftAnchorRight P z).val :=
-  Classical.choose_spec (leftCross_has_right_mate P z)
+  Classical.choose_spec (EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.exists_rightMate P z)
 @[simp] theorem rightAnchorLeft_mate (P : Raw k ell) (z : RightCrossAnchor P) :
     P.val (.inr z.val)=.inl (rightAnchorLeft P z).val :=
   Classical.choose_spec (rightCross_has_left_mate P z)
@@ -623,7 +614,7 @@ def terminalBoundary (ell : ℕ) : Fin 2↪RetainedFactor ell where
   inj' u v h:=Fin.ext (congrArg (fun f : RetainedFactor ell =>
     match f with | .inl w=>w.val | .inr _=>0) h)
 
-private theorem terminalBoundary_degree (u : Fin 2) :
+theorem terminalBoundary_degree (u : Fin 2) :
     retainedDegree ell (terminalBoundary ell u)=1 := rfl
 
 theorem terminalSlot_ext {q : ℕ} (z w : NativeSlots q ell)

@@ -116,30 +116,30 @@ theorem gramFreshDirtyTaggedEndpoint_injective (u : GramIntrinsicCoreVertex H) :
   · simpa only [gramFreshDirtyTaggedEndpoint_not_block p W hd u hu] using
       (gramFreshOldEndpoint n).injective (by simpa only [gramFreshDirtyTaggedEndpoint_not_block p W hd u hu] using h)
 
-private theorem freshDirty_oldLastBlock :
+theorem freshDirty_oldLastBlock :
     gramIntrinsicDamagedBlockOfEdge H (Fin.last n)=gramFreshOldDirtyBlock p W hd :=
   gramIntrinsicDamagedBlock_mem_unique H (gramMinimalPairing W) _ _ _
     (gramIntrinsicDamagedBlockOfEdge_mem H _) (Finset.mem_singleton_self _)
 
-private theorem freshDirty_newLastBlock :
+theorem freshDirty_newLastBlock :
     gramIntrinsicDamagedBlockOfEdge G (Fin.last (n+1))=gramFreshNewDirtyBlock p W π hd :=
   gramIntrinsicDamagedBlock_mem_unique G (gramFreshInsertedPairing p W π) _ _ _
     (gramIntrinsicDamagedBlockOfEdge_mem G _) (Finset.mem_singleton_self _)
 
 omit hd in
-private theorem freshDirty_oldTargetSample :
+theorem freshDirty_oldTargetSample :
     gramSampleEndpointClass H (Fin.last n,1)=Quotient.mk (gramMinimalPattern W).sample (0 : Fin (n+1)) := by
   change Quotient.mk (gramMinimalPattern W).sample (nextIndex (Fin.last n))=_
   rw [nextIndex_last]
 
 omit hd in
-private theorem freshDirty_freshIncomingSample :
+theorem freshDirty_freshIncomingSample :
     gramSampleEndpointClass G ((Fin.last n).castSucc,1)=gramFreshNewSampleClass p W π := by
   change Quotient.mk (gramFreshInsertedPattern p W π).sample (nextIndex (Fin.last n).castSucc)=_
   rw [freshNextOldLast,gramFreshNewSampleClass_mk]
 
 omit hd in
-private theorem freshDirty_newTargetSample :
+theorem freshDirty_newTargetSample :
     gramSampleEndpointClass G (Fin.last (n+1),1)=
       gramFreshSampleClass p W π (Quotient.mk (gramMinimalPattern W).sample (0 : Fin (n+1))) := by
   change Quotient.mk (gramFreshInsertedPattern p W π).sample (nextIndex (Fin.last (n+1)))=_
@@ -147,7 +147,7 @@ private theorem freshDirty_newTargetSample :
   exact gramFreshSampleClass_zero p W π
 
 omit hd in
-private theorem freshDirty_oldEndpointBlock_other (x : GramSampleEndpoint (n+1))
+theorem freshDirty_oldEndpointBlock_other (x : GramSampleEndpoint (n+1))
     (hx : x≠(Fin.last n,1)) :
     gramIntrinsicDamagedBlockOfEdge G (gramFreshOldEndpoint n x).1=
       gramFreshDamagedBlockMap p W π (gramIntrinsicDamagedBlockOfEdge H x.1) := by
@@ -427,33 +427,6 @@ local notation "f" => gramFreshDirtyCoreGraphIso p W π hd hne
 local notation "hab" => gramFreshDirtyCore_subdivision_edge p W hd hne
 local notation "T" => gramFreshDirtyTaggedCorePortEquiv p W π hd hne
 
-private theorem dirtyTag_oldLastBlock :
-    gramIntrinsicDamagedBlockOfEdge old (Fin.last n)=gramFreshOldDirtyBlock p W hd :=
-  gramIntrinsicDamagedBlock_mem_unique old (gramMinimalPairing W) _ _ _
-    (gramIntrinsicDamagedBlockOfEdge_mem old _) (Finset.mem_singleton_self _)
-
-private theorem dirtyTag_oldTargetSample :
-    gramSampleEndpointClass old (Fin.last n,1)=Quotient.mk (old).sample (0 : Fin (n+1)) := by
-  change Quotient.mk (old).sample (nextIndex (Fin.last n))=_
-  rw [nextIndex_last]
-
-private theorem dirtyTag_newLastBlock :
-    gramIntrinsicDamagedBlockOfEdge new (Fin.last (n+1))=gramFreshNewDirtyBlock p W π hd :=
-  gramIntrinsicDamagedBlock_mem_unique new (gramFreshInsertedPairing p W π) _ _ _
-    (gramIntrinsicDamagedBlockOfEdge_mem new _) (Finset.mem_singleton_self _)
-
-private theorem dirtyTag_newTargetSample :
-    gramSampleEndpointClass new (Fin.last (n+1),1)=
-      gramFreshSampleClass p W π (Quotient.mk (old).sample (0 : Fin (n+1))) := by
-  change Quotient.mk (new).sample (nextIndex (Fin.last (n+1)))=_
-  rw [nextIndex_last]
-  exact gramFreshSampleClass_zero p W π
-
-private theorem dirtyTag_freshIncomingSample :
-    gramSampleEndpointClass new ((Fin.last n).castSucc,1)=gramFreshNewSampleClass p W π := by
-  change Quotient.mk (new).sample (nextIndex (Fin.last n).castSucc)=_
-  rw [freshNextOldLast,gramFreshNewSampleClass_mk]
-
 include hne in
 private theorem dirtyTag_selected_iff (x : GramSampleEndpoint (n+1)) :
     gramIntrinsicEndpointEdge old x=s((oldB).val,(oldS).val) ↔ x=(Fin.last n,1) := by
@@ -479,7 +452,7 @@ private theorem dirtyTag_selected_iff (x : GramSampleEndpoint (n+1)) :
       · rfl
   · rintro rfl
     unfold gramIntrinsicEndpointEdge
-    rw [dirtyTag_oldLastBlock p W hd,dirtyTag_oldTargetSample]
+    rw [EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldLastBlock p W hd,EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldTargetSample]
     exact Sym2.eq_swap
 
 private theorem dirtyTag_path_ambient (j : Fin 3) :
@@ -502,21 +475,6 @@ private theorem dirtyTag_retained_ambient
   simp only [Sym2.map_map]
   rfl
 
-private theorem dirtyTag_oldEndpointBlock_other (x : GramSampleEndpoint (n+1))
-    (hx : x≠(Fin.last n,1)) :
-    gramIntrinsicDamagedBlockOfEdge new (gramFreshOldEndpoint n x).1=
-      gramFreshDamagedBlockMap p W π (gramIntrinsicDamagedBlockOfEdge old x.1) := by
-  rcases x with ⟨e,s⟩
-  fin_cases s
-  · change gramIntrinsicDamagedBlockOfEdge new (gramFreshOldEndpoint n (e,0)).1=_
-    rw [gramFreshOldEndpoint_source]
-    exact gramFreshDamagedBlockOfEdge_old p W π e
-  · change (e,(1 : Fin 2))≠(Fin.last n,1) at hx
-    have he : e≠Fin.last n := fun h=>hx (Prod.ext h rfl)
-    change gramIntrinsicDamagedBlockOfEdge new (gramFreshOldEndpoint n (e,1)).1=_
-    rw [gramFreshOldEndpoint_target_other n e he]
-    exact gramFreshDamagedBlockOfEdge_old p W π e
-
 /-- Every actual transported dirty tag has exactly its old physical edge
 under the genuine subdivision collapse, including duplicate S/B tags. -/
 theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
@@ -532,7 +490,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
       exact (dirtyTag_selected_iff p W hd hne _).mpr hx
     have hm := (gramIntrinsicCoreAttachmentPortsAt_mem_iff old
       (gramIntrinsicTaggedCorePort_attachment z) (gramIntrinsicTaggedCorePort_original z)).mp z.2.property
-    rw [hx,dirtyTag_oldLastBlock p W hd,dirtyTag_oldTargetSample] at hm
+    rw [hx,EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldLastBlock p W hd,EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldTargetSample] at hm
     rcases hm.2.2 with hs|hb
     · have hnb : z.1.val.val≠Sum.inr (gramFreshOldDirtyBlock p W hd) := by
         intro h
@@ -545,7 +503,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
           gramFreshOldEndpoint_target_last,dirtyTag_path_ambient]
         simp only [show (2 : Fin 3)≠0 from by decide,show (2 : Fin 3)≠1 from by decide,ite_false]
         unfold gramIntrinsicEndpointEdge
-        rw [dirtyTag_newTargetSample p W π,dirtyTag_newLastBlock p W π hd]
+        rw [EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_newTargetSample p W π,EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_newLastBlock p W π hd]
         exact Sym2.eq_swap
       rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path,hOld]
@@ -556,8 +514,8 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
           hx,gramFreshDirtyTaggedEndpoint_block p W hd z.1.val hb,dirtyTag_path_ambient]
         simp only [ite_true]
         unfold gramIntrinsicEndpointEdge
-        rw [dirtyTag_freshIncomingSample p W π,gramFreshDamagedBlockOfEdge_old,
-          dirtyTag_oldLastBlock p W hd]
+        rw [EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_freshIncomingSample p W π,gramFreshDamagedBlockOfEdge_old,
+          EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldLastBlock p W hd]
         exact Sym2.eq_swap
       rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path,hOld]
@@ -577,7 +535,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
         gramIntrinsicTaggedCorePortPhysicalEdge_ambient]
       unfold gramIntrinsicEndpointEdge
       rw [gramFreshOldEndpoint_sampleClass p W π,
-        dirtyTag_oldEndpointBlock_other p W π _ hx]
+        EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldEndpointBlock_other p W π _ hx]
       rfl
     rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
       graphSubdivisionEdgeCollapse_retained]

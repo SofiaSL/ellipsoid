@@ -72,7 +72,7 @@ private theorem energy_step_lower {d : ℕ} (W T : Mat d) {t : ℝ}
   have hTT : frobInner T T = frobInner W W-frobInner W E-(frobInner E W-frobInner E E) := by
     calc
       _ = frobInner (W-E) (W-E) := congrArg₂ frobInner he he
-      _ = _ := by rw [mixed_frob_sub_left]; exact congrArg₂ (· - ·) (frobInner_sub_right W W E) (frobInner_sub_right E W E)
+      _ = _ := by rw [EllipsoidFitting.Graph.GramRankOne.frob_sub_left]; exact congrArg₂ (· - ·) (frobInner_sub_right W W E) (frobInner_sub_right E W E)
   rw [hTT,frobInner_comm E W]
   linarith only [le_abs_self (frobInner W E), hab, hn]
 
@@ -108,7 +108,7 @@ theorem dual_refutes_of_energy {d m : ℕ} (v : Fin m → Fin d → ℝ) (hd : 0
     apply (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp
     rw [sq_abs]
     exact hsq.trans_eq (by ring)
-  rw [mixed_frob_sub_left] at hab
+  rw [EllipsoidFitting.Graph.GramRankOne.frob_sub_left] at hab
   have hTH : -(e*d+2*(d:ℝ)*t) ≤ frobInner T H := by
     linarith only [le_abs_self (frobInner W H - frobInner T H), hab, neg_abs_le (frobInner W H), hWH]
   have heden : 0 ≤ e*d := (abs_nonneg _).trans hWH

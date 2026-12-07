@@ -36,9 +36,6 @@ omit [Fintype I] in
 theorem edgeLengthCast_copy {l k : I→ℕ} (h : l=k) (a : Edge l) :
     (edgeLengthCast h a).1=a.1:=by cases h;rfl
 
-omit [Fintype I] in
-theorem edgeLengthCast_position {l k : I→ℕ} (h : l=k) (a : Edge l) :
-    (edgeLengthCast h a).2.val=a.2.val:=by cases h;rfl
 
 theorem cleanEnd_stopped_lengthCast (r : F→ℕ) (α : F→ Attachment R I)
     {l k : I→ℕ} (h : l=k) (P : RawPairing r l) (a : CleanEdge r l P) (t : Fin 2)

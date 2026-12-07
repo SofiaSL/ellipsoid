@@ -54,13 +54,6 @@ theorem singletonAround_closed_iff (r : F → ℕ) (I : Site n) (e : Fin n)
       refine ⟨E (.inr (gramOneLoopRawPairing.val z)),?_⟩
       rw [singletonAroundSlot_new,singletonAroundSlot_new,singletonRawInsert_new]
 
-private theorem singletonCast_unmap_mate {L N : ℕ} (h : L=N) (Q : GramRawPairing L)
-    (z : GramWickSlot N) :
-    gramWickSlotLengthCast h.symm ((gramRawLengthCast h Q).val z)=
-      Q.val (gramWickSlotLengthCast h.symm z) := by
-  cases h
-  rfl
-
 theorem singletonAround_raw (r : F → ℕ) (I : Site n) (e : Fin n)
     (hl : I.start ≤ e.val) (hr : e.val < I.stop) (hL : I.length=k+1)
     (π : Equiv.Perm (Fin 2)) (P : RawPairing r n) (h : Closed r I P)
@@ -85,7 +78,7 @@ theorem singletonAround_raw (r : F → ℕ) (I : Site n) (e : Fin n)
       H ((gramRawLengthCast (singletonAround_length I hL) (raw r J _ h')).val z)=
         (singletonRawInsert r e π P).val (H z) := by
     dsimp only [H,B]
-    rw [singletonCast_unmap_mate]
+    rw [EllipsoidFitting.Graph.StationaryGramSource.LeadingInterval.rawCast_unmap_mate]
     exact raw_original r J _ h' _
   apply Wick.Pairing.ext
   intro z
@@ -102,12 +95,6 @@ theorem singletonAround_raw (r : F → ℕ) (I : Site n) (e : Fin n)
     rw [hc,raw_original]
   | inr z =>
     rw [hmate,hHn,singletonRawInsert_new,gramOrderedFreshRawInsert_new,hHn]
-
-private theorem singletonConfigurationCast_deficit {L N : ℕ} (h : L=N)
-    (Q : GramMinimalConfiguration L) :
-    gramDimensionDeficit (gramMinimalConfigurationLengthEquiv h Q).1=gramDimensionDeficit Q.1 := by
-  cases h
-  rfl
 
 theorem singletonAround_deficit (r : F → ℕ) (fc : F → C) (U : Setoid C)
     (I : Site n) (e : Fin n) (hl : I.start ≤ e.val) (hr : e.val < I.stop) (hL : I.length=k+1)
@@ -132,7 +119,7 @@ theorem singletonAround_deficit (r : F → ℕ) (fc : F → C) (U : Setoid C)
     (minimal r fc U (aroundGraftSite (t:=1) I) _ hp' h') Z.2.property
     (singletonAround_length I hL) hraw
   exact hd.trans ((gramOrderedFreshInsert_deficit _ π A).trans
-    (singletonConfigurationCast_deficit hL (localConfiguration r fc U I P hp h)))
+    (EllipsoidFitting.Graph.CompressedLiftGram.gramMinimalConfigurationLengthEquiv_deficit hL (localConfiguration r fc U I P hp h)))
 
 theorem singletonAround_leading_iff (r : F → ℕ) (fc : F → C) (U : Setoid C)
     (I : Site n) (e : Fin n) (hl : I.start ≤ e.val) (hr : e.val < I.stop) (hL : I.length=k+1)

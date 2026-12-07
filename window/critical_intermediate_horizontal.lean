@@ -123,7 +123,7 @@ theorem calibrated_horizontal_of_level_rate {ε : ℝ} (hε : 0 < ε) (hu : ε <
     exact coll ▸ norm_add_le _ _
   change QFBound (horizonErr _ _ (evaluate v (f d)) (evaluateFramed v
     (properHorizontalPolynomial (activationCoefficients K) (12*K+2) (f d)))) _
-  apply RemainingScaffold.RadialCoefficientTransfer.qfBound_of_symmetric_operatorNorm
+  apply EllipsoidFitting.Graph.HorizontalSourceMoments.qfBound_of_symmetric_norm
   · rw [positiveLocalizedActivation_eq_variancePolynomial,
       horizonErr_variancePolynomial v _ (activationCoefficients_one K), Matrix.IsSymm, Matrix.transpose_sum]
     exact Finset.sum_congr rfl fun j _ => ((semicircleError_isSymm (f d) j.val v).smul _).eq

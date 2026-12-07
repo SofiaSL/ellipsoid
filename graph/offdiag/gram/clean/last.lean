@@ -99,21 +99,6 @@ local notation "oldS" => (Subtype.mk (Sum.inl S) hSc : GramIntrinsicCoreVertex o
 local notation "hab" => gramCorePathCore_subdivision_edge p W B S A hBc hSc
 local notation "T" => gramCorePathTaggedPortEquiv p W B S A π hBc hSc
 
-include π in
-omit π in
-theorem gramCorePathTaggedPortPhysicalEdge_selected (z : GramIntrinsicTaggedCorePort old)
-    (hz : A.Selected (gramIntrinsicTaggedCorePort_original z)) :
-    gramIntrinsicTaggedCorePortPhysicalEdge old z=
-      (Subtype.mk s(oldB,oldS) hab : GramIntrinsicCorePhysicalEdge old) := by
-  apply Subtype.ext
-  apply Sym2.map.injective (Subtype.val_injective :
-    Function.Injective (Subtype.val : GramIntrinsicCoreVertex old→ GramIntrinsicDamagedVertex old))
-  rw [gramIntrinsicTaggedCorePortPhysicalEdge_ambient]
-  change gramIntrinsicEndpointEdge old (gramIntrinsicTaggedCorePort_original z)=
-    s((Sum.inr (Sum.inl B) : GramIntrinsicDamagedVertex old),Sum.inl S)
-  unfold gramIntrinsicEndpointEdge
-  rw [A.selected_class _ hz,gramCorePathSelectedEndpoint_block p W B S A _ hz]
-  exact Sym2.eq_swap
 
 theorem gramCorePathTaggedPort_selected_length (z : GramIntrinsicTaggedCorePort old)
     (hz : A.Selected (gramIntrinsicTaggedCorePort_original z)) :
@@ -125,7 +110,7 @@ theorem gramCorePathTaggedPort_selected_length (z : GramIntrinsicTaggedCorePort 
       gramIntrinsicCorePhysicalEdgeSegment old
         (Subtype.mk s(oldB,oldS) hab : GramIntrinsicCorePhysicalEdge old):=by
     rw [←gramIntrinsicTaggedCorePortPhysicalEdge_segment,
-      gramCorePathTaggedPortPhysicalEdge_selected p W B S A hBc hSc z hz]
+      EllipsoidFitting.Graph.CompressedLiftGram.taggedOldEdge_selected p W B S A hBc hSc z hz]
   rw [gramCorePathTaggedPort_segment,hs]
   exact gramCorePathSegmentPhysicalEdge_card_selected p W B S A π hBc hSc
 
@@ -262,7 +247,7 @@ theorem gramCanonicalCleanLastReaderTaggedPort_length
       (gramIntrinsicTaggedCorePortSegment ((Q).cyclicReindex r) ((E).symm (T w))))=
       Nat.card (GramIntrinsicSegmentPhysicalEdge Q (gramIntrinsicTaggedCorePortSegment Q (T w))):=
     hlen.trans (congrArg (fun C=>Nat.card (GramIntrinsicSegmentPhysicalEdge Q C)) hseg.symm)
-  have hphys:=gramCorePathTaggedPortPhysicalEdge_selected p W B S A
+  have hphys:=EllipsoidFitting.Graph.CompressedLiftGram.taggedOldEdge_selected p W B S A
     (hfull (Sum.inr (Sum.inl B))) (hfull (Sum.inl S)) z
     ((A).cover _ (gramCleanIncidencePortBlock_mem _ a) rfl)
   have hp:=gramCorePathSegmentPhysicalEdge_card p W B S A π

@@ -121,19 +121,6 @@ private theorem tight_variance_positive_lower {x : ℝ} (hx : 4001/2000 ≤ x)
     exact (mul_le_mul_of_nonneg_left ih (by norm_num)).trans
       (tight_variance_positive_growth hx n).2
 
-private theorem tight_variance_eval_negate (v x : ℝ) (n : ℕ) :
-    (varianceChebyshev v n).eval (-x)=
-      (-1 : ℝ)^n*(varianceChebyshev v n).eval x := by
-  induction n using Nat.twoStepInduction with
-  | zero => simp
-  | one => simp
-  | more n ih0 ih1 =>
-    rw [varianceChebyshev_add_two]
-    simp only [eval_sub,eval_mul,eval_X,eval_C,ih0,ih1]
-    rw [pow_succ (-1 : ℝ) n,show n+2=n+1+1 by omega,
-      pow_succ (-1 : ℝ) (n+1),pow_succ (-1 : ℝ) n]
-    ring
-
 theorem tight_variance_abs_lower {x : ℝ} (hx : 4001/2000 ≤ |x|) (n : ℕ) :
     (101/100 : ℝ)^n ≤ |(varianceChebyshev 1 n).eval x| := by
   by_cases hx0 : 0 ≤ x
@@ -141,7 +128,7 @@ theorem tight_variance_abs_lower {x : ℝ} (hx : 4001/2000 ≤ |x|) (n : ℕ) :
       (le_abs_self _)
   · have hnx : 4001/2000 ≤ -x := by simpa only [abs_of_neg (lt_of_not_ge hx0)] using hx
     have hp := tight_variance_positive_lower hnx n
-    have hid := tight_variance_eval_negate 1 (-x) n
+    have hid := EllipsoidFitting.Graph.MPInverse.varianceChebyshev_eval_negate 1 (-x) n
     rw [neg_neg] at hid
     rw [hid,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
     exact hp.trans (le_abs_self _)

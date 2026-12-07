@@ -253,26 +253,17 @@ theorem traceFreeLinearCombination_trace (hd : d≠0)
   simp only [traceFreeLinearCombination,Matrix.trace_sum,Matrix.trace_smul,
     trace_traceFreeRankOne hd,smul_zero,Finset.sum_const_zero]
 
-private theorem gramRotation_frob_sum_left {α : Type*} [Fintype α]
-    (A : α → Mat d) (B : Mat d) :
-    frobInner (∑ i,A i) B=∑ i,frobInner (A i) B := by
-  simp only [frobInner,Matrix.transpose_sum,Matrix.sum_mul,Matrix.trace_sum]
-
 private theorem gramRotation_frob_sum_right {α : Type*} [Fintype α]
     (A : Mat d) (B : α → Mat d) :
     frobInner A (∑ i,B i)=∑ i,frobInner A (B i) := by
   simp only [frobInner,Matrix.mul_sum,Matrix.trace_sum]
 
-private theorem gramRotation_frob_smul_right (c : ℝ) (A B : Mat d) :
-    frobInner A (c • B)=c*frobInner A B := by
-  rw [frobInner_comm,frobInner_smul_left,frobInner_comm B A]
-
 private theorem gramRotation_frob_sum_smul (A : Fin m → Mat d) (x : Fin m → ℝ) :
     frobInner (∑ i,x i • A i) (∑ i,x i • A i)=
       ∑ i,∑ j,x i*(frobInner (A i) (A j)*x j) := by
-  rw [gramRotation_frob_sum_left]
+  rw [EllipsoidFitting.Graph.WishartProjection.frob_sum_left]
   simp_rw [frobInner_smul_left,gramRotation_frob_sum_right,
-    gramRotation_frob_smul_right,Finset.mul_sum]
+    EllipsoidFitting.frobInner_smul_right,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
@@ -379,15 +370,6 @@ theorem diagonalEnergy_le_frob {d : ℕ} (F : Mat d) :
   intro a _
   exact Finset.single_le_sum (fun b _ => sq_nonneg (F a b)) (Finset.mem_univ a)
 
-private theorem sum_tuple_succ {I : Type*} [Fintype I] {k : ℕ}
-    (f : (Fin (k+1) → I) → ℝ) :
-    (∑ w, f w) = ∑ i : I, ∑ w : Fin k → I, f (Fin.cons i w) := by
-  calc
-    _ = ∑ z : I × (Fin k → I), f (Fin.cons z.1 z.2) :=
-      (Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (k+1) => I))
-        (fun z => f (Fin.cons z.1 z.2)) f (fun _ => rfl)).symm
-    _ = _ := Fintype.sum_prod_type _
-
 /-- Repeated finite rotations retain the diagonal contraction and its fixed-point error. -/
 theorem walk_diagonalEnergy_sum_le {d : ℕ} {I : Type*} [Fintype I]
     (step : I → Rotation d) {α c : ℝ} (hα : 0 ≤ α) (hc : 0 ≤ c)
@@ -403,7 +385,7 @@ theorem walk_diagonalEnergy_sum_le {d : ℕ} {I : Type*} [Fintype I]
       simp only [Fintype.sum_unique]
       exact le_add_of_nonneg_right (mul_nonneg hc (frobInner_self_nonneg F))
   | succ k ih =>
-      rw [sum_tuple_succ]
+      rw [EllipsoidFitting.Graph.fin_function_sum_cons]
       simp only [walkRotation,Fin.cons_zero,Fin.cons_succ,conjugate_mul_rotation]
       rw [Finset.sum_comm]
       have he : (∑ w : Fin k → I, ∑ i : I,
