@@ -45,6 +45,10 @@ structure GramMateEndpointPair {k : ℕ} (P : GramRawPairing k) where
 namespace GramMateEndpointPair
 variable {k : ℕ} {P : GramRawPairing k}
 
+/-- The underlying sorted endpoint pair. -/
+def toSorted (E : GramMateEndpointPair P) : GramSortedEndpointPair k :=
+  ⟨E.endpoint,E.ordered⟩
+
 def layout (E : GramMateEndpointPair P) : FiniteDoubleGap.Layout k where
   leftGap := gramSampleEndpointIndex (E.endpoint 0)
   rightGap := gramSampleEndpointIndex (E.endpoint 1)
@@ -92,26 +96,12 @@ theorem selected_class (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
 theorem selected_iff (E : GramMateEndpointPair P) (a : GramSampleEndpoint k) :
     E.Selected a ↔
       (gramSampleEndpointIndex a=E.layout.leftGap ∧ a.2=E.side 0) ∨
-      (gramSampleEndpointIndex a=E.layout.rightGap ∧ a.2=E.side 1) := by
-  constructor
-  · rintro ⟨j,rfl⟩
-    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one j with rfl|rfl
-    · exact Or.inl ⟨rfl,rfl⟩
-    · exact Or.inr ⟨rfl,rfl⟩
-  · rintro (⟨hi,hs⟩|⟨hi,hs⟩)
-    · exact ⟨0,gramSampleEndpoint_eq_of_index_and_side _ _ hi.symm hs.symm⟩
-    · exact ⟨1,gramSampleEndpoint_eq_of_index_and_side _ _ hi.symm hs.symm⟩
+      (gramSampleEndpointIndex a=E.layout.rightGap ∧ a.2=E.side 1) :=
+  E.toSorted.selected_iff a
 
 theorem equal_gap_sides (E : GramMateEndpointPair P)
-    (he : E.layout.leftGap=E.layout.rightGap) : E.side 0=1 ∧ E.side 1=0 := by
-  have hi : (gramSampleEndpointIndex (E.endpoint 0)).val=(gramSampleEndpointIndex (E.endpoint 1)).val :=
-    congrArg (fun j : Fin k => j.val) he
-  have ho := E.ordered
-  unfold gramCorePathEndpointKey at ho
-  have hc : gramCorePathSideCode (E.side 0)< gramCorePathSideCode (E.side 1) := by
-    change gramCorePathSideCode (E.endpoint 0).2< gramCorePathSideCode (E.endpoint 1).2
-    omega
-  exact (gramCorePathSideCode_lt_iff _ _).mp hc
+    (he : E.layout.leftGap=E.layout.rightGap) : E.side 0=1 ∧ E.side 1=0 :=
+  E.toSorted.equal_gap_sides he
 
 theorem selected_mate_of_selected (E : GramMateEndpointPair P) (x : GramWickSlot k)
     (hx : E.Selected (gramSlotEndpoint x)) : E.Selected (gramSlotEndpoint (P.val x)) := by
@@ -174,57 +164,28 @@ theorem class_eq_of_right (E : GramMateEndpointPair P) (a : GramSampleEndpoint k
 
 theorem not_selected_of_no_gap (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (h0 : gramSampleEndpointIndex a≠E.layout.leftGap)
-    (h1 : gramSampleEndpointIndex a≠E.layout.rightGap) : ¬E.Selected a := by
-  rw [E.selected_iff]
-  simp [h0,h1]
+    (h1 : gramSampleEndpointIndex a≠E.layout.rightGap) : ¬E.Selected a :=
+  E.toSorted.not_selected_of_no_gap a h0 h1
 
 theorem selected_target_left (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (hi : gramSampleEndpointIndex a=E.layout.leftGap) (ht : a.2=1) :
-    E.Selected a ↔ E.side 0=1 := by
-  rw [E.selected_iff]
-  constructor
-  · rintro (⟨_,hs⟩|⟨h1,hs⟩)
-    · exact hs.symm.trans ht
-    · have he := E.equal_gap_sides (hi.symm.trans h1)
-      have hh : (1 : Fin 2)=0 := ht.symm.trans (hs.trans he.2)
-      norm_num at hh
-  · intro hs
-    exact Or.inl ⟨hi,ht.trans hs.symm⟩
+    E.Selected a ↔ E.side 0=1 :=
+  E.toSorted.selected_target_left a hi ht
 
 theorem selected_target_right (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (hi : gramSampleEndpointIndex a=E.layout.rightGap) (ht : a.2=1)
-    (hne : E.layout.leftGap≠E.layout.rightGap) : E.Selected a ↔ E.side 1=1 := by
-  rw [E.selected_iff]
-  constructor
-  · rintro (⟨h0,_⟩|⟨_,hs⟩)
-    · exact False.elim (hne (h0.symm.trans hi))
-    · exact hs.symm.trans ht
-  · intro hs
-    exact Or.inr ⟨hi,ht.trans hs.symm⟩
+    (hne : E.layout.leftGap≠E.layout.rightGap) : E.Selected a ↔ E.side 1=1 :=
+  E.toSorted.selected_target_right a hi ht hne
 
 theorem selected_source_left (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (hi : gramSampleEndpointIndex a=E.layout.leftGap) (ht : a.2=0)
-    (hne : E.layout.leftGap≠E.layout.rightGap) : E.Selected a ↔ E.side 0=0 := by
-  rw [E.selected_iff]
-  constructor
-  · rintro (⟨_,hs⟩|⟨h1,_⟩)
-    · exact hs.symm.trans ht
-    · exact False.elim (hne (hi.symm.trans h1))
-  · intro hs
-    exact Or.inl ⟨hi,ht.trans hs.symm⟩
+    (hne : E.layout.leftGap≠E.layout.rightGap) : E.Selected a ↔ E.side 0=0 :=
+  E.toSorted.selected_source_left a hi ht hne
 
 theorem selected_source_right (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (hi : gramSampleEndpointIndex a=E.layout.rightGap) (ht : a.2=0) :
-    E.Selected a ↔ E.side 1=0 := by
-  rw [E.selected_iff]
-  constructor
-  · rintro (⟨h0,hs⟩|⟨_,hs⟩)
-    · have he := E.equal_gap_sides (h0.symm.trans hi)
-      have hh : (0 : Fin 2)=1 := ht.symm.trans (hs.trans he.1)
-      norm_num at hh
-    · exact hs.symm.trans ht
-  · intro hs
-    exact Or.inr ⟨hi,ht.trans hs.symm⟩
+    E.Selected a ↔ E.side 1=0 :=
+  E.toSorted.selected_source_right a hi ht
 
 /-- E literal position label, defined without a generated-kernel premise. -/
 noncomputable def sampleLabel (E : GramMateEndpointPair P) :
@@ -385,105 +346,21 @@ noncomputable def oldSection (E : GramMateEndpointPair P) (i : Fin k) : Fin (k+2
 theorem oldSection_of_not_selected (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
     (ha : ¬E.Selected a) :
     E.oldSection (gramSampleEndpointIndex a)=
-      gramSampleEndpointIndex (FiniteDoubleGap.old E.layout a.1,a.2) := by
-  rcases a with ⟨e,t⟩
-  fin_cases t
-  · have h0 : ¬(e=E.layout.leftGap ∧ E.side 0=0) := by
-      rintro ⟨hi,hs⟩
-      exact ha ((E.selected_iff (e,0)).mpr (Or.inl ⟨hi,hs.symm⟩))
-    have h1 : ¬(e=E.layout.rightGap ∧ E.side 1=0) := by
-      rintro ⟨hi,hs⟩
-      exact ha ((E.selected_iff (e,0)).mpr (Or.inr ⟨hi,hs.symm⟩))
-    change E.oldSection e=FiniteDoubleGap.old E.layout e
-    simp only [oldSection,ite_eq_right h0,ite_eq_right h1]
-  · change E.oldSection (nextIndex e)=nextIndex (FiniteDoubleGap.old E.layout e)
-    rw [FiniteDoubleGap.next_old]
-    split_ifs with h0 h1
-    · have hn : E.side 0≠1 := fun hs => ha ((E.selected_target_left (e,1) h0 rfl).mpr hs)
-      have hz := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_of_ne_one (E.side 0) hn
-      simp [oldSection,h0,hz]
-    · have hne : E.layout.leftGap≠E.layout.rightGap := fun he => h0 (h1.trans he.symm)
-      have hn : E.side 1≠1 := fun hs => ha ((E.selected_target_right (e,1) h1 rfl hne).mpr hs)
-      have hz := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_of_ne_one (E.side 1) hn
-      simp [oldSection,h1,hz,Ne.symm hne]
-    · simp [oldSection,h0,h1]
+      gramSampleEndpointIndex (FiniteDoubleGap.old E.layout a.1,a.2) :=
+  E.toSorted.oldSection_of_not_selected a ha
 
 /-- The old state of either inserted endpoint is the same literal old section. -/
 theorem oldSection_endpoint (E : GramMateEndpointPair P) (j : Fin 2) :
     E.oldSection (gramSampleEndpointIndex (E.endpoint j))=
-      gramSampleEndpointIndex (FiniteDoubleGap.edgeEquiv E.layout (.inr j),E.side j) := by
-  fin_cases j
-  · change E.oldSection E.layout.leftGap=
-      gramSampleEndpointIndex (FiniteDoubleGap.left E.layout,E.side 0)
-    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (E.side 0) with hs|hs
-    · simp [oldSection,gramSampleEndpointIndex,hs]
-    · simp only [gramSampleEndpointIndex,hs,one_ne_zero,ite_false]
-      rw [FiniteDoubleGap.next_left]
-      by_cases he : E.layout.leftGap=E.layout.rightGap
-      · have h := E.equal_gap_sides he
-        simp [oldSection,hs,he,h.2]
-      · simp [oldSection,hs,he]
-  · change E.oldSection E.layout.rightGap=
-      gramSampleEndpointIndex (FiniteDoubleGap.right E.layout,E.side 1)
-    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (E.side 1) with hs|hs
-    · have hn : ¬(E.layout.rightGap=E.layout.leftGap ∧ E.side 0=0) := by
-        rintro ⟨he,hz⟩
-        have h := E.equal_gap_sides he.symm
-        have hh : (0 : Fin 2)=1 := hz.symm.trans h.1
-        norm_num at hh
-      simp [oldSection,hn,hs,gramSampleEndpointIndex]
-    · have hn : E.layout.rightGap≠E.layout.leftGap := by
-        intro he
-        have h := E.equal_gap_sides he.symm
-        have hh : (1 : Fin 2)=0 := hs.symm.trans h.2
-        norm_num at hh
-      simp [oldSection,hn,hs,gramSampleEndpointIndex,FiniteDoubleGap.next_right]
+      gramSampleEndpointIndex (FiniteDoubleGap.edgeEquiv E.layout (.inr j),E.side j) :=
+  E.toSorted.oldSection_endpoint j
 
 /-- The fresh state of each inserted endpoint is literally the old selected endpoint. -/
 theorem oldFreshIndex_endpoint (E : GramMateEndpointPair P) (j : Fin 2) :
     gramSampleEndpointIndex (FiniteDoubleGap.old E.layout (E.endpoint j).1,(E.endpoint j).2)=
       gramSampleEndpointIndex (FiniteDoubleGap.edgeEquiv E.layout (.inr j),
-        gramCorePathSidePerm (E.side j) 1) := by
-  fin_cases j
-  · change gramSampleEndpointIndex (FiniteDoubleGap.old E.layout (E.endpoint 0).1,(E.endpoint 0).2)=
-      gramSampleEndpointIndex (FiniteDoubleGap.left E.layout,gramCorePathSidePerm (E.side 0) 1)
-    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (E.side 0) with hs|hs
-    · have hs' : (E.endpoint 0).2=0 := hs
-      have hi : (E.endpoint 0).1=E.layout.leftGap := by
-        change (E.endpoint 0).1=gramSampleEndpointIndex (E.endpoint 0)
-        simp [gramSampleEndpointIndex,hs']
-      have hn : E.layout.leftGap≠E.layout.rightGap := by
-        intro he
-        have h := E.equal_gap_sides he
-        have hh : (0 : Fin 2)=1 := hs.symm.trans h.1
-        norm_num at hh
-      simp [gramSampleEndpointIndex,hs',hs,hi,FiniteDoubleGap.next_left,hn]
-    · have hs' : (E.endpoint 0).2=1 := hs
-      have hi : nextIndex (E.endpoint 0).1=E.layout.leftGap := by
-        change nextIndex (E.endpoint 0).1=gramSampleEndpointIndex (E.endpoint 0)
-        simp [gramSampleEndpointIndex,hs']
-      simp [gramSampleEndpointIndex,hs',hs,FiniteDoubleGap.next_old,hi]
-  · change gramSampleEndpointIndex (FiniteDoubleGap.old E.layout (E.endpoint 1).1,(E.endpoint 1).2)=
-      gramSampleEndpointIndex (FiniteDoubleGap.right E.layout,gramCorePathSidePerm (E.side 1) 1)
-    rcases EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_zero_or_one (E.side 1) with hs|hs
-    · have hs' : (E.endpoint 1).2=0 := hs
-      have hi : (E.endpoint 1).1=E.layout.rightGap := by
-        change (E.endpoint 1).1=gramSampleEndpointIndex (E.endpoint 1)
-        simp [gramSampleEndpointIndex,hs']
-      simp [gramSampleEndpointIndex,hs',hs,hi,FiniteDoubleGap.next_right]
-    · have hs' : (E.endpoint 1).2=1 := hs
-      have hi : nextIndex (E.endpoint 1).1=E.layout.rightGap := by
-        change nextIndex (E.endpoint 1).1=gramSampleEndpointIndex (E.endpoint 1)
-        simp [gramSampleEndpointIndex,hs']
-      have hn : nextIndex (E.endpoint 1).1≠E.layout.leftGap := by
-        intro he
-        have h := E.equal_gap_sides (he.symm.trans hi)
-        have hh : (1 : Fin 2)=0 := hs.symm.trans h.2
-        norm_num at hh
-      have hn' : E.layout.rightGap≠E.layout.leftGap := by
-        intro he
-        exact hn (hi.trans he)
-      simp [gramSampleEndpointIndex,hs',hs,FiniteDoubleGap.next_old,hi,hn']
+        gramCorePathSidePerm (E.side j) 1) :=
+  E.toSorted.oldFreshIndex_endpoint j
 
 end GramMateEndpointPair
 end EllipsoidFitting.Graph.CompressedLiftGram
