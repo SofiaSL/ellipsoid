@@ -73,7 +73,7 @@ theorem fourthFieldPolynomial_eq_masked (K : PolyMat (Fin m × Fin d) d) (a b : 
   by_cases hab : a=b
   · simp only [fourthFieldPolynomial, fourthFull, ite_eq_left hab, LinearMap.zero_apply]
   · simp only [fourthFieldPolynomial, fourthFull, ite_eq_right hab, LinearMap.sum_apply,
-      sameRowFourth_divergence, fourthRow, LinearMap.coe_mk, AddHom.coe_mk,
+      sameRowFourth_divergence, fourthRow, fourthRowWith, LinearMap.coe_mk, AddHom.coe_mk,
       nativeDoubleCoefficient_apply, map_sum]
 
 /-- The four same-row contact branches of a coefficient tensor `N`. -/
@@ -93,7 +93,7 @@ theorem secondFieldPolynomial_eq_branches (K : PolyMat (Fin m × Fin d) d) (a b 
       LinearMap.zero_apply, smul_zero]
   · simp only [secondFieldPolynomial, secondFull, ite_eq_right hab,
       LinearMap.smul_apply, LinearMap.sum_apply, Fin.sum_univ_four,
-      contactBranch, sameRowSecond_divergence, secondRow, LinearMap.coe_mk,
+      contactBranch, sameRowSecond_divergence, secondRow, secondRowWith, LinearMap.coe_mk,
       AddHom.coe_mk, nativeDoubleCoefficient_apply, map_sum, Finset.sum_add_distrib]
 
 theorem contactBranch_moment_le (D : ℕ)

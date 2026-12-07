@@ -53,8 +53,8 @@ power saving over $o(d^2)$.
   \leanok
   \uses{def:model}
   $\operatorname{CriticalWindow}(\varepsilon)$ states the two limits of
-  Theorem~\ref{thm:main} with half-width $d^{3/2+\varepsilon}$ in place of
-  $d^{31/16}$.
+  Theorem~\ref{thm:main} with half-width $d^{3/2+\varepsilon}$; Theorem~\ref{thm:main}
+  is $\operatorname{CriticalWindow}(7/16)$, the half-width $d^{31/16}$.
 \end{definition}
 
 \begin{theorem}[Every window exponent above $29/15$]
@@ -107,7 +107,8 @@ smaller than the slack $K^{-3}$:
     of the proof;
   \item the \textbf{projected identity} (Theorem~\ref{thm:projected-identity}):
     $\|\Pi^\perp I\|_{\mathrm{op}} = O(d^{-1/2+\eta})$, which the dual side
-    subtracts. The paper bounds it only in Frobenius norm.
+    subtracts. The STOC 2027 version of the paper bounds it in operator norm
+    only at its own slower-growing degree (Corollary~B.4 there).
 \end{enumerate}
 The new estimates of this development are the fourth moments behind items~1
 and~2. They keep the Gaussian weights of the actual witness, and the vertical

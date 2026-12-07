@@ -100,6 +100,44 @@ theorem measured_terminal_slice_energy (hd : 0< d) (hm : m≤ d^2) (H : FramedCo
   rw [show 1024*a/(d:ℝ)*e=1024*G by dsimp only [G];ring]
   linarith only [hxy,hx',hy',hz',hg]
 
+/-- Every shape of the horizontal polynomial has at most `3DS+1` squares. -/
+theorem properHorizontalPolynomial_squares_le {D S : ℕ} (b : ℕ → ℝ) (f : DerivationTree →₀ ℝ)
+    (hs : ∀t∈f.support,t.cost≤ S) (τ : FramedShape) (hτ : τ∈(properHorizontalPolynomial b D f).support) :
+    τ.squares≤ 3*(D*S)+1 := by
+  have h := properHorizontalPolynomial_support_vertexCount b D f S hs τ hτ
+  change τ.squares+(τ.interior+2)≤ 3*(D*S)+1 at h
+  omega
+
+/-- The source matrix of one square slice of the horizontal polynomial has
+energy at most `2(D+1)²B²d`. -/
+theorem properHorizontal_slice_source_energy {D : ℕ} (hd : 0< d) {γ B : ℝ}
+    (hg : 0≤γ) (hu : γ≤1) (hcal : (m:ℝ)/(d:ℝ)^2≤γ/2)
+    (f : DerivationTree →₀ ℝ) (hf : ∀t∈f.support,Cactus.Proper t) (hm : orderedMass γ f≤1)
+    (b : ℕ → ℝ) (hb : ∀j,|b j|≤ B) (p : Option ℕ) (n : ℕ) :
+    let K := framedPolynomial d m (sourceMap (framedSquareSlice (properHorizontalPolynomial b D f) n) p)
+    fieldEnergy (fun ij : Fin d × Fin d => K ij.1 ij.2) ≤ 2*(D+1:ℝ)^2*B^2*d := by
+  intro K
+  have he := weighted_level_energy (D:=D) hd hg hu hcal f hf hm b hb p
+    (fun τ => if τ.squares=n then (1:ℝ) else 0) (by norm_num : (0:ℝ)≤1)
+    (by intro i hi a;split <;> norm_num)
+  change (∫v : Fin m → Fin d → ℝ,MvPolynomial.eval (fun rc => v rc.1 rc.2)
+    (hilbertEnergyPolynomial (fun ij : Fin d × Fin d => K ij.1 ij.2)) ∂gaussianSample d m) ≤ _
+  simpa only [K,hilbertEnergyPolynomial,map_sum,map_pow,Fintype.sum_prod_type,framedPolynomial_eval,
+    frobInner_eq_sum,pow_two,map_mul,source_slice_level,one_mul,mul_one] using he
+
+/-- A family that splits over the `V+1` square slices of `H`, each of energy
+at most `M`, has energy at most `(V+1)²M`. -/
+theorem fieldEnergy_le_of_squareSlices {ι : Type*} [Fintype ι] (H : FramedCombination) (V : ℕ)
+    (A : FramedCombination → ι → SamplePoly d m)
+    (hsum : A H=fun x => ∑n : Fin (V+1),A (framedSquareSlice H n.val) x) {M : ℝ}
+    (hsli : ∀n : Fin (V+1), fieldEnergy (A (framedSquareSlice H n.val))≤ M) :
+    fieldEnergy (A H)≤ (V+1:ℝ)^2*M := by
+  rw [hsum]
+  apply (fieldEnergy_sum (fun n : Fin (V+1) => A (framedSquareSlice H n))).trans
+  apply (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun n _ => hsli n)) (Nat.cast_nonneg _)).trans_eq
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]
+  ring
+
 /-- The estimate holds for the empty depth and every positive stem depth, without
 an independence assumption between the graph and its terminal sample. -/
 theorem measured_terminal_energy {D S T : ℕ} (hd : 0< d) (hm' : m≤ d^2) {γ B : ℝ}
@@ -112,37 +150,11 @@ theorem measured_terminal_energy {D S T : ℕ} (hd : 0< d) (hm' : m≤ d^2) {γ 
     expectation d m ((measuredTerminal (sourceMap H p))^2) ≤
       (V+1:ℝ)^2*(2048*(4*(V+T+2:ℝ))^2*(D+1:ℝ)^2*B^2) := by
   intro H V
-  let M := 2048*(4*(V+T+2:ℝ))^2*(D+1:ℝ)^2*B^2
-  let A (X : FramedCombination) (_ : PUnit.{1}) := measuredTerminal (d:=d) (m:=m) (sourceMap X p)
+  let A := fun (X : FramedCombination) (_ : PUnit.{1}) => measuredTerminal (d:=d) (m:=m) (sourceMap X p)
   have hH := horizontalSpace_support (properHorizontalPolynomial_mem_horizontalSpace b D f hf)
-  have hV (τ : FramedShape) (hτ : τ∈H.support) : τ.squares≤ V := by
-    have h := properHorizontalPolynomial_support_vertexCount b D f S hs τ hτ
-    change τ.squares+(τ.interior+2)≤ V at h
-    omega
-  have hsli (n : Fin (V+1)) : fieldEnergy (A (framedSquareSlice H n.val))≤ M := by
-    let X := framedSquareSlice H n.val
-    let Y := sourceMap X p
-    let K := framedPolynomial d m Y
-    let N := 4*(n.val+sourceDepthCost p)
-    have hsrc : fieldEnergy (fun ij : Fin d × Fin d => K ij.1 ij.2) ≤ 2*(D+1:ℝ)^2*B^2*d := by
-      have he := weighted_level_energy (D:=D) hd hg hu hcal f hf hm b hb p
-        (fun τ => if τ.squares=n.val then (1:ℝ) else 0) (by norm_num : (0:ℝ)≤1)
-        (by intro i hi a;split <;> norm_num)
-      change (∫v : Fin m → Fin d → ℝ,MvPolynomial.eval (fun rc => v rc.1 rc.2)
-        (hilbertEnergyPolynomial (fun ij : Fin d × Fin d => K ij.1 ij.2)) ∂gaussianSample d m) ≤ _
-      simpa only [K,X,Y,hilbertEnergyPolynomial,map_sum,map_pow,Fintype.sum_prod_type,framedPolynomial_eval,
-        frobInner_eq_sum,pow_two,map_mul,source_slice_level,one_mul,mul_one] using he
-    have hr := sourceMap_degreeFourRows X (fun τ hτ => hH τ (framedSquareSlice_support_subset H n.val hτ)) p
-    have hh := measured_terminal_slice_energy hd hm' Y hr N (sourceMap_squareSlice_chaos H hH n.val p)
-    simp only [fieldEnergy,hilbertEnergyPolynomial,Fintype.sum_unique,A]
-    apply hh.trans ((mul_le_mul_of_nonneg_left hsrc (by positivity)).trans ?_)
-    have hn : (N+2:ℝ)≤4*(V+T+2:ℝ) := by
-      exact_mod_cast (show N+2≤4*(V+T+2) by dsimp only [N];omega)
-    calc _ ≤ (1024*(4*(V+T+2:ℝ))^2/d)*(2*(D+1:ℝ)^2*B^2*d) := by gcongr
-         _ = M := by dsimp only [M];field_simp;ring
   have hsum : A H=fun x => ∑n : Fin (V+1),A (framedSquareSlice H n.val) x := by
     funext x
-    have h := sum_framedSquareSlice H V hV
+    have h := sum_framedSquareSlice H V (properHorizontalPolynomial_squares_le b f hs)
     rw [Fin.sum_univ_eq_sum_range (fun n => A (framedSquareSlice H n) x)]
     rw [←h] at ⊢
     conv_rhs => rw [h]
@@ -150,11 +162,20 @@ theorem measured_terminal_energy {D S T : ℕ} (hd : 0< d) (hm' : m≤ d^2) {γ 
     rw [Finset.sum_comm]
   have he : expectation d m ((measuredTerminal (sourceMap H p))^2)=fieldEnergy (A H) := by
     simp only [A,fieldEnergy,hilbertEnergyPolynomial,Fintype.sum_unique]
-  rw [he,hsum]
-  apply (fieldEnergy_sum (fun n : Fin (V+1) => A (framedSquareSlice H n))).trans
-  apply (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun n _ => hsli n)) (Nat.cast_nonneg _)).trans_eq
-  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_add,Nat.cast_one,M]
-  ring
+  rw [he]
+  refine fieldEnergy_le_of_squareSlices H V A hsum fun n => ?_
+  let Y := sourceMap (framedSquareSlice H n.val) p
+  let N := 4*(n.val+sourceDepthCost p)
+  have hsrc := properHorizontal_slice_source_energy (m:=m) (D:=D) hd hg hu hcal f hf hm b hb p n.val
+  have hr := sourceMap_degreeFourRows (framedSquareSlice H n.val)
+    (fun τ hτ => hH τ (framedSquareSlice_support_subset H n.val hτ)) p
+  have hh := measured_terminal_slice_energy hd hm' Y hr N (sourceMap_squareSlice_chaos H hH n.val p)
+  simp only [fieldEnergy,hilbertEnergyPolynomial,Fintype.sum_unique,A]
+  apply hh.trans ((mul_le_mul_of_nonneg_left hsrc (by positivity)).trans ?_)
+  have hn : (N+2:ℝ)≤4*(V+T+2:ℝ) := by
+    exact_mod_cast (show N+2≤4*(V+T+2) by dsimp only [N];omega)
+  calc _ ≤ (1024*(4*(V+T+2:ℝ))^2/d)*(2*(D+1:ℝ)^2*B^2*d) := by gcongr
+       _ = 2048*(4*(V+T+2:ℝ))^2*(D+1:ℝ)^2*B^2 := by field_simp;ring
 
 end EllipsoidFitting.Graph.VerticalLongNormalOccupied
 

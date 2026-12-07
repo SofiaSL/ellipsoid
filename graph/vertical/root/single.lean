@@ -324,8 +324,8 @@ theorem rootSingleInitialPolynomial_eval (τ : FramedShape) (i j : Fin d)
     MvPolynomial.eval (fun rc => v rc.1 rc.2) (rootSingleInitialPolynomial τ i j) =
       rootSingleBoundaryCollision τ v i j := by
   by_cases hij : i=j
-  · simp [rootSingleInitialPolynomial, rootSingleBoundaryCollision, hij]
-  · simp only [rootSingleInitialPolynomial, rootSingleBoundaryCollision, ite_eq_right hij,
+  · simp [rootSingleInitialPolynomial, rootSingleBoundaryCollision, rootCollisionWith, hij]
+  · simp only [rootSingleInitialPolynomial, rootSingleBoundaryCollision, rootCollisionWith, ite_eq_right hij,
       map_sum, map_mul, MvPolynomial.eval_X, rootSingleMarkPolynomial_eval]
     apply Finset.sum_congr rfl
     intro S _

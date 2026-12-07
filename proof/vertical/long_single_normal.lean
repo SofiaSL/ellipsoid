@@ -100,95 +100,44 @@ open ProperRecursion OriginalEstimatesProof GaussianPolynomialEnergy MPInsertion
   GaussianMehler GaussianCreationMoment DoubleHit SingleHitMoments
 variable {d m : ℕ}
 
-/-- Whole-source four-creation row contraction. -/
-noncomputable def oneFourthRow (r : Fin m) (i j : Fin d) :
-    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m where
-  toFun K := ∑u : Fin d, ∑v : Fin d,
-    creationOperator d (r,i) (creationOperator d (r,j)
-      (creationOperator d (r,u) (creationOperator d (r,v) (singleMaskLinear r i (K u v)))))
-  map_add' K L := by
-    simp only [Matrix.add_apply, map_add, Finset.sum_add_distrib]
-  map_smul' a K := by
-    simp only [Matrix.smul_apply, map_smul, Finset.smul_sum, RingHom.id_apply]
+/-- The single-hit four-creation row. -/
+noncomputable abbrev oneFourthRow (r : Fin m) (i j : Fin d) :
+    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m :=
+  DoubleHit.fourthRowWith (singleMaskLinear r i) r i j
 
-/-- The four cross-contact contractions of that same whole-source tensor. -/
-noncomputable def oneSecondRow (r : Fin m) (i j : Fin d) :
-    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m where
-  toFun K :=
-    (∑v : Fin d, creationOperator d (r,j) (creationOperator d (r,v) (singleMaskLinear r i (K i v))))+
-    (∑u : Fin d, creationOperator d (r,j) (creationOperator d (r,u) (singleMaskLinear r i (K u i))))+
-    (∑v : Fin d, creationOperator d (r,i) (creationOperator d (r,v) (singleMaskLinear r i (K j v))))+
-    (∑u : Fin d, creationOperator d (r,i) (creationOperator d (r,u) (singleMaskLinear r i (K u j))))
-  map_add' K L := by
-    simp only [Matrix.add_apply, map_add, Finset.sum_add_distrib]
-    abel
-  map_smul' a K := by
-    simp only [Matrix.smul_apply, map_smul, smul_add, Finset.smul_sum, RingHom.id_apply]
-
-theorem oneFourthRow_single (r : Fin m) (i j a b : Fin d) (P : SamplePoly d m) :
-    oneFourthRow r i j (Matrix.single a b P) =
-      creationOperator d (r,i) (creationOperator d (r,j)
-        (creationOperator d (r,a) (creationOperator d (r,b) (singleMaskLinear r i P)))) := by
-  simp only [oneFourthRow, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply,
-    apply_ite, map_zero, ite_and]
-  simp
-
-theorem oneSecondRow_single (r : Fin m) (i j a b : Fin d) (P : SamplePoly d m) :
-    oneSecondRow r i j (Matrix.single a b P) =
-      (if i = a then creationOperator d (r,j) (creationOperator d (r,b) (singleMaskLinear r i P)) else 0)+
-      (if i = b then creationOperator d (r,j) (creationOperator d (r,a) (singleMaskLinear r i P)) else 0)+
-      (if j = a then creationOperator d (r,i) (creationOperator d (r,b) (singleMaskLinear r i P)) else 0)+
-      (if j = b then creationOperator d (r,i) (creationOperator d (r,a) (singleMaskLinear r i P)) else 0) := by
-  simp only [oneSecondRow, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply]
-  rw [DoubleHit.creationPair_single_rowSum, DoubleHit.creationPair_single_colSum,
-    DoubleHit.creationPair_single_rowSum, DoubleHit.creationPair_single_colSum]
+/-- The single-hit cross-contact row. -/
+noncomputable abbrev oneSecondRow (r : Fin m) (i j : Fin d) :
+    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m :=
+  DoubleHit.secondRowWith (singleMaskLinear r i) r i j
 
 theorem oneFourthRow_source (τ : FramedShape) (hrow : τ.DegreeFourRows)
     (hcol : τ.RegularColumns) (r : Fin m) (i j : Fin d) :
     oneFourthRow r i j (τ.toShape.matrixPolynomial d m) =
       ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
         if r ∉ Set.range s ∧ i ∈ Set.range c then
-          fourthCreationLabel τ r s c i j else 0 := by
-  rw [source_matrixPolynomial_eq_label_singles, map_sum]
-  simp only [map_sum, oneFourthRow_single]
-  apply Finset.sum_congr rfl
-  intro s _
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [singleMaskLinear_sourceLabel τ hrow hcol]
-  by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c
-  · simp only [ite_eq_left hg]
-    rfl
-  · simp only [ite_eq_right hg, map_zero]
+          fourthCreationLabel τ r s c i j else 0 :=
+  DoubleHit.fourthRowWith_source τ (singleMaskLinear r i) (fun s c => r ∉ Set.range s ∧ i ∈ Set.range c)
+    (singleMaskLinear_sourceLabel τ hrow hcol r i) r i j
 
 theorem oneSecondRow_source (τ : FramedShape) (hrow : τ.DegreeFourRows)
     (hcol : τ.RegularColumns) (r : Fin m) (i j : Fin d) :
     oneSecondRow r i j (τ.toShape.matrixPolynomial d m) =
       ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
         if r ∉ Set.range s ∧ i ∈ Set.range c then
-          secondCreationLabel τ r s c i j else 0 := by
-  rw [source_matrixPolynomial_eq_label_singles, map_sum]
-  simp only [map_sum, oneSecondRow_single]
-  apply Finset.sum_congr rfl
-  intro s _
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [singleMaskLinear_sourceLabel τ hrow hcol]
-  by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c
-  · simp only [ite_eq_left hg]
-    rfl
-  · simp only [ite_eq_right hg, map_zero, ite_self, add_zero]
+          secondCreationLabel τ r s c i j else 0 :=
+  DoubleHit.secondRowWith_source τ (singleMaskLinear r i) (fun s c => r ∉ Set.range s ∧ i ∈ Set.range c)
+    (singleMaskLinear_sourceLabel τ hrow hcol r i) r i j
 
 theorem singleFourthPolynomial_eq_rows (K : PolyMat (Fin m×Fin d) d) (i j : Fin d) :
     singleFourthPolynomial K i j = if i=j then 0 else ∑r : Fin m, oneFourthRow r i j K := by
-  simp only [singleFourthPolynomial, sameRowFourth_divergence, oneFourthRow,
+  simp only [singleFourthPolynomial, sameRowFourth_divergence, oneFourthRow, DoubleHit.fourthRowWith,
     LinearMap.coe_mk, AddHom.coe_mk, nativeSingleCoefficient_apply, map_sum]
 
 theorem singleSecondPolynomial_eq_rows (K : PolyMat (Fin m×Fin d) d) (i j : Fin d) :
     singleSecondPolynomial K i j = if i=j then 0 else
       (d : ℝ)⁻¹ • (∑r : Fin m, oneSecondRow r i j K) := by
   simp only [singleSecondPolynomial, Fin.sum_univ_four, DoubleHitMoments.contactBranch,
-    sameRowSecond_divergence, oneSecondRow, LinearMap.coe_mk, AddHom.coe_mk,
+    sameRowSecond_divergence, oneSecondRow, DoubleHit.secondRowWith, LinearMap.coe_mk, AddHom.coe_mk,
     nativeSingleCoefficient_apply, map_sum, Finset.sum_add_distrib]
 
 noncomputable def oneCreatedFull (i j : Fin d) :
@@ -237,8 +186,8 @@ theorem oneZeroSource_eq_doubleZeroSource (τ : FramedShape) (v : Fin m → Fin 
   apply Matrix.ext
   intro i j
   by_cases hij : i=j
-  · simp only [oneZeroSource, zeroSource, ite_eq_left hij]
-  · simp only [oneZeroSource, zeroSource, ite_eq_right hij]
+  · simp only [oneZeroSource, zeroSource, doubleSourceWith, ite_eq_left hij]
+  · simp only [oneZeroSource, zeroSource, doubleSourceWith, ite_eq_right hij]
     apply Finset.sum_congr rfl
     intro r _
     apply Finset.sum_congr rfl

@@ -142,30 +142,26 @@ theorem sourceDerivativeWeight_wrap_eq_root_sum (τ : FramedShape)
     erw [hz0, hz1]
     simp only [hr, ite_false, map_zero, mul_zero, zero_add, sub_zero]
 
-/-- The actual normal pair on the newest row, before any norm estimate. -/
-noncomputable def rootNormalPairCollision (τ : FramedShape)
+/-- A newest-row collision with the Hermite factor `g` applied to the two
+root-adjacent Hermite evaluations, before any norm estimate. -/
+noncomputable def rootCollisionWith (g : ℝ → ℝ → ℝ) (τ : FramedShape)
     (v : Fin m → Fin d → ℝ) : Mat d :=
   fun i j => if i=j then 0 else
     ∑S : Fin (τ.squares+1) ↪ Fin m, ∑C : Fin (τ.interior+4) ↪ Fin d,
       v (S 0) i*v (S 0) j*
-        ((sampleHermite d 2).eval (v (S 0) (C 0))*
-          (sampleHermite d 2).eval (v (S 0) (C 1)))*
+        g ((sampleHermite d 2).eval (v (S 0) (C 0))) ((sampleHermite d 2).eval (v (S 0) (C 1)))*
         v (S 0) (C 2)*v (S 0) (C 3)*
         τ.toShape.labelingWeight v (Fin.Embedding.tail S)
           (Fin.Embedding.tail (Fin.Embedding.tail C))
 
+/-- The actual normal pair on the newest row, before any norm estimate. -/
+noncomputable abbrev rootNormalPairCollision (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
+  rootCollisionWith (fun x y => x*y) τ v
+
 /-- The two literal single-Hermite terms at the newest root. In particular
 the original finite root-return coefficient is absent from this matrix. -/
-noncomputable def rootSingleBoundaryCollision (τ : FramedShape)
-    (v : Fin m → Fin d → ℝ) : Mat d :=
-  fun i j => if i=j then 0 else
-    ∑S : Fin (τ.squares+1) ↪ Fin m, ∑C : Fin (τ.interior+4) ↪ Fin d,
-      v (S 0) i*v (S 0) j*
-        ((d : ℝ)⁻¹*((sampleHermite d 2).eval (v (S 0) (C 0))+
-          (sampleHermite d 2).eval (v (S 0) (C 1))))*
-        v (S 0) (C 2)*v (S 0) (C 3)*
-        τ.toShape.labelingWeight v (Fin.Embedding.tail S)
-          (Fin.Embedding.tail (Fin.Embedding.tail C))
+noncomputable abbrev rootSingleBoundaryCollision (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
+  rootCollisionWith (fun x y => (d : ℝ)⁻¹*(x+y)) τ v
 
 theorem sourceDerivativeWeight_wrap_lift_eq_root_difference (τ : FramedShape)
     (v : Fin m → Fin d → ℝ) :
@@ -177,9 +173,9 @@ theorem sourceDerivativeWeight_wrap_lift_eq_root_difference (τ : FramedShape)
   by_cases hij : i=j
   · subst j
     simp only [SeedAlgebra.seedOffDiag, rootRepeatedSampleCollision,
-      rootNormalPairCollision, Matrix.sub_apply, ite_true, sub_zero]
+      rootNormalPairCollision, rootCollisionWith, Matrix.sub_apply, ite_true, sub_zero]
   · simp only [SeedAlgebra.seedOffDiag, rootRepeatedSampleCollision,
-      rootNormalPairCollision, Matrix.sub_apply, ite_eq_right hij,
+      rootNormalPairCollision, rootCollisionWith, Matrix.sub_apply, ite_eq_right hij,
       liftMap_apply, Matrix.sum_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul]
     simp only [sourceDerivativeWeight_wrap_eq_root_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
@@ -205,9 +201,9 @@ theorem rootPairRemainder_eq_normal_add_single (τ : FramedShape)
   intro i j
   by_cases hij : i=j
   · subst j
-    simp only [rootPairRemainder, rootNormalPairCollision, rootSingleBoundaryCollision,
+    simp only [rootPairRemainder, rootNormalPairCollision, rootCollisionWith, rootSingleBoundaryCollision,
       Matrix.add_apply, ite_true, zero_add]
-  · simp only [rootPairRemainder, rootNormalPairCollision, rootSingleBoundaryCollision,
+  · simp only [rootPairRemainder, rootNormalPairCollision, rootCollisionWith, rootSingleBoundaryCollision,
       Matrix.add_apply, ite_eq_right hij]
     rw [←Finset.sum_add_distrib]
     apply Finset.sum_congr rfl

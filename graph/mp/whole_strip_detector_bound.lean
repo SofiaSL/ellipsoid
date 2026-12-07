@@ -174,11 +174,13 @@ noncomputable def mpStripResolventCoreSeries (ν : ℝ) (q b s t : ℕ) : PowerS
   PowerSeries.X^q*(1+PowerSeries.C ν*PowerSeries.X)^t*
     (mpGeometricSeries (-ν))^b*(mpEvenGeometricSeries ν)^s
 
-theorem mpStripResolventCoreSeries_truncatedNorm_le (ν h : ℝ)
-    (hν : 0 ≤ ν) (hh : 0 ≤ h) (hνh : ν*h < 1) (hνh2 : ν*h^2 ≤ 1)
-    (q b s t L : ℕ) :
+/-- All four core factors bounded together, for any bound `E` on the
+even-geometric factor. -/
+theorem mpStripResolventCoreSeries_truncatedNorm_le_of_even (ν h : ℝ)
+    (hν : 0 ≤ ν) (hh : 0 ≤ h) (hνh : ν*h < 1) {E : ℝ} (q b s t L : ℕ)
+    (hE : mpSeriesTruncatedNorm h L (mpEvenGeometricSeries ν) ≤ E) :
     mpSeriesTruncatedNorm h L (mpStripResolventCoreSeries ν q b s t) ≤
-      h^q*(1+ν*h)^t*((1-ν*h)⁻¹)^b*((L+1 : ℕ) : ℝ)^s := by
+      h^q*(1+ν*h)^t*((1-ν*h)⁻¹)^b*E^s := by
   have hpos : mpSeriesTruncatedNorm h L (1+PowerSeries.C ν*PowerSeries.X) ≤ 1+ν*h := by
     calc
       _ ≤ mpSeriesTruncatedNorm h L 1+mpSeriesTruncatedNorm h L (PowerSeries.C ν*PowerSeries.X) :=
@@ -192,7 +194,6 @@ theorem mpStripResolventCoreSeries_truncatedNorm_le (ν h : ℝ)
   have hneg : mpSeriesTruncatedNorm h L (mpGeometricSeries (-ν)) ≤ (1-ν*h)⁻¹ := by
     simpa only [abs_neg,abs_of_nonneg hν] using
       mpGeometricSeries_truncatedNorm_le (-ν) h hh (by simpa [abs_of_nonneg hν] using hνh) L
-  have hden : 0 ≤ (1-ν*h)⁻¹ := inv_nonneg.mpr (by linarith)
   unfold mpStripResolventCoreSeries
   calc
     _ ≤ ((mpSeriesTruncatedNorm h L (PowerSeries.X^q)*
@@ -211,10 +212,73 @@ theorem mpStripResolventCoreSeries_truncatedNorm_le (ν h : ℝ)
         (pow_le_pow_left₀ (mpSeriesTruncatedNorm_nonneg h hh L _) hneg b)
       have h4:=(mpSeriesTruncatedNorm_pow h hh L _ s).trans
         (pow_le_pow_left₀ (mpSeriesTruncatedNorm_nonneg h hh L _)
-          (mpEvenGeometricSeries_truncatedNorm_le ν h hν hh hνh2 L) s)
+          hE s)
       have h12:=mul_le_mul h1 h2 (mpSeriesTruncatedNorm_nonneg h hh L _) (pow_nonneg hh q)
       have h123:=mul_le_mul h12 h3 (mpSeriesTruncatedNorm_nonneg h hh L _) (by positivity)
       exact mul_le_mul h123 h4 (mpSeriesTruncatedNorm_nonneg h hh L _) (by positivity)
+
+theorem mpStripResolventCoreSeries_truncatedNorm_le (ν h : ℝ)
+    (hν : 0 ≤ ν) (hh : 0 ≤ h) (hνh : ν*h < 1) (hνh2 : ν*h^2 ≤ 1)
+    (q b s t L : ℕ) :
+    mpSeriesTruncatedNorm h L (mpStripResolventCoreSeries ν q b s t) ≤
+      h^q*(1+ν*h)^t*((1-ν*h)⁻¹)^b*((L+1 : ℕ) : ℝ)^s :=
+  mpStripResolventCoreSeries_truncatedNorm_le_of_even ν h hν hh hνh q b s t L
+    (mpEvenGeometricSeries_truncatedNorm_le ν h hν hh hνh2 L)
+
+/-- Exact sparse even-geometric coefficient norm; all even positions and
+only those positions are reindexed by j=2*k. -/
+theorem mpEvenGeometricSeries_truncatedNorm_eq_geometric
+    (ν h : ℝ) (hν : 0 ≤ ν) (_hh : 0 ≤ h) (L : ℕ) :
+    mpSeriesTruncatedNorm h L (mpEvenGeometricSeries ν)=
+      ∑k∈Finset.range (L/2+1),(ν*h^2)^k := by
+  have hcoeff (j : ℕ) :
+      |PowerSeries.coeff j (mpEvenGeometricSeries ν)| *h^j=
+        if 2∣j then (ν*h^2)^(j/2) else 0 := by
+    rw [mpEvenGeometricSeries,PowerSeries.coeff_subst_X_pow (by norm_num : 2≠0)]
+    split_ifs with hj
+    · simp only [mpGeometricSeries,PowerSeries.coeff_mk,Algebra.algebraMap_self_apply,
+        abs_of_nonneg (pow_nonneg hν _)]
+      rw [mul_pow,←pow_mul,Nat.mul_div_cancel' hj]
+    · simp
+  unfold mpSeriesTruncatedNorm
+  simp_rw [hcoeff]
+  rw [←Finset.sum_filter]
+  apply Finset.sum_bij (fun j _=>j/2)
+  · intro j hj
+    have hL:=Finset.mem_range.mp (Finset.mem_filter.mp hj).1
+    exact Finset.mem_range.mpr (by omega)
+  · intro i hi j hj hij
+    have hdi:2∣i:=(Finset.mem_filter.mp hi).2
+    have hdj:2∣j:=(Finset.mem_filter.mp hj).2
+    have hei:=Nat.mul_div_cancel' hdi
+    have hej:=Nat.mul_div_cancel' hdj
+    omega
+  · intro k hk
+    have hL:=Finset.mem_range.mp hk
+    refine ⟨2*k,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),⟨k,rfl⟩⟩,?_⟩
+    omega
+  · intro j _
+    rfl
+
+/-- Subcriticality yields the genuine geometric mass, independently of
+L. It replaces the old critical (L+1) estimate only when nu*h^2 < 1. -/
+theorem mpEvenGeometricSeries_truncatedNorm_subcritical_le
+    (ν h : ℝ) (hν : 0 ≤ ν) (hh : 0 ≤ h) (hsub : ν*h^2 < 1) (L : ℕ) :
+    mpSeriesTruncatedNorm h L (mpEvenGeometricSeries ν) ≤ (1-ν*h^2)⁻¹ := by
+  rw [mpEvenGeometricSeries_truncatedNorm_eq_geometric ν h hν hh L]
+  exact MPForcedRecurrence.finite_geometric_mass_le
+    (mul_nonneg hν (sq_nonneg h)) hsub (Finset.range (L/2+1))
+
+/-- All four actual core factors remain together before taking their
+coefficient norm. The entire clean pole is subcritical. -/
+theorem mpStripResolventCoreSeries_truncatedNorm_subcritical_le
+    (ν h : ℝ) (hν : 0 ≤ ν) (hh : 0 ≤ h)
+    (hνh : ν*h < 1) (hνh2 : ν*h^2 < 1) (ell b s t L : ℕ) :
+    mpSeriesTruncatedNorm h L (mpStripResolventCoreSeries ν ell b s t) ≤
+      h^ell*(1+ν*h)^t*((1-ν*h)⁻¹)^b*((1-ν*h^2)⁻¹)^s :=
+  mpStripResolventCoreSeries_truncatedNorm_le_of_even ν h hν hh hνh ell b s t L
+    (mpEvenGeometricSeries_truncatedNorm_subcritical_le ν h hν hh hνh2 L)
+
 
 end EllipsoidFitting.Graph.MPInverse
 

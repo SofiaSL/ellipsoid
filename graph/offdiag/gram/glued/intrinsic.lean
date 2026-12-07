@@ -33,61 +33,27 @@ open OriginalEstimatesProof
 noncomputable local instance gluedCleanClassQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
-theorem gramGluedLocalCoordinateSupport_degree_zero_or_two_iff {k n : ℕ}
-    (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern W).coordinate) :
-    (∀ T : Quotient (gramClosedIntervalGluedPattern hk a hn p q W V).sample,
-      gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-          (gramGluedLocalCoordinateClass hk a hn W.val V.val C)) T=0 ∨
-      gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-          (gramGluedLocalCoordinateClass hk a hn W.val V.val C)) T=2) ↔
-    ∀ S : Quotient (gramMinimalPattern W).sample,
-      gramSampleDegree (gramMinimalPattern W) (coordinateEdgeSupport (gramMinimalPattern W) C) S=0 ∨
-      gramSampleDegree (gramMinimalPattern W) (coordinateEdgeSupport (gramMinimalPattern W) C) S=2 := by
-  constructor
-  · intro h S
-    have hh := h (gramGluedSampleLocalClass hk a hn W.val V.val hclose S)
-    simpa only [gramGluedLocalCoordinateSupport_degree hk a hn hn0 hq0 p q W V hclose C S] using hh
-  · intro h T
-    by_cases hT : T∈Set.range (gramGluedSampleLocalClass hk a hn W.val V.val hclose)
-    · obtain ⟨S,rfl⟩ := hT
-      simpa only [gramGluedLocalCoordinateSupport_degree hk a hn hn0 hq0 p q W V hclose C S] using h S
-    · exact Or.inl (gramGluedLocalCoordinateSupport_degree_eq_zero_of_not_mem_range
-        hk a hn p q W V hclose C T hT)
-
-theorem gramGluedExteriorCoordinateSupport_degree_zero_or_two_iff {k n : ℕ}
-    (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern V).coordinate) :
-    (∀ T : Quotient (gramClosedIntervalGluedPattern hk a hn p q W V).sample,
-      gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-          (gramGluedExteriorCoordinateClass hk a hn W.val V.val C)) T=0 ∨
-      gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-          (gramGluedExteriorCoordinateClass hk a hn W.val V.val C)) T=2) ↔
-    ∀ S : Quotient (gramMinimalPattern V).sample,
-      gramSampleDegree (gramMinimalPattern V) (coordinateEdgeSupport (gramMinimalPattern V) C) S=0 ∨
-      gramSampleDegree (gramMinimalPattern V) (coordinateEdgeSupport (gramMinimalPattern V) C) S=2 := by
-  constructor
-  · intro h S
-    have hh := h (gramGluedSampleExteriorClass hk a hn W.val V.val hclose S)
-    simpa only [gramGluedExteriorCoordinateSupport_degree hk a hn hn0 hq0 p q W V hclose C S] using hh
-  · intro h T
-    by_cases hT : T∈Set.range (gramGluedSampleExteriorClass hk a hn W.val V.val hclose)
-    · obtain ⟨S,rfl⟩ := hT
-      simpa only [gramGluedExteriorCoordinateSupport_degree hk a hn hn0 hq0 p q W V hclose C S] using h S
-    · exact Or.inl (gramGluedExteriorCoordinateSupport_degree_eq_zero_of_not_mem_range
-        hk a hn p q W V hclose C T hT)
+/-- One glued side: a class map `ι` acting on representatives through the edge map `φ`, which
+preserves equality of supports and the `{0,2}` degree condition, preserves clean classes. -/
+theorem gramSideCoordinateClass_clean_iff {k l : ℕ} {G : GramWickPattern k} {P0 : GramWickPattern l}
+    (WG : GramPatternPairing G) (hG : gramCoordinateSetoid WG.val=G.coordinate)
+    (W0 : GramPatternPairing P0) (h0 : gramCoordinateSetoid W0.val=P0.coordinate)
+    (ι : Quotient P0.coordinate → Quotient G.coordinate) (φ : Fin l → Fin k)
+    (hmk : ∀ e u, ι (Quotient.mk P0.coordinate (e,u))=Quotient.mk G.coordinate (φ e,u))
+    (heq : ∀ C D, coordinateEdgeSupport G (ι C)=coordinateEdgeSupport G (ι D) ↔
+      coordinateEdgeSupport P0 C=coordinateEdgeSupport P0 D)
+    (hdeg : ∀ C, (∀ T : Quotient G.sample, gramSampleDegree G (coordinateEdgeSupport G (ι C)) T=0 ∨
+        gramSampleDegree G (coordinateEdgeSupport G (ι C)) T=2) ↔
+      ∀ S : Quotient P0.sample, gramSampleDegree P0 (coordinateEdgeSupport P0 C) S=0 ∨
+        gramSampleDegree P0 (coordinateEdgeSupport P0 C) S=2)
+    (C : Quotient P0.coordinate) :
+    ι C∈gramIntrinsicCleanCoordinateClasses G ↔ C∈gramIntrinsicCleanCoordinateClasses P0 := by
+  induction C using Quotient.inductionOn with
+  | h c =>
+    rcases c with ⟨e,u⟩
+    rw [hmk,gramIntrinsicCleanCoordinateClass_at_edge_iff,gramIntrinsicCleanCoordinateClass_at_edge_iff,
+      gramIntrinsicCleanBlock_pair_iff _ WG hG,gramIntrinsicCleanBlock_pair_iff _ W0 h0,
+      ←hmk e 0,←hmk e 1,heq,hdeg]
 
 /-- A clean twin in the local edge image is precisely a local clean twin;
 its connectedness follows from the actual generated mate kernel. -/
@@ -100,22 +66,16 @@ theorem gramGluedLocalCoordinateClass_clean_iff {k n : ℕ}
     (C : Quotient (gramMinimalPattern W).coordinate) :
     gramGluedLocalCoordinateClass hk a hn W.val V.val C∈
         gramIntrinsicCleanCoordinateClasses (gramClosedIntervalGluedPattern hk a hn p q W V) ↔
-      C∈gramIntrinsicCleanCoordinateClasses (gramMinimalPattern W) := by
-  induction C using Quotient.inductionOn with
-  | h c =>
-    rcases c with ⟨e,u⟩
-    erw [gramGluedLocalCoordinateClass_mk]
-    change Quotient.mk (gramClosedIntervalGluedPattern hk a hn p q W V).coordinate
-      (gramLocalCyclicEdge hk a hn e,u)∈_ ↔ _
-    erw [gramIntrinsicCleanCoordinateClass_at_edge_iff,
-      gramIntrinsicCleanCoordinateClass_at_edge_iff]
-    erw [gramIntrinsicCleanBlock_pair_iff _ (gramClosedIntervalGluedPairing hk a hn p q W V) rfl,
-      gramIntrinsicCleanBlock_pair_iff _ (gramMinimalPairing W) rfl]
-    erw [←gramGluedLocalCoordinateClass_mk hk a hn W.val V.val (e,0),
-      ←gramGluedLocalCoordinateClass_mk hk a hn W.val V.val (e,1)]
-    erw [gramGluedLocalCoordinate_support_eq_iff,
-      gramGluedLocalCoordinateSupport_degree_zero_or_two_iff hk a hn hn0 hq0 p q W V hclose]
-    rfl
+      C∈gramIntrinsicCleanCoordinateClasses (gramMinimalPattern W) :=
+  gramSideCoordinateClass_clean_iff (gramClosedIntervalGluedPairing hk a hn p q W V) rfl
+    (gramMinimalPairing W) rfl (⇑(gramGluedLocalCoordinateClass hk a hn W.val V.val)) (gramLocalCyclicEdge hk a hn)
+    (fun e u => gramGluedLocalCoordinateClass_mk hk a hn W.val V.val (e,u))
+    (gramGluedLocalCoordinate_support_eq_iff hk a hn p q W V)
+    (gramSideCoordinateSupport_degree_zero_or_two_iff (gramClosedIntervalGluedPattern hk a hn p q W V)
+      (gramMinimalPattern W) (⇑(gramGluedLocalCoordinateClass hk a hn W.val V.val)) (gramLocalCyclicEdge hk a hn)
+      (gramGluedSampleLocalClass hk a hn W.val V.val hclose) (gramGluedLocalCoordinateClass_support hk a hn p q W V)
+      (gramGluedLocalSupport_degree hk a hn hn0 hq0 p q W V hclose)
+      (gramGluedLocalSupport_degree_eq_zero_of_not_mem_range hk a hn p q W V hclose)) C
 
 theorem gramGluedExteriorCoordinateClass_clean_iff {k n : ℕ}
     (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
@@ -126,22 +86,16 @@ theorem gramGluedExteriorCoordinateClass_clean_iff {k n : ℕ}
     (C : Quotient (gramMinimalPattern V).coordinate) :
     gramGluedExteriorCoordinateClass hk a hn W.val V.val C∈
         gramIntrinsicCleanCoordinateClasses (gramClosedIntervalGluedPattern hk a hn p q W V) ↔
-      C∈gramIntrinsicCleanCoordinateClasses (gramMinimalPattern V) := by
-  induction C using Quotient.inductionOn with
-  | h c =>
-    rcases c with ⟨e,u⟩
-    erw [gramGluedExteriorCoordinateClass_mk]
-    change Quotient.mk (gramClosedIntervalGluedPattern hk a hn p q W V).coordinate
-      (gramLocalCyclicEdge hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) e,u)∈_ ↔ _
-    erw [gramIntrinsicCleanCoordinateClass_at_edge_iff,
-      gramIntrinsicCleanCoordinateClass_at_edge_iff]
-    erw [gramIntrinsicCleanBlock_pair_iff _ (gramClosedIntervalGluedPairing hk a hn p q W V) rfl,
-      gramIntrinsicCleanBlock_pair_iff _ (gramMinimalPairing V) rfl]
-    erw [←gramGluedExteriorCoordinateClass_mk hk a hn W.val V.val (e,0),
-      ←gramGluedExteriorCoordinateClass_mk hk a hn W.val V.val (e,1)]
-    erw [gramGluedExteriorCoordinate_support_eq_iff,
-      gramGluedExteriorCoordinateSupport_degree_zero_or_two_iff hk a hn hn0 hq0 p q W V hclose]
-    rfl
+      C∈gramIntrinsicCleanCoordinateClasses (gramMinimalPattern V) :=
+  gramSideCoordinateClass_clean_iff (gramClosedIntervalGluedPairing hk a hn p q W V) rfl
+    (gramMinimalPairing V) rfl (⇑(gramGluedExteriorCoordinateClass hk a hn W.val V.val)) (gramLocalCyclicEdge hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n))
+    (fun e u => gramGluedExteriorCoordinateClass_mk hk a hn W.val V.val (e,u))
+    (gramGluedExteriorCoordinate_support_eq_iff hk a hn p q W V)
+    (gramSideCoordinateSupport_degree_zero_or_two_iff (gramClosedIntervalGluedPattern hk a hn p q W V)
+      (gramMinimalPattern V) (⇑(gramGluedExteriorCoordinateClass hk a hn W.val V.val)) (gramLocalCyclicEdge hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n))
+      (gramGluedSampleExteriorClass hk a hn W.val V.val hclose) (gramGluedExteriorCoordinateClass_support hk a hn p q W V)
+      (gramGluedExteriorSupport_degree hk a hn hn0 hq0 p q W V hclose)
+      (gramGluedExteriorSupport_degree_eq_zero_of_not_mem_range hk a hn p q W V hclose)) C
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -161,6 +115,12 @@ No new gluing choice, support hypothesis, or count estimate is inserted.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
+
+/-- A block map that acts on classes by an injective map is injective. -/
+theorem blockMap_injective_of_image {α β : Type*} [DecidableEq β] {P : Finset α → Prop} {Q : Finset β → Prop}
+    (ι : α → β) (hι : Function.Injective ι) (F : Subtype P → Subtype Q)
+    (hF : ∀ B, (F B).val=B.val.image ι) : Function.Injective F := fun B D h =>
+  Subtype.ext (Finset.image_injective hι (by rw [←hF,←hF,h]))
 
 noncomputable local instance gluedBlockQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
@@ -244,18 +204,12 @@ noncomputable def gramGluedExteriorIntrinsicBlock (B : GramIntrinsicCleanBlocks 
       B.val.image (gramGluedExteriorCoordinateClass hk a hn W.val V.val) := rfl
 
 theorem gramGluedLocalIntrinsicBlock_injective :
-    Function.Injective (gramGluedLocalIntrinsicBlock hk a hn hn0 hq0 p q W V hclose) := by
-  intro B D h
-  apply Subtype.ext
-  have hh := congrArg Subtype.val h
-  exact Finset.image_injective (gramGluedLocalCoordinateClass hk a hn W.val V.val).injective hh
+    Function.Injective (gramGluedLocalIntrinsicBlock hk a hn hn0 hq0 p q W V hclose) :=
+  blockMap_injective_of_image _ (gramGluedLocalCoordinateClass hk a hn W.val V.val).injective _ fun _ => rfl
 
 theorem gramGluedExteriorIntrinsicBlock_injective :
-    Function.Injective (gramGluedExteriorIntrinsicBlock hk a hn hn0 hq0 p q W V hclose) := by
-  intro B D h
-  apply Subtype.ext
-  have hh := congrArg Subtype.val h
-  exact Finset.image_injective (gramGluedExteriorCoordinateClass hk a hn W.val V.val).injective hh
+    Function.Injective (gramGluedExteriorIntrinsicBlock hk a hn hn0 hq0 p q W V hclose) :=
+  blockMap_injective_of_image _ (gramGluedExteriorCoordinateClass hk a hn W.val V.val).injective _ fun _ => rfl
 
 theorem gramGluedIntrinsicBlock_no_cross
     (B : GramIntrinsicCleanBlocks (gramMinimalPattern W))

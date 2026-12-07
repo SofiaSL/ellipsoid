@@ -3,8 +3,11 @@
 
 The dual witness subtracts $\Pi^\perp I$, so positivity needs
 $\|\Pi^\perp I\|_{\mathrm{op}} = o(\delta)$, where $\delta$ is the activation
-slack. The paper bounds $\Pi^\perp I$ only in Frobenius norm; this chapter proves the
-operator bound at the sharp rate $O(d^{-1/2+\eta})$. Here $T$ is the Gram
+slack. The STOC 2027 version of the paper proves $\|\Pi^\perp I\|_{\mathrm{sp}} = o(\delta)$
+for its own parameters (Corollary~B.4 there), but its argument loses a factor
+$[Cq(D+1)]^{C(D+1)}$, which the paper notes is $d^{o(1)}$ for its stated parameters. This factor
+does not stay small at the degree $D = 12K+2$, $K = \lceil d^{1/45}\rceil$, used here. This
+chapter proves the operator bound at the sharp rate $O(d^{-1/2+\eta})$. Here $T$ is the Gram
 matrix of the trace-free sample features, $u_i = \|v_i\|^2$, and $Z$ is the
 trace-free lift of $T^{-1}u$.
 

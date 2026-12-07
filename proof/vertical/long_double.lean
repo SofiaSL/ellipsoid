@@ -99,17 +99,19 @@ theorem secondCreationLabel_eval (τ : FramedShape) (r : Fin m)
     simp_all only [map_add, map_zero, secondCreationPair_eval τ r s c _ _ hr v] <;>
     simp_all <;> ring
 
-/-- The native fourth field is a masked sum of genuine four-creation
-evaluations on original source labels. -/
-theorem fourthSource_eq_creation_evaluations (τ : FramedShape)
-    (v : Fin m → Fin d → ℝ) (i j : Fin d) :
-    fourthSource τ v i j = if i = j then 0 else
+/-- A native double-hit field is a masked sum of any label values `E` that evaluate
+to its Wick contact times the source weight. -/
+theorem doubleSourceWith_eq_sum (w : (Fin d → ℝ) → Fin d → Fin d → Fin d → Fin d → ℝ)
+    (τ : FramedShape) (v : Fin m → Fin d → ℝ) (i j : Fin d)
+    (E : Fin m → (Fin τ.squares ↪ Fin m) → (Fin (τ.interior+2) ↪ Fin d) → ℝ)
+    (hE : ∀ (r : Fin m) (s : Fin τ.squares ↪ Fin m) (c : Fin (τ.interior+2) ↪ Fin d), r ∉ Set.range s →
+      E r s c = w (v r) i j (c τ.toShape.left) (c τ.toShape.right)*τ.toShape.labelingWeight v s c) :
+    doubleSourceWith w τ v i j = if i = j then 0 else
       ∑r : Fin m, ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
-        if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          MvPolynomial.eval (fun rc => v rc.1 rc.2) (fourthCreationLabel τ r s c i j) else 0 := by
+        if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then E r s c else 0 := by
   by_cases hij : i = j
-  · simp only [fourthSource, ite_eq_left hij]
-  · simp only [fourthSource, ite_eq_right hij]
+  · simp only [doubleSourceWith, ite_eq_left hij]
+  · simp only [doubleSourceWith, ite_eq_right hij]
     apply Finset.sum_congr rfl
     intro r _
     apply Finset.sum_congr rfl
@@ -117,8 +119,18 @@ theorem fourthSource_eq_creation_evaluations (τ : FramedShape)
     apply Finset.sum_congr rfl
     intro c _
     by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c
-    · rw [ite_eq_left hg, ite_eq_left hg, fourthCreationLabel_eval τ r s c i j hg.1 v]
+    · rw [ite_eq_left hg, ite_eq_left hg, hE r s c hg.1]
     · rw [ite_eq_right hg, ite_eq_right hg]
+
+/-- The native fourth field is a masked sum of genuine four-creation
+evaluations on original source labels. -/
+theorem fourthSource_eq_creation_evaluations (τ : FramedShape)
+    (v : Fin m → Fin d → ℝ) (i j : Fin d) :
+    fourthSource τ v i j = if i = j then 0 else
+      ∑r : Fin m, ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
+        if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
+          MvPolynomial.eval (fun rc => v rc.1 rc.2) (fourthCreationLabel τ r s c i j) else 0 :=
+  doubleSourceWith_eq_sum _ τ v i j _ fun r s c hr => fourthCreationLabel_eval τ r s c i j hr v
 
 /-- The native second field retains all four masked two-creation branches
 and its exact variance factor. -/
@@ -127,20 +139,10 @@ theorem secondSource_eq_creation_evaluations (τ : FramedShape)
     secondSource τ v i j = if i = j then 0 else
       ∑r : Fin m, ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
         if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          (d : ℝ)⁻¹*MvPolynomial.eval (fun rc => v rc.1 rc.2) (secondCreationLabel τ r s c i j) else 0 := by
-  by_cases hij : i = j
-  · simp only [secondSource, ite_eq_left hij]
-  · simp only [secondSource, ite_eq_right hij]
-    apply Finset.sum_congr rfl
-    intro r _
-    apply Finset.sum_congr rfl
-    intro s _
-    apply Finset.sum_congr rfl
-    intro c _
-    by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c
-    · rw [ite_eq_left hg, ite_eq_left hg, secondCreationLabel_eval τ r s c i j hg.1 v]
-      ring
-    · rw [ite_eq_right hg, ite_eq_right hg]
+          (d : ℝ)⁻¹*MvPolynomial.eval (fun rc => v rc.1 rc.2) (secondCreationLabel τ r s c i j) else 0 :=
+  doubleSourceWith_eq_sum _ τ v i j _ fun r s c hr => by
+    rw [secondCreationLabel_eval τ r s c i j hr v]
+    ring
 
 end EllipsoidFitting.Graph.RemainingScaffold.VerticalLong.DoubleHit
 
@@ -187,36 +189,48 @@ theorem doubleMaskLinear_sourceLabel (τ : FramedShape) (hrow : τ.DegreeFourRow
   · simp only [ite_eq_right hj, map_zero, sub_zero]
     simp [hj]
 
-/-- Whole-source four-creation row contraction. -/
-noncomputable def fourthRow (r : Fin m) (i j : Fin d) :
+/-- Whole-source four-creation row contraction, for a linear mask `L`
+(the single- and double-hit masks). -/
+noncomputable def fourthRowWith (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m) (r : Fin m) (i j : Fin d) :
     PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m where
   toFun K := ∑u : Fin d, ∑v : Fin d,
     creationOperator d (r,i) (creationOperator d (r,j)
-      (creationOperator d (r,u) (creationOperator d (r,v) (doubleMaskLinear r i j (K u v)))))
+      (creationOperator d (r,u) (creationOperator d (r,v) (L (K u v)))))
   map_add' K L := by
     simp only [Matrix.add_apply, map_add, Finset.sum_add_distrib]
   map_smul' a K := by
     simp only [Matrix.smul_apply, map_smul, Finset.smul_sum, RingHom.id_apply]
 
 /-- The four cross-contact contractions of that same whole-source tensor. -/
-noncomputable def secondRow (r : Fin m) (i j : Fin d) :
+noncomputable def secondRowWith (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m) (r : Fin m) (i j : Fin d) :
     PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m where
   toFun K :=
-    (∑v : Fin d, creationOperator d (r,j) (creationOperator d (r,v) (doubleMaskLinear r i j (K i v))))+
-    (∑u : Fin d, creationOperator d (r,j) (creationOperator d (r,u) (doubleMaskLinear r i j (K u i))))+
-    (∑v : Fin d, creationOperator d (r,i) (creationOperator d (r,v) (doubleMaskLinear r i j (K j v))))+
-    (∑u : Fin d, creationOperator d (r,i) (creationOperator d (r,u) (doubleMaskLinear r i j (K u j))))
+    (∑v : Fin d, creationOperator d (r,j) (creationOperator d (r,v) (L (K i v))))+
+    (∑u : Fin d, creationOperator d (r,j) (creationOperator d (r,u) (L (K u i))))+
+    (∑v : Fin d, creationOperator d (r,i) (creationOperator d (r,v) (L (K j v))))+
+    (∑u : Fin d, creationOperator d (r,i) (creationOperator d (r,u) (L (K u j))))
   map_add' K L := by
     simp only [Matrix.add_apply, map_add, Finset.sum_add_distrib]
     abel
   map_smul' a K := by
     simp only [Matrix.smul_apply, map_smul, smul_add, Finset.smul_sum, RingHom.id_apply]
 
-theorem fourthRow_single (r : Fin m) (i j a b : Fin d) (P : SamplePoly d m) :
-    fourthRow r i j (Matrix.single a b P) =
+/-- The double-hit four-creation row. -/
+noncomputable abbrev fourthRow (r : Fin m) (i j : Fin d) :
+    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m :=
+  fourthRowWith (doubleMaskLinear r i j) r i j
+
+/-- The double-hit cross-contact row. -/
+noncomputable abbrev secondRow (r : Fin m) (i j : Fin d) :
+    PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m :=
+  secondRowWith (doubleMaskLinear r i j) r i j
+
+theorem fourthRowWith_single (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m) (r : Fin m) (i j a b : Fin d)
+    (P : SamplePoly d m) :
+    fourthRowWith L r i j (Matrix.single a b P) =
       creationOperator d (r,i) (creationOperator d (r,j)
-        (creationOperator d (r,a) (creationOperator d (r,b) (doubleMaskLinear r i j P)))) := by
-  simp only [fourthRow, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply,
+        (creationOperator d (r,a) (creationOperator d (r,b) (L P)))) := by
+  simp only [fourthRowWith, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply,
     apply_ite, map_zero, ite_and]
   simp
 
@@ -249,51 +263,75 @@ theorem creationPair_single_colSum (L : SamplePoly d m →ₗ[ℝ] SamplePoly d 
   · rw [ite_eq_right (fun h' => h h'.2.symm), ite_eq_right h]
     simp
 
-theorem secondRow_single (r : Fin m) (i j a b : Fin d) (P : SamplePoly d m) :
-    secondRow r i j (Matrix.single a b P) =
-      (if i = a then creationOperator d (r,j) (creationOperator d (r,b) (doubleMaskLinear r i j P)) else 0)+
-      (if i = b then creationOperator d (r,j) (creationOperator d (r,a) (doubleMaskLinear r i j P)) else 0)+
-      (if j = a then creationOperator d (r,i) (creationOperator d (r,b) (doubleMaskLinear r i j P)) else 0)+
-      (if j = b then creationOperator d (r,i) (creationOperator d (r,a) (doubleMaskLinear r i j P)) else 0) := by
-  simp only [secondRow, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply]
+theorem secondRowWith_single (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m) (r : Fin m) (i j a b : Fin d)
+    (P : SamplePoly d m) :
+    secondRowWith L r i j (Matrix.single a b P) =
+      (if i = a then creationOperator d (r,j) (creationOperator d (r,b) (L P)) else 0)+
+      (if i = b then creationOperator d (r,j) (creationOperator d (r,a) (L P)) else 0)+
+      (if j = a then creationOperator d (r,i) (creationOperator d (r,b) (L P)) else 0)+
+      (if j = b then creationOperator d (r,i) (creationOperator d (r,a) (L P)) else 0) := by
+  simp only [secondRowWith, LinearMap.coe_mk, AddHom.coe_mk, Matrix.single_apply]
   rw [creationPair_single_rowSum, creationPair_single_colSum, creationPair_single_rowSum,
     creationPair_single_colSum]
+
+/-- A mask that keeps or kills each source label `(s,c)` according to `G s c`
+turns the four-creation row into a sum of creation labels. -/
+theorem fourthRowWith_source (τ : FramedShape) (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m)
+    (G : (Fin τ.squares ↪ Fin m) → (Fin (τ.interior+2) ↪ Fin d) → Prop) [∀ s c, Decidable (G s c)]
+    (hL : ∀ s c, L (sourceLabelPolynomial τ s c) = if G s c then sourceLabelPolynomial τ s c else 0)
+    (r : Fin m) (i j : Fin d) :
+    fourthRowWith L r i j (τ.toShape.matrixPolynomial d m) =
+      ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
+        if G s c then fourthCreationLabel τ r s c i j else 0 := by
+  rw [source_matrixPolynomial_eq_label_singles, map_sum]
+  simp only [map_sum, fourthRowWith_single]
+  apply Finset.sum_congr rfl
+  intro s _
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [hL]
+  by_cases hg : G s c
+  · simp only [ite_eq_left hg]
+    rfl
+  · simp only [ite_eq_right hg, map_zero]
+
+/-- The cross-contact version of `fourthRowWith_source`. -/
+theorem secondRowWith_source (τ : FramedShape) (L : SamplePoly d m →ₗ[ℝ] SamplePoly d m)
+    (G : (Fin τ.squares ↪ Fin m) → (Fin (τ.interior+2) ↪ Fin d) → Prop) [∀ s c, Decidable (G s c)]
+    (hL : ∀ s c, L (sourceLabelPolynomial τ s c) = if G s c then sourceLabelPolynomial τ s c else 0)
+    (r : Fin m) (i j : Fin d) :
+    secondRowWith L r i j (τ.toShape.matrixPolynomial d m) =
+      ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
+        if G s c then secondCreationLabel τ r s c i j else 0 := by
+  rw [source_matrixPolynomial_eq_label_singles, map_sum]
+  simp only [map_sum, secondRowWith_single]
+  apply Finset.sum_congr rfl
+  intro s _
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [hL]
+  by_cases hg : G s c
+  · simp only [ite_eq_left hg]
+    rfl
+  · simp only [ite_eq_right hg, map_zero, ite_self, add_zero]
 
 theorem fourthRow_source (τ : FramedShape) (hrow : τ.DegreeFourRows)
     (hcol : τ.RegularColumns) (r : Fin m) (i j : Fin d) :
     fourthRow r i j (τ.toShape.matrixPolynomial d m) =
       ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
         if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          fourthCreationLabel τ r s c i j else 0 := by
-  rw [source_matrixPolynomial_eq_label_singles, map_sum]
-  simp only [map_sum, fourthRow_single]
-  apply Finset.sum_congr rfl
-  intro s _
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [doubleMaskLinear_sourceLabel τ hrow hcol]
-  by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c
-  · simp only [ite_eq_left hg]
-    rfl
-  · simp only [ite_eq_right hg, map_zero]
+          fourthCreationLabel τ r s c i j else 0 :=
+  fourthRowWith_source τ (doubleMaskLinear r i j) (fun s c => r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c)
+    (doubleMaskLinear_sourceLabel τ hrow hcol r i j) r i j
 
 theorem secondRow_source (τ : FramedShape) (hrow : τ.DegreeFourRows)
     (hcol : τ.RegularColumns) (r : Fin m) (i j : Fin d) :
     secondRow r i j (τ.toShape.matrixPolynomial d m) =
       ∑s : Fin τ.squares ↪ Fin m, ∑c : Fin (τ.interior+2) ↪ Fin d,
         if r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          secondCreationLabel τ r s c i j else 0 := by
-  rw [source_matrixPolynomial_eq_label_singles, map_sum]
-  simp only [map_sum, secondRow_single]
-  apply Finset.sum_congr rfl
-  intro s _
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [doubleMaskLinear_sourceLabel τ hrow hcol]
-  by_cases hg : r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c
-  · simp only [ite_eq_left hg]
-    rfl
-  · simp only [ite_eq_right hg, map_zero, ite_self, add_zero]
+          secondCreationLabel τ r s c i j else 0 :=
+  secondRowWith_source τ (doubleMaskLinear r i j) (fun s c => r ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c)
+    (doubleMaskLinear_sourceLabel τ hrow hcol r i j) r i j
 
 noncomputable def fourthFull (i j : Fin d) :
     PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m :=
@@ -348,6 +386,21 @@ theorem secondFieldPolynomial_source_eval (τ : FramedShape) (hrow : τ.DegreeFo
     intro c _
     split_ifs <;> simp only [map_zero, mul_zero]
 
+/-- A linear functional of the framed polynomial evaluates shape by shape. -/
+theorem linear_framed_eval (F : PolyMat (Fin m×Fin d) d →ₗ[ℝ] SamplePoly d m) (H : FramedCombination)
+    (Src : FramedShape → Mat d) (v : Fin m → Fin d → ℝ) (i j : Fin d)
+    (hF : ∀τ∈H.support, MvPolynomial.eval (fun rc => v rc.1 rc.2) (F (τ.toShape.matrixPolynomial d m)) =
+      Src τ i j) :
+    MvPolynomial.eval (fun rc => v rc.1 rc.2) (F (framedPolynomial d m H)) =
+      (∑τ∈H.support, H τ • Src τ) i j := by
+  have he : F (framedPolynomial d m H) =
+      ∑τ∈H.support, H τ • F (τ.toShape.matrixPolynomial d m) := by
+    simp only [framedPolynomial, Finsupp.linearCombination_apply, Finsupp.sum,
+      map_sum, map_smul]
+  rw [he]
+  simp only [map_sum, MvPolynomial.smul_eval, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun τ hτ => by rw [hF τ hτ]
+
 /-- The entire original signed H remains inside the masked tensor before
 creation or any moment estimate; no label-by-label triangle bound is used. -/
 theorem fourthFieldPolynomial_framed_eval (H : FramedCombination)
@@ -355,38 +408,18 @@ theorem fourthFieldPolynomial_framed_eval (H : FramedCombination)
     (v : Fin m → Fin d → ℝ) (i j : Fin d) :
     MvPolynomial.eval (fun rc => v rc.1 rc.2)
       (fourthFieldPolynomial (framedPolynomial d m H) i j) =
-        (∑τ∈H.support, H τ • fourthSource τ v) i j := by
-  have he : fourthFull i j (framedPolynomial d m H) =
-      ∑τ∈H.support, H τ • fourthFull i j (τ.toShape.matrixPolynomial d m) := by
-    simp only [framedPolynomial, Finsupp.linearCombination_apply, Finsupp.sum,
-      map_sum, map_smul]
-  change MvPolynomial.eval (fun rc => v rc.1 rc.2) (fourthFull i j (framedPolynomial d m H)) = _
-  rw [he]
-  simp only [map_sum, MvPolynomial.smul_eval, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
-  apply Finset.sum_congr rfl
-  intro τ hτ
-  rw [show fourthFull i j (τ.toShape.matrixPolynomial d m) =
-    fourthFieldPolynomial (τ.toShape.matrixPolynomial d m) i j from rfl,
-    fourthFieldPolynomial_source_eval τ (hrow τ hτ) (hcol τ hτ)]
+        (∑τ∈H.support, H τ • fourthSource τ v) i j :=
+  linear_framed_eval (fourthFull i j) H (fun τ => fourthSource τ v) v i j fun τ hτ =>
+    fourthFieldPolynomial_source_eval τ (hrow τ hτ) (hcol τ hτ) v i j
 
 theorem secondFieldPolynomial_framed_eval (H : FramedCombination)
     (hrow : ∀τ∈H.support, τ.DegreeFourRows) (hcol : ∀τ∈H.support, τ.RegularColumns)
     (v : Fin m → Fin d → ℝ) (i j : Fin d) :
     MvPolynomial.eval (fun rc => v rc.1 rc.2)
       (secondFieldPolynomial (framedPolynomial d m H) i j) =
-        (∑τ∈H.support, H τ • secondSource τ v) i j := by
-  have he : secondFull i j (framedPolynomial d m H) =
-      ∑τ∈H.support, H τ • secondFull i j (τ.toShape.matrixPolynomial d m) := by
-    simp only [framedPolynomial, Finsupp.linearCombination_apply, Finsupp.sum,
-      map_sum, map_smul]
-  change MvPolynomial.eval (fun rc => v rc.1 rc.2) (secondFull i j (framedPolynomial d m H)) = _
-  rw [he]
-  simp only [map_sum, MvPolynomial.smul_eval, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
-  apply Finset.sum_congr rfl
-  intro τ hτ
-  rw [show secondFull i j (τ.toShape.matrixPolynomial d m) =
-    secondFieldPolynomial (τ.toShape.matrixPolynomial d m) i j from rfl,
-    secondFieldPolynomial_source_eval τ (hrow τ hτ) (hcol τ hτ)]
+        (∑τ∈H.support, H τ • secondSource τ v) i j :=
+  linear_framed_eval (secondFull i j) H (fun τ => secondSource τ v) v i j fun τ hτ =>
+    secondFieldPolynomial_source_eval τ (hrow τ hτ) (hcol τ hτ) v i j
 
 /-- Exact native-to-tensor join for the centered double-hit signed source. -/
 theorem centeredFieldPolynomial_framed_eval (H : FramedCombination)

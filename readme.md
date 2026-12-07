@@ -128,8 +128,10 @@ New in this repository:
 - the window `d^(31/16)`, which needs new estimates for the exact certificates: fourth moments of
   the horizontal collision that keep the Gaussian weights of the actual witness, and a vertical
   correction controlled at polynomial degree ([The 31/16 window](#the-3116-window));
-- an operator-norm bound on the projected identity `Π^⊥I`, which the dual positivity step needs and
-  which the earlier version of the paper does not state;
+- a sharp operator-norm bound `O(d^(−1/2+η))` on the projected identity `Π^⊥I`, which the dual
+  positivity step needs at this construction's polynomial degree. The earlier version of the paper
+  does not state an operator bound; the STOC 2027 version states one only at its own slower-growing
+  degree (Corollary B.4);
 - the whole argument machine-checked. Every declaration that formalizes a statement of the paper
   carries a `Paper:` line in its docstring, and every declaration of a construction component beyond
   the paper a `Component:` line naming its row in [Relation to the paper](#relation-to-the-paper), §2;
@@ -202,8 +204,12 @@ with probability tending to one:
   at the `d^(31/16)` schedule).
 
 For the dual side one further input is needed: the projected identity `Π^⊥ I` must have operator norm
-`o(δ)`, so that subtracting it does not destroy positivity. The paper bounds it only in Frobenius
-norm; the operator bound is proved here ([The projected identity](#the-projected-identity)). The
+`o(δ)`, so that subtracting it does not destroy positivity. The STOC 2027 version of the paper
+bounds it by `o(δ)` for its own parameters (Corollary B.4, via the centered lift of Lemma 5.11),
+but that argument loses a factor `[Cq(D+1)]^(C(D+1))`. The paper notes this factor is `d^(o(1))`
+for its stated parameters; it does not remain small at the degree `D = 12K + 2`,
+`K = ⌈d^(1/45)⌉`, used here. The sharp bound `O(d^(−1/2+η))` is proved here instead
+([The projected identity](#the-projected-identity)). The
 dual objective is then controlled by an exact identity and empirical energies
 (`proof/polynomial/dual/objective`).
 

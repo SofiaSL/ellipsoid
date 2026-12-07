@@ -49,21 +49,11 @@ variable {k : ℕ} {P : GramRawPairing k}
 def toSorted (E : GramMateEndpointPair P) : GramSortedEndpointPair k :=
   ⟨E.endpoint,E.ordered⟩
 
-def layout (E : GramMateEndpointPair P) : FiniteDoubleGap.Layout k where
-  leftGap := gramSampleEndpointIndex (E.endpoint 0)
-  rightGap := gramSampleEndpointIndex (E.endpoint 1)
-  ordered := by
-    have ho := E.ordered
-    have h0 := gramCorePathSideCode_le_one (E.endpoint 0).2
-    have h1 := gramCorePathSideCode_le_one (E.endpoint 1).2
-    unfold gramCorePathEndpointKey at ho
-    change (gramSampleEndpointIndex (E.endpoint 0)).val≤(gramSampleEndpointIndex (E.endpoint 1)).val
-    omega
+def layout (E : GramMateEndpointPair P) : FiniteDoubleGap.Layout k := E.toSorted.layout
 
-def side (E : GramMateEndpointPair P) (j : Fin 2) : Fin 2 := (E.endpoint j).2
+def side (E : GramMateEndpointPair P) (j : Fin 2) : Fin 2 := E.toSorted.side j
 
-def Selected (E : GramMateEndpointPair P) (a : GramSampleEndpoint k) : Prop :=
-  ∃j,E.endpoint j=a
+def Selected (E : GramMateEndpointPair P) (a : GramSampleEndpoint k) : Prop := ∃j,E.endpoint j=a
 
 def sampleClass (E : GramMateEndpointPair P) : Quotient (gramSampleSetoid P) :=
   gramRawSampleEndpointClass P (E.endpoint 0)
@@ -189,21 +179,18 @@ theorem selected_source_right (E : GramMateEndpointPair P) (a : GramSampleEndpoi
 
 /-- E literal position label, defined without a generated-kernel premise. -/
 noncomputable def sampleLabel (E : GramMateEndpointPair P) :
-    Fin (k+2)→ Quotient (gramSampleSetoid P)⊕Unit := fun i =>
-  match (FiniteDoubleGap.edgeEquiv E.layout).symm i with
-  | .inl e => if E.Selected (e,0) then .inr () else .inl (Quotient.mk (gramSampleSetoid P) e)
-  | .inr j => if E.side j=0 then .inl E.sampleClass else .inr ()
+    Fin (k+2)→ Quotient (gramSampleSetoid P)⊕Unit :=
+  E.toSorted.sampleLabel (gramSampleSetoid P) E.sampleClass
 
 @[simp] theorem sampleLabel_old (E : GramMateEndpointPair P) (e : Fin k) :
     E.sampleLabel (FiniteDoubleGap.old E.layout e)=
-      if E.Selected (e,0) then .inr () else .inl (Quotient.mk (gramSampleSetoid P) e) := by
-  change E.sampleLabel (FiniteDoubleGap.edgeEquiv E.layout (.inl e))=_
-  simp only [sampleLabel,Equiv.symm_apply_apply]
+      if E.Selected (e,0) then .inr () else .inl (Quotient.mk (gramSampleSetoid P) e) :=
+  E.toSorted.sampleLabel_old _ _ e
 
 @[simp] theorem sampleLabel_new (E : GramMateEndpointPair P) (j : Fin 2) :
     E.sampleLabel (FiniteDoubleGap.edgeEquiv E.layout (.inr j))=
-      if E.side j=0 then .inl E.sampleClass else .inr () := by
-  simp only [sampleLabel,Equiv.symm_apply_apply]
+      if E.side j=0 then .inl E.sampleClass else .inr () :=
+  E.toSorted.sampleLabel_new _ _ j
 
 @[simp] theorem sampleLabel_left (E : GramMateEndpointPair P) :
     E.sampleLabel (FiniteDoubleGap.left E.layout)=
@@ -218,103 +205,20 @@ cyclic last-to-first successor and the equal-gap boundary. -/
 theorem sampleLabel_old_endpoint (E : GramMateEndpointPair P) (a : GramSampleEndpoint k) :
     E.sampleLabel (gramSampleEndpointIndex (FiniteDoubleGap.old E.layout a.1,a.2))=
       if E.Selected a then .inr () else .inl (gramRawSampleEndpointClass P a) := by
-  rcases a with ⟨e,t⟩
-  fin_cases t
-  · change E.sampleLabel (FiniteDoubleGap.old E.layout e)=
-      if E.Selected (e,0) then .inr () else .inl (Quotient.mk (gramSampleSetoid P) e)
-    exact E.sampleLabel_old e
-  · change E.sampleLabel (nextIndex (FiniteDoubleGap.old E.layout e))=
-      if E.Selected (e,(1 : Fin 2)) then .inr () else .inl (gramRawSampleEndpointClass P (e,1))
-    rw [FiniteDoubleGap.next_old]
-    by_cases h0 : nextIndex e=E.layout.leftGap
-    · rw [ite_eq_left h0]
-      have hc := E.class_eq_of_left (e,1) h0
-      have hs := E.selected_target_left (e,1) h0 rfl
-      rw [E.sampleLabel_left,hc]
-      by_cases hz : E.side 0=0
-      · have hn : E.side 0≠1 := by rw [hz];decide
-        have hnsel : ¬E.Selected (e,1) := fun h => hn (hs.mp h)
-        simp [hz,hnsel]
-      · have ho := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_one_of_ne_zero (E.side 0) hz
-        have hsel := hs.mpr ho
-        simp [hz,hsel]
-    · rw [ite_eq_right h0]
-      by_cases h1 : nextIndex e=E.layout.rightGap
-      · rw [ite_eq_left h1]
-        have hne : E.layout.leftGap≠E.layout.rightGap := fun h => h0 (h1.trans h.symm)
-        have hc := E.class_eq_of_right (e,1) h1
-        have hs := E.selected_target_right (e,1) h1 rfl hne
-        rw [E.sampleLabel_right,hc]
-        by_cases hz : E.side 1=0
-        · have hn : E.side 1≠1 := by rw [hz];decide
-          have hnsel : ¬E.Selected (e,1) := fun h => hn (hs.mp h)
-          simp [hz,hnsel]
-        · have ho := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_one_of_ne_zero (E.side 1) hz
-          have hsel := hs.mpr ho
-          simp [hz,hsel]
-      · rw [ite_eq_right h1]
-        have hn := E.not_selected_of_no_gap (e,1) h0 h1
-        have hn' := E.not_selected_of_no_gap (nextIndex e,0) h0 h1
-        rw [E.sampleLabel_old]
-        simp only [ite_eq_right hn',ite_eq_right hn,gramRawSampleEndpointClass,gramSampleEndpointIndex,Fin.isValue,one_ne_zero,ite_false]
+  exact E.toSorted.sampleLabel_old_endpoint _ _ E.gap_class a
 
 /-- New literal endpoint labels are old/fresh according to the boundary
 side vector. The common-gap case is forced by incoming-first ordering. -/
 theorem sampleLabel_new_endpoint (E : GramMateEndpointPair P) (j t : Fin 2) :
     E.sampleLabel (gramSampleEndpointIndex (FiniteDoubleGap.edgeEquiv E.layout (.inr j),t))=
-      if t=E.side j then .inl E.sampleClass else .inr () := by
-  fin_cases j <;> fin_cases t
-  · change E.sampleLabel (FiniteDoubleGap.left E.layout)=if (0 : Fin 2)=E.side 0 then .inl E.sampleClass else .inr ()
-    rw [E.sampleLabel_left]
-    simp only [eq_comm]
-  · change E.sampleLabel (nextIndex (FiniteDoubleGap.left E.layout))=_
-    rw [FiniteDoubleGap.next_left]
-    by_cases he : E.layout.leftGap=E.layout.rightGap
-    · rw [ite_eq_left he,E.sampleLabel_right]
-      have hs := E.equal_gap_sides he
-      simp [hs.1,hs.2]
-    · rw [ite_eq_right he,E.sampleLabel_old]
-      have hs := E.selected_source_left (E.layout.leftGap,0) rfl rfl he
-      have hc : Quotient.mk (gramSampleSetoid P) E.layout.leftGap=E.sampleClass := E.gap_class 0
-      rw [hc]
-      by_cases hz : E.side 0=0
-      · have hsel := hs.mpr hz
-        simp [hz,hsel]
-      · have ho := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_one_of_ne_zero (E.side 0) hz
-        have hnsel : ¬E.Selected (E.layout.leftGap,0) := fun h => hz (hs.mp h)
-        simp [ho,hnsel]
-  · change E.sampleLabel (FiniteDoubleGap.right E.layout)=if (0 : Fin 2)=E.side 1 then .inl E.sampleClass else .inr ()
-    rw [E.sampleLabel_right]
-    simp only [eq_comm]
-  · change E.sampleLabel (nextIndex (FiniteDoubleGap.right E.layout))=_
-    rw [FiniteDoubleGap.next_right,E.sampleLabel_old]
-    have hs := E.selected_source_right (E.layout.rightGap,0) rfl rfl
-    have hc : Quotient.mk (gramSampleSetoid P) E.layout.rightGap=E.sampleClass := E.gap_class 1
-    rw [hc]
-    by_cases hz : E.side 1=0
-    · have hsel := hs.mpr hz
-      simp [hz,hsel]
-    · have ho := EllipsoidFitting.Graph.CompressedLiftGram.GramCorePathBoundary.side_one_of_ne_zero (E.side 1) hz
-      have hnsel : ¬E.Selected (E.layout.rightGap,0) := fun h => hz (hs.mp h)
-      simp [ho,hnsel]
+      if t=E.side j then .inl E.sampleClass else .inr () :=
+  E.toSorted.sampleLabel_new_endpoint _ _ E.gap_class j t
 
 theorem sampleLabel_new_state (E : GramMateEndpointPair P) (j t : Fin 2) :
     E.sampleLabel (gramSampleEndpointIndex
       (FiniteDoubleGap.edgeEquiv E.layout (.inr j),gramCorePathSidePerm (E.side j) t))=
-      if t=0 then .inl E.sampleClass else .inr () := by
-  rw [E.sampleLabel_new_endpoint]
-  have hh : gramCorePathSidePerm (E.side j) t=E.side j ↔ t=0 := by
-    constructor
-    · intro h
-      apply (gramCorePathSidePerm (E.side j)).injective
-      exact h.trans (gramCorePathSidePerm_zero (E.side j)).symm
-    · intro h
-      subst t
-      exact gramCorePathSidePerm_zero (E.side j)
-  by_cases ht : t=0
-  · simp [ht,gramCorePathSidePerm_zero]
-  · have hn : gramCorePathSidePerm (E.side j) t≠E.side j := fun h => ht (hh.mp h)
-    simp only [ite_eq_right hn,ite_eq_right ht]
+      if t=0 then .inl E.sampleClass else .inr () :=
+  E.toSorted.sampleLabel_new_state _ _ E.gap_class j t
 
 end GramMateEndpointPair
 end EllipsoidFitting.Graph.CompressedLiftGram
@@ -338,9 +242,7 @@ namespace GramMateEndpointPair
 variable {k : ℕ} {P : GramRawPairing k}
 
 noncomputable def oldSection (E : GramMateEndpointPair P) (i : Fin k) : Fin (k+2) :=
-  if i=E.layout.leftGap ∧ E.side 0=0 then FiniteDoubleGap.left E.layout else
-    if i=E.layout.rightGap ∧ E.side 1=0 then FiniteDoubleGap.right E.layout else
-      FiniteDoubleGap.old E.layout i
+  E.toSorted.oldSection i
 
 /-- Every unselected original endpoint literally uses the old section. -/
 theorem oldSection_of_not_selected (E : GramMateEndpointPair P) (a : GramSampleEndpoint k)
@@ -545,22 +447,8 @@ theorem selected_related_fresh (E : GramMateEndpointPair P)
 
 /-- The old section really has the original numerical sample class. -/
 @[simp] theorem sampleLabel_oldSection (E : GramMateEndpointPair P) (i : Fin k) :
-    E.sampleLabel (E.oldSection i)=.inl (Quotient.mk (gramSampleSetoid P) i) := by
-  by_cases hi : E.Selected (i,0)
-  · obtain ⟨j,hj⟩ := hi
-    have hh := E.oldSection_endpoint j
-    have hc : Quotient.mk (gramSampleSetoid P) i=E.sampleClass := by
-      have hc := E.endpoint_class j
-      rw [hj] at hc
-      simpa [gramRawSampleEndpointClass,gramSampleEndpointIndex] using hc
-    have hh' : E.oldSection i=gramSampleEndpointIndex
-        (FiniteDoubleGap.edgeEquiv E.layout (.inr j),E.side j) := by
-      simpa only [hj,gramSampleEndpointIndex,Fin.isValue,ite_true] using hh
-    rw [hh',E.sampleLabel_new_endpoint,ite_eq_left rfl,hc]
-  · have hh := E.oldSection_of_not_selected (i,0) hi
-    have hh' : E.oldSection i=FiniteDoubleGap.old E.layout i := by
-      simpa only [gramSampleEndpointIndex,Fin.isValue,ite_true] using hh
-    rw [hh',E.sampleLabel_old,ite_eq_right hi]
+    E.sampleLabel (E.oldSection i)=.inl (Quotient.mk (gramSampleSetoid P) i) :=
+  E.toSorted.sampleLabel_oldSection _ _ E.gap_class i
 
 end GramMateEndpointPair
 end EllipsoidFitting.Graph.CompressedLiftGram

@@ -218,9 +218,11 @@ abbrev GramCoordinateSampleFactorFiber {k : ℕ} (p : GramWickPattern k)
     (S : Quotient p.sample) (C : Quotient p.coordinate) :=
   {x : GramTraceFactor k // gramPatternCoordinate p x=(S,C)}
 
-private def gramCoordinateSampleSlotEquiv {k : ℕ} (p : GramWickPattern k)
+/-- Slots have one literal ordinal each, so the actual global Wick fiber
+is equivalent to the factor fiber used in the checked incidence proof. -/
+def gramCoordinateSampleSlotFiberEquiv {k : ℕ} (p : GramWickPattern k)
     (S : Quotient p.sample) (C : Quotient p.coordinate) :
-    Wick.PartitionFiber (fun x : GramWickSlot k => gramPatternCoordinate p x.1) (S,C) ≃
+    {x : GramWickSlot k // gramPatternCoordinate p x.1=(S,C)} ≃
       GramCoordinateSampleFactorFiber p S C where
   toFun x := ⟨x.val.1,x.property⟩
   invFun x := ⟨gramFactorSlot x.val,x.property⟩
@@ -238,7 +240,7 @@ theorem gramCoordinateSampleFactor_even {k : ℕ} (p : GramWickPattern k)
     Even (Nat.card (GramCoordinateSampleFactorFiber p S C)) := by
   have h := Wick.pairing_card_even (Wick.restrictPartition
     (fun x : GramWickSlot k => gramPatternCoordinate p x.1) W.val W.property (S,C))
-  rw [Fintype.card_congr (gramCoordinateSampleSlotEquiv p S C)] at h
+  rw [Fintype.card_congr (gramCoordinateSampleSlotFiberEquiv p S C)] at h
   simpa only [Nat.card_eq_fintype_card] using h
 
 private theorem gramFactorIncidence_at_edge {k : ℕ} (p : GramWickPattern k)

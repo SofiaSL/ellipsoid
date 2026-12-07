@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import graph.offdiag.gram.sample.block_incidence
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import graph.bipartite_incidence
 
 /-!
 # Incidence tree
@@ -131,41 +132,14 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 /-- The actual sample/block bipartite graph. -/
-def gramIncidenceGraph {k : ℕ} (p : GramWickPattern k) :
-    SimpleGraph (GramBlockVertex p) where
-  Adj u v := match u,v with
-    | .inl S,.inr b => S∈gramBlockSamples p b
-    | .inr b,.inl S => S∈gramBlockSamples p b
-    | _,_ => False
-  symm := ⟨by intro u v h; cases u <;> cases v <;> exact h⟩
-  loopless := ⟨by intro u; cases u <;> exact id⟩
+noncomputable def gramIncidenceGraph {k : ℕ} (p : GramWickPattern k) :
+    SimpleGraph (GramBlockVertex p) :=
+  bipartiteIncidenceGraph (gramBlockSamples p)
 
 /-- Every unoriented graph edge is exactly one literal block/sample incidence. -/
 noncomputable def gramIncidenceEdgeEquiv {k : ℕ} (p : GramWickPattern k) :
-    GramBlockIncidence p ≃ (gramIncidenceGraph p).edgeSet := by
-  classical
-  let f : GramBlockIncidence p → (gramIncidenceGraph p).edgeSet :=
-    fun x => ⟨s(.inl x.2.val,.inr x.1),x.2.property⟩
-  apply Equiv.ofBijective f
-  constructor
-  · rintro ⟨b,⟨S,hS⟩⟩ ⟨c,⟨T,hT⟩⟩ h
-    have he := congrArg Subtype.val h
-    rcases Sym2.eq_iff.mp he with ⟨hST,hbc⟩|⟨hbad,_⟩
-    · have hbc' := Sum.inr.inj hbc
-      have hST' := Sum.inl.inj hST
-      change b=c at hbc'
-      change S=T at hST'
-      subst c
-      subst T
-      rfl
-    · cases hbad
-  · rintro ⟨⟨u|u,v|v⟩,h⟩
-    · contradiction
-    · exact ⟨⟨v,⟨u,h⟩⟩,rfl⟩
-    · refine ⟨⟨u,⟨v,h⟩⟩,?_⟩
-      apply Subtype.ext
-      exact Sym2.eq_swap
-    · contradiction
+    GramBlockIncidence p ≃ (gramIncidenceGraph p).edgeSet :=
+  bipartiteIncidenceEdgeEquiv (gramBlockSamples p)
 
 theorem gramIncidenceGraph_edge_card {k : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p) (hk : 0< k) (hz : gramDimensionDeficit p=0) :

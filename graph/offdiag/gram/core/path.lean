@@ -474,6 +474,175 @@ theorem oldFreshIndex_endpoint (A : GramSortedEndpointPair k) (j : Fin 2) :
 
 end GramSortedEndpointPair
 
+theorem GramCorePathBoundary.side_one_of_ne_zero (s : Fin 2) (h : s≠0) : s=1 := by
+  fin_cases s
+  · exact False.elim (h rfl)
+  · rfl
+
+namespace GramSortedEndpointPair
+variable {k : ℕ}
+
+/-- A literal position label for a sample equivalence `s` whose two gaps
+lie in the class `S`, defined without a generated-kernel premise. -/
+noncomputable def sampleLabel (A : GramSortedEndpointPair k) (s : Setoid (Fin k)) (S : Quotient s) :
+    Fin (k+2)→ Quotient s⊕Unit := fun i =>
+  match (FiniteDoubleGap.edgeEquiv A.layout).symm i with
+  | .inl e => if A.Selected (e,0) then .inr () else .inl (Quotient.mk s e)
+  | .inr j => if A.side j=0 then .inl S else .inr ()
+
+variable (A : GramSortedEndpointPair k) (s : Setoid (Fin k)) (S : Quotient s)
+
+@[simp] theorem sampleLabel_old (e : Fin k) :
+    A.sampleLabel s S (FiniteDoubleGap.old A.layout e)=
+      if A.Selected (e,0) then .inr () else .inl (Quotient.mk s e) := by
+  change A.sampleLabel s S (FiniteDoubleGap.edgeEquiv A.layout (.inl e))=_
+  simp only [sampleLabel,Equiv.symm_apply_apply]
+
+@[simp] theorem sampleLabel_new (j : Fin 2) :
+    A.sampleLabel s S (FiniteDoubleGap.edgeEquiv A.layout (.inr j))=
+      if A.side j=0 then .inl S else .inr () := by
+  simp only [sampleLabel,Equiv.symm_apply_apply]
+
+@[simp] theorem sampleLabel_left :
+    A.sampleLabel s S (FiniteDoubleGap.left A.layout)=
+      if A.side 0=0 then .inl S else .inr () := A.sampleLabel_new s S 0
+
+@[simp] theorem sampleLabel_right :
+    A.sampleLabel s S (FiniteDoubleGap.right A.layout)=
+      if A.side 1=0 then .inl S else .inr () := A.sampleLabel_new s S 1
+
+open GramCorePathBoundary in
+/-- Every old endpoint has its exact intended sample label, including the
+cyclic last-to-first successor and the equal-gap boundary. -/
+theorem sampleLabel_old_endpoint
+    (hS : ∀ j, Quotient.mk s (gramSampleEndpointIndex (A.endpoint j))=S) (a : GramSampleEndpoint k) :
+    A.sampleLabel s S (gramSampleEndpointIndex (FiniteDoubleGap.old A.layout a.1,a.2))=
+      if A.Selected a then .inr () else .inl (Quotient.mk s (gramSampleEndpointIndex a)) := by
+  rcases a with ⟨e,t⟩
+  fin_cases t
+  · change A.sampleLabel s S (FiniteDoubleGap.old A.layout e)=
+      if A.Selected (e,0) then .inr () else .inl (Quotient.mk s e)
+    exact A.sampleLabel_old s S e
+  · change A.sampleLabel s S (nextIndex (FiniteDoubleGap.old A.layout e))=
+      if A.Selected (e,(1 : Fin 2)) then .inr ()
+        else .inl (Quotient.mk s (gramSampleEndpointIndex (e,(1 : Fin 2))))
+    rw [FiniteDoubleGap.next_old]
+    by_cases h0 : nextIndex e=A.layout.leftGap
+    · rw [ite_eq_left h0]
+      have hc : Quotient.mk s (gramSampleEndpointIndex (e,(1 : Fin 2)))=S := by
+        rw [show gramSampleEndpointIndex (e,(1 : Fin 2))=A.layout.leftGap from h0]; exact hS 0
+      have hs := A.selected_target_left (e,1) h0 rfl
+      rw [A.sampleLabel_left,hc]
+      by_cases hz : A.side 0=0
+      · have hn : A.side 0≠1 := by rw [hz];decide
+        have hnsel : ¬A.Selected (e,1) := fun h => hn (hs.mp h)
+        simp [hz,hnsel]
+      · have ho := side_one_of_ne_zero (A.side 0) hz
+        have hsel := hs.mpr ho
+        simp [hz,hsel]
+    · rw [ite_eq_right h0]
+      by_cases h1 : nextIndex e=A.layout.rightGap
+      · rw [ite_eq_left h1]
+        have hne : A.layout.leftGap≠A.layout.rightGap := fun h => h0 (h1.trans h.symm)
+        have hc : Quotient.mk s (gramSampleEndpointIndex (e,(1 : Fin 2)))=S := by
+          rw [show gramSampleEndpointIndex (e,(1 : Fin 2))=A.layout.rightGap from h1]; exact hS 1
+        have hs := A.selected_target_right (e,1) h1 rfl hne
+        rw [A.sampleLabel_right,hc]
+        by_cases hz : A.side 1=0
+        · have hn : A.side 1≠1 := by rw [hz];decide
+          have hnsel : ¬A.Selected (e,1) := fun h => hn (hs.mp h)
+          simp [hz,hnsel]
+        · have ho := side_one_of_ne_zero (A.side 1) hz
+          have hsel := hs.mpr ho
+          simp [hz,hsel]
+      · rw [ite_eq_right h1]
+        have hn := A.not_selected_of_no_gap (e,1) h0 h1
+        have hn' := A.not_selected_of_no_gap (nextIndex e,0) h0 h1
+        rw [A.sampleLabel_old]
+        simp only [ite_eq_right hn',ite_eq_right hn,gramSampleEndpointIndex,Fin.isValue,one_ne_zero,ite_false]
+
+open GramCorePathBoundary in
+/-- New literal endpoint labels are old/fresh according to the boundary
+side vector. The common-gap case is forced by incoming-first ordering. -/
+theorem sampleLabel_new_endpoint
+    (hS : ∀ j, Quotient.mk s (gramSampleEndpointIndex (A.endpoint j))=S) (j t : Fin 2) :
+    A.sampleLabel s S (gramSampleEndpointIndex (FiniteDoubleGap.edgeEquiv A.layout (.inr j),t))=
+      if t=A.side j then .inl S else .inr () := by
+  fin_cases j <;> fin_cases t
+  · change A.sampleLabel s S (FiniteDoubleGap.left A.layout)=if (0 : Fin 2)=A.side 0 then .inl S else .inr ()
+    rw [A.sampleLabel_left]
+    simp only [eq_comm]
+  · change A.sampleLabel s S (nextIndex (FiniteDoubleGap.left A.layout))=_
+    rw [FiniteDoubleGap.next_left]
+    by_cases he : A.layout.leftGap=A.layout.rightGap
+    · rw [ite_eq_left he,A.sampleLabel_right]
+      have hs := A.equal_gap_sides he
+      simp [hs.1,hs.2]
+    · rw [ite_eq_right he,A.sampleLabel_old]
+      have hs := A.selected_source_left (A.layout.leftGap,0) rfl rfl he
+      have hc : Quotient.mk s A.layout.leftGap=S := hS 0
+      rw [hc]
+      by_cases hz : A.side 0=0
+      · have hsel := hs.mpr hz
+        simp [hz,hsel]
+      · have ho := side_one_of_ne_zero (A.side 0) hz
+        have hnsel : ¬A.Selected (A.layout.leftGap,0) := fun h => hz (hs.mp h)
+        simp [ho,hnsel]
+  · change A.sampleLabel s S (FiniteDoubleGap.right A.layout)=if (0 : Fin 2)=A.side 1 then .inl S else .inr ()
+    rw [A.sampleLabel_right]
+    simp only [eq_comm]
+  · change A.sampleLabel s S (nextIndex (FiniteDoubleGap.right A.layout))=_
+    rw [FiniteDoubleGap.next_right,A.sampleLabel_old]
+    have hs := A.selected_source_right (A.layout.rightGap,0) rfl rfl
+    have hc : Quotient.mk s A.layout.rightGap=S := hS 1
+    rw [hc]
+    by_cases hz : A.side 1=0
+    · have hsel := hs.mpr hz
+      simp [hz,hsel]
+    · have ho := side_one_of_ne_zero (A.side 1) hz
+      have hnsel : ¬A.Selected (A.layout.rightGap,0) := fun h => hz (hs.mp h)
+      simp [ho,hnsel]
+
+theorem sampleLabel_new_state
+    (hS : ∀ j, Quotient.mk s (gramSampleEndpointIndex (A.endpoint j))=S) (j t : Fin 2) :
+    A.sampleLabel s S (gramSampleEndpointIndex
+      (FiniteDoubleGap.edgeEquiv A.layout (.inr j),gramCorePathSidePerm (A.side j) t))=
+      if t=0 then .inl S else .inr () := by
+  rw [A.sampleLabel_new_endpoint s S hS]
+  have hh : gramCorePathSidePerm (A.side j) t=A.side j ↔ t=0 := by
+    constructor
+    · intro h
+      apply (gramCorePathSidePerm (A.side j)).injective
+      exact h.trans (gramCorePathSidePerm_zero (A.side j)).symm
+    · intro h
+      subst t
+      exact gramCorePathSidePerm_zero (A.side j)
+  by_cases ht : t=0
+  · simp [ht,gramCorePathSidePerm_zero]
+  · have hn : gramCorePathSidePerm (A.side j) t≠A.side j := fun h => ht (hh.mp h)
+    simp only [ite_eq_right hn,ite_eq_right ht]
+
+theorem sampleLabel_oldSection
+    (hS : ∀ j, Quotient.mk s (gramSampleEndpointIndex (A.endpoint j))=S) (i : Fin k) :
+    A.sampleLabel s S (A.oldSection i)=.inl (Quotient.mk s i) := by
+  by_cases hi : A.Selected (i,0)
+  · obtain ⟨j,hj⟩ := hi
+    have hh := A.oldSection_endpoint j
+    have hc : Quotient.mk s i=S := by
+      have hc := hS j
+      rw [hj] at hc
+      simpa [gramSampleEndpointIndex] using hc
+    have hh' : A.oldSection i=gramSampleEndpointIndex
+        (FiniteDoubleGap.edgeEquiv A.layout (.inr j),A.side j) := by
+      simpa only [hj,gramSampleEndpointIndex,Fin.isValue,ite_true] using hh
+    rw [hh',A.sampleLabel_new_endpoint s S hS,ite_eq_left rfl,hc]
+  · have hh := A.oldSection_of_not_selected (i,0) hi
+    have hh' : A.oldSection i=FiniteDoubleGap.old A.layout i := by
+      simpa only [gramSampleEndpointIndex,Fin.isValue,ite_true] using hh
+    rw [hh',A.sampleLabel_old,ite_eq_right hi]
+
+end GramSortedEndpointPair
+
 structure GramCorePathBoundary {k : ℕ} (p : GramWickPattern k)
     (B : GramIntrinsicCleanBlocks p) (S : Quotient p.sample) where
   endpoint : Fin 2↪GramSampleEndpoint k
@@ -565,18 +734,9 @@ theorem unique (A D : GramCorePathBoundary p B S) : A=D := by
   cases he
   rfl
 
-def layout (A : GramCorePathBoundary p B S) : FiniteDoubleGap.Layout k where
-  leftGap := gramSampleEndpointIndex (A.endpoint 0)
-  rightGap := gramSampleEndpointIndex (A.endpoint 1)
-  ordered := by
-    have ho := A.ordered
-    have h0 := gramCorePathSideCode_le_one (A.endpoint 0).2
-    have h1 := gramCorePathSideCode_le_one (A.endpoint 1).2
-    unfold gramCorePathEndpointKey at ho
-    change (gramSampleEndpointIndex (A.endpoint 0)).val≤(gramSampleEndpointIndex (A.endpoint 1)).val
-    omega
+def layout (A : GramCorePathBoundary p B S) : FiniteDoubleGap.Layout k := A.toSorted.layout
 
-def side (A : GramCorePathBoundary p B S) (j : Fin 2) : Fin 2 := (A.endpoint j).2
+def side (A : GramCorePathBoundary p B S) (j : Fin 2) : Fin 2 := A.toSorted.side j
 
 theorem equal_gap_sides (A : GramCorePathBoundary p B S)
     (he : A.layout.leftGap=A.layout.rightGap) : A.side 0=1 ∧ A.side 1=0 :=

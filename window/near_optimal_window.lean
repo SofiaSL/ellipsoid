@@ -293,20 +293,16 @@ import graph.graph.isotropy
 
 /-! # Calibrated witnesses for the window
 
-This file was first written toward a window of width `d^(3/2+ε)` for every `ε > 0`:
-
-    `m d ≤ d²/4 − d^(3/2+ε)` eventually  ⟹  `fitProb d (m d) → 1`,
-    and `m d ≥ d²/4 + d^(3/2+ε)` eventually  ⟹  `fitProb d (m d) → 0`.
-
-Its open estimates have been removed. What remains are the calibrated witnesses and degree
-estimates that the proof of the main theorems (`solution.lean`) uses at the window `d^(31/16)`,
-described in the section "The 31/16 window" of `readme.md`.
+These are the calibrated witnesses and degree estimates that the proof of the main theorems
+(`solution.lean`) uses at the window `d^(31/16)`, described in the section "The 31/16 window" of
+`readme.md`. They are stated for a slack exponent `ε ∈ (0, 1/2)`; the main theorem uses
+`ε = 13/30`.
 
 ## Why these statements
 
-A window `d^(3/2+ε)` needs the relative activation gap `δ = K⁻³ = d^(−1/2+ε)`, so `K = ⌈d^κ⌉` with
-`κ = 1/6 − ε/3` (part A). The budget rule `K^n / d^t = o(K⁻³) ⟺ (n+3)κ < t` then says that an error
-of size `d^(−1/2)` must avoid any fixed positive power of `K` as `ε → 0`.
+The relative activation gap is `δ = K⁻³ = d^(−1/2+ε)`, with `K = ⌈d^κ⌉` and `κ = 1/6 − ε/3`
+(part A). The budget rule `K^n / d^t = o(K⁻³) ⟺ (n+3)κ < t` decides which errors fit inside
+this slack.
 The working radius `seedRate ε d = d^(−1/2+ε/2)` fits strictly inside the slack.
 The parts are:
 
@@ -509,7 +505,7 @@ theorem witness_comparison {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2) : ∀�
   refine ⟨hnonneg, ?_, hscale⟩
   nlinarith only [hscale, mul_le_mul_of_nonneg_right (show 8 ≤ x ^ 2 by nlinarith [sq_nonneg (x - 3)]) hnonneg]
 
-/-- **The calibrated witness at the near-optimal schedule**: samples, spectral floor, window and
+/-- **The calibrated witness**: samples, spectral floor, window and
 defect estimates, with `degree ε` as its degree schedule and slack `K⁻³`. -/
 noncomputable def witness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2) :
     CalibratedWitness 0 (inverseDegreeCube (degree ε)) (edgeMargin ε) :=
@@ -579,7 +575,7 @@ backtracking norm correction. A correction bound of order `K^24/d` is `o(K⁻³)
 
 /-! ## B. The horizontal estimate -/
 
-/-- The horizontal source of the near-optimal witness of the family `c`. -/
+/-- The horizontal source of the calibrated witness of the family `c`. -/
 noncomputable def source (ε : ℝ) (c : ℕ → ℕ → ℝ) (S : ℕ → ℕ) (d : ℕ) : FramedCombination :=
   properHorizontalPolynomial (activationCoefficients (degree ε d)) (12 * degree ε d + 2)
     (retainedWith ε c S d)
@@ -783,185 +779,6 @@ theorem seed_diagonal_sharp {ε₀ : ℝ} {a : ℕ} {m : ℕ → ℕ} {γ : ℕ 
     exact ⟨hv.1, fun hg => hv.2 (hg.mono hsmall)⟩
   · exact (mul_le_mul_of_nonneg_right (by norm_num : (1 / 4 : ENNReal) ≤ 1) zero_le).trans_eq (one_mul _)
 
-namespace SeedTraceAttempt
-open EllipsoidFitting.Graph.OriginalEstimatesProof CompressedLiftGram GramRankOne MPInverse Matrix ProbabilityTheory
-
-/-- The row-norm gate at radius `d^(-1/2+δ)` fails with probability at most `d⁻²/64`. -/
-theorem rowNorm_gate_failure_le {δ : ℝ} (hδ : 0 < δ) :
-    ∀ᶠ d : ℕ in atTop, ∀ s : ℕ, s ≤ d ^ 2 →
-      gaussianSample d s {v | ∃ a, (d : ℝ) ^ (-1 / 2 + δ : ℝ) < |v a ⬝ᵥ v a - 1|} ≤
-        (1 / 64 : ℝ≥0∞) * smallFailure d := by
-  obtain ⟨q, hq⟩ : ∃ q : ℕ, q = ⌈3 / δ⌉₊ := ⟨_, rfl⟩
-  have hq3 : 3 / δ ≤ q := by rw [hq]; exact Nat.le_ceil _
-  have hqδ : 6 ≤ 2 * (q : ℝ) * δ := by
-    have := (div_le_iff₀ hδ).mp hq3
-    linarith
-  obtain ⟨C, hC⟩ : ∃ C : ℝ, C = ((4 * q : ℕ) : ℝ) ^ (2 * q) := ⟨_, rfl⟩
-  have hC0 : 0 ≤ C := by rw [hC]; positivity
-  filter_upwards [eventually_ge_atTop (⌈64 * C⌉₊ + 1)] with d hd s hs
-  have hd0 : 0 < d := by omega
-  have hdR : (0 : ℝ) < d := by exact_mod_cast hd0
-  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd0
-  have hdC : 64 * C ≤ d := by
-    have h1 := Nat.le_ceil (64 * C)
-    have h2 : ((⌈64 * C⌉₊ : ℕ) : ℝ) ≤ d := by exact_mod_cast (Nat.le_succ _).trans hd
-    linarith
-  set t : ℝ := (d : ℝ) ^ (-1 / 2 + δ : ℝ) with ht_def
-  have ht : 0 < t := Real.rpow_pos_of_pos hdR _
-  have ht2q : t ^ (2 * q) = (d : ℝ) ^ ((-1 / 2 + δ) * (2 * q : ℕ)) := by
-    rw [ht_def, Real.rpow_mul_natCast hdR.le]
-  -- per-row bound
-  have hrow : ∀ a : Fin s,
-      gaussianSample d s {v | t < |v a ⬝ᵥ v a - 1|} ≤ ENNReal.ofReal (C * (d : ℝ) ^ (-6 : ℝ)) := by
-    intro a
-    have h := H2RowNorm.fluctuation_tail_le (m := s) q hd0 a ht
-    have hset : {v : Fin s → Fin d → ℝ | t < |H2RowNorm.fluctuation v a|} =
-        {v | t < |v a ⬝ᵥ v a - 1|} := by
-      simp only [H2RowNorm.fluctuation_eq_norm_sub_one hd0]
-    rw [hset] at h
-    refine h.trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [← hC, ht2q, div_le_iff₀ (Real.rpow_pos_of_pos hdR _)]
-    have hinv : ((d : ℝ)⁻¹) ^ q = (d : ℝ) ^ (-(q : ℝ)) := by
-      rw [Real.rpow_neg hdR.le, Real.rpow_natCast, inv_pow]
-    rw [hinv, mul_assoc, ← Real.rpow_add hdR]
-    refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hd1 ?_) hC0
-    push_cast
-    nlinarith
-  have hunion : {v : Fin s → Fin d → ℝ | ∃ a, t < |v a ⬝ᵥ v a - 1|} =
-      ⋃ a : Fin s, {v | t < |v a ⬝ᵥ v a - 1|} := by
-    ext v
-    simp
-  have hreal : (s : ℝ) * (C * (d : ℝ) ^ (-6 : ℝ)) ≤ 1 / 64 * (d : ℝ) ^ (-2 : ℝ) := by
-    have hs' : (s : ℝ) ≤ (d : ℝ) ^ 2 := by exact_mod_cast hs
-    have h6 : (d : ℝ) ^ (-6 : ℝ) = ((d : ℝ) ^ 6)⁻¹ := by
-      rw [show (-6 : ℝ) = -((6 : ℕ) : ℝ) by norm_num, Real.rpow_neg hdR.le, Real.rpow_natCast]
-    have h2 : (d : ℝ) ^ (-2 : ℝ) = ((d : ℝ) ^ 2)⁻¹ := by
-      rw [show (-2 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg hdR.le, Real.rpow_natCast]
-    rw [h6, h2]
-    calc (s : ℝ) * (C * ((d : ℝ) ^ 6)⁻¹) ≤ (d : ℝ) ^ 2 * (C * ((d : ℝ) ^ 6)⁻¹) :=
-          mul_le_mul_of_nonneg_right hs' (by positivity)
-      _ = C / (d : ℝ) ^ 4 := by field_simp
-      _ ≤ ((d : ℝ) / 64) / (d : ℝ) ^ 4 :=
-          div_le_div_of_nonneg_right (by linarith) (by positivity)
-      _ ≤ 1 / 64 * ((d : ℝ) ^ 2)⁻¹ := by
-          have : ((d : ℝ) / 64) / (d : ℝ) ^ 4 = 1 / 64 * ((d : ℝ) ^ 3)⁻¹ := by field_simp
-          rw [this]
-          gcongr
-          norm_num
-  rw [hunion]
-  calc gaussianSample d s (⋃ a : Fin s, {v | t < |v a ⬝ᵥ v a - 1|})
-      ≤ ∑ a : Fin s, gaussianSample d s {v | t < |v a ⬝ᵥ v a - 1|} :=
-        measure_iUnion_fintype_le _ _
-    _ ≤ ∑ _a : Fin s, ENNReal.ofReal (C * (d : ℝ) ^ (-6 : ℝ)) :=
-        Finset.sum_le_sum fun a _ => hrow a
-    _ = ENNReal.ofReal ((s : ℝ) * (C * (d : ℝ) ^ (-6 : ℝ))) := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-          ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
-    _ ≤ ENNReal.ofReal (1 / 64 * (d : ℝ) ^ (-2 : ℝ)) := ENNReal.ofReal_le_ofReal hreal
-    _ = (1 / 64 : ℝ≥0∞) * smallFailure d := by
-        rw [smallFailure, ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_div_of_pos (by norm_num),
-          ENNReal.ofReal_one, ENNReal.ofReal_ofNat]
-
-/-- On the gates, a trace above `25600 T` forces the weighted row fluctuation above `800 T s / d`,
-where `d ρ² ≤ T` for the row-norm gate radius `ρ`. -/
-theorem weighted_fluctuation_large_of_trace {d s : ℕ} (hd : 1 ≤ d)
-    (v : Fin s → Fin d → ℝ) {z : ℝ} (hz : 1 / 4 ≤ z) (hz1 : z ≤ 3 / 4)
-    (hB : QFBound (traceFreeGram v - (1 + z) • (1 : Mat s)) (2 * Real.sqrt z * (1001 / 1000 : ℝ)))
-    {ρ T : ℝ} (_hρ0 : 0 ≤ ρ) (hη : ∀ a, |v a ⬝ᵥ v a - 1| ≤ ρ) (hhalf : ρ ≤ 1 / 2)
-    (hT : (d : ℝ) * ρ ^ 2 ≤ T) (hs : 0 < s)
-    (htr : 25600 * T < |(calR v).trace|) :
-    (∑ a, angularWeight v a ^ 2) ≤ 160000 * s ∧
-      800 * T * s / d < |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| := by
-  have hd0 : d ≠ 0 := by omega
-  have hη2 : ∀ a, |v a ⬝ᵥ v a - 1| ≤ 1 / 2 := fun a => (hη a).trans hhalf
-  have hW := (angularWeight_bounds hd0 v hz hz1 hB hη2).1
-  refine ⟨hW, ?_⟩
-  have hTr := trace_calR_le_of_gates hd0 v hz hz1 hB hη2 hs
-  have hdR : (1 : ℝ) ≤ d := by exact_mod_cast hd
-  have hdpos : (0 : ℝ) < d := by linarith
-  have hsR : (0 : ℝ) < s := by exact_mod_cast hs
-  have hW0 : 0 ≤ ∑ a, angularWeight v a ^ 2 := Finset.sum_nonneg (fun a _ => sq_nonneg _)
-  have hQ0 : 0 ≤ ∑ a, (v a ⬝ᵥ v a - 1) ^ 4 := Finset.sum_nonneg (fun a _ => by positivity)
-  have hQ : ∑ a, (v a ⬝ᵥ v a - 1) ^ 4 ≤ s * ρ ^ 4 := by
-    calc ∑ a, (v a ⬝ᵥ v a - 1) ^ 4 ≤ ∑ _a : Fin s, ρ ^ 4 :=
-          Finset.sum_le_sum (fun a _ => by
-            rw [← (by decide : Even 4).pow_abs]
-            exact pow_le_pow_left₀ (abs_nonneg _) (hη a) 4)
-      _ = s * ρ ^ 4 := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  have hP : Real.sqrt (∑ a, angularWeight v a ^ 2) * Real.sqrt (∑ a, (v a ⬝ᵥ v a - 1) ^ 4) ≤
-      400 * s * ρ ^ 2 := by
-    rw [← Real.sqrt_mul hW0]
-    calc Real.sqrt ((∑ a, angularWeight v a ^ 2) * ∑ a, (v a ⬝ᵥ v a - 1) ^ 4)
-        ≤ Real.sqrt ((400 * s * ρ ^ 2) ^ 2) := by
-          apply Real.sqrt_le_sqrt
-          calc (∑ a, angularWeight v a ^ 2) * ∑ a, (v a ⬝ᵥ v a - 1) ^ 4
-              ≤ (160000 * s) * (s * ρ ^ 4) :=
-                mul_le_mul hW hQ hQ0 (by positivity)
-            _ = (400 * s * ρ ^ 2) ^ 2 := by ring
-      _ = 400 * s * ρ ^ 2 := Real.sqrt_sq (by positivity)
-  have h1 : |(calR v).trace| ≤ 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| +
-      12800 * T := by
-    calc |(calR v).trace|
-        ≤ 16 * d / s * (|∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| +
-          2 * Real.sqrt (∑ a, angularWeight v a ^ 2) *
-            Real.sqrt (∑ a, (v a ⬝ᵥ v a - 1) ^ 4)) := hTr
-      _ = 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| +
-          32 * d / s * (Real.sqrt (∑ a, angularWeight v a ^ 2) *
-            Real.sqrt (∑ a, (v a ⬝ᵥ v a - 1) ^ 4)) := by ring
-      _ ≤ 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| +
-          32 * d / s * (400 * s * ρ ^ 2) := by
-          gcongr
-      _ = 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| +
-          12800 * ((d : ℝ) * ρ ^ 2) := by
-          field_simp
-          ring
-      _ ≤ 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| + 12800 * T := by
-          gcongr
-  have h2 : 12800 * T * s <
-      16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| * s :=
-    mul_lt_mul_of_pos_right (by linarith) hsR
-  have h3 : 16 * d / s * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| * s =
-      16 * d * |∑ a, angularWeight v a * (v a ⬝ᵥ v a - 1)| := by
-    field_simp
-  rw [div_lt_iff₀ hdpos]
-  linarith
-
-/-- Arithmetic of the section bound for `t = 800 T s / d` with `T⁴ ≥ 1280000`. -/
-theorem section_bound_arith {d s T : ℝ} (hd : 1 ≤ d) (hTpos : 0 < T) (hs : d ^ 2 / 8 ≤ s) (hT : 1280000 ≤ T ^ 4)
-    {W : ℝ} (hW0 : 0 ≤ W) (hW : W ≤ 160000 * s) :
-    5000 * W ^ 2 / d ^ 2 / (800 * T * s / d) ^ 4 ≤ d ^ (-2 : ℝ) / 64 := by
-  have hdpos : 0 < d := by linarith
-  have hspos : 0 < s := lt_of_lt_of_le (by positivity) hs
-  have hd4 : d ^ 4 ≤ 64 * s ^ 2 := by
-    have h8 : d ^ 2 ≤ 8 * s := by linarith
-    calc d ^ 4 = (d ^ 2) ^ 2 := by ring
-      _ ≤ (8 * s) ^ 2 := pow_le_pow_left₀ (by positivity) h8 2
-      _ = 64 * s ^ 2 := by ring
-  have hW2 : W ^ 2 ≤ (160000 * s) ^ 2 := pow_le_pow_left₀ hW0 hW 2
-  have key : 320000 * W ^ 2 * d ^ 4 ≤ (800 * T * s) ^ 4 := by
-    calc 320000 * W ^ 2 * d ^ 4 ≤ 320000 * (160000 * s) ^ 2 * (64 * s ^ 2) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hW2 (by norm_num)) hd4 (by positivity)
-            (by positivity)
-      _ = 800 ^ 4 * 1280000 * s ^ 4 := by ring
-      _ ≤ 800 ^ 4 * T ^ 4 * s ^ 4 :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hT (by norm_num))
-            (by positivity)
-      _ = (800 * T * s) ^ 4 := by ring
-  have hL : 5000 * W ^ 2 / d ^ 2 / (800 * T * s / d) ^ 4 =
-      5000 * W ^ 2 * d ^ 2 / (800 * T * s) ^ 4 := by
-    rw [div_pow]
-    field_simp
-  have hR : d ^ (-2 : ℝ) / 64 = 1 / (64 * d ^ 2) := by
-    rw [show (-2 : ℝ) = -(2 : ℝ) by norm_num, Real.rpow_neg hdpos.le, Real.rpow_two]
-    field_simp
-  rw [hL, hR, div_le_div_iff₀ (by positivity) (by positivity)]
-  calc 5000 * W ^ 2 * d ^ 2 * (64 * d ^ 2) = 320000 * W ^ 2 * d ^ 4 := by ring
-    _ ≤ (800 * T * s) ^ 4 := key
-    _ = 1 * (800 * T * s) ^ 4 := by ring
-
-end SeedTraceAttempt
-open SeedTraceAttempt
 
 section SeedDiagonal
 open EllipsoidFitting.Graph.OriginalEstimatesProof CompressedLiftGram GramRankOne MPInverse Matrix ProbabilityTheory
@@ -969,137 +786,6 @@ open EllipsoidFitting.Graph.OriginalEstimatesProof CompressedLiftGram GramRankOn
 variable {ε₀ : ℝ} {a : ℕ} {m : ℕ → ℕ} {γ : ℕ → ℝ} {θ : ℝ}
   (hθ : 0 < θ) (h : AdmissibleFamily ε₀ a m γ)
 include hθ h
-
-/-- Concentrate the seed trace to subpolynomial size: on the row-norm gate the trace is controlled by
-the angular weights paired with the radial deviations; conditioning on the angular weights uses
-`indepFun_unitRows_sqNorms`, and the fourth moment gives failure `O(d^(-2-4θ))`.
-
-Paper: seed trace estimate (`Tr 𝓡 = o(d)`, Definition 3.3 and Appendix B.5; polynomial-window version
-`eventually_trace_calR_bound`). -/
-theorem seed_trace_subpolynomial : ∃ A : ℝ, 0 < A ∧ ∀ᶠ d : ℕ in atTop,
-    gaussianSample d (m d) {v | SeedWindowGood (γ d) v ∧ OffdiagWindowGood (γ d) v ∧
-      A*(d : ℝ)^θ < |(calR v).trace|} ≤ (1/4 : ENNReal)*smallFailure d := by
-  refine ⟨25600, by norm_num, ?_⟩
-  obtain ⟨θ0, hθ0⟩ : ∃ θ0 : ℝ, θ0 = min θ (1 / 8) := ⟨_, rfl⟩
-  have hθ0pos : 0 < θ0 := by rw [hθ0]; exact lt_min hθ (by norm_num)
-  have hθ0le : θ0 ≤ θ := by rw [hθ0]; exact min_le_left _ _
-  have hθ0le8 : θ0 ≤ 1 / 8 := by rw [hθ0]; exact min_le_right _ _
-  have hT4 : ∀ᶠ d : ℕ in atTop, (1280000 : ℝ) ≤ ((d : ℝ) ^ θ0) ^ 4 := by
-    have := ((tendsto_rpow_atTop (by positivity : 0 < 4 * θ0)).comp
-      tendsto_natCast_atTop_atTop).eventually_ge_atTop 1280000
-    filter_upwards [this, eventually_ge_atTop 1] with d hd1 hd0
-    have hdpos : (0 : ℝ) < d := by exact_mod_cast hd0
-    rw [← Real.rpow_mul_natCast hdpos.le]
-    simpa [mul_comm] using hd1
-  filter_upwards [h.calibrated, h.aspect_range, rowNorm_gate_failure_le (δ := θ0 / 2)
-    (by positivity), hT4, eventually_ge_atTop 16] with d hcal hwindow hgate hT4d hd
-  have hd1 : 1 ≤ d := by omega
-  have hdR : (16 : ℝ) ≤ d := by exact_mod_cast hd
-  have hdpos : (0 : ℝ) < d := by linarith
-  have hd2 : (0 : ℝ) < (d : ℝ) ^ 2 := by positivity
-  have hcal' : 2 * ((m d : ℝ) / (d : ℝ) ^ 2) = γ d := by
-    rw [hcal, aspect]
-    ring
-  have hsl : (d : ℝ) ^ 2 / 8 ≤ m d := by
-    have h1 : (1 : ℝ) / 8 ≤ (m d : ℝ) / (d : ℝ) ^ 2 := by linarith [hwindow.1]
-    rw [le_div_iff₀ hd2] at h1
-    linarith
-  have hsu : (m d : ℝ) ≤ (d : ℝ) ^ 2 := by
-    have h1 : (m d : ℝ) / (d : ℝ) ^ 2 ≤ 3 / 8 := by linarith [hwindow.2]
-    rw [div_le_iff₀ hd2] at h1
-    linarith
-  have hsN : m d ≤ d ^ 2 := by exact_mod_cast hsu
-  have hsR : (0 : ℝ) < m d := lt_of_lt_of_le (by positivity) hsl
-  have hspos : 0 < m d := by exact_mod_cast hsR
-  -- the gate radius
-  set ρ : ℝ := (d : ℝ) ^ (-1 / 2 + θ0 / 2 : ℝ) with hρ
-  have hρ0 : 0 ≤ ρ := Real.rpow_nonneg hdpos.le _
-  have h2le : (2 : ℝ) ≤ (d : ℝ) ^ (1 / 4 : ℝ) := by
-    have h16 : (2 : ℝ) ^ (4 : ℝ) = 16 := by norm_num
-    calc (2 : ℝ) = ((2 : ℝ) ^ (4 : ℝ)) ^ (1 / 4 : ℝ) := by
-          rw [← Real.rpow_mul (by norm_num)]
-          norm_num
-      _ ≤ (d : ℝ) ^ (1 / 4 : ℝ) :=
-          Real.rpow_le_rpow (by positivity) (by rw [h16]; linarith) (by norm_num)
-  have hhalf : ρ ≤ 1 / 2 := by
-    calc ρ ≤ (d : ℝ) ^ (-(1 / 4) : ℝ) :=
-          Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hd1) (by linarith)
-      _ = ((d : ℝ) ^ (1 / 4 : ℝ))⁻¹ := Real.rpow_neg hdpos.le _
-      _ ≤ 1 / 2 := by rw [← one_div]; exact one_div_le_one_div_of_le (by norm_num) h2le
-  have hdρ : (d : ℝ) * ρ ^ 2 = (d : ℝ) ^ θ0 := by
-    calc (d : ℝ) * ρ ^ 2 = (d : ℝ) ^ (1 : ℝ) * (d : ℝ) ^ ((-1 / 2 + θ0 / 2 : ℝ) * (2 : ℕ)) := by
-          rw [Real.rpow_one, hρ, Real.rpow_mul_natCast hdpos.le]
-      _ = (d : ℝ) ^ (1 + (-1 / 2 + θ0 / 2 : ℝ) * (2 : ℕ)) := by rw [Real.rpow_add hdpos]
-      _ = (d : ℝ) ^ θ0 := by congr 1; push_cast; ring
-  set T : ℝ := (d : ℝ) ^ θ0 with hT
-  have hTpos : 0 < T := Real.rpow_pos_of_pos hdpos _
-  have hTθ : T ≤ (d : ℝ) ^ θ :=
-    Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hd1) hθ0le
-  -- the events
-  let t : ℝ := 800 * T * (m d : ℝ) / d
-  have ht : 0 < t := div_pos (mul_pos (mul_pos (by norm_num) hTpos) hsR) hdpos
-  let F : (Fin (m d) → Fin d → ℝ) → Fin (m d) → ℝ := fun θ =>
-    (traceFreeGram θ)⁻¹ *ᵥ fun _ => 1
-  have hF : Measurable F := measurable_traceFreeGram_inv_mulVec_one
-  let A : Set (Fin (m d) → Fin d → ℝ) := {θ | ∑ a, F θ a ^ 2 ≤ 160000 * (m d : ℝ)}
-  let S : Set ((Fin (m d) → Fin d → ℝ) × (Fin (m d) → ℝ)) :=
-    {p | t < |∑ a, F p.1 a * (p.2 a - 1)|}
-  let G : Set (Fin (m d) → Fin d → ℝ) := {v | ∃ a, ρ < |v a ⬝ᵥ v a - 1|}
-  let E : Set (Fin (m d) → Fin d → ℝ) := {v | unitRows v ∈ A ∧ (unitRows v, sqNorms v) ∈ S}
-  have hA : MeasurableSet A :=
-    measurableSet_le (Finset.measurable_sum _ (fun a _ =>
-      ((measurable_pi_apply a).comp hF).pow_const 2)) measurable_const
-  have hS : MeasurableSet S :=
-    measurableSet_lt measurable_const (Finset.measurable_sum _ (fun a _ =>
-      ((measurable_pi_apply a).comp (hF.comp measurable_fst)).mul
-        (((measurable_pi_apply a).comp measurable_snd).sub measurable_const))).abs
-  have hsub : {v : Fin (m d) → Fin d → ℝ | SeedWindowGood (γ d) v ∧
-      OffdiagWindowGood (γ d) v ∧ 25600 * (d : ℝ) ^ θ < |(calR v).trace|} ⊆ G ∪ E := by
-    rintro v ⟨hg, -, htr⟩
-    by_cases hG : v ∈ G
-    · exact Or.inl hG
-    · right
-      have hη : ∀ a, |v a ⬝ᵥ v a - 1| ≤ ρ := by
-        intro a
-        by_contra hlt
-        exact hG ⟨a, not_le.mp hlt⟩
-      obtain ⟨h1, h2⟩ := weighted_fluctuation_large_of_trace hd1 v hwindow.1 hwindow.2 hg.1 hρ0 hη
-        hhalf hdρ.le hspos (lt_of_le_of_lt (by gcongr) htr)
-      exact ⟨h1, h2⟩
-  have hGμ : gaussianSample d (m d) G ≤ (1 / 64 : ℝ≥0∞) * smallFailure d := hgate (m d) hsN
-  have hEμ : gaussianSample d (m d) E ≤ ENNReal.ofReal ((d : ℝ) ^ (-2 : ℝ) / 64) := by
-    refine measure_le_of_indepFun_section measurable_unitRows measurable_sqNorms
-      (indepFun_unitRows_sqNorms (by omega)) hA hS ?_
-    intro θ hθ
-    have hW : ∑ a, F θ a ^ 2 ≤ 160000 * (m d : ℝ) := hθ
-    have hW0 : 0 ≤ ∑ a, F θ a ^ 2 := Finset.sum_nonneg (fun a _ => sq_nonneg _)
-    change gaussianSample d (m d) {v | t < |∑ a, F θ a * (v a ⬝ᵥ v a - 1)|} ≤ _
-    exact (EllipsoidFitting.Graph.RemainingScaffold.weighted_fluctuation_tail_le (by omega) (F θ) ht).trans
-      (ENNReal.ofReal_le_ofReal
-        (section_bound_arith (by linarith) hTpos hsl hT4d hW0 hW))
-  have hfail : (1 / 64 : ℝ≥0∞) * smallFailure d + ENNReal.ofReal ((d : ℝ) ^ (-2 : ℝ) / 64) =
-      (1 / 32 : ℝ≥0∞) * smallFailure d := by
-    have h64 : (1 / 64 : ℝ≥0∞) = ENNReal.ofReal (1 / 64 : ℝ) := by
-      rw [ENNReal.ofReal_div_of_pos (by norm_num)]
-      norm_num
-    have h32 : (1 / 32 : ℝ≥0∞) = ENNReal.ofReal (1 / 32 : ℝ) := by
-      rw [ENNReal.ofReal_div_of_pos (by norm_num)]
-      norm_num
-    unfold smallFailure
-    rw [h64, h32, ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_mul (by norm_num),
-      ← ENNReal.ofReal_add (by positivity) (by positivity)]
-    congr 1
-    ring
-  calc gaussianSample d (m d) {v | SeedWindowGood (γ d) v ∧ OffdiagWindowGood (γ d) v ∧
-        25600 * (d : ℝ) ^ θ < |(calR v).trace|}
-      ≤ gaussianSample d (m d) (G ∪ E) := measure_mono hsub
-    _ ≤ gaussianSample d (m d) G + gaussianSample d (m d) E := measure_union_le _ _
-    _ ≤ (1 / 64 : ℝ≥0∞) * smallFailure d + ENNReal.ofReal ((d : ℝ) ^ (-2 : ℝ) / 64) :=
-        add_le_add hGμ hEμ
-    _ = (1 / 32 : ℝ≥0∞) * smallFailure d := hfail
-    _ ≤ (1 / 4 : ℝ≥0∞) * smallFailure d := by
-        gcongr
-        norm_num
 
 end SeedDiagonal
 
@@ -1880,7 +1566,7 @@ theorem vertical_error_near_optimal {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2
 
 /-! ## C. The vertical estimate -/
 
-/-- The vertical estimate at the near-optimal degree: a deterministic radius `o(K⁻³)` for the
+/-- The vertical estimate at the calibrated degree: a deterministic radius `o(K⁻³)` for the
 trace-free remainder of the correction. -/
 structure VerticalEstimate (ε : ℝ) (m : ℕ → ℕ) (c : ℕ → ℕ → ℝ) (S : ℕ → ℕ) where
   verticalRadius : ℕ → ℝ
@@ -2215,7 +1901,7 @@ sample size, the vertical estimate C2 and the projected-identity radius from
 `projection_gap_near_optimal`. The remaining inputs are the truncation, the scalar
 calibration of the sample size, and the objective, which is controlled by empirical energies.
 subsection 3 of the section "Limits of the method" of `readme.md` shows that the radius of the projection gap cannot be below `1/(25√d)`, so the dual window cannot
-be narrower than `d^(3/2)` for a certificate of this shape; `d^(3/2+ε)` leaves the room `d^ε`. -/
+be narrower than `d^(3/2)` for a certificate of this shape. -/
 
 /-- E3: the scalar margin of the dual objective: with `e, t ≤ δ/10^7` the objective
 `C² c (1 + 2δ/10⁴)` stays strictly below `1 − ρ(A − C²) − 3e − 8t`. It is

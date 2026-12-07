@@ -1,4 +1,5 @@
 import graph.graph.marked_edge_segments_iso
+import graph.offdiag.gram.subdivision_segments
 import graph.offdiag.gram.physical_edge_segment_relation
 import graph.offdiag.gram.fresh.clean_attachments
 import graph.offdiag.gram.normalization_mark_maps
@@ -55,12 +56,7 @@ theorem gramFreshDirtyCore_subdivision_marks (v : GramIntrinsicCoreVertex old �
 
 noncomputable def gramFreshDirtySegmentEquiv :
     GramIntrinsicCoreSegmentClass old ≃ GramIntrinsicCoreSegmentClass new:=
-  (gramIntrinsicCorePhysicalSegmentEquiv old).symm.trans
-    ((graphSubdivisionMarkedSegmentEquiv (gramIntrinsicCoreGraph old)
-      (gramFreshDirtyCore_subdivision_edge p W hd hne) Mo).symm.trans
-      ((graphMarkedEdgeSegmentIso f (graphSubdivisionMarks Mo) Mn
-        (gramFreshDirtyCore_subdivision_marks p W π hd hne)).trans
-          (gramIntrinsicCorePhysicalSegmentEquiv new)))
+  gramSubdivisionSegmentEquiv (gramFreshDirtyCore_subdivision_edge p W hd hne) f (gramFreshDirtyCore_subdivision_marks p W π hd hne)
 
 end
 end EllipsoidFitting.Graph.CompressedLiftGram
@@ -98,40 +94,26 @@ local notation "hab" => gramFreshDirtyCore_subdivision_edge p W hd hne
 
 noncomputable def gramFreshDirtyPhysicalEdgeCollapse (e : GramIntrinsicCorePhysicalEdge new) :
     GramIntrinsicCorePhysicalEdge old:=
-  graphSubdivisionEdgeCollapse (gramIntrinsicCoreGraph old) hab ((f).mapEdgeSet.symm e)
+  gramSubdivisionPhysicalEdgeCollapse hab f e
 
 theorem gramFreshDirtySegmentEquiv_symm_at_edge (e : GramIntrinsicCorePhysicalEdge new) :
     (E).symm (gramIntrinsicCorePhysicalEdgeSegment new e)=
-      gramIntrinsicCorePhysicalEdgeSegment old (gramFreshDirtyPhysicalEdgeCollapse p W π hd hne e) := by
-  rw [←gramIntrinsicCorePhysicalSegmentEquiv_mk new e]
-  simp only [gramFreshDirtySegmentEquiv,Equiv.symm_trans_apply,Equiv.symm_apply_apply,Equiv.symm_symm]
-  rfl
+      gramIntrinsicCorePhysicalEdgeSegment old (gramFreshDirtyPhysicalEdgeCollapse p W π hd hne e) :=
+  gramSubdivisionSegmentEquiv_symm_at_edge hab f (gramFreshDirtyCore_subdivision_marks p W π hd hne) e
 
 noncomputable def gramFreshDirtySegmentPhysicalFiberEquiv (C : GramIntrinsicCoreSegmentClass old) :
     GramIntrinsicSegmentPhysicalEdge new (E C) ≃
       {e : (graphEdgeSubdivision3 (gramIntrinsicCoreGraph old) oldB oldS).edgeSet //
         gramIntrinsicCorePhysicalEdgeSegment old
           (graphSubdivisionEdgeCollapse (gramIntrinsicCoreGraph old) hab e)=C}:=
-  Equiv.subtypeEquiv (f).mapEdgeSet.symm (fun e=>by
-    change gramIntrinsicCorePhysicalEdgeSegment new e=E C ↔
-      gramIntrinsicCorePhysicalEdgeSegment old (gramFreshDirtyPhysicalEdgeCollapse p W π hd hne e)=C
-    rw [←gramFreshDirtySegmentEquiv_symm_at_edge p W π hd hne e]
-    exact ⟨fun h=>by rw [h,Equiv.symm_apply_apply],fun h=>by
-      apply (E).symm.injective
-      simpa only [Equiv.symm_apply_apply] using h⟩)
+  gramSubdivisionSegmentPhysicalFiberEquiv hab f (gramFreshDirtyCore_subdivision_marks p W π hd hne) C
 
 theorem gramFreshDirtySegmentPhysicalEdge_card (C : GramIntrinsicCoreSegmentClass old) :
     Nat.card (GramIntrinsicSegmentPhysicalEdge new (E C))=
       Nat.card (GramIntrinsicSegmentPhysicalEdge old C)+
         if gramIntrinsicCorePhysicalEdgeSegment old (⟨s(oldB,oldS),hab⟩ : GramIntrinsicCorePhysicalEdge old)=C
-          then 2 else 0 := by
-  rw [Nat.card_congr (gramFreshDirtySegmentPhysicalFiberEquiv p W π hd hne C)]
-  have h := graphSubdivisionEdgeCollapse_label_fiber_card (gramIntrinsicCoreGraph old) hab
-    (gramIntrinsicCorePhysicalEdgeSegment old) C
-  by_cases hC : gramIntrinsicCorePhysicalEdgeSegment old
-      (⟨s(oldB,oldS),hab⟩ : GramIntrinsicCorePhysicalEdge old)=C
-  · simpa only [ite_eq_left hC] using h
-  · simpa only [ite_eq_right hC] using h
+          then 2 else 0 :=
+  gramSubdivisionSegmentPhysicalEdge_card hab f (gramFreshDirtyCore_subdivision_marks p W π hd hne) C
 
 theorem gramFreshDirtySegmentPhysicalEdge_card_selected :
     Nat.card (GramIntrinsicSegmentPhysicalEdge new

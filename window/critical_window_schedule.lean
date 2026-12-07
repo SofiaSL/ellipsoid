@@ -16,7 +16,7 @@ open Quantitative Graph.ProperRecursion
 /-- The degree exponent `κ = 1/6 − ε/3` that makes `K⁻³ = d^(−1/2+ε)`. -/
 noncomputable def exponent (ε : ℝ) : ℝ := 1 / 6 - ε / 3
 
-/-- The degree schedule `K = ⌈d^κ⌉` of the near-optimal window. -/
+/-- The degree schedule `K = ⌈d^κ⌉` of the calibrated window. -/
 noncomputable def degree (ε : ℝ) (d : ℕ) : ℕ := ⌈(d : ℝ) ^ exponent ε⌉₊
 
 theorem exponent_pos {ε : ℝ} (hε' : ε < 1 / 2) : 0 < exponent ε := by

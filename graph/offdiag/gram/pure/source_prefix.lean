@@ -44,6 +44,86 @@ theorem gramFinOrderEmbedding_val_ge {q k : ℕ} (f : Fin q ↪o Fin k) (j : Fin
       omega
   exact H j.val j.isLt
 
+def GramRootedCoreSourceSlice {k : ℕ} (q : ℕ) (A : GramMinimalConfiguration k) : Prop :=
+  (gramIntrinsicCoreSourcePorts A.1).card=q ∧ ∃r : Fin k,r.val=0 ∧ r∈gramIntrinsicCoreSourcePorts A.1
+
+theorem gramRootedCoreSourceSlice_count_pos {q k : ℕ} (A : GramMinimalConfiguration k)
+    (hP : GramRootedCoreSourceSlice q A) : 0 < q := by
+  obtain ⟨r,_,hr⟩:=hP.2
+  have hp:=Finset.card_pos.mpr ⟨r,hr⟩
+  rwa [hP.1] at hp
+
+noncomputable def gramCoreSourceOrderEmbedding {q k : ℕ} (A : GramMinimalConfiguration k)
+    (hP : GramRootedCoreSourceSlice q A) : Fin q ↪o Fin k :=
+  (gramIntrinsicCoreSourcePorts A.1).orderEmbOfFin hP.1
+
+theorem gramCoreSourceOrderEmbedding_mem {q k : ℕ} (A : GramMinimalConfiguration k)
+    (hP : GramRootedCoreSourceSlice q A) (j : Fin q) :
+    gramCoreSourceOrderEmbedding A hP j∈gramIntrinsicCoreSourcePorts A.1 :=
+  Finset.orderEmbOfFin_mem _ _ _
+
+theorem gramCoreSourceOrderEmbedding_image {q k : ℕ} (A : GramMinimalConfiguration k)
+    (hP : GramRootedCoreSourceSlice q A) :
+    Finset.univ.image (gramCoreSourceOrderEmbedding A hP)=gramIntrinsicCoreSourcePorts A.1 :=
+  Finset.image_orderEmbOfFin_univ _ _
+
+theorem gramCoreSourceOrderEmbedding_root {q k : ℕ} (A : GramMinimalConfiguration k)
+    (hP : GramRootedCoreSourceSlice q A) (hq : 0 < q) :
+    (gramCoreSourceOrderEmbedding A hP ⟨0,hq⟩).val=0 := by
+  obtain ⟨r,hr0,hr⟩:=hP.2
+  have he:=Finset.orderEmbOfFin_zero hP.1 hq
+  have hle:=Finset.min'_le (gramIntrinsicCoreSourcePorts A.1) r hr
+  change (gramCoreSourceOrderEmbedding A hP ⟨0,hq⟩)=_ at he
+  have hv:=Fin.le_def.mp (he.trans_le hle)
+  omega
+
+def GramCoreSourcePrefix (q r n : ℕ) (A : GramMinimalConfiguration (q+n)) : Prop :=
+  ∃hP : GramRootedCoreSourceSlice q A,
+    ∀j : Fin q,r≤ j.val → (gramCoreSourceOrderEmbedding A hP j).val=j.val+n
+
+theorem gramCoreSourcePrefix_full (q n : ℕ) (A : GramMinimalConfiguration (q+n)) :
+    GramCoreSourcePrefix q q n A ↔ GramRootedCoreSourceSlice q A := by
+  constructor
+  · rintro ⟨hP,_⟩;exact hP
+  · intro hP
+    refine ⟨hP,?_⟩
+    intro j hj
+    have hlt:=j.isLt
+    omega
+
+theorem gramCoreSourcePrefix_zero_length {q n : ℕ}
+    (A : GramMinimalConfiguration (q+n)) (hA : GramCoreSourcePrefix q 0 n A) : n=0 := by
+  obtain ⟨hP,hs⟩:=hA
+  have hq:=gramRootedCoreSourceSlice_count_pos A hP
+  have hr:=gramCoreSourceOrderEmbedding_root A hP hq
+  have hv:=hs ⟨0,hq⟩ (Nat.zero_le 0)
+  change (gramCoreSourceOrderEmbedding A hP ⟨0,hq⟩).val=0+n at hv
+  omega
+
+theorem gramCoreSourcePrefix_head_bounds {q r n : ℕ}
+    (A : GramMinimalConfiguration (q+n)) (hP : GramRootedCoreSourceSlice q A)
+    (hs : ∀j : Fin q,r+1≤ j.val → (gramCoreSourceOrderEmbedding A hP j).val=j.val+n)
+    (hr : r < q) :
+    r≤(gramCoreSourceOrderEmbedding A hP ⟨r,hr⟩).val ∧
+      (gramCoreSourceOrderEmbedding A hP ⟨r,hr⟩).val≤ r+n := by
+  constructor
+  · exact gramFinOrderEmbedding_val_ge (gramCoreSourceOrderEmbedding A hP) ⟨r,hr⟩
+  · by_cases hn : r+1 < q
+    · have hnext:=hs ⟨r+1,hn⟩ le_rfl
+      have hmono:=(gramCoreSourceOrderEmbedding A hP).strictMono
+        (show (⟨r,hr⟩ : Fin q) < ⟨r+1,hn⟩ from Nat.lt_succ_self r)
+      change (gramCoreSourceOrderEmbedding A hP ⟨r,hr⟩).val <
+        (gramCoreSourceOrderEmbedding A hP ⟨r+1,hn⟩).val at hmono
+      change (gramCoreSourceOrderEmbedding A hP ⟨r+1,hn⟩).val=(r+1)+n at hnext
+      omega
+    · have hb:=(gramCoreSourceOrderEmbedding A hP ⟨r,hr⟩).isLt
+      omega
+
+/-- A pure rooted source slice is a rooted core source slice with `2ℓ` sources. -/
+theorem GramPureRootedSourceSlice.toCore {ell k : ℕ} {A : GramMinimalConfiguration k}
+    (hP : GramPureRootedSourceSlice ell A) : GramRootedCoreSourceSlice (2*ell) A :=
+  ⟨hP.1.2,hP.2⟩
+
 theorem gramPureRootedSourceSlice_halfLength_pos {ell k : ℕ}
     (A : GramMinimalConfiguration k) (hP : GramPureRootedSourceSlice ell A) : 0< ell := by
   obtain ⟨r,_,hr⟩:=hP.2
@@ -54,27 +134,22 @@ theorem gramPureRootedSourceSlice_halfLength_pos {ell k : ℕ}
 noncomputable def gramPureSourceOrderEmbedding {ell k : ℕ}
     (A : GramMinimalConfiguration k) (hP : GramPureRootedSourceSlice ell A) :
     Fin (2*ell) ↪o Fin k :=
-  (gramIntrinsicCoreSourcePorts A.1).orderEmbOfFin hP.1.2
+  gramCoreSourceOrderEmbedding A hP.toCore
 
 theorem gramPureSourceOrderEmbedding_mem {ell k : ℕ}
     (A : GramMinimalConfiguration k) (hP : GramPureRootedSourceSlice ell A) (j : Fin (2*ell)) :
     gramPureSourceOrderEmbedding A hP j∈gramIntrinsicCoreSourcePorts A.1 :=
-  Finset.orderEmbOfFin_mem _ _ _
+  gramCoreSourceOrderEmbedding_mem A hP.toCore j
 
 theorem gramPureSourceOrderEmbedding_image {ell k : ℕ}
     (A : GramMinimalConfiguration k) (hP : GramPureRootedSourceSlice ell A) :
     Finset.univ.image (gramPureSourceOrderEmbedding A hP)=gramIntrinsicCoreSourcePorts A.1 :=
-  Finset.image_orderEmbOfFin_univ _ _
+  gramCoreSourceOrderEmbedding_image A hP.toCore
 
 theorem gramPureSourceOrderEmbedding_root {ell k : ℕ}
     (A : GramMinimalConfiguration k) (hP : GramPureRootedSourceSlice ell A)
-    (hz : 0<2*ell) : (gramPureSourceOrderEmbedding A hP ⟨0,hz⟩).val=0 := by
-  obtain ⟨r,hr0,hr⟩:=hP.2
-  have he:=Finset.orderEmbOfFin_zero hP.1.2 hz
-  have hle:=Finset.min'_le (gramIntrinsicCoreSourcePorts A.1) r hr
-  change (gramPureSourceOrderEmbedding A hP ⟨0,hz⟩)=_ at he
-  have hv:=Fin.le_def.mp (he.trans_le hle)
-  omega
+    (hz : 0<2*ell) : (gramPureSourceOrderEmbedding A hP ⟨0,hz⟩).val=0 :=
+  gramCoreSourceOrderEmbedding_root A hP.toCore hz
 
 def GramPureSourcePrefix (ell r n : ℕ) (A : GramMinimalConfiguration (2*ell+n)) : Prop :=
   ∃ hP : GramPureRootedSourceSlice ell A,
@@ -105,19 +180,8 @@ theorem gramPureSourcePrefix_head_bounds {ell r n : ℕ}
     (hs : ∀ j : Fin (2*ell),r+1≤ j.val → (gramPureSourceOrderEmbedding A hP j).val=j.val+n)
     (hr : r<2*ell) :
     r≤(gramPureSourceOrderEmbedding A hP ⟨r,hr⟩).val ∧
-      (gramPureSourceOrderEmbedding A hP ⟨r,hr⟩).val≤ r+n := by
-  constructor
-  · exact gramFinOrderEmbedding_val_ge (gramPureSourceOrderEmbedding A hP) ⟨r,hr⟩
-  · by_cases hn : r+1<2*ell
-    · have hnext:=hs ⟨r+1,hn⟩ le_rfl
-      have hmono:=(gramPureSourceOrderEmbedding A hP).strictMono
-        (show (⟨r,hr⟩ : Fin (2*ell))<⟨r+1,hn⟩ from Nat.lt_succ_self r)
-      change (gramPureSourceOrderEmbedding A hP ⟨r,hr⟩).val<
-        (gramPureSourceOrderEmbedding A hP ⟨r+1,hn⟩).val at hmono
-      change (gramPureSourceOrderEmbedding A hP ⟨r+1,hn⟩).val=(r+1)+n at hnext
-      omega
-    · have hb:=(gramPureSourceOrderEmbedding A hP ⟨r,hr⟩).isLt
-      omega
+      (gramPureSourceOrderEmbedding A hP ⟨r,hr⟩).val≤ r+n :=
+  gramCoreSourcePrefix_head_bounds A hP.toCore hs hr
 
 theorem gramIntrinsicCoreSourcePorts_full_of_eq_univ {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p)
@@ -275,6 +339,61 @@ sources. These are the exact original hypotheses of the whole-gap parser.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
+theorem gramCoreSourcePrefix_head_gap {q r n : ℕ}
+    (A : GramMinimalConfiguration (q+n)) (hA : GramRootedCoreSourceSlice q A)
+    (hsuffix : ∀j : Fin (q),r+1≤ j.val → (gramCoreSourceOrderEmbedding A hA j).val=j.val+n)
+    (hr : r< q) :
+    let hk : 0< q+n := by omega
+    let a:=gramCoreSourceOrderEmbedding A hA ⟨r,hr⟩
+    let L:=r+n-a.val+1
+    0< L ∧ a.val+L≤ q+n ∧
+      a∈gramIntrinsicCoreSourcePorts A.1 ∧
+      gramChronologicalEdgeAt hk a L∈gramIntrinsicCoreSourcePorts A.1 ∧
+      (∀s : ℕ,0< s → s< L → gramChronologicalEdgeAt hk a s∉gramIntrinsicCoreSourcePorts A.1) ∧
+      L-1≤ n ∧ a.val+(L-1)=r+n := by
+  let hk : 0< q+n:=by omega
+  let a:=gramCoreSourceOrderEmbedding A hA ⟨r,hr⟩
+  let L:=r+n-a.val+1
+  have hb:=gramCoreSourcePrefix_head_bounds A hA hsuffix hr
+  change r≤ a.val ∧ a.val≤ r+n at hb
+  have he : a.val+L=r+1+n := by dsimp [L];omega
+  have hw : a.val+L≤ q+n := by omega
+  have hLp : 0< L := by dsimp [L];omega
+  refine ⟨hLp,hw,gramCoreSourceOrderEmbedding_mem A hA ⟨r,hr⟩,?_,?_,?_,?_⟩
+  · by_cases hn : r+1< q
+    · have hs:=hsuffix ⟨r+1,hn⟩ le_rfl
+      have hi : gramChronologicalEdgeAt hk a L=gramCoreSourceOrderEmbedding A hA ⟨r+1,hn⟩ := by
+        apply Fin.ext
+        change (a.val+L)%(q+n)=(gramCoreSourceOrderEmbedding A hA ⟨r+1,hn⟩).val
+        rw [he,Nat.mod_eq_of_lt (by omega : r+1+n< q+n)]
+        exact hs.symm
+      rw [hi]
+      exact gramCoreSourceOrderEmbedding_mem A hA _
+    · obtain ⟨z,hz0,hz⟩:=hA.2
+      have hi : gramChronologicalEdgeAt hk a L=z := by
+        apply Fin.ext
+        change (a.val+L)%(q+n)=z.val
+        have hlast : a.val+L=q+n := by omega
+        rw [hlast,Nat.mod_self,hz0]
+      rw [hi]
+      exact hz
+  · intro s hs0 hsL hx
+    have hsmall : a.val+s< q+n := by omega
+    have hv : (gramChronologicalEdgeAt hk a s).val=a.val+s := Nat.mod_eq_of_lt hsmall
+    rw [←gramCoreSourceOrderEmbedding_image A hA] at hx
+    obtain ⟨j,_,hj⟩:=Finset.mem_image.mp hx
+    have hjval:=congrArg Fin.val hj
+    rw [hv] at hjval
+    by_cases hjr : j.val≤ r
+    · have hf:=(gramCoreSourceOrderEmbedding A hA).monotone
+        (show j≤(⟨r,hr⟩ : Fin (q)) from hjr)
+      change (gramCoreSourceOrderEmbedding A hA j).val≤ a.val at hf
+      omega
+    · have hs:=hsuffix j (by omega)
+      omega
+  · dsimp [L];omega
+  · dsimp [L];omega
+
 theorem gramPureSourcePrefix_head_gap {ell r n : ℕ}
     (A : GramMinimalConfiguration (2*ell+n)) (hA : GramPureRootedSourceSlice ell A)
     (hsuffix : ∀j : Fin (2*ell),r+1≤ j.val → (gramPureSourceOrderEmbedding A hA j).val=j.val+n)
@@ -286,49 +405,8 @@ theorem gramPureSourcePrefix_head_gap {ell r n : ℕ}
       a∈gramIntrinsicCoreSourcePorts A.1 ∧
       gramChronologicalEdgeAt hk a L∈gramIntrinsicCoreSourcePorts A.1 ∧
       (∀s : ℕ,0< s → s< L → gramChronologicalEdgeAt hk a s∉gramIntrinsicCoreSourcePorts A.1) ∧
-      L-1≤ n ∧ a.val+(L-1)=r+n := by
-  let hk : 0<2*ell+n:=by omega
-  let a:=gramPureSourceOrderEmbedding A hA ⟨r,hr⟩
-  let L:=r+n-a.val+1
-  have hb:=gramPureSourcePrefix_head_bounds A hA hsuffix hr
-  change r≤ a.val ∧ a.val≤ r+n at hb
-  have he : a.val+L=r+1+n := by dsimp [L];omega
-  have hw : a.val+L≤2*ell+n := by omega
-  have hLp : 0< L := by dsimp [L];omega
-  refine ⟨hLp,hw,gramPureSourceOrderEmbedding_mem A hA ⟨r,hr⟩,?_,?_,?_,?_⟩
-  · by_cases hn : r+1<2*ell
-    · have hs:=hsuffix ⟨r+1,hn⟩ le_rfl
-      have hi : gramChronologicalEdgeAt hk a L=gramPureSourceOrderEmbedding A hA ⟨r+1,hn⟩ := by
-        apply Fin.ext
-        change (a.val+L)%(2*ell+n)=(gramPureSourceOrderEmbedding A hA ⟨r+1,hn⟩).val
-        rw [he,Nat.mod_eq_of_lt (by omega : r+1+n<2*ell+n)]
-        exact hs.symm
-      rw [hi]
-      exact gramPureSourceOrderEmbedding_mem A hA _
-    · obtain ⟨z,hz0,hz⟩:=hA.2
-      have hi : gramChronologicalEdgeAt hk a L=z := by
-        apply Fin.ext
-        change (a.val+L)%(2*ell+n)=z.val
-        have hlast : a.val+L=2*ell+n := by omega
-        rw [hlast,Nat.mod_self,hz0]
-      rw [hi]
-      exact hz
-  · intro s hs0 hsL hx
-    have hsmall : a.val+s<2*ell+n := by omega
-    have hv : (gramChronologicalEdgeAt hk a s).val=a.val+s := Nat.mod_eq_of_lt hsmall
-    rw [←gramPureSourceOrderEmbedding_image A hA] at hx
-    obtain ⟨j,_,hj⟩:=Finset.mem_image.mp hx
-    have hjval:=congrArg Fin.val hj
-    rw [hv] at hjval
-    by_cases hjr : j.val≤ r
-    · have hf:=(gramPureSourceOrderEmbedding A hA).monotone
-        (show j≤(⟨r,hr⟩ : Fin (2*ell)) from hjr)
-      change (gramPureSourceOrderEmbedding A hA j).val≤ a.val at hf
-      omega
-    · have hs:=hsuffix j (by omega)
-      omega
-  · dsimp [L];omega
-  · dsimp [L];omega
+      L-1≤ n ∧ a.val+(L-1)=r+n :=
+  gramCoreSourcePrefix_head_gap A hA.toCore hsuffix hr
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

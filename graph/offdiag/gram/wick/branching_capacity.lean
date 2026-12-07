@@ -106,21 +106,6 @@ theorem gramWickBranchingCapacity_le_deficit {k : ℕ}
       rw [gramCoordinateSupport_sum_nonTree_card]
       exact hloss
 
-/-- Slots have one literal ordinal each, so the actual global Wick fiber
-is equivalent to the factor fiber used in the checked incidence proof. -/
-def gramCoordinateSampleSlotFiberEquiv {k : ℕ} (p : GramWickPattern k)
-    (S : Quotient p.sample) (C : Quotient p.coordinate) :
-    {x : GramWickSlot k // gramPatternCoordinate p x.1=(S,C)} ≃
-      GramCoordinateSampleFactorFiber p S C where
-  toFun x := ⟨x.val.1,x.property⟩
-  invFun x := ⟨gramFactorSlot x.val,x.property⟩
-  left_inv x := by
-    rcases x with ⟨⟨f,r⟩,hr⟩
-    have hz : r=0 := Subsingleton.elim _ _
-    subst r
-    rfl
-  right_inv x := by apply Subtype.ext;rfl
-
 theorem gramCoordinateSampleSlotFiber_card {k : ℕ} (p : GramWickPattern k)
     (S : Quotient p.sample) (C : Quotient p.coordinate) :
     Nat.card {x : GramWickSlot k // gramPatternCoordinate p x.1=(S,C)}=

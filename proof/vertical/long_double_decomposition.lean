@@ -211,36 +211,27 @@ theorem quartic_eq_fourth_second_zero (ν : ℝ) (x : Fin d → ℝ)
     by_cases hju : j = u <;> by_cases hjv : j = v <;>
     simp_all [eq_comm] <;> ring
 
-/-- Native double-hit fourth Wick field, with the full original source
-weight, fresh-row gate, and both original-coordinate occupancy masks. -/
-noncomputable def fourthSource (τ : FramedShape)
-    (v : Fin m → Fin d → ℝ) : Mat d :=
+/-- A native double-hit field: the Wick contact `w (v a) i j left right` summed with the full
+original source weight, fresh-row gate, and both original-coordinate occupancy masks. -/
+noncomputable def doubleSourceWith (w : (Fin d → ℝ) → Fin d → Fin d → Fin d → Fin d → ℝ)
+    (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
   fun i j => if i = j then 0 else
     ∑a : Fin m, ∑s : Fin τ.squares ↪ Fin m,
       ∑c : Fin (τ.interior+2) ↪ Fin d,
         if a ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          fourthWickExpression ((d : ℝ)⁻¹) (v a) i j
-            (c τ.toShape.left) (c τ.toShape.right)*τ.toShape.labelingWeight v s c else 0
+          w (v a) i j (c τ.toShape.left) (c τ.toShape.right)*τ.toShape.labelingWeight v s c else 0
+
+/-- Native double-hit fourth Wick field. -/
+noncomputable abbrev fourthSource (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
+  doubleSourceWith (fourthWickExpression ((d : ℝ)⁻¹)) τ v
 
 /-- Native double-hit two-creation field, including its exact factor ν. -/
-noncomputable def secondSource (τ : FramedShape)
-    (v : Fin m → Fin d → ℝ) : Mat d :=
-  fun i j => if i = j then 0 else
-    ∑a : Fin m, ∑s : Fin τ.squares ↪ Fin m,
-      ∑c : Fin (τ.interior+2) ↪ Fin d,
-        if a ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          (d : ℝ)⁻¹*secondWickContacts ((d : ℝ)⁻¹) (v a) i j
-            (c τ.toShape.left) (c τ.toShape.right)*τ.toShape.labelingWeight v s c else 0
+noncomputable abbrev secondSource (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
+  doubleSourceWith (fun x i j u w => (d : ℝ)⁻¹*secondWickContacts ((d : ℝ)⁻¹) x i j u w) τ v
 
 /-- Native zero-creation field, before evaluating its finite fresh-row sum. -/
-noncomputable def zeroSource (τ : FramedShape)
-    (v : Fin m → Fin d → ℝ) : Mat d :=
-  fun i j => if i = j then 0 else
-    ∑a : Fin m, ∑s : Fin τ.squares ↪ Fin m,
-      ∑c : Fin (τ.interior+2) ↪ Fin d,
-        if a ∉ Set.range s ∧ i ∈ Set.range c ∧ j ∈ Set.range c then
-          ((d : ℝ)⁻¹)^2*zeroWickContacts i j
-            (c τ.toShape.left) (c τ.toShape.right)*τ.toShape.labelingWeight v s c else 0
+noncomputable abbrev zeroSource (τ : FramedShape) (v : Fin m → Fin d → ℝ) : Mat d :=
+  doubleSourceWith (fun _ i j u w => ((d : ℝ)⁻¹)^2*zeroWickContacts i j u w) τ v
 
 /-- The full native double-hit source opens before any norm estimate. -/
 theorem freshDoubleCollision_eq_fourth_second_zero (τ : FramedShape)
@@ -248,9 +239,9 @@ theorem freshDoubleCollision_eq_fourth_second_zero (τ : FramedShape)
     freshDoubleCollision τ v = fourthSource τ v + secondSource τ v + zeroSource τ v := by
   ext i j
   by_cases hij : i = j
-  · simp only [freshDoubleCollision, fourthSource, secondSource, zeroSource,
+  · simp only [freshDoubleCollision, fourthSource, doubleSourceWith, secondSource, zeroSource,
       Matrix.add_apply, ite_eq_left hij, add_zero]
-  · simp only [freshDoubleCollision, fourthSource, secondSource, zeroSource,
+  · simp only [freshDoubleCollision, fourthSource, doubleSourceWith, secondSource, zeroSource,
       Matrix.add_apply, ite_eq_right hij, ←Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro a _
@@ -323,10 +314,10 @@ theorem zeroSource_eq_boundaryPairLeadingMatrix (τ : FramedShape)
   ext i j
   by_cases hij : i = j
   · subst j
-    simp only [zeroSource, boundaryPairLeadingMatrix, Matrix.smul_apply,
+    simp only [zeroSource, doubleSourceWith, boundaryPairLeadingMatrix, Matrix.smul_apply,
       Matrix.add_apply, Matrix.transpose_apply, FramedShape.matrix_diag_eq_zero,
       ite_true, add_zero, smul_zero]
-  · simp only [zeroSource, boundaryPairLeadingMatrix, ite_eq_right hij,
+  · simp only [zeroSource, doubleSourceWith, boundaryPairLeadingMatrix, ite_eq_right hij,
       Matrix.smul_apply, Matrix.add_apply, Matrix.transpose_apply, smul_eq_mul]
     have hlocal (a : Fin m) (s : Fin τ.squares ↪ Fin m)
         (c : Fin (τ.interior+2) ↪ Fin d) :

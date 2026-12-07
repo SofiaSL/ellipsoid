@@ -198,22 +198,10 @@ private theorem masked_single_energy (hd : 0< d) (H : FramedCombination) (N : �
       change Integrable (fun v => ((fun w => singleResponse H w i x s r) v)^2) _
       rw [hf]
       exact fourier_sum_integrable_sq _
-    have hx (x : Fin m→ℝ) : (∫v,receiverMass (Q v x) ∂gaussianSample d m)≤
-        C^2*(∫v,receiverMass (R v x) ∂gaussianSample d m) := by
-      simp only [receiverMass]
-      rw [integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiQ x s r),
-        integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiR x s r),Finset.mul_sum]
-      apply Finset.sum_le_sum
-      intro r _
-      rw [integral_finsetSum _ (fun s _=>hiQ x s r),integral_finsetSum _ (fun s _=>hiR x s r),Finset.mul_sum]
-      apply Finset.sum_le_sum
-      intro s _
-      simp_rw [hE]
-      exact projected_single_energy hd H N hH p C hC hinv M i s r x
-    apply le_trans _ (mul_le_mul_of_nonneg_left (he i) (sq_nonneg C))
-    rw [integral_integral_swap (f:=fun v x => receiverMass (Q v x)) hQ,
-      integral_integral_swap (f:=fun v x => receiverMass (R v x)) (hR i),←integral_const_mul]
-    exact integral_mono hQ.integral_prod_right ((hR i).integral_prod_right.const_mul _) hx
+    exact PhysicalColumnLeverage.integrated_receiverMass_le_of_entries (Q:=Q) (R:=R) C U hQ (hR i) (he i)
+      hiQ hiR fun x s r => by
+        simp_rw [hE]
+        exact projected_single_energy hd H N hH p C hC hinv M i s r x
   · have hz (v : Fin m→ Fin d→ℝ) (x : Fin m→ℝ) : maskedResponse H p M v x=0 := by
       ext s r;simp [maskedResponse,h]
     simp only [hz,receiverMass,Matrix.zero_apply,zero_pow (by decide : 2≠0),Finset.sum_const_zero,integral_zero]

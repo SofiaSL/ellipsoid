@@ -1,6 +1,7 @@
 import graph.offdiag.gram.coordinate.support_connected
 import graph.offdiag.gram.clean.coordinate_classes
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import graph.bipartite_incidence
 
 /-!
 # Damaged incidence
@@ -352,39 +353,12 @@ theorem gramIntrinsicDamagedBlockEdges_card_sum {k : ℕ} (p : GramWickPattern k
   have h := Fintype.card_congr (gramIntrinsicDamagedEdgeEquiv p W)
   simpa only [Fintype.card_sigma,Fintype.card_coe,Fintype.card_fin] using h
 
-def gramIntrinsicDamagedGraph {k : ℕ} (p : GramWickPattern k) : SimpleGraph (GramIntrinsicDamagedVertex p) where
-  Adj u v := match u,v with
-    | .inl S,.inr b => S∈gramIntrinsicDamagedBlockSamples p b
-    | .inr b,.inl S => S∈gramIntrinsicDamagedBlockSamples p b
-    | _,_ => False
-  symm := ⟨by intro u v h;cases u <;> cases v <;> exact h⟩
-  loopless := ⟨by intro u;cases u <;> exact id⟩
+noncomputable def gramIntrinsicDamagedGraph {k : ℕ} (p : GramWickPattern k) : SimpleGraph (GramIntrinsicDamagedVertex p) :=
+  bipartiteIncidenceGraph (gramIntrinsicDamagedBlockSamples p)
 
 noncomputable def gramIntrinsicDamagedIncidenceEdgeEquiv {k : ℕ} (p : GramWickPattern k) :
-    GramIntrinsicDamagedIncidence p≃(gramIntrinsicDamagedGraph p).edgeSet := by
-  classical
-  let f : GramIntrinsicDamagedIncidence p→(gramIntrinsicDamagedGraph p).edgeSet :=
-    fun x => ⟨s(.inl x.2.val,.inr x.1),x.2.property⟩
-  apply Equiv.ofBijective f
-  constructor
-  · rintro ⟨b,⟨S,hS⟩⟩ ⟨c,⟨T,hT⟩⟩ h
-    have he := congrArg Subtype.val h
-    rcases Sym2.eq_iff.mp he with ⟨hST,hbc⟩|⟨hbad,_⟩
-    · have hb := Sum.inr.inj hbc
-      have hs := Sum.inl.inj hST
-      change b=c at hb
-      change S=T at hs
-      subst c
-      subst T
-      rfl
-    · cases hbad
-  · rintro ⟨⟨u|u,v|v⟩,h⟩
-    · contradiction
-    · exact ⟨⟨v,⟨u,h⟩⟩,rfl⟩
-    · refine ⟨⟨u,⟨v,h⟩⟩,?_⟩
-      apply Subtype.ext
-      exact Sym2.eq_swap
-    · contradiction
+    GramIntrinsicDamagedIncidence p≃(gramIntrinsicDamagedGraph p).edgeSet :=
+  bipartiteIncidenceEdgeEquiv (gramIntrinsicDamagedBlockSamples p)
 
 theorem gramIntrinsicDamagedGraph_edge_samples_reachable {k : ℕ} (p : GramWickPattern k) (e : Fin k) :
     (gramIntrinsicDamagedGraph p).Reachable (.inl (Quotient.mk p.sample e))

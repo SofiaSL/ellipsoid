@@ -219,27 +219,31 @@ theorem firstReturnPositiveClassLabel_surjective {n : ℕ} (l : Fin (n+1))
     induction C using Quotient.inductionOn with
     | h b => exact ⟨Sum.inr (Sum.inr b),rfl⟩
 
-noncomputable def firstReturnPositiveClassEquiv {n : ℕ} (l : Fin (n+1))
-    (P : NCPart l.val) (Q : NCPart (n-l.val)) (hR : 0 < n-l.val) :
-    Quotient (firstReturnJoinSetoid l P Q) ≃ Quotient P.val ⊕ Quotient Q.val := by
-  let f := firstReturnPositiveClassLabel l P Q hR ∘ (firstReturnPositionEquiv n l).symm
-  have hs : Function.Surjective f :=
-    (firstReturnPositiveClassLabel_surjective l P Q hR).comp
-      (firstReturnPositionEquiv n l).symm.surjective
+/-- The join classes are the fibers of any surjective relabeling of the label of a position. -/
+noncomputable def firstReturnClassEquivOf {n : ℕ} (l : Fin (n+1))
+    (P : NCPart l.val) (Q : NCPart (n-l.val)) {T : Type*} (g : FirstReturnPosition n l → T)
+    (hg : Function.Surjective g)
+    (hrel : ∀ A B, firstReturnLabel l P Q A=firstReturnLabel l P Q B ↔ g A=g B) :
+    Quotient (firstReturnJoinSetoid l P Q) ≃ T := by
+  let f := g ∘ (firstReturnPositionEquiv n l).symm
+  have hs : Function.Surjective f := hg.comp (firstReturnPositionEquiv n l).symm.surjective
   have hh : ∀x y,(firstReturnJoinSetoid l P Q).r x y ↔ f x=f y := by
     intro x y
     obtain ⟨A,rfl⟩ := firstReturnPosition_surjective n l x
     obtain ⟨B,rfl⟩ := firstReturnPosition_surjective n l y
-    have he := (firstReturnJoin_rel_positions l P Q A B).trans
-      (firstReturnPositiveClassLabel_rel l P Q hR A B)
+    have he := (firstReturnJoin_rel_positions l P Q A B).trans (hrel A B)
     change (firstReturnJoinSetoid l P Q).r (firstReturnPosition n l A)
       (firstReturnPosition n l B) ↔
-      firstReturnPositiveClassLabel l P Q hR ((firstReturnPositionEquiv n l).symm
-        (firstReturnPositionEquiv n l A))=
-      firstReturnPositiveClassLabel l P Q hR ((firstReturnPositionEquiv n l).symm
-        (firstReturnPositionEquiv n l B))
+      g ((firstReturnPositionEquiv n l).symm (firstReturnPositionEquiv n l A))=
+      g ((firstReturnPositionEquiv n l).symm (firstReturnPositionEquiv n l B))
     simpa only [Equiv.symm_apply_apply] using he
   exact (Quotient.congrRight hh).trans (Setoid.quotientKerEquivOfSurjective f hs)
+
+noncomputable def firstReturnPositiveClassEquiv {n : ℕ} (l : Fin (n+1))
+    (P : NCPart l.val) (Q : NCPart (n-l.val)) (hR : 0 < n-l.val) :
+    Quotient (firstReturnJoinSetoid l P Q) ≃ Quotient P.val ⊕ Quotient Q.val :=
+  firstReturnClassEquivOf l P Q _ (firstReturnPositiveClassLabel_surjective l P Q hR)
+    (firstReturnPositiveClassLabel_rel l P Q hR)
 
 theorem firstReturnJoin_class_card_of_positive {n : ℕ} (l : Fin (n+1))
     (P : NCPart l.val) (Q : NCPart (n-l.val)) (hR : 0 < n-l.val) :
@@ -282,25 +286,9 @@ theorem firstReturnTerminalClassLabel_surjective {n : ℕ} (l : Fin (n+1))
 
 noncomputable def firstReturnTerminalClassEquiv {n : ℕ} (l : Fin (n+1))
     (P : NCPart l.val) (Q : NCPart (n-l.val)) (hR : n-l.val=0) :
-    Quotient (firstReturnJoinSetoid l P Q) ≃ Quotient P.val ⊕ Unit := by
-  let f := firstReturnTerminalClassLabel l P Q ∘ (firstReturnPositionEquiv n l).symm
-  have hs : Function.Surjective f :=
-    (firstReturnTerminalClassLabel_surjective l P Q).comp
-      (firstReturnPositionEquiv n l).symm.surjective
-  have hh : ∀x y,(firstReturnJoinSetoid l P Q).r x y ↔ f x=f y := by
-    intro x y
-    obtain ⟨A,rfl⟩ := firstReturnPosition_surjective n l x
-    obtain ⟨B,rfl⟩ := firstReturnPosition_surjective n l y
-    have he := (firstReturnJoin_rel_positions l P Q A B).trans
-      (firstReturnTerminalClassLabel_rel l P Q hR A B)
-    change (firstReturnJoinSetoid l P Q).r (firstReturnPosition n l A)
-      (firstReturnPosition n l B) ↔
-      firstReturnTerminalClassLabel l P Q ((firstReturnPositionEquiv n l).symm
-        (firstReturnPositionEquiv n l A))=
-      firstReturnTerminalClassLabel l P Q ((firstReturnPositionEquiv n l).symm
-        (firstReturnPositionEquiv n l B))
-    simpa only [Equiv.symm_apply_apply] using he
-  exact (Quotient.congrRight hh).trans (Setoid.quotientKerEquivOfSurjective f hs)
+    Quotient (firstReturnJoinSetoid l P Q) ≃ Quotient P.val ⊕ Unit :=
+  firstReturnClassEquivOf l P Q _ (firstReturnTerminalClassLabel_surjective l P Q)
+    (firstReturnTerminalClassLabel_rel l P Q hR)
 
 theorem firstReturnJoin_class_card_of_zero {n : ℕ} (l : Fin (n+1))
     (P : NCPart l.val) (Q : NCPart (n-l.val)) (hR : n-l.val=0) :

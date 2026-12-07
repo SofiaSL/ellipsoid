@@ -113,7 +113,8 @@ in the form the proof uses. The notation is the following
 
 \begin{theorem}[Primal and dual constructions]
   \label{thm:constructions}
-  \lean{EllipsoidFitting.Window.primal_construction_of_controls_at_degree,
+  \lean{EllipsoidFitting.Window.construction_of_controls_at_degree,
+    EllipsoidFitting.Window.primal_construction_of_controls_at_degree,
     EllipsoidFitting.Window.dual_construction_of_controls_at_degree}
   \leanok
   \uses{def:controls}
@@ -125,7 +126,8 @@ in the form the proof uses. The notation is the following
 \begin{proof}
   \leanok
   \uses{lem:vertical-records, thm:projected-identity, thm:sharpened-truncation}
-  The seed radius comes from the step-error identities and the projected
+  Both are one argument, stated once for a general calibrated family and applied
+  to the lower and the upper one. The seed radius comes from the step-error identities and the projected
   identity. The boundary radius comes from the common truncation
   (Theorem~\ref{thm:sharpened-truncation}).
 \end{proof}

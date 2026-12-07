@@ -87,7 +87,8 @@ open Filter Topology
 namespace EllipsoidFitting.Window
 open Quantitative EllipsoidFitting.Graph.ProperRecursion
 
-/-- Both fitting-probability limits for half-width `d^(3/2+ε)` with prefactor one. -/
+/-- Both fitting-probability limits with prefactor one at half-width `d^(3/2+ε)`. The main
+theorem is `CriticalWindow (7/16)`, the half-width `d^(31/16)`. -/
 def CriticalWindow (ε : ℝ) : Prop :=
   ∀ m : ℕ → ℕ,
     ((∀ᶠ d : ℕ in atTop, (m d : ℝ) ≤ (d : ℝ)^2/4 - (d : ℝ)^(3/2 + ε)) →

@@ -49,6 +49,34 @@ private theorem fourier_sum_integrable_sq (f : FourierIndex d m→ℝ) :
     IsPolyFn.sum _ fun t _ => (coordinateHermite_isPolyFn t).smul (f t)
   exact (hp.pow 2).integrable
 
+/-- Fubini plus an entrywise second-moment comparison: if every entry of `Q`
+has at most `C²` times the second moment of the same entry of `R`, the
+integrated receiver mass of `Q` is at most `C²U`. -/
+theorem integrated_receiverMass_le_of_entries
+    {Q R : (Fin m→ Fin d→ℝ) → (Fin m→ℝ) → Mat m} (C U : ℝ)
+    (hQ : Integrable (fun z : (Fin m→ Fin d→ℝ) × (Fin m→ℝ) =>
+      receiverMass (Q z.1 z.2)) ((gaussianSample d m).prod (iidGaussian (Fin m) (d:ℝ≥0)⁻¹)))
+    (hR : Integrable (fun z : (Fin m→ Fin d→ℝ) × (Fin m→ℝ) =>
+      receiverMass (R z.1 z.2)) ((gaussianSample d m).prod (iidGaussian (Fin m) (d:ℝ≥0)⁻¹)))
+    (he : (∫v,(∫x,receiverMass (R v x) ∂iidGaussian (Fin m) (d:ℝ≥0)⁻¹) ∂gaussianSample d m)≤ U)
+    (hiQ : ∀ x s r, Integrable (fun v => Q v x s r^2) (gaussianSample d m))
+    (hiR : ∀ x s r, Integrable (fun v => R v x s r^2) (gaussianSample d m))
+    (hpt : ∀ x s r, (∫v,Q v x s r^2 ∂gaussianSample d m)≤ C^2*(∫v,R v x s r^2 ∂gaussianSample d m)) :
+    (∫v,(∫x,receiverMass (Q v x) ∂iidGaussian (Fin m) (d:ℝ≥0)⁻¹) ∂gaussianSample d m)≤ C^2*U := by
+  have hx (x : Fin m→ℝ) : (∫v,receiverMass (Q v x) ∂gaussianSample d m)≤
+      C^2*(∫v,receiverMass (R v x) ∂gaussianSample d m) := by
+    simp only [receiverMass]
+    rw [integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiQ x s r),
+      integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiR x s r),Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro r _
+    rw [integral_finsetSum _ (fun s _=>hiQ x s r),integral_finsetSum _ (fun s _=>hiR x s r),Finset.mul_sum]
+    exact Finset.sum_le_sum fun s _ => hpt x s r
+  apply le_trans _ (mul_le_mul_of_nonneg_left he (sq_nonneg C))
+  rw [integral_integral_swap (f:=fun v x => receiverMass (Q v x)) hQ,
+    integral_integral_swap (f:=fun v x => receiverMass (R v x)) hR,←integral_const_mul]
+  exact integral_mono hQ.integral_prod_right (hR.integral_prod_right.const_mul _) hx
+
 theorem maskedSquareResponse_integrated_le (hd : 0< d) (H : FramedCombination) (N : ℕ)
     (hH : ∀τ∈H.support,τ.RegularColumns ∧ τ.interior+2≤ N)
     (p C U : ℝ) (hC : 0≤ C) (hU : 0≤ U) (hinv : ∀k≤ N,|((1-p)^k)⁻¹|≤ C) (M : Fin d→ Bool)
@@ -77,22 +105,10 @@ theorem maskedSquareResponse_integrated_le (hd : 0< d) (H : FramedCombination) (
       change Integrable (fun v => ((fun w => centeredPairResponse H w i j x s r) v)^2) _
       rw [hf]
       exact fourier_sum_integrable_sq _
-    have hx (x : Fin m→ℝ) : (∫v,receiverMass (Q v x) ∂gaussianSample d m)≤
-        C^2*(∫v,receiverMass (R v x) ∂gaussianSample d m) := by
-      simp only [receiverMass]
-      rw [integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiQ x s r),
-        integral_finsetSum _ (fun r _=>integrable_finsetSum _ fun s _=>hiR x s r),Finset.mul_sum]
-      apply Finset.sum_le_sum
-      intro r _
-      rw [integral_finsetSum _ (fun s _=>hiQ x s r),integral_finsetSum _ (fun s _=>hiR x s r),Finset.mul_sum]
-      apply Finset.sum_le_sum
-      intro s _
-      simp_rw [hE]
-      exact projected_centered_pair_energy_le hd H N hH p C hC hinv M hij s r x
-    apply le_trans _ (mul_le_mul_of_nonneg_left (he i j hij) (sq_nonneg C))
-    rw [integral_integral_swap (f:=fun v x => receiverMass (Q v x)) hQ,
-      integral_integral_swap (f:=fun v x => receiverMass (R v x)) (hR i j hij),←integral_const_mul]
-    exact integral_mono hQ.integral_prod_right ((hR i j hij).integral_prod_right.const_mul _) hx
+    exact integrated_receiverMass_le_of_entries (Q:=Q) (R:=R) C U hQ (hR i j hij) (he i j hij) hiQ hiR
+      fun x s r => by
+        simp_rw [hE]
+        exact projected_centered_pair_energy_le hd H N hH p C hC hinv M hij s r x
   · have hz (v : Fin m→ Fin d→ℝ) (x : Fin m→ℝ) : maskedSquareResponse H p M v x=0 := by
       ext s r;simp [maskedSquareResponse,h]
     simp only [hz,receiverMass,Matrix.zero_apply,zero_pow (by decide : 2≠0),Finset.sum_const_zero,integral_zero]

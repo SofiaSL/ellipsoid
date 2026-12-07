@@ -244,6 +244,46 @@ theorem R_outgoing_middle {k : ℕ}
     (fun j => Cactus.encode_index_le_two (ts j)) h i b _
     (Nat.pos_of_ne_zero hb) (hR.1 b), hij.trans_le hfuture⟩
 
+/-- Summing a pointwise bound that may fail by one at the first and at the
+last block loses at most two. -/
+theorem sum_le_sum_add_two_of_boundary {k : ℕ} (f g : Fin k → ℕ)
+    (h : ∀ i, f i ≤ g i + (if i.val = 0 then 1 else 0) + (if i.val + 1 = k then 1 else 0)) :
+    ∑ i, f i ≤ ∑ i, g i + 2 := by
+  have hsum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => h i)
+  simp only [Finset.sum_add_distrib, Finset.sum_boole, Nat.cast_id] at hsum
+  have hzero : (Finset.univ.filter (fun i : Fin k => i.val = 0)).card ≤ 1 :=
+    Finset.card_le_one.mpr fun a ha b hb => Fin.ext <| by
+      have := (Finset.mem_filter.mp ha).2; have := (Finset.mem_filter.mp hb).2; omega
+  have hlast : (Finset.univ.filter (fun i : Fin k => i.val + 1 = k)).card ≤ 1 :=
+    Finset.card_le_one.mpr fun a ha b hb => Fin.ext <| by
+      have := (Finset.mem_filter.mp ha).2; have := (Finset.mem_filter.mp hb).2; omega
+  omega
+
+/-- A block that is not an S step is the first block, the last block, or has a
+middle circle: an interior F step has an incoming one and an interior R step
+an outgoing one. -/
+theorem boundary_or_middle_of_not_middleStep {k : ℕ}
+    (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
+    (p : TraceOverlapPattern (fun i => (Cactus.encode (ts i)).toShape))
+    (h : overlapMoment d p ≠ 0) (i : Fin k) (hS : ¬MiddleBlockStep p i) :
+    i.val = 0 ∨ i.val + 1 = k ∨ 1 ≤ 2 * (middleSquares p i).card + (middleCircles p i).card := by
+  by_cases hzero : i.val = 0
+  · exact Or.inl hzero
+  by_cases hlast : i.val + 1 = k
+  · exact Or.inr (Or.inl hlast)
+  refine Or.inr (Or.inr ?_)
+  have hi : 0 < i.val := by omega
+  have hi' : i.val + 1 < k := by have := i.isLt; omega
+  have hcircle : ∀ c, BlockMiddleCircle p i c → 1 ≤ 2 * (middleSquares p i).card + (middleCircles p i).card :=
+    fun _ hm => by
+      have : 0 < (middleCircles p i).card :=
+        Finset.card_pos.mpr ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm⟩⟩
+      omega
+  rcases blockStep_trichotomy p i with hF | hR | hS'
+  · exact hcircle _ (F_incoming_middle ts d p h i hi hF)
+  · exact hcircle _ (R_outgoing_middle ts d p h i hi' hR)
+  · exact absurd hS' hS
+
 /-- Every interior trace step contributes a middle trace boundary in the F/R
 cases, or the checked weighted separator in the S case. -/
 theorem trace_boundary_middle_with_S_baseline {k : ℕ}
@@ -251,59 +291,52 @@ theorem trace_boundary_middle_with_S_baseline {k : ℕ}
     (p : TraceOverlapPattern (fun i => (Cactus.encode (ts i)).toShape))
     (h : overlapMoment d p ≠ 0) :
     k + middleStepCount p ≤ weightedMiddleTotal p + 2 := by
-  classical
-  have hpoint (i : Fin k) : 1 + (if MiddleBlockStep p i then 1 else 0) ≤
-      (2 * (middleSquares p i).card + (middleCircles p i).card) +
-        (if i.val = 0 then 1 else 0) + (if i.val + 1 = k then 1 else 0) := by
-    by_cases hS : MiddleBlockStep p i
-    · have hsep := encoded_S_step_weighted_middle_separator ts d p h i hS
-      simp only [hS, ite_true]
-      omega
-    · simp only [hS, ite_false, add_zero]
-      by_cases hzero : i.val = 0
-      · simp only [hzero, ite_true]
-        omega
-      · by_cases hlast : i.val + 1 = k
-        · simp only [hlast, ite_true]
-          omega
-        · have hi : 0 < i.val := by omega
-          have hi' : i.val + 1 < k := by have := i.isLt; omega
-          have hmid : 1 ≤ 2 * (middleSquares p i).card + (middleCircles p i).card := by
-            rcases blockStep_trichotomy p i with hF | hR | hS
-            · have hm := F_incoming_middle ts d p h i hi hF
-              have hc : 0 < (middleCircles p i).card := Finset.card_pos.mpr
-                ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm⟩⟩
-              omega
-            · have hm := R_outgoing_middle ts d p h i hi' hR
-              have hc : 0 < (middleCircles p i).card := Finset.card_pos.mpr
-                ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm⟩⟩
-              omega
-            · have hsep := encoded_S_step_weighted_middle_separator ts d p h i hS
-              omega
-          simp only [hzero, hlast, ite_false, add_zero]
-          exact hmid
-  have hsum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hpoint i)
-  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-    Fintype.card_fin, smul_eq_mul, mul_one, Finset.sum_boole, Nat.cast_id] at hsum
-  have hzeroCard : (Finset.univ.filter (fun i : Fin k => i.val = 0)).card ≤ 1 := by
-    apply Finset.card_le_one.mpr
-    intro a ha b hb
-    apply Fin.ext
-    have ha' := (Finset.mem_filter.mp ha).2
-    have hb' := (Finset.mem_filter.mp hb).2
-    omega
-  have hlastCard : (Finset.univ.filter (fun i : Fin k => i.val + 1 = k)).card ≤ 1 := by
-    apply Finset.card_le_one.mpr
-    intro a ha b hb
-    apply Fin.ext
-    have ha' := (Finset.mem_filter.mp ha).2
-    have hb' := (Finset.mem_filter.mp hb).2
-    omega
-  have htotal : (∑ i, 2 * (middleSquares p i).card) +
-      (∑ i, (middleCircles p i).card) = weightedMiddleTotal p := by
-    simp only [weightedMiddleTotal, Finset.sum_add_distrib]
-  rw [htotal] at hsum
-  change k + middleStepCount p ≤ weightedMiddleTotal p + _ + _ at hsum
+  have hsum := sum_le_sum_add_two_of_boundary
+    (fun i => 1 + if MiddleBlockStep p i then 1 else 0)
+    (fun i => 2 * (middleSquares p i).card + (middleCircles p i).card) fun i => by
+      by_cases hS : MiddleBlockStep p i
+      · have := encoded_S_step_weighted_middle_separator ts d p h i hS
+        simp only [hS, ite_true]
+        split_ifs <;> omega
+      · have := boundary_or_middle_of_not_middleStep ts d p h i hS
+        simp only [hS, ite_false]
+        split_ifs <;> omega
+  have hf : ∑ i : Fin k, (1 + if MiddleBlockStep p i then 1 else 0) = k + middleStepCount p := by
+    simp [Finset.sum_add_distrib, Finset.sum_boole, middleStepCount]
+  rw [hf] at hsum
+  exact hsum
+
+/-- The entire weighted middle capacity at actual S steps. -/
+noncomputable def middleStepWeight {k : ℕ} {τ : Fin k → BipartiteShape}
+    (p : TraceOverlapPattern τ) : ℕ :=
+  ∑ i, if MiddleBlockStep p i then
+    2 * (middleSquares p i).card + (middleCircles p i).card else 0
+
+/-- The non-S steps pay the ordinary trace-boundary baseline; the full
+remaining S-middle weight fits in the exact excess budget. -/
+theorem middleStepWeight_add_arity_le {k : ℕ}
+    (ts : Fin k → Quantitative.DerivationTree) (d : ℕ)
+    (p : TraceOverlapPattern (fun i => (Cactus.encode (ts i)).toShape))
+    (h : overlapMoment d p ≠ 0) :
+    middleStepWeight p + k ≤ weightedMiddleTotal p + middleStepCount p + 2 := by
+  have hsum := sum_le_sum_add_two_of_boundary
+    (fun i => (if MiddleBlockStep p i then
+      2 * (middleSquares p i).card + (middleCircles p i).card else 0) + 1)
+    (fun i => 2 * (middleSquares p i).card + (middleCircles p i).card +
+      if MiddleBlockStep p i then 1 else 0) fun i => by
+      by_cases hS : MiddleBlockStep p i
+      · simp only [hS, ite_true]
+        split_ifs <;> omega
+      · have := boundary_or_middle_of_not_middleStep ts d p h i hS
+        simp only [hS, ite_false]
+        split_ifs <;> omega
+  have hf : ∑ i : Fin k, ((if MiddleBlockStep p i then
+      2 * (middleSquares p i).card + (middleCircles p i).card else 0) + 1) = middleStepWeight p + k := by
+    simp [Finset.sum_add_distrib, middleStepWeight]
+  have hg : ∑ i : Fin k, (2 * (middleSquares p i).card + (middleCircles p i).card +
+      if MiddleBlockStep p i then 1 else 0) = weightedMiddleTotal p + middleStepCount p := by
+    rw [Finset.sum_add_distrib]
+    simp [Finset.sum_boole, weightedMiddleTotal, middleStepCount]
   omega
 
 /-- The trace boundary contributes at least `k - 2` weighted middle appearances. -/

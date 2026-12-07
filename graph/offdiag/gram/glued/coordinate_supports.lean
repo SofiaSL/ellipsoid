@@ -219,20 +219,14 @@ open OriginalEstimatesProof
 noncomputable def gramGluedLocalCoordinateClass {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n)) :
     Quotient (gramCoordinateSetoid P) ↪
-      Quotient (gramCoordinateSetoid (gramClosedIntervalGlue hk a hn P Q)) where
-  toFun C := (gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm (.inl C)
-  inj' := by
-    intro C D h
-    exact Sum.inl.inj ((gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm.injective h)
+      Quotient (gramCoordinateSetoid (gramClosedIntervalGlue hk a hn P Q)) :=
+  Function.Embedding.inl.trans (gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm.toEmbedding
 
 noncomputable def gramGluedExteriorCoordinateClass {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n)) :
     Quotient (gramCoordinateSetoid Q) ↪
-      Quotient (gramCoordinateSetoid (gramClosedIntervalGlue hk a hn P Q)) where
-  toFun C := (gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm (.inr C)
-  inj' := by
-    intro C D h
-    exact Sum.inr.inj ((gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm.injective h)
+      Quotient (gramCoordinateSetoid (gramClosedIntervalGlue hk a hn P Q)) :=
+  Function.Embedding.inr.trans (gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm.toEmbedding
 
 @[simp] theorem gramGluedLocalCoordinateClass_mk {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n))
@@ -269,6 +263,15 @@ theorem gramGluedCoordinateClass_no_cross {k n : ℕ} (hk : 0 < k)
   simp only [Equiv.apply_symm_apply] at hh
   cases hh
 
+/-- A coordinate class equal to the image of `D` under the inverse quotient split is sent to `D`. -/
+theorem gramClosedIntervalCoordinateQuotientEquiv_of_eq_symm {k n : ℕ} (hk : 0 < k)
+    (a : Fin k) (hn : n ≤ k) (P : GramRawPairing n) (Q : GramRawPairing (k-n))
+    {x : Quotient (gramCoordinateSetoid (gramClosedIntervalGlue hk a hn P Q))}
+    {D : Quotient (gramCoordinateSetoid P) ⊕ Quotient (gramCoordinateSetoid Q)}
+    (h : x=(gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q).symm D) :
+    gramClosedIntervalCoordinateQuotientEquiv hk a hn P Q x=D := by
+  rw [h,Equiv.apply_symm_apply]
+
 theorem gramGluedLocalCoordinateClass_support {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (p : GramWickPattern n) (q : GramWickPattern (k-n))
     (W : GramPatternPairing p) (V : GramPatternPairing q)
@@ -285,24 +288,18 @@ theorem gramGluedLocalCoordinateClass_support {k n : ℕ} (hk : 0 < k)
     | inl c =>
       have hraw : gramLocalCyclicCoordinate hk a hn c=(e,u) := hc
       have hclass : Quotient.mk (gramCoordinateSetoid W.val) c=C := by
-        have hh := congrArg (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val) hu
-        change (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-            (Quotient.mk _ (e,u))=
-          (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-            ((gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val).symm (.inl C)) at hh
-        rw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_local,Equiv.apply_symm_apply] at hh
+        have hh := gramClosedIntervalCoordinateQuotientEquiv_of_eq_symm hk a hn W.val V.val
+          (D := .inl C) hu
+        erw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_local] at hh
         exact Sum.inl.inj hh
       refine Finset.mem_image.mpr ⟨c.1,?_,congrArg Prod.fst hraw⟩
       exact (mem_coordinateEdgeSupport_iff_exists _ _ c.1).mpr ⟨c.2,hclass⟩
     | inr c =>
       have hraw : gramLocalCyclicCoordinate hk (gramChronologicalEdgeAt hk a n)
         (Nat.sub_le k n) c=(e,u) := hc
-      have hh := congrArg (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val) hu
-      change (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-          (Quotient.mk _ (e,u))=
-        (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-          ((gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val).symm (.inl C)) at hh
-      rw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_exterior,Equiv.apply_symm_apply] at hh
+      have hh := gramClosedIntervalCoordinateQuotientEquiv_of_eq_symm hk a hn W.val V.val
+        (D := .inl C) hu
+      erw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_exterior] at hh
       cases hh
   · intro he
     obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp he
@@ -330,23 +327,17 @@ theorem gramGluedExteriorCoordinateClass_support {k n : ℕ} (hk : 0 < k)
     cases c with
     | inl c =>
       have hraw : gramLocalCyclicCoordinate hk a hn c=(e,u) := hc
-      have hh := congrArg (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val) hu
-      change (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-          (Quotient.mk _ (e,u))=
-        (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-          ((gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val).symm (.inr C)) at hh
-      rw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_local,Equiv.apply_symm_apply] at hh
+      have hh := gramClosedIntervalCoordinateQuotientEquiv_of_eq_symm hk a hn W.val V.val
+        (D := .inr C) hu
+      erw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_local] at hh
       cases hh
     | inr c =>
       have hraw : gramLocalCyclicCoordinate hk (gramChronologicalEdgeAt hk a n)
         (Nat.sub_le k n) c=(e,u) := hc
       have hclass : Quotient.mk (gramCoordinateSetoid V.val) c=C := by
-        have hh := congrArg (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val) hu
-        change (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-            (Quotient.mk _ (e,u))=
-          (gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val)
-            ((gramClosedIntervalCoordinateQuotientEquiv hk a hn W.val V.val).symm (.inr C)) at hh
-        rw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_exterior,Equiv.apply_symm_apply] at hh
+        have hh := gramClosedIntervalCoordinateQuotientEquiv_of_eq_symm hk a hn W.val V.val
+          (D := .inr C) hu
+        erw [←hraw,gramClosedIntervalCoordinateQuotientEquiv_exterior] at hh
         exact Sum.inr.inj hh
       refine Finset.mem_image.mpr ⟨c.1,?_,congrArg Prod.fst hraw⟩
       exact (mem_coordinateEdgeSupport_iff_exists _ _ c.1).mpr ⟨c.2,hclass⟩

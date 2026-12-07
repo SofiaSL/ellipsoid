@@ -347,65 +347,50 @@ theorem gramGluedExteriorSupport_degree_eq_zero_of_not_mem_range {k n : ℕ}
       (gramLocalInterval_closing_complement (gramClosedIntervalGluedPattern hk a hn p q W V)
         hk a hn hclose) i)
 
-theorem gramGluedLocalCoordinateSupport_degree {k n : ℕ} (hk : 0 < k) (a : Fin k)
-    (hn : n≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern W).coordinate) (S : Quotient (gramMinimalPattern W).sample) :
-    gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-      (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (gramGluedLocalCoordinateClass hk a hn W.val V.val C))
-      (gramGluedSampleLocalClass hk a hn W.val V.val hclose S)=
-      gramSampleDegree (gramMinimalPattern W) (coordinateEdgeSupport (gramMinimalPattern W) C) S := by
-  rw [gramGluedLocalCoordinateClass_support]
-  exact gramGluedLocalSupport_degree hk a hn hn0 hq0 p q W V hclose _ S
+section
+variable {k l : ℕ} (G : GramWickPattern k) (P0 : GramWickPattern l)
+variable (ι : Quotient P0.coordinate → Quotient G.coordinate) (φ : Fin l → Fin k)
+variable (σ : Quotient P0.sample → Quotient G.sample)
+variable (hsupp : ∀ C, coordinateEdgeSupport G (ι C)=(coordinateEdgeSupport P0 C).image φ)
+include hsupp
 
-theorem gramGluedExteriorCoordinateSupport_degree {k n : ℕ} (hk : 0 < k) (a : Fin k)
-    (hn : n≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern V).coordinate) (S : Quotient (gramMinimalPattern V).sample) :
-    gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-      (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (gramGluedExteriorCoordinateClass hk a hn W.val V.val C))
-      (gramGluedSampleExteriorClass hk a hn W.val V.val hclose S)=
-      gramSampleDegree (gramMinimalPattern V) (coordinateEdgeSupport (gramMinimalPattern V) C) S := by
-  rw [gramGluedExteriorCoordinateClass_support]
-  exact gramGluedExteriorSupport_degree hk a hn hn0 hq0 p q W V hclose _ S
+/-- One glued side: a class map `ι` whose supports are the images of the side supports under the
+edge map `φ`, with sample map `σ`, carries the sample degrees of each side support. -/
+theorem gramSideCoordinateSupport_degree
+    (hdeg : ∀ (F : Finset (Fin l)) S, gramSampleDegree G (F.image φ) (σ S)=gramSampleDegree P0 F S)
+    (C : Quotient P0.coordinate) (S : Quotient P0.sample) :
+    gramSampleDegree G (coordinateEdgeSupport G (ι C)) (σ S)=
+      gramSampleDegree P0 (coordinateEdgeSupport P0 C) S := by
+  rw [hsupp]
+  exact hdeg _ S
 
-theorem gramGluedLocalCoordinateSupport_degree_eq_zero_of_not_mem_range {k n : ℕ}
-    (hk : 0 < k) (a : Fin k) (hn : n≤ k)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern W).coordinate)
-    (T : Quotient (gramClosedIntervalGluedPattern hk a hn p q W V).sample)
-    (hT : T∉Set.range (gramGluedSampleLocalClass hk a hn W.val V.val hclose)) :
-    gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-      (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (gramGluedLocalCoordinateClass hk a hn W.val V.val C)) T=0 := by
-  rw [gramGluedLocalCoordinateClass_support]
-  exact gramGluedLocalSupport_degree_eq_zero_of_not_mem_range hk a hn p q W V hclose _ T hT
+/-- Off the image of `σ`, a transported support has degree zero. -/
+theorem gramSideCoordinateSupport_degree_eq_zero
+    (hzero : ∀ (F : Finset (Fin l)) T, T∉Set.range σ → gramSampleDegree G (F.image φ) T=0)
+    (C : Quotient P0.coordinate) (T : Quotient G.sample) (hT : T∉Set.range σ) :
+    gramSampleDegree G (coordinateEdgeSupport G (ι C)) T=0 := by
+  rw [hsupp]
+  exact hzero _ T hT
 
-theorem gramGluedExteriorCoordinateSupport_degree_eq_zero_of_not_mem_range {k n : ℕ}
-    (hk : 0 < k) (a : Fin k) (hn : n≤ k)
-    (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q)
-    (hclose : (gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val)).r
-      (gramChronologicalEdgeAt hk a n) a)
-    (C : Quotient (gramMinimalPattern V).coordinate)
-    (T : Quotient (gramClosedIntervalGluedPattern hk a hn p q W V).sample)
-    (hT : T∉Set.range (gramGluedSampleExteriorClass hk a hn W.val V.val hclose)) :
-    gramSampleDegree (gramClosedIntervalGluedPattern hk a hn p q W V)
-      (coordinateEdgeSupport (gramClosedIntervalGluedPattern hk a hn p q W V)
-        (gramGluedExteriorCoordinateClass hk a hn W.val V.val C)) T=0 := by
-  rw [gramGluedExteriorCoordinateClass_support]
-  exact gramGluedExteriorSupport_degree_eq_zero_of_not_mem_range hk a hn p q W V hclose _ T hT
+/-- A transported support has all sample degrees in `{0,2}` exactly when the side support does. -/
+theorem gramSideCoordinateSupport_degree_zero_or_two_iff
+    (hdeg : ∀ (F : Finset (Fin l)) S, gramSampleDegree G (F.image φ) (σ S)=gramSampleDegree P0 F S)
+    (hzero : ∀ (F : Finset (Fin l)) T, T∉Set.range σ → gramSampleDegree G (F.image φ) T=0)
+    (C : Quotient P0.coordinate) :
+    (∀ T : Quotient G.sample, gramSampleDegree G (coordinateEdgeSupport G (ι C)) T=0 ∨
+      gramSampleDegree G (coordinateEdgeSupport G (ι C)) T=2) ↔
+    ∀ S : Quotient P0.sample, gramSampleDegree P0 (coordinateEdgeSupport P0 C) S=0 ∨
+      gramSampleDegree P0 (coordinateEdgeSupport P0 C) S=2 := by
+  constructor
+  · intro h S
+    simpa only [gramSideCoordinateSupport_degree G P0 ι φ σ hsupp hdeg C S] using h (σ S)
+  · intro h T
+    by_cases hT : T∈Set.range σ
+    · obtain ⟨S,rfl⟩ := hT
+      simpa only [gramSideCoordinateSupport_degree G P0 ι φ σ hsupp hdeg C S] using h S
+    · exact Or.inl (gramSideCoordinateSupport_degree_eq_zero G P0 ι φ σ hsupp hzero C T hT)
+
+end
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

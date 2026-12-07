@@ -1,4 +1,5 @@
 import graph.graph.marked_edge_segments_iso
+import graph.offdiag.gram.subdivision_segments
 import graph.offdiag.gram.physical_edge_segment_relation
 import graph.offdiag.gram.core.path_endpoint_ports
 import graph.offdiag.gram.core.path_tagged_ports
@@ -65,12 +66,7 @@ theorem gramCorePathCore_subdivision_marks (v : GramIntrinsicCoreVertex old ⊕ 
 
 noncomputable def gramCorePathSegmentEquiv :
     GramIntrinsicCoreSegmentClass old ≃ GramIntrinsicCoreSegmentClass new:=
-  (gramIntrinsicCorePhysicalSegmentEquiv old).symm.trans
-    ((graphSubdivisionMarkedSegmentEquiv (gramIntrinsicCoreGraph old)
-      (gramCorePathCore_subdivision_edge p W B S A hBc hSc) Mo).symm.trans
-      ((graphMarkedEdgeSegmentIso f (graphSubdivisionMarks Mo) Mn
-        (gramCorePathCore_subdivision_marks p W B S A π hBc hSc)).trans
-          (gramIntrinsicCorePhysicalSegmentEquiv new)))
+  gramSubdivisionSegmentEquiv (gramCorePathCore_subdivision_edge p W B S A hBc hSc) f (gramCorePathCore_subdivision_marks p W B S A π hBc hSc)
 
 end
 end EllipsoidFitting.Graph.CompressedLiftGram
@@ -108,40 +104,26 @@ local notation "hab" => gramCorePathCore_subdivision_edge p W B S A hBc hSc
 
 noncomputable def gramCorePathPhysicalEdgeCollapse (e : GramIntrinsicCorePhysicalEdge new) :
     GramIntrinsicCorePhysicalEdge old:=
-  graphSubdivisionEdgeCollapse (gramIntrinsicCoreGraph old) hab ((f).mapEdgeSet.symm e)
+  gramSubdivisionPhysicalEdgeCollapse hab f e
 
 theorem gramCorePathSegmentEquiv_symm_at_edge (e : GramIntrinsicCorePhysicalEdge new) :
     (E).symm (gramIntrinsicCorePhysicalEdgeSegment new e)=
-      gramIntrinsicCorePhysicalEdgeSegment old (gramCorePathPhysicalEdgeCollapse p W B S A π hBc hSc e) := by
-  rw [←gramIntrinsicCorePhysicalSegmentEquiv_mk new e]
-  simp only [gramCorePathSegmentEquiv,Equiv.symm_trans_apply,Equiv.symm_apply_apply,Equiv.symm_symm]
-  rfl
+      gramIntrinsicCorePhysicalEdgeSegment old (gramCorePathPhysicalEdgeCollapse p W B S A π hBc hSc e) :=
+  gramSubdivisionSegmentEquiv_symm_at_edge hab f (gramCorePathCore_subdivision_marks p W B S A π hBc hSc) e
 
 noncomputable def gramCorePathSegmentPhysicalFiberEquiv (C : GramIntrinsicCoreSegmentClass old) :
     GramIntrinsicSegmentPhysicalEdge new (E C) ≃
       {e : (graphEdgeSubdivision3 (gramIntrinsicCoreGraph old) oldB oldS).edgeSet //
         gramIntrinsicCorePhysicalEdgeSegment old
           (graphSubdivisionEdgeCollapse (gramIntrinsicCoreGraph old) hab e)=C}:=
-  Equiv.subtypeEquiv (f).mapEdgeSet.symm (fun e=>by
-    change gramIntrinsicCorePhysicalEdgeSegment new e=E C ↔
-      gramIntrinsicCorePhysicalEdgeSegment old (gramCorePathPhysicalEdgeCollapse p W B S A π hBc hSc e)=C
-    rw [←gramCorePathSegmentEquiv_symm_at_edge p W B S A π hBc hSc e]
-    exact ⟨fun h=>by rw [h,Equiv.symm_apply_apply],fun h=>by
-      apply (E).symm.injective
-      simpa only [Equiv.symm_apply_apply] using h⟩)
+  gramSubdivisionSegmentPhysicalFiberEquiv hab f (gramCorePathCore_subdivision_marks p W B S A π hBc hSc) C
 
 theorem gramCorePathSegmentPhysicalEdge_card (C : GramIntrinsicCoreSegmentClass old) :
     Nat.card (GramIntrinsicSegmentPhysicalEdge new (E C))=
       Nat.card (GramIntrinsicSegmentPhysicalEdge old C)+
         if gramIntrinsicCorePhysicalEdgeSegment old (⟨s(oldB,oldS),hab⟩ : GramIntrinsicCorePhysicalEdge old)=C
-          then 2 else 0 := by
-  rw [Nat.card_congr (gramCorePathSegmentPhysicalFiberEquiv p W B S A π hBc hSc C)]
-  have h:=graphSubdivisionEdgeCollapse_label_fiber_card (gramIntrinsicCoreGraph old) hab
-    (gramIntrinsicCorePhysicalEdgeSegment old) C
-  by_cases hC : gramIntrinsicCorePhysicalEdgeSegment old
-      (⟨s(oldB,oldS),hab⟩ : GramIntrinsicCorePhysicalEdge old)=C
-  · simpa only [ite_eq_left hC] using h
-  · simpa only [ite_eq_right hC] using h
+          then 2 else 0 :=
+  gramSubdivisionSegmentPhysicalEdge_card hab f (gramCorePathCore_subdivision_marks p W B S A π hBc hSc) C
 
 theorem gramCorePathSegmentPhysicalEdge_card_selected :
     Nat.card (GramIntrinsicSegmentPhysicalEdge new
@@ -288,7 +270,7 @@ theorem gramCorePathTaggedPortPhysicalEdge_collapse
           gramCorePathNewEndpoint_block p W B S A π j
         rw [gramCorePathNewEndpoint_sample,ite_eq_left rfl,hblock]
         exact Sym2.eq_swap
-      rw [he,gramCorePathPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+      rw [he,gramCorePathPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path]
       exact (taggedOldEdge_selected p W B S A hBc hSc z ⟨j,hj⟩).symm
     · have he : gramIntrinsicTaggedCorePortPhysicalEdge new (T z)=
@@ -309,7 +291,7 @@ theorem gramCorePathTaggedPortPhysicalEdge_collapse
         rw [gramCorePathOldEndpoint_sample,ite_eq_left (show A.Selected (A.endpoint j) from ⟨j,rfl⟩),
           hblock,gramCorePathSelectedEndpoint_block p W B S A _ ⟨j,rfl⟩]
         exact Sym2.eq_swap
-      rw [he,gramCorePathPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+      rw [he,gramCorePathPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path]
       exact (taggedOldEdge_selected p W B S A hBc hSc z ⟨j,hj⟩).symm
   · let e : {e : GramIntrinsicCorePhysicalEdge old // e.val≠s(oldB,oldS)} :=
@@ -333,7 +315,7 @@ theorem gramCorePathTaggedPortPhysicalEdge_collapse
         gramCorePathOldEndpoint_block p W B S A π (gramIntrinsicTaggedCorePort_original z).1
       rw [gramCorePathOldEndpoint_sample,ite_eq_right ha,hblock]
       rfl
-    rw [he,gramCorePathPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+    rw [he,gramCorePathPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
       graphSubdivisionEdgeCollapse_retained]
 
 /-- Actual original segment labels commute with the tagged-port map.

@@ -483,7 +483,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
         unfold gramIntrinsicEndpointEdge
         rw [EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_newTargetSample p W π,EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_newLastBlock p W π hd]
         exact Sym2.eq_swap
-      rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+      rw [he,gramFreshDirtyPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path,hOld]
     · have he : gramIntrinsicTaggedCorePortPhysicalEdge new (T z)=
           (f).mapEdgeSet (graphSubdivisionPathEdge (gramIntrinsicCoreGraph old) (a:=oldB) (b:=oldS) 0) := by
@@ -495,7 +495,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
         rw [EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_freshIncomingSample p W π,gramFreshDamagedBlockOfEdge_old,
           EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldLastBlock p W hd]
         exact Sym2.eq_swap
-      rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+      rw [he,gramFreshDirtyPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
         graphSubdivisionEdgeCollapse_path,hOld]
   · let e : {e : GramIntrinsicCorePhysicalEdge old // e.val≠s(oldB,oldS)} :=
       ⟨gramIntrinsicTaggedCorePortPhysicalEdge old z,by
@@ -515,7 +515,7 @@ theorem gramFreshDirtyTaggedPortPhysicalEdge_collapse
       rw [gramFreshOldEndpoint_sampleClass p W π,
         EllipsoidFitting.Graph.CompressedLiftGram.freshDirty_oldEndpointBlock_other p W π _ hx]
       rfl
-    rw [he,gramFreshDirtyPhysicalEdgeCollapse,Equiv.symm_apply_apply,
+    rw [he,gramFreshDirtyPhysicalEdgeCollapse,gramSubdivisionPhysicalEdgeCollapse,Equiv.symm_apply_apply,
       graphSubdivisionEdgeCollapse_retained]
 
 /-- Actual true component labels commute with the dirty tagged-port map;
