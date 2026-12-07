@@ -88,6 +88,9 @@ where `h_k` is `sampleHermite d k`, the Hermite polynomial for variance `1/d`. T
 version is primary and evaluation is derived, as with `matrixPolynomial` today, so that moments are
 computed symbolically.
 
+**Injectivity.** The sum is over injective labelings; §5 explains how this relates to the sum over
+all labelings, and recommends having both.
+
 **Multi-edges.** An edge carries a multiset of Hermite degrees, so a product of Hermite factors
 on one variable is allowed. *Simple shapes*, with at most one degree per pair, are a subtype; the
 current shapes are all simple. The reason for multi-edges is in §4.
@@ -183,7 +186,68 @@ distinct simple shapes are orthogonal.
 
 The only losses in the whole library are in layer 6 and in the estimates built on it.
 
-## 5. What the library does not simplify
+## 5. Injective and non-injective graph matrices
+
+The definition of §2 sums over injective labelings, as is standard. Dropping injectivity is a
+change of basis, not a change in what can be expressed: it makes the algebra easier and the
+estimates harder.
+
+**The exact relation.** Write `N_α` for the sum over all labelings and `M_α` for the injective sum.
+Grouping the labelings of `N_α` by which vertices of the same kind receive the same label, a
+partition `π` of the vertices, each group is the set of injective labelings of the quotient shape
+`α/π`, in which merged vertices merge their edges into multi-edges. Hence
+
+`N_α = Σ_π M_{α/π}`, with coefficient `1` on every term.
+
+The inverse is Möbius inversion on the partition lattice, `M_α = Σ_π μ(π) N_{α/π}`, with
+alternating coefficients `μ(π) = ∏_{blocks B} (−1)^(|B|−1) (|B|−1)!`.
+
+**What improves without injectivity:**
+
+- **Products are a single shape.** `N_α N_β = N_{α∘β}`: glue the boundary, with no intersection
+  terms, because a sum over all labelings is just matrix multiplication. Traces are single closed
+  shapes.
+- **The natural objects of the proof are non-injective.** `gramMatrix` has entries
+  `⟨vᵢ,vⱼ⟩² = Σ_{a,b} vᵢₐvᵢᵦvⱼₐvⱼᵦ`, a sum over all labelings including `a = b`. Its injective part
+  is exactly `offdiagGram` (`a ≠ b`), a split the repository carries by hand as the off-diagonal
+  world. The witness `p(Q)` is a polynomial in matrices, so products are the native operation.
+- **Counting is simpler.** Sums over all labelings give exact powers `d^(#classes)` instead of
+  falling factorials.
+
+**What gets worse:**
+
+- **Centering and orthogonality are lost.** Injectivity together with Hermite edges is what makes
+  graph matrices nearly orthogonal and mean zero: every edge sits on its own Gaussian variable, so
+  `E[h_k(x)] = 0` and distinct shapes do not correlate. Once vertices may coincide, two edges can land
+  on one variable, giving factors such as `h_k(x)h_l(x)` with nonzero mean. Hermite polynomials stop
+  doing their job, and raw monomials with Wick's formula become the natural choice.
+- **Norm bounds do not hold shape by shape.** The bound `‖M_α‖ ≈ n^((|V|−|separator|)/2)` relies on
+  injectivity. `N_α` contains its collapsed shapes `α/π`, which have fewer vertices but stacked,
+  uncentered edges and can dominate; merging the vertices of an `h₁h₁` path, for example, produces a
+  mean-`1/d` diagonal term. Bounding `N_α` requires expanding it into the injective `M_{α/π}` anyway.
+- **The Möbius direction is expensive.** For shapes of the size used here (degree about
+  `d^(1/45)`), there are about Bell-number many partitions and factorially large Möbius
+  coefficients. An argument that needs `M = Σ μ N` would lose far more than the `K⁻³` budget allows.
+
+**Consequence for the proof.** The horizontal estimate exists because products of injective graph
+matrices have intersection terms: `horizonErr` measures how far the retained injective expansion is
+from satisfying the recurrence exactly. With non-injective definitions this error would vanish by
+construction, and the cost would move into showing that the uncentered collapsed terms are small,
+which is the same estimate in a different place.
+
+**Recommendation.** Use both definitions:
+
+- the non-injective `N_α` as the definition, since it matches the algebra of the construction
+  (`𝓛`, `𝓛*`, `M`, `p(Q)`);
+- the injective `M_α` as the basis for estimates;
+- the coefficient-free identity `N_α = Σ_π M_{α/π}` as the bridge.
+
+The proof only ever needs that direction ("expand the natural object into injective pieces, then
+bound each piece"), so the Möbius blow-up never arises, and the number of partitions is the counting
+the proof already does. The split of the Gram world into diagonal and off-diagonal parts then comes
+for free.
+
+## 6. What the library does not simplify
 
 - **Sharp estimates.** The general norm bound, `‖M_α‖ ≲ n^((|V(α)|−|S_min|)/2)` times a
   combinatorial factor, loses factors like `(|V|·q)^(O(|V|))`. This is the kind of loss behind the
@@ -199,7 +263,7 @@ The only losses in the whole library are in layer 6 and in the estimates built o
 The gain is mostly less repetition and clearer statements. Combinatorial files are about 65% of
 the roughly 302,000 Lean lines, and much of that restates the same machinery for each world.
 
-## 6. Migration plan
+## 7. Migration plan
 
 1. Build layers 1–5 next to the current code, in a new namespace.
 2. Prove that `TraceOverlapPattern`, `InitialRootedWick.Pattern` and `GramWickPattern` are
@@ -214,7 +278,7 @@ A good pilot is the shared core of `TraceOverlapPattern` and the rooted `Pattern
 already use them almost verbatim, so the equivalence of step 2 is cheap and the payoff is visible
 immediately.
 
-## 7. Open questions
+## 8. Open questions
 
 - Do the three current deficits agree, up to the choice of leading exponent, with the single
   definition of layer 5?
