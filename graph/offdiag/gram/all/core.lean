@@ -88,9 +88,6 @@ a dirty outgoing edge. No endpoint cover or old-clean inverse is assumed.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance stripPivotQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-
 structure GramCleanLongStripPivot {k : ℕ} (p : GramWickPattern k)
     (C : GramIntrinsicCoreSegmentClass p) where
   B : GramIntrinsicCleanBlocks p

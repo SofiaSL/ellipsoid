@@ -242,9 +242,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical
 open InitialWrapHermite MatchingEdges MatchingFiber
 variable {j d m : ℕ} {l : Fin j → ℕ}
 
-noncomputable local instance round66EndpointCircleQuotientFintype
-    {V : Type*} [Finite V] (r : Setoid V) : Fintype (Quotient r) := Fintype.ofFinite _
-
 theorem endpointCircle_slots_cover (b : SchurCyclicRoot j) (z : Slot l)
     (hz : slotCircle l z=Sum.inr b) :
     ∃v : Fin 2,z=endpointSlot l b.1 b.2 v := by

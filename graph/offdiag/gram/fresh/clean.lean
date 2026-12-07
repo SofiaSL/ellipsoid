@@ -197,8 +197,6 @@ all original tags bijectively; both fresh endpoints lie off the core.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshCleanTaggedPortQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance freshCleanTaggedPortCoreFintype {j : ℕ} (r : GramWickPattern j) :
     Fintype (GramIntrinsicCoreVertex r) := Fintype.ofFinite _
 

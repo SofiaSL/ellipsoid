@@ -124,9 +124,6 @@ regularity, connectedness or intrinsic-clean predicate is concluded.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance retainedPairQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- Exact reflection of the old coordinate relation for any raw insertion. -/
 theorem gramCorePathOldCoordinate_relation_iff {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k)

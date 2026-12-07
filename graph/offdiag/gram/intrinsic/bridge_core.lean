@@ -246,9 +246,6 @@ paths; this file makes no cardinal claim about those vertices.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance intrinsicCoreQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def GramIntrinsicProtectedVertex {k : ℕ} (p : GramWickPattern k)
     (v : GramIntrinsicDamagedVertex p) : Prop :=
   (∃ d : gramIntrinsicDirtyOriginalEdges p,v=Sum.inr (Sum.inr d)) ∨

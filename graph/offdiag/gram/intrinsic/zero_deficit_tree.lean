@@ -160,9 +160,6 @@ the ledger follows from the proved minimality of every leading matching.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance intrinsicZeroTreeQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 theorem gramIntrinsicDamagedGraph_isTree_of_zero_deficit {k : ℕ}
     (p : GramWickPattern k) (W : GramPatternPairing p) (hk : 0 < k)
     (hδ : gramDimensionDeficit p=0) : (gramIntrinsicDamagedGraph p).IsTree := by

@@ -106,9 +106,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance twoCleanEndpointQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- The other endpoint occurrence at the same literal sample position. -/
 noncomputable def gramOppositeEndpoint {k : ℕ} (a : GramSampleEndpoint k) : GramSampleEndpoint k :=
   if a.2=0 then (gramPrevIndex a.1,1) else (nextIndex a.1,0)

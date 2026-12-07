@@ -99,8 +99,6 @@ section
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-noncomputable local instance fullFarEulerQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance fullFarEulerEdgeFintype {A : Type*} [Finite A]
     (G : SimpleGraph A) : Fintype G.edgeSet := Fintype.ofFinite _
 

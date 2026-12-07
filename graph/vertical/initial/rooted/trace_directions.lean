@@ -72,9 +72,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.InitialRootedWick
 open InitialWrapHermite InitialWrapSurvival HorizontalSpaceSupport
 
-noncomputable local instance rootedRowRepeatQuotientFintype
-    {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- A canonical numerical realization, with exactly one label per quotient
 class. Its dimensions are independent of the original finite label pools. -/
 noncomputable def Pattern.canonicalLabeling {K : ℕ} {τ : Fin K → FramedShape}

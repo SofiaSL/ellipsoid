@@ -172,9 +172,6 @@ old dirty domain. No clean anchor or coordinate label is added to the code.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance intrinsicClassQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 noncomputable def gramIntrinsicCleanCoordinateClasses {k : ℕ} (p : GramWickPattern k) :
     Finset (Quotient p.coordinate) :=
   Finset.univ.biUnion (fun B : GramIntrinsicCleanBlocks p => B.val)

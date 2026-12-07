@@ -433,8 +433,6 @@ No reverse-unit or global length-fiber classification is inferred.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance corePathAttachmentQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance corePathAttachmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -562,8 +560,6 @@ old endpoint-core hypotheses remain explicit.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance corePathPortQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance corePathPortCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 

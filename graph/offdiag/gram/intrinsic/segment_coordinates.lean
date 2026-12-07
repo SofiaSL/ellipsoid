@@ -329,8 +329,6 @@ scheme-reconstruction count.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance segmentBoundaryQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentBoundaryCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 noncomputable local instance segmentBoundaryDartFintype {k : ℕ} (p : GramWickPattern k) :
@@ -457,8 +455,6 @@ No path-length compression or generalized inverse-clean claim is used.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance segmentEdgeQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentEdgeCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 

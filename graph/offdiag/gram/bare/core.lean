@@ -293,9 +293,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance bareCardQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- The actual sample fibers partition the original k cyclic positions. -/
 theorem gramBareCore_twice_sample_card {k : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p) (hcoord : gramCoordinateSetoid W.val=p.coordinate) (hk : 0 < k)
@@ -486,9 +483,6 @@ No raw Wick-family cardinality or analytic cycle formula is asserted here.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance barePeriodQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 theorem gramBareCore_full_graph_isCycles {k : ℕ} (p : GramWickPattern k)
     (hfull : ∀ v : GramIntrinsicDamagedVertex p,GramIntrinsicBridgeCore p v)

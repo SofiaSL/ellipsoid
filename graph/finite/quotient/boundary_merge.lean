@@ -118,9 +118,6 @@ is reflected. Every old class embeds into its actual new class; extra
 physical classes contribute nonnegative cost. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph
-noncomputable local instance quotientCostEmbeddingFintype {A : Type*} [Finite A] (r : Setoid A) :
-  Fintype (Quotient r):=Fintype.ofFinite _
-
 noncomputable def embeddedQuotientMap {A B : Type*} (r : Setoid A) (s : Setoid B)
     (f : A↪B) (hiff : ∀a b,r.r a b↔s.r (f a) (f b)) : Quotient r→ Quotient s:=
   Quotient.lift (fun a=>Quotient.mk s (f a)) (fun a b h=>Quotient.sound ((hiff a b).mp h))

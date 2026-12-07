@@ -253,9 +253,6 @@ with K2 at that block, with no supplied canonical-core stability premise.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshCleanWedgeQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2))
@@ -471,9 +468,6 @@ nonempty-protection premise.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshCleanCoreQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2)) (B : GramIntrinsicCleanBlocks (gramMinimalPattern W))
@@ -572,9 +566,6 @@ status are preserved exactly, with original sample classes retained.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshCleanLoopQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2)) (B : GramIntrinsicCleanBlocks (gramMinimalPattern W))
@@ -659,8 +650,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshCleanAttachmentQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance freshCleanAttachmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 

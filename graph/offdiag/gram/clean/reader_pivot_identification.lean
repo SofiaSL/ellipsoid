@@ -158,8 +158,6 @@ open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance readerCounterpartQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance readerCounterpartCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -262,8 +260,6 @@ This is local inverse geometry, not a supplied decoder or global cover.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance readerPivotQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance readerPivotCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
