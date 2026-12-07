@@ -51,12 +51,6 @@ noncomputable def multiWalkRawEquiv (l : Fin j→ℕ) :
     (MultiWalkSource.degree (endpointSourceDegree j) l)
     (multiWalkFactorEquiv l) (multiWalkFactorEquiv_degree l)
 
-@[simp] theorem multiWalkSlotEquiv_factor (l : Fin j→ℕ) (z : Slot l) :
-    (multiWalkSlotEquiv l z).1=multiWalkFactorEquiv l z.1:=rfl
-
-@[simp] theorem multiWalkSlotEquiv_endpointSlot (l : Fin j→ℕ) (b : Fin j) (t v : Fin 2) :
-    multiWalkSlotEquiv l (endpointSlot l b t v)=⟨Sum.inl (b,t),v⟩:=rfl
-
 @[simp] theorem multiWalkSlotEquiv_gramSlot (l : Fin j→ℕ) (b : Fin j)
     (e : Fin (l b)) (u t : Fin 2) :
     multiWalkSlotEquiv l (gramSlot l b e u t)=
@@ -75,9 +69,6 @@ def multiWalkRowEquiv (l : Fin j→ℕ) : Row l ≃ MultiWalkSource.Row Empty (F
   invFun:=Sum.elim Empty.elim id
   left_inv _:=rfl
   right_inv a:=by cases a with | inl a=>exact a.elim | inr a=>rfl
-
-@[simp] theorem multiWalkRowEquiv_apply (l : Fin j→ℕ) (a : Row l) :
-    multiWalkRowEquiv l a=Sum.inr a:=rfl
 
 @[simp] theorem multiWalkSlotEquiv_row (l : Fin j→ℕ) (z : Slot l) :
     MultiWalkSource.factorRow (endpointSourceAttachment j) l (multiWalkSlotEquiv l z).1=

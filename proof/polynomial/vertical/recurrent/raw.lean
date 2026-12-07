@@ -159,7 +159,6 @@ namespace EllipsoidFitting.Quantitative.polynomialWitness
 open EllipsoidFitting.Graph ProperRecursion OriginalEstimatesProof VerticalLongNormalOccupied
   RemainingScaffold.FreshQuadraticGate RemainingScaffold.InitialUsedColumn RemainingScaffold.InitialInsertion MPInsertion.GaussianIBP
   CompressedLiftGram VerticalTailVariance RadialGaussianStein
-local notation "Horizon" => (fun d : ℕ => ⌈1280*Real.log (d:ℝ)⌉₊)
 
 private theorem cube_dimension {d : ℕ} (_hd : 0< d) :
     ((d:ℝ)^(1/3:ℝ))^3=d := by

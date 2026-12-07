@@ -59,9 +59,6 @@ end EllipsoidFitting.Graph.FiniteDoubleGap
 
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance cleanRestrictionQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -81,11 +78,6 @@ lower raw mate, without a supplied lower generated-kernel equality.
 open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance readerRestrictionQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance readerRestrictionCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
@@ -199,11 +191,6 @@ or root-alignment equality is supplied as a premise.
 open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanUnitIdentificationQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanUnitIdentificationCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)

@@ -73,11 +73,6 @@ def coordinateSlotFiberEquiv {k : ℕ} {τ : Fin k → BipartiteShape}
     apply Sigma.ext rfl
     exact heq_of_eq (Fin.ext rfl)
 
-@[simp] theorem coordinateSlotFiberEquiv_val {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) (q : OverlapCoordinate p)
-    (a : CoordinateSlots p q.1 q.2) :
-    ((coordinateSlotFiberEquiv p q) a).val = actualCoordinateSlotEquiv p ⟨q,a⟩ := rfl
-
 noncomputable def overlapWickGlobalPairingEquiv {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) : OverlapWickWitness p ≃
       {P : Wick.Pairing (fun a : FourierSlotOccurrence τ => a.1) //

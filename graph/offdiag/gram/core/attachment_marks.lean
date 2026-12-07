@@ -78,8 +78,6 @@ uniform varying-pattern reconstruction theorem.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-noncomputable local instance coreMarkQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

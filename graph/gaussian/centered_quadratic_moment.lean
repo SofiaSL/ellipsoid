@@ -59,9 +59,6 @@ noncomputable def euclideanRotation (U : Rotation d) :
     rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq]
     simpa only [dotProduct, pow_two] using rotatePoint_dotProduct U x.ofLp x.ofLp
 
-@[simp] theorem euclideanRotation_toLp (U : Rotation d) (x : Fin d  →  ℝ) :
-    euclideanRotation U (WithLp.toLp 2 x) = WithLp.toLp 2 (rotatePoint U x) := rfl
-
 /-- Every Euclidean isometry has an actual orthogonal matrix in the original coordinates. -/
 noncomputable def ofEuclideanIsometry
     (e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d)) : Rotation d :=
@@ -98,9 +95,6 @@ noncomputable def pointRotationMeasurableEquiv (U : Rotation d) :
   ((MeasurableEquiv.toLp 2 (Fin d  →  ℝ)).trans
     (euclideanRotation U).toHomeomorph.toMeasurableEquiv).trans
       (MeasurableEquiv.toLp 2 (Fin d  →  ℝ)).symm
-
-@[simp] theorem pointRotationMeasurableEquiv_apply (U : Rotation d) (x : Fin d  →  ℝ) :
-    pointRotationMeasurableEquiv U x = rotatePoint U x := rfl
 
 theorem measurable_rotatePoint (U : Rotation d) : Measurable (rotatePoint U) :=
   (pointRotationMeasurableEquiv U).measurable
@@ -148,10 +142,6 @@ theorem gaussianPoint_measurePreserving_rotate (U : Rotation d) :
 noncomputable def sampleRotationMeasurableEquiv (U : Rotation d) :
     (Fin m  →  Fin d  →  ℝ) ≃ᵐ (Fin m  →  Fin d  →  ℝ) :=
   MeasurableEquiv.piCongrRight fun _ : Fin m => pointRotationMeasurableEquiv U
-
-@[simp] theorem sampleRotationMeasurableEquiv_apply (U : Rotation d)
-    (v : Fin m  →  Fin d  →  ℝ) :
-    sampleRotationMeasurableEquiv U v = rotateSample U v := rfl
 
 theorem gaussianSample_measurePreserving_rotate (U : Rotation d) :
     MeasurePreserving (rotateSample U) (gaussianSample d m) (gaussianSample d m) :=

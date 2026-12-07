@@ -28,7 +28,6 @@ open EllipsoidFitting.Graph ProperRecursion OriginalEstimatesProof HorizontalMPE
   VerticalLongFiniteCoefficients VerticalLongNormalOccupied CompressedLiftGram
   MPInverse WrapTelescope MPInsertion MPInsertion.GaussianIBP
 
-local notation "T" => (fun d : ℕ => ⌈1280*Real.log (d:ℝ)⌉₊)
 
 noncomputable def derivativeInverseReceiver {d m : ℕ} (H : FramedCombination) (v : Fin m → Fin d → ℝ) : Mat d :=
   offdiagLift v ((offdiagGram v)⁻¹ *ᵥ sourceDerivativeInitialCoordinates H v)

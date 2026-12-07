@@ -30,8 +30,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance allCoreSizeQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance allCoreSizeVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 noncomputable local instance allCoreSizeEdgeFintype
     {A : Type*} [Finite A] (G : SimpleGraph A) : Fintype G.edgeSet := Fintype.ofFinite _
 
@@ -92,8 +90,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance stripPivotQuotientFintype
     {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance stripPivotCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 structure GramCleanLongStripPivot {k : ℕ} (p : GramWickPattern k)
     (C : GramIntrinsicCoreSegmentClass p) where

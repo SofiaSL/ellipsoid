@@ -92,9 +92,6 @@ noncomputable def circleEquiv (l : Fin j→ℕ) (b : Fin j) (n : ℕ) :
   left_inv:=circleBackward_forward l b n
   right_inv:=circleForward_backward l b n
 
-@[simp] theorem circleEquiv_root (l : Fin j→ℕ) (b : Fin j) (n : ℕ) (a : SchurCyclicRoot j) :
-    circleEquiv l b n (Sum.inl (Sum.inr a))=Sum.inr a:=rfl
-
 theorem factorCircle_chart (l : Fin j→ℕ) (b : Fin j) (n : ℕ)
     (f : StationaryGramSource.Factor (EndpointInterior.Retained l b) n) :
     circleEquiv l b n (StationaryGramSource.factorCircle (retainedFactorCircle l b) n f)=
@@ -161,10 +158,6 @@ noncomputable def rowQuotientChartEquiv :
     Quotient (StationaryGramSource.rowSetoid (EndpointInterior.retainedDegree l b)
       (retainedAttachment l b) n P)≃Quotient (rowSetoid (EndpointInterior.rawChart l b n P)):=
   Quotient.congr (rowEquiv l b n) (rowSetoid_chart_iff l b n P)
-
-@[simp] theorem rowQuotientChartEquiv_mk
-    (x : StationaryGramSource.PhysicalRow (RetainedRow l b) n) :
-    rowQuotientChartEquiv l b n P (Quotient.mk _ x)=Quotient.mk _ (rowEquiv l b n x):=rfl
 
 private theorem retainedProjector_le_sector : retainedProjector l b S ≤
     Setoid.comap (fun c=>circleEquiv l b n (Sum.inl c))

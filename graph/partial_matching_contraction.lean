@@ -38,9 +38,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance partner_propagationFintype0 {ι : Type*} [Finite ι] (r : Setoid ι) :
-    Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- Membership in the actual appearance set is witnessed by an occurrence
 of that quotient class in the specified block. -/
 theorem mem_appearanceBlocks_iff {ι : Type*} [Fintype ι] {k : ℕ}

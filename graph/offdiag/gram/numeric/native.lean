@@ -46,16 +46,6 @@ noncomputable def gramActualLabeledAllCoreGlobalNumericEquiv (δ : ℕ) :
   (Equiv.sigmaCongrRight (fun n=>gramActualLabeledAllCoreNumericEquiv δ n)).trans
     (gramNumericAllCoreIndexSigmaEquiv δ)
 
-@[simp] theorem gramActualLabeledAllCoreGlobalNumericEquiv_carrier {δ n : ℕ}
-    (X : GramActualLabeledAllCoreConfiguration δ n) :
-    (gramActualLabeledAllCoreGlobalNumericEquiv δ ⟨n,X⟩).1=
-      (gramActualLabeledAllCoreNumericEquiv δ n X).1 := rfl
-
-@[simp] theorem gramActualLabeledAllCoreGlobalNumericEquiv_state {δ n : ℕ}
-    (X : GramActualLabeledAllCoreConfiguration δ n) :
-    (gramActualLabeledAllCoreGlobalNumericEquiv δ ⟨n,X⟩).2.val=
-      (gramActualLabeledAllCoreNumericEquiv δ n X).2.val := rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

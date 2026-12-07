@@ -279,10 +279,6 @@ noncomputable def pairRotateEquiv (t s : ℝ) (ht : t^2+s^2=1) :
     ((MeasurableEquiv.piCongrRight fun _ : σ=>scalarPairRotateEquiv t s ht).trans
       (MeasurableEquiv.arrowProdEquivProdArrow ℝ ℝ σ))
 
-omit [Fintype σ] in
-@[simp] theorem pairRotateEquiv_apply (t s : ℝ) (ht : t^2+s^2=1)
-    (p : (σ→ℝ)×(σ→ℝ)) : pairRotateEquiv t s ht p=pairRotate t s p := rfl
-
 /-- The two copies retain their original variance and product law. -/
 theorem pairRotate_measurePreserving (ν : NNReal) (t s : ℝ) (ht : t^2+s^2=1) :
     MeasurePreserving (pairRotateEquiv (σ:=σ) t s ht)

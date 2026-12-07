@@ -244,11 +244,6 @@ No path-position, parity or supplied component-cover premise is used.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance internalDartQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance internalDartCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -268,11 +263,6 @@ invariant, not a full original Wick-scheme reconstruction or count.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance segmentStatusQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance segmentStatusCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 def GramIntrinsicCoreDartIsDirty {k : ℕ} (p : GramWickPattern k)
     (d : GramIntrinsicCoreDart p) : Prop :=
@@ -328,11 +318,6 @@ noncomputable def gramIntrinsicSegmentIsDirty {k : ℕ} (p : GramWickPattern k)
   Quotient.lift (GramIntrinsicCoreDartIsDirty p)
     (fun d e h => propext (gramIntrinsicCoreDartIsDirty_reachable_iff p W d e h))
 
-@[simp] theorem gramIntrinsicSegmentIsDirty_at_dart {k : ℕ} (p : GramWickPattern k)
-    (W : GramPatternPairing p) (d : GramIntrinsicCoreDart p) :
-    gramIntrinsicSegmentIsDirty p W (Quotient.mk (gramIntrinsicCoreDartGraph p).reachableSetoid d) ↔
-      GramIntrinsicCoreDartIsDirty p d := Iff.rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -354,11 +339,6 @@ No generalized base regularity or signed scheme-fiber count is asserted.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance segmentPairQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance segmentPairCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -378,8 +358,6 @@ even/odd positions are the two original orientations of one incidence.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance segmentStripQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentStripCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 

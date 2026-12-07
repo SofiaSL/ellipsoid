@@ -20,8 +20,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance localCleanFarCoordinateFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 noncomputable def gramClosedFarCoordinateImage {k n : ℕ} (p : GramWickPattern k)
     (hk : 0< k) (a : Fin k) (hn : n≤ k) : Finset (Quotient p.coordinate) :=
@@ -101,8 +99,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance localBlockFarSampleFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 noncomputable def gramClosedBlockFarSampleImage {k n : ℕ} (p : GramWickPattern k)
     (hk : 0< k) (b : Fin k) (hn : n≤ k) : Finset (Quotient p.sample) :=

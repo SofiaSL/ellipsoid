@@ -111,11 +111,6 @@ def left {k : ℕ} (L : Layout k) : Fin (k+2) :=
 def right {k : ℕ} (L : Layout k) : Fin (k+2) :=
   ⟨L.rightGap.val+1,by have hh:=L.rightGap.isLt;omega⟩
 
-@[simp] theorem old_val {k : ℕ} (L : Layout k) (i : Fin k) :
-    (old L i).val=oldValue L i.val := rfl
-@[simp] theorem left_val {k : ℕ} (L : Layout k) : (left L).val=L.leftGap.val := rfl
-@[simp] theorem right_val {k : ℕ} (L : Layout k) : (right L).val=L.rightGap.val+1 := rfl
-
 theorem old_strictMono {k : ℕ} (L : Layout k) : StrictMono (old L) := by
   intro i j hij
   change oldValue L i.val< oldValue L j.val

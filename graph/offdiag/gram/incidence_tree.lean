@@ -130,9 +130,6 @@ prove it is a tree. No noncrossing or contour premise is supplied.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance incidenceTreeQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- The actual sample/block bipartite graph. -/
 def gramIncidenceGraph {k : ℕ} (p : GramWickPattern k) :
     SimpleGraph (GramBlockVertex p) where
@@ -142,10 +139,6 @@ def gramIncidenceGraph {k : ℕ} (p : GramWickPattern k) :
     | _,_ => False
   symm := ⟨by intro u v h; cases u <;> cases v <;> exact h⟩
   loopless := ⟨by intro u; cases u <;> exact id⟩
-
-@[simp] theorem gramIncidenceGraph_adj {k : ℕ} (p : GramWickPattern k)
-    (S : Quotient p.sample) (b : EllipsoidFitting.Graph.CompressedLiftGram.GramNonTreeEdges p) :
-    (gramIncidenceGraph p).Adj (.inl S) (.inr b) ↔ S∈gramBlockSamples p b := Iff.rfl
 
 /-- Every unoriented graph edge is exactly one literal block/sample incidence. -/
 noncomputable def gramIncidenceEdgeEquiv {k : ℕ} (p : GramWickPattern k) :

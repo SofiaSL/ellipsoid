@@ -29,9 +29,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open GramExtensions
 
-noncomputable local instance gramMassPairingFintype {k : ℕ}
-    (p : GramWickPattern k) : Fintype (GramPatternPairing p) := Fintype.ofFinite _
-
 abbrev GramPatternConfiguration (k : ℕ) := Σ p : GramWickPattern k,GramPatternPairing p
 
 abbrev GramMinimalConfiguration (k : ℕ) :=
@@ -87,21 +84,12 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open InitialWrapHermite OriginalEstimatesProof
 
-noncomputable local instance gramCoalescenceQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 abbrev GramCoordinateClassLabels {k : ℕ} (p : GramWickPattern k) (d : ℕ) :=
   {c : Quotient p.coordinate → Fin d //
     ∀e,c (Quotient.mk p.coordinate (e,0))≠c (Quotient.mk p.coordinate (e,1))}
 
 abbrev GramMinimalClassLabels {k : ℕ} (p : GramWickPattern k) (d m : ℕ) :=
   (Quotient p.sample → Fin m) × GramCoordinateClassLabels p d
-
-noncomputable instance gramCoordinateClassLabelsFintype {k : ℕ}
-    (p : GramWickPattern k) (d : ℕ) : Fintype (GramCoordinateClassLabels p d) := Fintype.ofFinite _
-
-noncomputable instance gramMinimalClassLabelsFintype {k : ℕ}
-    (p : GramWickPattern k) (d m : ℕ) : Fintype (GramMinimalClassLabels p d m) := Fintype.ofFinite _
 
 def gramClassLabelsToLabeling {k d m : ℕ} {p : GramWickPattern k}
     (L : GramMinimalClassLabels p d m) : GramWickLabeling k d m where
@@ -139,12 +127,6 @@ abbrev GramLabeledConfiguration (k d m : ℕ) :=
 
 abbrev GramMinimalLabeledConfiguration (k d m : ℕ) :=
   Σ C : GramMinimalConfiguration k,GramMinimalClassLabels C.1 d m
-
-noncomputable instance gramLabeledConfigurationFintype (k d m : ℕ) :
-    Fintype (GramLabeledConfiguration k d m) := Fintype.ofFinite _
-
-noncomputable instance gramMinimalLabeledConfigurationFintype (k d m : ℕ) :
-    Fintype (GramMinimalLabeledConfiguration k d m) := Fintype.ofFinite _
 
 def gramLabeledConfigurationData {k d m : ℕ} (A : GramLabeledConfiguration k d m) :
     GramWickLabeling k d m × GramRawPairing k := ⟨A.1,A.2.val⟩

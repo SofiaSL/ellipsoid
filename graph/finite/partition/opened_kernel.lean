@@ -127,10 +127,6 @@ noncomputable def classCoordinates {k : ℕ} (r : Setoid (Fin k)) :
     ((classSet r C).orderIsoOfFin rfl).toEquiv.trans (classMemberEquiv r C))).trans
       (Equiv.sigmaFiberEquiv (Quotient.mk r))
 
-@[simp] theorem classCoordinates_apply {k : ℕ} (r : Setoid (Fin k)) (C : Quotient r)
-    (i : Fin (classSet r C).card) :
-    classCoordinates r ⟨C,i⟩=(classSet r C).orderEmbOfFin rfl i := rfl
-
 @[simp] theorem classCoordinates_class {k : ℕ} (r : Setoid (Fin k)) (C : Quotient r)
     (i : Fin (classSet r C).card) : Quotient.mk r (classCoordinates r ⟨C,i⟩)=C :=
   (mem_classSet r C _).mp ((classSet r C).orderEmbOfFin_mem rfl i)

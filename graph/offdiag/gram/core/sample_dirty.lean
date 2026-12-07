@@ -210,11 +210,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance corePropagationQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance corePropagationVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 /-- One actual incident dirty block supplies the original first endpoint. -/
 theorem gramIntrinsicCoreSample_incident_dirty_endpoint_fiber {k : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p) (v : GramIntrinsicCoreVertex p) (S : Quotient p.sample)

@@ -75,9 +75,6 @@ open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical
 variable {I : Type*} [Fintype I]
 
-noncomputable local instance schurDeficitQuotientFintype {α : Type*} [Finite α]
-    (r : Setoid α) : Fintype (Quotient r):=Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical
 
 end

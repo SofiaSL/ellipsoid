@@ -28,9 +28,6 @@ open InitialWrapHermite
 open SchurSourcePhysical.Stationary (setLength)
 variable {j d m : ℕ}
 
-noncomputable local instance partialProtectedMassWordFintype
-    (S R : Finset (Fin j)) (L : Fin j→ℕ) :
-    Fintype (PartialProtectedEndpointWord (d:=d) (m:=m) S R L) := Fintype.ofFinite _
 noncomputable local instance partialProtectedMassRawFintype (L : Fin j→ℕ) :
     Fintype (SchurEndpointRawPairing L) := Fintype.ofFinite _
 

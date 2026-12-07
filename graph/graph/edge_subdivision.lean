@@ -616,9 +616,6 @@ def graphEdgeSubdivision3OldProtection {A : Type*} (P : A → Prop) : A ⊕ Fin 
   | .inl v => P v
   | .inr _ => False
 
-@[simp] theorem graphEdgeSubdivision3OldProtection_old {A : Type*} (P : A → Prop) (v : A) :
-    graphEdgeSubdivision3OldProtection P (.inl v) ↔ P v := Iff.rfl
-
 /-- Every old vertex has exactly its old bridge-cut hull status. -/
 theorem graphEdgeSubdivision3_hull_old_iff {A : Type*} (H : SimpleGraph A) {a b : A}
     (hab : H.Adj a b) (P : A → Prop) (v : A) :

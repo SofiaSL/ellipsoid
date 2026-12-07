@@ -60,7 +60,6 @@ theorem two_mul_columnCount_le {K : ℕ} (P : RawPairing K) :
 abbrev NumericPairing {K d : ℕ} (c : Fin K → Fin d) :=
   {P : RawPairing K // ∀ z : Slot K, c (P.val z).1=c z.1}
 abbrev Configuration (K d : ℕ) := Σ c : Fin K → Fin d, NumericPairing c
-noncomputable instance configurationFintype (K d : ℕ) : Fintype (Configuration K d) := Fintype.ofFinite _
 
 noncomputable def generatedLabels {K d : ℕ} (c : Fin K → Fin d) (W : NumericPairing c) :
     Quotient (columnSetoid W.val) → Fin d := by

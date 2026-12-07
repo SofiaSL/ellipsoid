@@ -168,14 +168,6 @@ noncomputable def gramNumericLabeledRerootEquiv {n N : ℕ} (i j : Fin N) :
   left_inv X:=Subtype.ext (gramNumericLabeledNormalize_roundtrip X.val i j X.property)
   right_inv Y:=Subtype.ext (gramNumericLabeledNormalize_roundtrip Y.val j i Y.property)
 
-@[simp] theorem gramNumericLabeledRerootEquiv_apply {n N : ℕ} (i j : Fin N)
-    (X : GramNumericLabeledLastRootConfiguration n N i) :
-    gramNumericLabeledRerootEquiv i j X=gramNumericLabeledNormalize X.val j:=rfl
-
-@[simp] theorem gramNumericLabeledRerootEquiv_symm_apply {n N : ℕ} (i j : Fin N)
-    (X : GramNumericLabeledLastRootConfiguration n N j) :
-    (gramNumericLabeledRerootEquiv i j).symm X=gramNumericLabeledNormalize X.val i:=rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

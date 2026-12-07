@@ -233,9 +233,6 @@ of independent literal Bool choices is exactly vertices minus cycles.
 open scoped Classical
 namespace EllipsoidFitting.Graph.FinitePermutationCycles
 
-noncomputable local instance boolPotentialQuotientFintype {k : ℕ}
-    (P : Equiv.Perm (Fin k)) : Fintype (Quotient (orbitSetoid P)) := Fintype.ofFinite _
-
 noncomputable def IsOrbitRoot {k : ℕ} (P : Equiv.Perm (Fin k)) (i : Fin k) : Prop :=
   i=Quotient.out (Quotient.mk (orbitSetoid P) i)
 

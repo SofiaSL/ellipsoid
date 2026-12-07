@@ -109,14 +109,6 @@ noncomputable def gramLinearLeadingSlotEquiv {L t : ℕ} (p : Fin (L+1)) :
     (gramFreshFactorSlotEquiv t).symm).trans
       ((gramFactorEquiv (t:=t) p).trans (gramFreshFactorSlotEquiv (L+t)))
 
-@[simp] theorem gramLinearLeadingSlotEquiv_old_factor {L t : ℕ} (p : Fin (L+1))
-    (x : GramWickSlot L) :
-    (gramLinearLeadingSlotEquiv (t:=t) p (Sum.inl x)).1=(oldEdge (t:=t) p x.1.1,x.1.2) := rfl
-
-@[simp] theorem gramLinearLeadingSlotEquiv_new_factor {L t : ℕ} (p : Fin (L+1))
-    (x : GramWickSlot t) :
-    (gramLinearLeadingSlotEquiv (t:=t) p (Sum.inr x)).1=(newEdge (t:=t) p x.1.1,x.1.2) := rfl
-
 theorem gramMinimalConfigurationLengthEquiv_raw {L q : ℕ} (h : L=q)
     (Q : GramMinimalConfiguration L) :
     gramMinimalConfigurationRaw (gramMinimalConfigurationLengthEquiv h Q)=

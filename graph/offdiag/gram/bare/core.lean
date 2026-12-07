@@ -162,9 +162,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance bareTurnQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- A literal loop already exhausts a connected two-regular clean block's
 incidence at its sample. Connectivity forces every active sample to be it. -/
 theorem gramIntrinsicCleanBlock_loop_active_singleton {k : ℕ} (p : GramWickPattern k)
@@ -298,8 +295,6 @@ open OriginalEstimatesProof
 
 noncomputable local instance bareCardQuotientFintype
     {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance bareCardCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- The actual sample fibers partition the original k cyclic positions. -/
 theorem gramBareCore_twice_sample_card {k : ℕ} (p : GramWickPattern k)

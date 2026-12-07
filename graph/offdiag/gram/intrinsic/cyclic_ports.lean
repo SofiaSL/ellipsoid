@@ -271,9 +271,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance intrinsicCyclicQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 theorem gramSupportConnected_cyclic_pushforward {k : ℕ} (p : GramWickPattern k)
     (e : Equiv.Perm (Fin k)) (he : ∀ i,e (nextIndex i)=nextIndex (e i))
     (F G : Finset (Fin k)) (hF : ∀ i,i∈F ↔ e i∈G)
@@ -408,9 +405,6 @@ retains every literal incidence and requires no discovery-tree choices.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance intrinsicGraphCyclicQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 theorem gramIntrinsicCoveredEdges_cyclic_mem {k : ℕ} (p : GramWickPattern k)
     (e : Equiv.Perm (Fin k)) (he : ∀ i,e (nextIndex i)=nextIndex (e i)) (i : Fin k) :
@@ -584,8 +578,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance cyclicAttachmentQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance cyclicAttachmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -673,11 +665,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance cyclicCorePortQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cyclicCorePortVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 def gramSampleEndpointCyclicEquiv {k : ℕ} (e : Equiv.Perm (Fin k)) :
     Equiv.Perm (GramSampleEndpoint k) := Equiv.prodCongr e (Equiv.refl (Fin 2))

@@ -60,11 +60,6 @@ No cyclic address, label permutation or original raw oracle is stored.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance numericCleanWriterQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance numericCleanWriterCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -83,11 +78,6 @@ being short whenever an actual tag is present.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance stripFrontierQuotientFintype
-    {T : Type*} [Finite T] (s : Setoid T) : Fintype (Quotient s) := Fintype.ofFinite _
-noncomputable local instance stripFrontierCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 theorem gramNumericLabeledRepresentative_segment {n N : ℕ}
     (X : GramNumericLabeledConfiguration n N) (i : Fin N) :

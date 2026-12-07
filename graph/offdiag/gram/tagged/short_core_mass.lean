@@ -144,11 +144,6 @@ extensionality avoids equating dependent quotient casts by assumption.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance taggedExtQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance taggedExtCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 def gramIntrinsicDamagedVertexKind {k : ℕ} {p : GramWickPattern k}
     (v : GramIntrinsicDamagedVertex p) : Bool :=
   match v with | .inl _ => false | .inr _ => true

@@ -169,16 +169,6 @@ def gramOrderedLeadingRetainedEndpoint {k n : ℕ} (hk : 0< k) (hn : n≤ k)
     (gramLocalCyclicEndpoint hk
       (gramChronologicalEdgeAt hk (gramOrderedLeadingStart hk hn hn0 hq i) n) (Nat.sub_le k n))
 
-@[simp] theorem gramOrderedLeadingRetainedEndpoint_source {k n : ℕ} (hk : 0< k)
-    (hn : n≤ k) (hn0 : 0< n) (hq : 0< k-n) (i j : Fin (k-n)) :
-    gramOrderedLeadingRetainedEndpoint hk hn hn0 hq i (j,0)=
-      (gramOrderedLeadingRetainedEdge hk hn hn0 hq i j,0) := rfl
-
-@[simp] theorem gramOrderedLeadingRetainedEndpoint_side {k n : ℕ} (hk : 0< k)
-    (hn : n≤ k) (hn0 : 0< n) (hq : 0< k-n) (i : Fin (k-n))
-    (x : GramSampleEndpoint (k-n)) :
-    (gramOrderedLeadingRetainedEndpoint hk hn hn0 hq i x).2=x.2 := rfl
-
 noncomputable def gramOrderedLeadingCoreMarkTransport {k n : ℕ} (hk : 0< k)
     (hn : n≤ k) (hn0 : 0< n) (hq : 0< k-n) (i : Fin (k-n))
     (P : GramZeroDefectSlice n) (Q : GramMinimalConfiguration (k-n)) :

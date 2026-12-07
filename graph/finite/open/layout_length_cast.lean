@@ -98,8 +98,6 @@ theorem edge_injective {n : ℕ} (L : Layout n) : Function.Injective (edge L) :=
 noncomputable def edgeEquiv {n : ℕ} (L : Layout n) : Fin n⊕Fin 2≃Fin (n+2) :=
   Equiv.ofBijective (edge L) ((Fintype.bijective_iff_injective_and_card _).mpr
     ⟨edge_injective L,by simp⟩)
-@[simp] theorem edgeEquiv_old {n : ℕ} (L : Layout n) (e : Fin n) :
-    edgeEquiv L (.inl e)=old L e := rfl
 @[simp] theorem edgeEquiv_left {n : ℕ} (L : Layout n) : edgeEquiv L (.inr (0 : Fin 2))=left L := rfl
 @[simp] theorem edgeEquiv_right {n : ℕ} (L : Layout n) : edgeEquiv L (.inr (1 : Fin 2))=right L := rfl
 

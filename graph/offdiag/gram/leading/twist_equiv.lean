@@ -38,9 +38,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open FiniteNoncrossing
 
-noncomputable local instance leadingSampleQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- This harmless reference pattern fixes only the sample relation; actual
 coordinate patterns and raw pairings remain in the realized slice. -/
 def gramSampleReference {k : ℕ} (r : Setoid (Fin k)) : GramWickPattern k where
@@ -68,9 +65,6 @@ leading scale. The resulting exponential base is the MP upper edge.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance leadingMassQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -129,8 +123,6 @@ abbrev GramZeroDefectSlice (k : ℕ) :=
 
 noncomputable instance gramZeroDefectSliceFintype (k : ℕ) :
     Fintype (GramZeroDefectSlice k) := Fintype.ofFinite _
-
-noncomputable local instance leadingFiberNCFintype (k : ℕ) : Fintype (NCPart k) := Fintype.ofFinite _
 
 /-- The sample kernel is the actual one, and its noncrossing proof is
 provided by the zero-defect Gram incidence tree. -/
@@ -239,8 +231,6 @@ open Polynomial
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open FiniteNoncrossing MPInverse
-
-noncomputable local instance leadingMomentNCFintype (k : ℕ) : Fintype (NCPart k) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

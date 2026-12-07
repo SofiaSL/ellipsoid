@@ -118,7 +118,6 @@ open EllipsoidFitting.Graph ProperRecursion OriginalEstimatesProof HorizontalMPE
   InitialRootedWick.SourcePins HorizontalSpaceSupport VerticalLongNormalOccupied MPInsertion.GaussianIBP
   RemainingScaffold.VerticalLong.SingleHitDefect FreshBoundaryCovariance RemainingScaffold.RadialCoefficientTransfer
 
-local notation "T" => (fun d : ℕ => ⌈1280*Real.log (d:ℝ)⌉₊)
 
 noncomputable def signedCreatedField {d m : ℕ} (H : FramedCombination) (v : Fin m → Fin d → ℝ) (L : ℕ) : Mat d :=
   evalPolyMatrix (fun rc=>v rc.1 rc.2) (jointCreatedOperator (-finiteSignedActualStemPolynomial H L))

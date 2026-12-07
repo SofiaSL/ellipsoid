@@ -16,9 +16,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance restrictedCoordinateQuotientFintype
-    {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def gramNonTreeCoordinateProjection {k : ℕ} (p : GramWickPattern k) :
     GramNonTreeCoordinateOccurrence p → Quotient p.coordinate :=
   fun a => Quotient.mk p.coordinate a.val

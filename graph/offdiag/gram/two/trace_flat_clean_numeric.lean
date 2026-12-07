@@ -333,12 +333,6 @@ theorem cleanStream_A (X : State N) :
   relation_A ((cleanStripSystem (r:=sourceDegree) (α:=sourceAttachment) (N:=N)).encodeEquiv_relation X)
 
 section ActualFiniteProfile
-noncomputable local instance numericStream78FixedStateFintype (l : Fin 2  →  ℕ) :
-    Fintype {X : State N // X.length = l} := Fintype.ofFinite _
-noncomputable local instance numericStream78ProfileCodeFintype (l : Fin 2  →  ℕ) :
-    Fintype {c : StreamCode N // cleanStreamProfile c = l} := Fintype.ofFinite _
-noncomputable local instance numericStream78ProperFintype (X : State N) (d m : ℕ) :
-    Fintype (Numeric X d m) := Fintype.ofFinite _
 
 end ActualFiniteProfile
 

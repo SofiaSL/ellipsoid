@@ -14,11 +14,6 @@ No segment enumeration or contraction address is supplied as metadata.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance labeledSegmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p):=Fintype.ofFinite _
-noncomputable local instance labeledSegmentQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r):=Fintype.ofFinite _
-
 section FiniteLabels
 variable {T U C D : Type*} {N : ℕ}
 

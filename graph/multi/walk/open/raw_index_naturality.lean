@@ -327,13 +327,11 @@ variable (r : F→ℕ) (α : F→ Attachment R I) (l k : I→ℕ) (b : I)
   (hrows₂ : NoSingletonRows r α (setLength k b n) (rawPairingEquiv r k b n S₂))
 local notation "PL" => rawPairingEquiv r l b n S₁
 local notation "PK" => rawPairingEquiv r k b n S₂
-local notation "QL" => rawInsert r l b (FiniteOpenDoubleGap.Boundary.layout B) (FiniteOpenDoubleGap.Boundary.side B) π PL
 local notation "QK" => rawInsert r k b (FiniteOpenDoubleGap.Boundary.layout B) (FiniteOpenDoubleGap.Boundary.side B) π PK
 local notation "EL" => cleanEdgeCarrierEquiv r l b (FiniteOpenDoubleGap.Boundary.layout B) (FiniteOpenDoubleGap.Boundary.side B) π PL
 local notation "EK" => cleanEdgeCarrierEquiv r k b (FiniteOpenDoubleGap.Boundary.layout B) (FiniteOpenDoubleGap.Boundary.side B) π PK
 local notation "TL" => referenceCleanEquiv r hlow hr
 local notation "hR" => rawInsert_reference_normalized r l k b (FiniteOpenDoubleGap.Boundary.layout B) hlow hup (FiniteOpenDoubleGap.Boundary.side B) π PL PK hr
-local notation "TU" => referenceCleanEquiv r hup hR
 local notation "LL" => cleanPendantRunLabelsEquiv r α l b B π S₁ hP₁ anchor₁ ha₁ hs₁ hrows₁
 local notation "LK" => cleanPendantRunLabelsEquiv r α k b B π S₂ hP₂ anchor₂ ha₂ hs₂ hrows₂
 local notation "CK" => cleanPendantStrandEquiv r α k b B π S₂ hP₂ anchor₂ ha₂ hs₂ hrows₂

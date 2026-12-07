@@ -29,9 +29,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance exceptional_classesFintype0 {ι : Type*} [Finite ι] (r : Setoid ι) :
-    Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- Actual occurrences strictly between the endpoint blocks of their class. -/
 noncomputable def middleOccurrences {ι : Type*} [Fintype ι] {k : ℕ}
     (r : Setoid ι) (block : ι → Fin k) : Finset ι :=
@@ -58,9 +55,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance exceptional_occurrencesFintype0 {ι : Type*} [Finite ι] (r : Setoid ι) :
-    Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 
 end
@@ -80,9 +74,6 @@ a nonzero encoded overlap of this kind has at most two blocks.
 open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
-
-noncomputable local instance exceptional_zeroFintype0 {ι : Type*} [Finite ι] (r : Setoid ι) :
-    Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 

@@ -124,11 +124,6 @@ the proved native input equivalence, without a carrier cutoff.
 
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable instance gramNumericAllCoreInputFintype (δ n : ℕ) :
-    Fintype (GramNumericAllCoreInput δ n) :=
-  Fintype.ofEquiv (GramActualLabeledAllCoreConfiguration δ n)
-    (gramActualLabeledAllCoreNumericEquiv δ n)
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

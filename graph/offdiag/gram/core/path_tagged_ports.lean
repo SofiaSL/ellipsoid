@@ -12,11 +12,6 @@ literal original endpoints and genuine actual core membership.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance stretchTagQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance stretchTagCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {k : ℕ} (p : GramWickPattern k) (W : GramPatternPairing p)
 variable (B : GramIntrinsicCleanBlocks (gramMinimalPattern W))
@@ -172,11 +167,6 @@ noncomputable def gramCorePathTaggedPortEquiv :
     gramIntrinsicTaggedCorePort_original (gramCorePathTaggedPortEquiv p W B S A π hBc hSc z)=
       gramCorePathPortImage p W B S A π (gramIntrinsicTaggedCorePort_attachment z).val
         (gramIntrinsicTaggedCorePort_original z) := rfl
-
-@[simp] theorem gramCorePathTaggedPortEquiv_attachment
-    (z : GramIntrinsicTaggedCorePort (gramMinimalPattern W)) :
-    gramIntrinsicTaggedCorePort_attachment (gramCorePathTaggedPortEquiv p W B S A π hBc hSc z)=
-      gramCorePathCoreGraphIso p W B S A π hBc hSc (.inl (gramIntrinsicTaggedCorePort_attachment z)) := rfl
 
 @[simp] theorem gramCorePathTaggedPortEquiv_side
     (z : GramIntrinsicTaggedCorePort (gramMinimalPattern W)) :

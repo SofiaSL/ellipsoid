@@ -31,10 +31,6 @@ namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
 open Quantitative
 
-noncomputable local instance exceptionalWickDegreeSquareFintype {k : ℕ}
-    {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.square) := Fintype.ofFinite _
-
 noncomputable local instance exceptionalWickDegreeCircleFintype {k : ℕ}
     {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
     Fintype (Quotient p.circle) := Fintype.ofFinite _
@@ -107,14 +103,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
 open Quantitative
-
-noncomputable local instance exceptionalSquareExcessSquareFintype {k : ℕ}
-    {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.square) := Fintype.ofFinite _
-
-noncomputable local instance exceptionalSquareExcessCircleFintype {k : ℕ}
-    {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.circle) := Fintype.ofFinite _
 
 theorem exceptionalExcess_middle_occurrence_card {k : ℕ}
     {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :

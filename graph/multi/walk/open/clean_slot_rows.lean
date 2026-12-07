@@ -112,10 +112,6 @@ theorem retainedNeighborBoundary_layout (ha : Function.Injective a) :
     (retainedNeighborEndpoint_adjacent l b L a side hn)
 
 omit [Fintype I] in
-@[simp] theorem retainedNeighborBoundary_side (ha : Function.Injective a) (j : Fin 2) :
-    (retainedNeighborBoundary l b L a side hn ha).side j=side j:=rfl
-
-omit [Fintype I] in
 theorem retainedNeighborBoundary_edge (ha : Function.Injective a) (j : Fin 2) :
     a j=(Sigma.mk b (Fin.cast (setLength_same l b n).symm
       ((retainedNeighborBoundary l b L a side hn ha).endpoint j).1)):=

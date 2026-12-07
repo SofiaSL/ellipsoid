@@ -12,8 +12,6 @@ is used in this equivalence.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-noncomputable local instance cleanColorQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 /-- This is the actual induced dirty coloring condition, on every original
 edge whose two coordinate classes lie in the dirty domain. -/

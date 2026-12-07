@@ -48,9 +48,6 @@ noncomputable def swapConjugate (P : PlainMatching α) (a b : α) : PlainMatchin
     have hh := congrArg S h
     simpa only [S,Equiv.swap_apply_self,id_eq] using hh
 
-@[simp] theorem swapConjugate_apply (P : PlainMatching α) (a b x : α) :
-    (swapConjugate P a b).val x=Equiv.swap a b (P.val (Equiv.swap a b x)) := rfl
-
 /-- The actual original partner chooses the sole conjugating swap. -/
 noncomputable def isolatePair (P : PlainMatching α) (x y : α) : PlainMatching α :=
   swapConjugate P y (P.val x)

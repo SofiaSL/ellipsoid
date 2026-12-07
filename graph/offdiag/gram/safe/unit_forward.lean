@@ -26,9 +26,6 @@ subdivision, with no old-core or full-core-normalization hypothesis.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance safeGraphQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -51,8 +48,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance safeCoreQuotientFintype
     {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance safeCoreVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 namespace GramSafePatternEq
 variable {k : ℕ} {p q : GramWickPattern k}

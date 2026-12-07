@@ -222,12 +222,6 @@ noncomputable def endpointUnboundedRecoveryEncode (l : Fin j → ℕ)
         (faultClosureWord A.val,
           ((h2PrefixFromFault A.val).2, record (h2FinalRun A.val)))))⟩
 
-/-- The source record's mask is literally its actual large-PT row image. -/
-@[simp] theorem endpointUnboundedRecoveryEncode_mask (l : Fin j → ℕ)
-    (S : Finset (Fin j)) (d m t : ℕ)
-    (A : EndpointReducedNumericalFamily l S d m t) :
-    (endpointUnboundedRecoveryEncode l S d m t A).1 = faultRows l A.val := rfl
-
 /-- A true encoded mask membership evaluates the padded view at the
 original mate, with no dependent Sigma transport data. -/
 theorem endpointUnboundedRecoveryEncode_mateView (l : Fin j → ℕ)

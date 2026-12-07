@@ -111,9 +111,6 @@ theorem schurRandomTraceCenter_strict_bias_tail_le_variance (p : ℝ[X])
   change t + |schurRandomTraceMean d m p - β| < |schurRandomTraceCenter v p - β| at hv
   exact hv.le
 
-noncomputable local instance randomTraceChebyshevClosedLabelsFintype (k d m : ℕ) :
-    Fintype (OrdinaryCenteredTrace.ClosedLabels k d m) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

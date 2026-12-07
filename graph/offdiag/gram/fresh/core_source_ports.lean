@@ -204,11 +204,6 @@ the literal inverse insertion, with no supplied stability premise.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshSingletonErasureQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance freshSingletonErasureCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+2)) (W : GramPatternPairing p)
 variable (hsingle : ∀j,p.sample.r (Fin.last (n+1)) j → j=Fin.last (n+1))
@@ -274,9 +269,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 abbrev GramLastSingletonConfigurations (n : ℕ) :=
   {A : GramMinimalConfiguration (n+2) //
     ∀j,A.1.sample.r (Fin.last (n+1)) j → j=Fin.last (n+1)}
-
-noncomputable instance gramLastSingletonConfigurationsFintype (n : ℕ) :
-    Fintype (GramLastSingletonConfigurations n) := Fintype.ofFinite _
 
 theorem gramFreshInsertedPattern_last_singleton {n : ℕ}
     (p : GramWickPattern (n+1)) (W : GramPatternPairing p) (π : Equiv.Perm (Fin 2)) :
@@ -366,11 +358,6 @@ section
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance freshSingletonTaggedQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance freshSingletonTaggedCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 theorem original_port_cast_equiv {k : ℕ} {A : Type*} {p q : GramWickPattern k}
     (h : p=q) (e : A≃GramIntrinsicTaggedCorePort p) (z : A) :

@@ -85,9 +85,6 @@ noncomputable def gramCorePathOldBlock
   ⟨D.val.map (gramCorePathCoordinateClass p W B S A π),
     (gramCorePathIntrinsicCleanBlock_iff p W B S A π D.val).mpr D.property⟩
 
-@[simp] theorem gramCorePathOldBlock_val (D : GramIntrinsicCleanBlocks (gramMinimalPattern W)) :
-    (gramCorePathOldBlock p W B S A π D).val=D.val.map (gramCorePathCoordinateClass p W B S A π) := rfl
-
 noncomputable def gramCorePathNewBlock :
     GramIntrinsicCleanBlocks (gramCorePathInsertedPattern p W B S A π) := by
   refine ⟨Finset.univ.map (gramCorePathNewCoordinateClass p W B S A π),?_,?_⟩
@@ -101,10 +98,6 @@ noncomputable def gramCorePathNewBlock :
     · intro C hC
       obtain ⟨v,_,rfl⟩ := Finset.mem_map.mp hC
       rw [gramCorePathNewCoordinate_support,gramCorePathNewCoordinate_support]
-
-@[simp] theorem gramCorePathNewBlock_val :
-    (gramCorePathNewBlock p W B S A π).val=
-      Finset.univ.map (gramCorePathNewCoordinateClass p W B S A π) := rfl
 
 theorem gramCorePathOldBlock_edges (D : GramIntrinsicCleanBlocks (gramMinimalPattern W)) :
     gramIntrinsicCleanBlockEdges (gramCorePathInsertedPattern p W B S A π)
@@ -427,16 +420,6 @@ noncomputable def gramCorePathVertexEquiv :
     · exact ⟨.inl u,rfl⟩
     · exact ⟨.inr 0,rfl⟩
     · exact ⟨.inr 1,rfl⟩
-
-@[simp] theorem gramCorePathVertexEquiv_old
-    (v : GramIntrinsicDamagedVertex (gramMinimalPattern W)) :
-    gramCorePathVertexEquiv p W B S A π (.inl v)=gramCorePathDamagedVertexMap p W B S A π v := rfl
-
-@[simp] theorem gramCorePathVertexEquiv_zero :
-    gramCorePathVertexEquiv p W B S A π (.inr 0)=.inl (gramCorePathNewSampleClass p W B S A π) := rfl
-
-@[simp] theorem gramCorePathVertexEquiv_one :
-    gramCorePathVertexEquiv p W B S A π (.inr 1)=.inr (.inl (gramCorePathNewBlock p W B S A π)) := rfl
 
 end
 end EllipsoidFitting.Graph.CompressedLiftGram

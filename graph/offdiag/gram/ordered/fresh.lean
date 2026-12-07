@@ -87,14 +87,6 @@ noncomputable def gramOrderedFreshInsert {n : ℕ} (i : Fin (n+1))
     (finCycle (gramOrderedFreshParentStart i)).symm
     (gramReindex_symm_next _ (finCycle_nextIndex (gramOrderedFreshParentStart i)))
 
-@[simp] theorem gramOrderedFreshInsert_raw {n : ℕ} (i : Fin (n+1))
-    (π : Equiv.Perm (Fin 2)) (Q : GramMinimalConfiguration (n+1)) :
-    gramMinimalConfigurationRaw (gramOrderedFreshInsert i π Q) =
-      gramRawPairingReindex
-        (gramFreshInsert n π (gramRawPairingReindex (gramMinimalConfigurationRaw Q)
-          (finCycle (gramOrderedFreshOldStart i))))
-        (finCycle (gramOrderedFreshParentStart i)).symm := rfl
-
 theorem gramOrderedFreshInsert_deficit {n : ℕ} (i : Fin (n+1))
     (π : Equiv.Perm (Fin 2)) (Q : GramMinimalConfiguration (n+1)) :
     gramDimensionDeficit (gramOrderedFreshInsert i π Q).1=gramDimensionDeficit Q.1 := by

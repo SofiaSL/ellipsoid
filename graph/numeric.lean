@@ -37,16 +37,6 @@ noncomputable def numericRootedLabelFiberEquiv {N : ℕ} {T U : Type*}
     rw [←hz]
     exact E.injective.eq_iff.symm)
 
-@[simp] theorem numericRootedLabelFiberEquiv_apply {N : ℕ} {T U : Type*}
-    (i : Fin N) (z : T) (w : U) (E : T≃U) (hz : E z=w)
-    (e : NumericRootedLabels T i z) (j : Fin N) :
-    (numericRootedLabelFiberEquiv i z w E hz e).val j=E (e.val j):=rfl
-
-@[simp] theorem numericRootedLabelFiberEquiv_symm_apply {N : ℕ} {T U : Type*}
-    (i : Fin N) (z : T) (w : U) (E : T≃U) (hz : E z=w)
-    (e : NumericRootedLabels U i w) (j : Fin N) :
-    ((numericRootedLabelFiberEquiv i z w E hz).symm e).val j=E.symm (e.val j):=rfl
-
 noncomputable def numericRootedLabelSigmaEquiv {N : ℕ} {A B : Type*}
     (i : Fin N) (f : A≃B) (T : A→ Type*) (U : B→ Type*)
     (z : ∀a,T a) (w : ∀b,U b) (E : ∀a,T a≃U (f a))
@@ -54,20 +44,6 @@ noncomputable def numericRootedLabelSigmaEquiv {N : ℕ} {A B : Type*}
     (Σa : A,NumericRootedLabels (T a) i (z a)) ≃
       (Σb : B,NumericRootedLabels (U b) i (w b)):=
   Equiv.sigmaCongr f (fun a=>numericRootedLabelFiberEquiv i (z a) (w (f a)) (E a) (hz a))
-
-@[simp] theorem numericRootedLabelSigmaEquiv_fst {N : ℕ} {A B : Type*}
-    (i : Fin N) (f : A≃B) (T : A→ Type*) (U : B→ Type*)
-    (z : ∀a,T a) (w : ∀b,U b) (E : ∀a,T a≃U (f a))
-    (hz : ∀a,E a (z a)=w (f a))
-    (a : Σa : A,NumericRootedLabels (T a) i (z a)) :
-    (numericRootedLabelSigmaEquiv i f T U z w E hz a).1=f a.1:=rfl
-
-@[simp] theorem numericRootedLabelSigmaEquiv_label {N : ℕ} {A B : Type*}
-    (i : Fin N) (f : A≃B) (T : A→ Type*) (U : B→ Type*)
-    (z : ∀a,T a) (w : ∀b,U b) (E : ∀a,T a≃U (f a))
-    (hz : ∀a,E a (z a)=w (f a))
-    (a : Σa : A,NumericRootedLabels (T a) i (z a)) (j : Fin N) :
-    (numericRootedLabelSigmaEquiv i f T U z w E hz a).2.val j=E a.1 (a.2.val j):=rfl
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

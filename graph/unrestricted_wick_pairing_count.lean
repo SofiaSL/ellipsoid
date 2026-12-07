@@ -70,8 +70,6 @@ namespace EllipsoidFitting.Graph.Wick
 def unrestrictedPairingCount (n : ℕ) : ℕ :=
   Nat.doubleFactorial (2 * n - 1)
 
-@[simp] theorem unrestrictedPairingCount_zero : unrestrictedPairingCount 0 = 1 := rfl
-
 theorem unrestrictedPairingCount_succ (n : ℕ) :
     unrestrictedPairingCount (n + 1) = (2*n+1)*unrestrictedPairingCount n := by
   unfold unrestrictedPairingCount

@@ -65,14 +65,6 @@ noncomputable def circleEquiv {K : ℕ} (ts : Fin K → Quantitative.DerivationT
   (Equiv.sigmaCongrRight (fun i => (mirrorIso ts i).circle)).trans
     (reindexCircleOccurrence (CorePhysical.Shapes ts) Fin.revPerm)
 
-@[simp] theorem squareEquiv_apply {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (i : Fin K) (a : Fin (CorePhysical.Shapes (reverseTrees ts) i).squares) :
-    squareEquiv ts ⟨i,a⟩=⟨i.rev,(mirrorIso ts i).square a⟩ := rfl
-
-@[simp] theorem circleEquiv_apply {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (i : Fin K) (a : Fin (CorePhysical.Shapes (reverseTrees ts) i).circles) :
-    circleEquiv ts ⟨i,a⟩=⟨i.rev,(mirrorIso ts i).circle a⟩ := rfl
-
 theorem nextIndex_rev_nextIndex {K : ℕ} (i : Fin K) :
     nextIndex (nextIndex i).rev=i.rev := by
   apply Fin.ext
@@ -116,16 +108,6 @@ noncomputable def circleClassEquiv {K : ℕ} (ts : Fin K → Quantitative.Deriva
     Quotient (reflected ts p).circle ≃ Quotient p.circle :=
   Quotient.congr (circleEquiv ts) (fun _ _ => Iff.rfl)
 
-@[simp] theorem squareClassEquiv_mk {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (p : TraceOverlapPattern (CorePhysical.Shapes ts)) (a : SquareOccurrence (CorePhysical.Shapes (reverseTrees ts))) :
-    squareClassEquiv ts p (Quotient.mk (reflected ts p).square a)=
-      Quotient.mk p.square (squareEquiv ts a) := rfl
-
-@[simp] theorem circleClassEquiv_mk {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (p : TraceOverlapPattern (CorePhysical.Shapes ts)) (a : CircleOccurrence (CorePhysical.Shapes (reverseTrees ts))) :
-    circleClassEquiv ts p (Quotient.mk (reflected ts p).circle a)=
-      Quotient.mk p.circle (circleEquiv ts a) := rfl
-
 noncomputable def incidenceEquiv {K : ℕ} (ts : Fin K → Quantitative.DerivationTree) :
     OverlapIncidence (CorePhysical.Shapes (reverseTrees ts)) ≃ OverlapIncidence (CorePhysical.Shapes ts) :=
   (Equiv.sigmaCongrRight (fun i => Equiv.prodCongr
@@ -137,10 +119,6 @@ noncomputable def slotEquiv {K : ℕ} (ts : Fin K → Quantitative.DerivationTre
     FourierSlotOccurrence (CorePhysical.Shapes (reverseTrees ts)) ≃ FourierSlotOccurrence (CorePhysical.Shapes ts) :=
   Equiv.sigmaCongr (incidenceEquiv ts) (fun a =>
     finCongr ((mirrorIso ts a.1).edge a.2.1 a.2.2).symm)
-
-@[simp] theorem slotEquiv_incidence {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (a : FourierSlotOccurrence (CorePhysical.Shapes (reverseTrees ts))) :
-    (slotEquiv ts a).1=incidenceEquiv ts a.1 := rfl
 
 @[simp] theorem slotEquiv_block {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
     (a : FourierSlotOccurrence (CorePhysical.Shapes (reverseTrees ts))) :

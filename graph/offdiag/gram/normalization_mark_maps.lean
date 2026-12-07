@@ -26,9 +26,6 @@ stays fixed and its extension count increases by exactly one.
 
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance stripNormalFormFiniteFintype {T : Type*} [Finite T] :
-    Fintype T:=Fintype.ofFinite T
-
 theorem gramIntrinsicSegmentPhysicalEdge_card_pos {k : ℕ} (p : GramWickPattern k)
     (C : GramIntrinsicCoreSegmentClass p) :
     0 < Nat.card (GramIntrinsicSegmentPhysicalEdge p C) := by

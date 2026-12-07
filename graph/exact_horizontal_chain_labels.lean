@@ -77,9 +77,6 @@ noncomputable def embeddingDomainSplit {B V : Type*} (ι : B ↪ V) :
   (Equiv.sumCongr (Equiv.ofInjective ι ι.injective) (Equiv.refl _)).trans
     (Equiv.Set.sumCompl (Set.range ι))
 
-@[simp] theorem embeddingDomainSplit_inl {B V : Type*} (ι : B ↪ V) (b : B) :
-    embeddingDomainSplit ι (Sum.inl b) = ι b := rfl
-
 theorem sum_embeddings_sum_restrict {B A C : Type*}
     [Fintype B] [Fintype A] [Fintype C] (F : (B ↪ C) → ℝ) :
     (∑ L : B ⊕ A ↪ C, F (Function.Embedding.inl.trans L)) =

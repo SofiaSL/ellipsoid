@@ -302,9 +302,6 @@ theorem factoredNativeEndpointForestWordEquiv_crosses_iff (N : ℕ)
   rw [factoredNativeEndpointForestWordEquiv_raw]
   exact nativeRawForestDecode_crosses_iff l b S N X.1
 
-noncomputable local instance nativeEndpointWordFintype (N : ℕ) :
-    Fintype (EndpointNumericWord (setLength l b N) S d m) := Fintype.ofFinite _
-
 end NativeNumeric
 end EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointSelected
 

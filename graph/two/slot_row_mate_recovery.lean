@@ -31,9 +31,6 @@ open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.MatchingEdges
 variable {V : Type*} [Fintype V]
 
-noncomputable local instance twoMatchingNoCommonQuotientFintype (r : Setoid V) :
-    Fintype (Quotient r):=Fintype.ofFinite _
-
 theorem matching_join_fiber_card_ge_four
     (P T : Wick.Pairing (id : V→ V)) (hPT : ∀v,P.val v≠T.val v)
     (C : Quotient (matchingSetoid P ⊔ matchingSetoid T)) :
@@ -390,8 +387,6 @@ open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.MatchingEdges
 open MatchingFiber
 variable {V C : Type*} [Fintype V] [Fintype C]
-noncomputable local instance fiberSumQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r):=Fintype.ofFinite _
 
 noncomputable def invariantFiberQuotientEquiv (r : Setoid V) (f : V→ C)
     (hf : r≤ Setoid.ker f) :

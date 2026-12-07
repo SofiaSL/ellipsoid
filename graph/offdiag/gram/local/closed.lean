@@ -58,9 +58,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance localSampleQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -79,9 +76,6 @@ injective, so no extra color identification or label choice is introduced.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance localCoordinateQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

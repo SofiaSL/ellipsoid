@@ -58,9 +58,6 @@ namespace EllipsoidFitting.Graph.MatchingEdges
 open MatchingFiber FiniteIncidence
 variable {X R : Type*} [Fintype X] [Fintype R]
 
-noncomputable local instance pairedCoverImageQuotientFintype (r : Setoid R) : Fintype (Quotient r):=
-  Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.MatchingEdges
 
 end

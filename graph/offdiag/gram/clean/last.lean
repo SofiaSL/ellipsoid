@@ -33,11 +33,6 @@ open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance cleanReaderTagsQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanReaderTagsCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
   (z : GramIntrinsicTaggedCorePort (gramMinimalPattern W))
@@ -293,8 +288,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance cleanLastStateQuotientFintype
     {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanLastStateCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
@@ -473,11 +466,6 @@ open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance cleanLowerRawQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanLowerRawCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
   (z : GramIntrinsicTaggedCorePort (gramMinimalPattern W))
@@ -568,11 +556,6 @@ S/B tag kind; duplicate tags are not identified.
 open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanLowerStateQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanLowerStateCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- Canonical actual lower minimum and its original last tag. -/
 noncomputable def gramCleanReaderOldLastState {n : ℕ} (p : GramWickPattern (n+1))
@@ -682,11 +665,6 @@ of independently read outputs; no equal-chart premise is introduced.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanStateReaderQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanStateReaderCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 noncomputable def gramCleanLastStateCanonicalRoot {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n) :

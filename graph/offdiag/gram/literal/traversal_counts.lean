@@ -31,9 +31,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance literalWalkQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def gramChronologicalEdgeAt {k : ℕ} (hk : 0 < k) (a : Fin k) (n : ℕ) : Fin k :=
   ⟨(a.val+n)%k,Nat.mod_lt _ hk⟩
 

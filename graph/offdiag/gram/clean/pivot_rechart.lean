@@ -27,8 +27,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance inverseRootQuotientFintype
     {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance inverseRootCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 namespace GramSafeUnitErasure
 variable {k : ℕ} (L : FiniteDoubleGap.Layout k) (p : GramWickPattern (k+2))
@@ -108,13 +106,6 @@ noncomputable def inverseRootPort (z : GramIntrinsicTaggedCorePort p)
     (gramIntrinsicTaggedCorePort_original
       ((forwardTaggedPortEquiv L p W hmin B N hne X hneighbors hN A hroot hBc hSc).symm z))
     (inverse_root_selected L p W hmin B N hne X hneighbors hN A hroot hBc hSc z hz)
-
-@[simp] theorem inverseRootPort_val (z : GramIntrinsicTaggedCorePort p)
-    (hz : (gramIntrinsicTaggedCorePort_original z).1 ∈ gramIntrinsicCleanBlockEdges p N ∨
-      gramSampleEndpointClass p (gramIntrinsicTaggedCorePort_original z) = X) :
-    (inverseRootPort L p W hmin B N hne X hneighbors hN A hroot hBc hSc z hz).val =
-      gramIntrinsicTaggedCorePort_original
-        ((forwardTaggedPortEquiv L p W hmin B N hne X hneighbors hN A hroot hBc hSc).symm z) := rfl
 
 include L p W hmin B N hne X hneighbors hN A hroot hBc hSc in
 /-- The true root tag supplies an independent canonical primitive that
@@ -217,11 +208,6 @@ the computed retained root edge, rather than recorded as a free address.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance rechartQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance rechartCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- The retained counterpart computed from a real root tag is cyclically
 natural; it does not depend on sorting a fresh double-gap chart. -/

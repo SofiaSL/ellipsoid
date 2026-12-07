@@ -16,9 +16,6 @@ No global raw-only injection across different selected charts is claimed.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance canonicalCleanPortQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- All old original mates are recoverable at a fixed observable chart. -/
 theorem gramCorePathInsert_injective {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) :

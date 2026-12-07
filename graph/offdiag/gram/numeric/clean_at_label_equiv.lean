@@ -43,15 +43,6 @@ noncomputable def gramNumericLastStateWithLabels {n N : ℕ} (i : Fin N)
     GramNumericLabeledLastRootConfiguration n N i :=
   ⟨⟨Y.1,e⟩,(congrArg (fun z=> (gramIntrinsicTaggedCorePort_original z).1) hi).trans Y.2.property⟩
 
-@[simp] theorem gramNumericActiveLastState_root {n N : ℕ} (i : Fin N)
-    (X : GramNumericLabeledLastRootConfiguration n N i) :
-    (gramNumericActiveLastState i X).2.val=X.val.2 i := rfl
-
-@[simp] theorem gramNumericLastStateWithLabels_labels {n N : ℕ} (i : Fin N)
-    (Y : GramActualTaggedLastRootConfiguration n)
-    (e : Fin N ≃ GramIntrinsicTaggedCorePort Y.1.1) (hi : e i=Y.2.val) :
-    (gramNumericLastStateWithLabels i Y e hi).val.2=e := rfl
-
 @[simp] theorem gramNumericActiveLastState_withLabels {n N : ℕ} (i : Fin N)
     (Y : GramActualTaggedLastRootConfiguration n)
     (e : Fin N ≃ GramIntrinsicTaggedCorePort Y.1.1) (hi : e i=Y.2.val) :
@@ -60,10 +51,6 @@ noncomputable def gramNumericLastStateWithLabels {n N : ℕ} (i : Fin N)
   · rfl
   · exact congrArg (fun z=>(gramIntrinsicTaggedCorePort_original z).2) hi
   · exact congrArg gramIntrinsicTaggedCorePortKind hi
-
-@[simp] theorem gramNumericLastStateWithLabels_active {n N : ℕ} (i : Fin N)
-    (X : GramNumericLabeledLastRootConfiguration n N i) :
-    gramNumericLastStateWithLabels i (gramNumericActiveLastState i X) X.val.2 rfl=X := rfl
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

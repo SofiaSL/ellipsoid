@@ -27,22 +27,6 @@ open scoped BigOperators Classical NNReal ENNReal
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance centeredOverlapLabelSquareFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.square) := Fintype.ofFinite _
-
-noncomputable local instance centeredOverlapLabelCircleFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.circle) := Fintype.ofFinite _
-
-noncomputable local instance centeredOverlapLabelWitnessFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (OverlapWickWitness p) := Fintype.ofFinite _
-
-noncomputable local instance centeredOverlapLabelPairingFintype
-    {k : ℕ} (τ : Fin k → BipartiteShape) :
-    Fintype (Wick.Pairing (fun a : FourierSlotOccurrence τ => a.1)) := Fintype.ofFinite _
-
 def overlapCoordinateLabel {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) {d m : ℕ}
     (s : Quotient p.square ↪ Fin m) (c : Quotient p.circle ↪ Fin d) :
@@ -113,10 +97,6 @@ open MeasureTheory ProbabilityTheory Polynomial
 open scoped BigOperators Classical NNReal ENNReal
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
-
-noncomputable local instance centeredTraceOverlapWitnessFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (OverlapWickWitness p) := Fintype.ofFinite _
 
 /-- Literal original incidence factors belonging to one copy of a concrete
 trace-compatible labeling. -/

@@ -37,23 +37,11 @@ def gramFreshFactorSlotEquiv (k : ℕ) : GramTraceFactor k ≃ GramWickSlot k wh
     subst j
     rfl
 
-@[simp] theorem gramFreshFactorSlotEquiv_apply (k : ℕ) (f : GramTraceFactor k) :
-    gramFreshFactorSlotEquiv k f=gramFactorSlot f := rfl
-
-@[simp] theorem gramFreshFactorSlotEquiv_symm_apply (k : ℕ) (x : GramWickSlot k) :
-    (gramFreshFactorSlotEquiv k).symm x=x.1 := rfl
-
 /-- Adjoin one whole literal edge before moving the incoming endpoints. -/
 def gramFreshBaseFactorEquiv (n : ℕ) :
     GramTraceFactor (n+1) ⊕ GramTraceFactor 1 ≃ GramTraceFactor (n+2) :=
   (Equiv.sumProdDistrib (Fin (n+1)) (Fin 1) (Fin 4)).symm.trans
     (Equiv.prodCongr finSumFinEquiv (Equiv.refl _))
-
-@[simp] theorem gramFreshBaseFactorEquiv_old (n : ℕ) (e : Fin (n+1)) (u : Fin 4) :
-    gramFreshBaseFactorEquiv n (.inl (e,u))=(e.castSucc,u) := rfl
-
-@[simp] theorem gramFreshBaseFactorEquiv_new (n : ℕ) (u : Fin 4) :
-    gramFreshBaseFactorEquiv n (.inr ((0 : Fin 1),u))=(Fin.last (n+1),u) := rfl
 
 private def gramFreshIncomingCoordinates (n : ℕ) :
     Equiv.Perm ((Fin (n+2)×Fin 2)×Fin 2) where

@@ -36,7 +36,6 @@ local notation "B" => gramCleanIncidencePortBlock (gramMinimalPattern W) a
 local notation "S" => gramSampleEndpointClass (gramMinimalPattern W) (Subtype.val a)
 local notation "A" => gramCleanIncidencePortBoundary (gramMinimalPattern W) a
 local notation "Q" => gramCorePathInsertedPattern p W B S A π
-local notation "U" => gramCorePathInsertedPairing p W B S A π
 local notation "T" => gramCorePathTaggedPortEquiv p W B S A π
   (hfull (Sum.inr (Sum.inl B))) (hfull (Sum.inl S))
 local notation "i" => Prod.fst (gramIntrinsicTaggedCorePort_original (T z))

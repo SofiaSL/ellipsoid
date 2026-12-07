@@ -316,9 +316,6 @@ noncomputable def graphMarkedEdgeSegmentIso :
     induction C using Quotient.inductionOn with
     | h e => exact congrArg (Quotient.mk _) (f.mapEdgeSet.apply_symm_apply e)
 
-@[simp] theorem graphMarkedEdgeSegmentIso_mk (e : H.edgeSet) :
-    graphMarkedEdgeSegmentIso f M N hM (Quotient.mk _ e)=Quotient.mk _ (f.mapEdgeSet e):=rfl
-
 end
 end EllipsoidFitting.Graph.CompressedLiftGram
 

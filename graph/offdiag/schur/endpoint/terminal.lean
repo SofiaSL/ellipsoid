@@ -267,12 +267,6 @@ noncomputable local instance endpointTerminalWalkLayerFintype
     (l : Fin j → ℕ) (S : Finset (Fin j)) (d m q u : ℕ) :
     Fintype (EndpointCenteredReducedWalkLayer l S d m q u) := Fintype.ofFinite _
 
-noncomputable local instance endpointTerminalWalkLabelsFintype
-    (l : Fin j → ℕ) (S : Finset (Fin j)) (d m q u N : ℕ)
-    (P : EndpointCenteredReducedWalkLayer l S d m q u) :
-    Fintype (CleanRunLabels (endpointSourceDegree j) (endpointSourceAttachment j) l P.val N) :=
-  Fintype.ofFinite _
-
 /-- The raw object is the same original raw word read from the fixed
 length State; the label is the SAME complete clean-run label. -/
 noncomputable def endpointFixedTerminalCode

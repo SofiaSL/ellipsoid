@@ -26,9 +26,6 @@ is retained. No whole-block closure is inferred from sample cleanliness.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance generalBoundaryQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end
@@ -46,11 +43,6 @@ tree bridge. These are derived geometric facts, not supplied closure data.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance generalFarQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance generalFarEdgeFintype
-    {A : Type*} [Finite A] (G : SimpleGraph A) : Fintype G.edgeSet := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -70,11 +62,6 @@ Consequently every core-block/offcore-sample boundary is truly clean.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance allCoreBoundaryQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance allCoreBoundaryCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- The attachment-free argument is only needed when there is no actual
 attachment already witnessing a core vertex. -/

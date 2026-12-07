@@ -29,11 +29,6 @@ namespace EllipsoidFitting.Graph.MatchingEdges
 open MatchingFiber FiniteIncidence
 variable {X Y : Type*} [Fintype X] [Fintype Y]
 
-noncomputable local instance normalReturnQuotientFintype (r : Setoid X) : Fintype (Quotient r):=
-  Fintype.ofFinite _
-noncomputable local instance normalReturnImageQuotientFintype (r : Setoid Y) : Fintype (Quotient r):=
-  Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.MatchingEdges
 
 end
@@ -54,8 +49,6 @@ open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.MatchingEdges
 open MatchingFiber FiniteIncidence
 variable {X Y : Type*} [Fintype X] [Fintype Y]
-noncomputable local instance sixQuarticQuotientFintype (r : Setoid X) : Fintype (Quotient r):=
-  Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.MatchingEdges
 

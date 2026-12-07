@@ -32,9 +32,6 @@ def compressedSite : Site n :=
     change I.stop< n+3 at h
     omega⟩),compressed_positive L I h0 h1 hgap⟩⟩
 
-@[simp] theorem compressedSite_start : (compressedSite L I h0 h1 hgap).start=I.start := rfl
-@[simp] theorem compressedSite_stop : (compressedSite L I h0 h1 hgap).stop=I.stop-2 := rfl
-
 theorem compressedSite_length : (compressedSite L I h0 h1 hgap).length+2=I.length := by
   have hp:=compressed_positive L I h0 h1 hgap
   change (I.stop-2-I.start)+2=I.stop-I.start

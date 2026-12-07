@@ -61,9 +61,6 @@ private instance finiteGramWickPattern (k : ℕ) : Finite (GramWickPattern k) :=
   intro p q h
   exact GramWickPattern.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
 
-noncomputable instance gramWickPatternFintype (k : ℕ) : Fintype (GramWickPattern k) :=
-  Fintype.ofFinite _
-
 structure GramWickLabeling (k d m : ℕ) where
   sample : Fin k → Fin m
   coordinate : GramCoordinateOccurrence k → Fin d
@@ -81,9 +78,6 @@ private instance finiteGramWickLabeling (k d m : ℕ) : Finite (GramWickLabeling
   apply Finite.of_injective (fun l : GramWickLabeling k d m => (l.sample,l.coordinate))
   intro l r h
   exact GramWickLabeling.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
-
-noncomputable instance gramWickLabelingFintype (k d m : ℕ) : Fintype (GramWickLabeling k d m) :=
-  Fintype.ofFinite _
 
 def GramWickLabeling.pattern {k d m : ℕ} (l : GramWickLabeling k d m) : GramWickPattern k where
   sample := Setoid.ker l.sample
@@ -250,9 +244,6 @@ open MeasureTheory ProbabilityTheory Matrix Polynomial
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open InitialWrapHermite OriginalEstimatesProof
-
-noncomputable local instance gramClassLabelFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 /-- This exact algebraic power identity does not yet assert nonnegative
 deficit. Proving that inequality is the separate spanning-tree/circuit step. -/

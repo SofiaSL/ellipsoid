@@ -33,11 +33,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance freshDirtyEndpointQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance freshDirtyEndpointCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 private theorem freshOldEndpoint_ne_freshIncoming (n : ℕ) (x : GramSampleEndpoint (n+1)) :
     gramFreshOldEndpoint n x≠((Fin.last n).castSucc,1) := by
   rcases x with ⟨e,s⟩
@@ -277,11 +272,6 @@ branch. Coordinate-pair annotations transport without any oldclean test.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshDirtyTaggedQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance freshDirtyTaggedCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2))
@@ -297,13 +287,6 @@ noncomputable def gramFreshDirtyTaggedCorePort (z : GramIntrinsicTaggedCorePort 
     GramIntrinsicTaggedCorePort G :=
   ⟨A z.1,⟨gramFreshDirtyTaggedEndpoint p W hd z.1.val z.2.val,
     (gramFreshDirtyTaggedEndpoint_mem_iff p W π hd hne z.1.val z.2.val).mpr z.2.property⟩⟩
-
-@[simp] theorem gramFreshDirtyTaggedCorePort_attachment (z : GramIntrinsicTaggedCorePort H) :
-    (gramFreshDirtyTaggedCorePort p W π hd hne z).1=A z.1 := rfl
-
-@[simp] theorem gramFreshDirtyTaggedCorePort_original (z : GramIntrinsicTaggedCorePort H) :
-    gramIntrinsicTaggedCorePort_original (gramFreshDirtyTaggedCorePort p W π hd hne z)=
-      gramFreshDirtyTaggedEndpoint p W hd z.1.val (gramIntrinsicTaggedCorePort_original z) := rfl
 
 theorem gramFreshDirtyTaggedCorePort_bijective :
     Function.Bijective (gramFreshDirtyTaggedCorePort p W π hd hne) := by
@@ -407,11 +390,6 @@ segment label or endpoint deduplication is used.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance dirtyTaggedSegmentQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance dirtyTaggedSegmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)

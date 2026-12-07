@@ -30,9 +30,6 @@ The chart remains nonwrapping: arbitrary last-edge erasures need reindexing.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance actualErasureKernelQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 namespace GramActualErasure
 variable {k : ℕ} (L : FiniteDoubleGap.Layout k) (p : GramWickPattern (k+2))
   (W : GramPatternPairing p) (hmin : gramMinimalPattern W=p)
@@ -73,9 +70,6 @@ that arbitrary global scheme fibers have already been enumerated.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance actualUnitErasureWeightQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

@@ -84,12 +84,6 @@ noncomputable def gramIntrinsicCoreDartCoordinates {k : ℕ} (p : GramWickPatter
   simp only [gramIntrinsicCoreDartCoordinates,Equiv.trans_apply,
     Equiv.sumCompl_symm_apply_pos,Equiv.sumCongr_apply,Sum.map_inl,Equiv.refl_apply]
 
-@[simp] theorem gramIntrinsicCoreDartCoordinates_internal {k : ℕ} (p : GramWickPattern k)
-    (v : GramIntrinsicCoreInternalVertex p) (b : Bool) :
-    (gramIntrinsicCoreDartCoordinates p).symm (Sum.inr (v,b))=
-      ⟨(v.val,((gramIntrinsicCoreNeighborBool p v).symm b).val),
-        ((gramIntrinsicCoreNeighborBool p v).symm b).property⟩ := rfl
-
 noncomputable def gramIntrinsicCoreBoundaryDartEquiv {k : ℕ} (p : GramWickPattern k) :
     GramIntrinsicCoreBoundaryDart p ≃
       (Σ v : gramIntrinsicCoreAttachments p,(gramIntrinsicCoreGraph p).neighborSet v.val) where
@@ -121,9 +115,6 @@ noncomputable def gramIntrinsicCoreDartMatching {k : ℕ} (p : GramWickPattern k
   ⟨{toFun := SimpleGraph.Dart.symm,invFun := SimpleGraph.Dart.symm,
       left_inv := SimpleGraph.Dart.symm_symm,right_inv := SimpleGraph.Dart.symm_symm},
     SimpleGraph.Dart.symm_symm,fun d h => SimpleGraph.Dart.symm_ne d h⟩
-
-@[simp] theorem gramIntrinsicCoreDartMatching_apply {k : ℕ} (p : GramWickPattern k)
-    (d : GramIntrinsicCoreDart p) : (gramIntrinsicCoreDartMatching p).val d=d.symm := rfl
 
 noncomputable def gramIntrinsicCoreInteriorOrder {k : ℕ} (p : GramWickPattern k) :
     GramIntrinsicCoreInternalVertex p ≃ Fin (Nat.card (GramIntrinsicCoreInternalVertex p)) :=
@@ -193,8 +184,6 @@ or analytic transfer formula is built into this graph classification.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance pureCycleQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance pureCycleCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -233,11 +222,6 @@ independent endpoint-choice assertion is used.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open InitialRootedWick.RootSkeleton
-
-noncomputable local instance coreSegmentQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance coreSegmentVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 def GramIntrinsicCoreDartStep {k : ℕ} (p : GramWickPattern k)
     (d e : GramIntrinsicCoreDart p) : Prop :=

@@ -189,9 +189,6 @@ abbrev QuarticRowPort:=Fin 2×Fin 2
 
 def quarticRowPortFlip (x : QuarticRowPort) : QuarticRowPort:=(x.1,x.2.rev)
 
-@[simp] theorem quarticRowPortFlip_zero (e : Fin 2) : quarticRowPortFlip (e,0)=(e,1):=rfl
-@[simp] theorem quarticRowPortFlip_one (e : Fin 2) : quarticRowPortFlip (e,1)=(e,0):=rfl
-
 end EllipsoidFitting.Graph.MatchingEdges
 
 end

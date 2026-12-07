@@ -28,11 +28,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance reflectedCorePortQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance reflectedCorePortVertexFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 theorem gramIntrinsicDamagedBlockOfEdge_reflected {k : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p) (i : Fin k) :
     gramIntrinsicDamagedBlockReflectionEquiv p

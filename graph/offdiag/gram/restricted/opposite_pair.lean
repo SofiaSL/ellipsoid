@@ -39,15 +39,6 @@ def gramCorePathRestrictedOldEnvelope {k : ℕ} (L : FiniteDoubleGap.Layout k)
     change p.coordinate.r (FiniteDoubleGap.old L e,0) (FiniteDoubleGap.old L e,1) at h
     exact p.coordinate_distinct (FiniteDoubleGap.old L e) h
 
-@[simp] theorem gramCorePathRestrictedOldEnvelope_sample {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) :
-    (gramCorePathRestrictedOldEnvelope L p).sample=⊤ := rfl
-
-@[simp] theorem gramCorePathRestrictedOldEnvelope_coordinate {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) :
-    (gramCorePathRestrictedOldEnvelope L p).coordinate=
-      Setoid.comap (gramCorePathOldCoordinate L) p.coordinate := rfl
-
 /-- The original restricted raw pairing preserves the actual inherited
 coordinate relation. Sample preservation in the envelope is automatic. -/
 noncomputable def gramCorePathRestrictedOldEnvelopePairing {k : ℕ} (L : FiniteDoubleGap.Layout k)
@@ -71,11 +62,6 @@ noncomputable def gramCorePathRestrictedOldEnvelopePairing {k : ℕ} (L : Finite
       gramCorePathOldSlot_coordinate,gramCorePathOldSlot_coordinate] at hh
     exact Quotient.exact hh
 
-@[simp] theorem gramCorePathRestrictedOldEnvelopePairing_val {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
-    (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L}) :
-    (gramCorePathRestrictedOldEnvelopePairing L p W N hN).val=gramCorePathRestrictedOldRaw L p W N hN := rfl
-
 /-- This is the true generated old pattern, rather than the sample envelope. -/
 noncomputable def gramCorePathRestrictedOldPattern {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
@@ -88,23 +74,6 @@ noncomputable def gramCorePathRestrictedOldPairing {k : ℕ} (L : FiniteDoubleGa
     (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L}) :
     GramPatternPairing (gramCorePathRestrictedOldPattern L p W N hN) :=
   gramMinimalPairing (gramCorePathRestrictedOldEnvelopePairing L p W N hN)
-
-@[simp] theorem gramCorePathRestrictedOldPattern_sample {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
-    (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L}) :
-    (gramCorePathRestrictedOldPattern L p W N hN).sample=
-      gramSampleSetoid (gramCorePathRestrictedOldRaw L p W N hN) := rfl
-
-@[simp] theorem gramCorePathRestrictedOldPattern_coordinate {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
-    (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L}) :
-    (gramCorePathRestrictedOldPattern L p W N hN).coordinate=
-      gramCoordinateSetoid (gramCorePathRestrictedOldRaw L p W N hN) := rfl
-
-@[simp] theorem gramCorePathRestrictedOldPairing_val {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
-    (hN : gramIntrinsicCleanBlockEdges p N={FiniteDoubleGap.left L,FiniteDoubleGap.right L}) :
-    (gramCorePathRestrictedOldPairing L p W N hN).val=gramCorePathRestrictedOldRaw L p W N hN := rfl
 
 theorem gramCorePathRestrictedOldCoordinateSetoid_le {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (p : GramWickPattern (k+2)) (W : GramPatternPairing p) (N : GramIntrinsicCleanBlocks p)
@@ -133,9 +102,6 @@ No equality of its forward layout/side is asserted here.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance restrictedOppositePairQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

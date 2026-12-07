@@ -23,9 +23,6 @@ open MatchingEdges.AlternatingSlots
 open Canonical Canonical.QuarticComponent Canonical.WholeComponent
 variable {j : ℕ} {l : Fin j → ℕ}
 
-noncomputable local instance (priority := 2000) endpointFiniteRecoverySlotDecidableEq
-    (l : Fin j → ℕ) : DecidableEq (Slot l) := fun a b => Classical.propDecidable (a = b)
-
 /-- Actual packet counts are bounded by the genuine finite decoder fuel.
 This private proof adds no independent interleaving/control field. -/
 private theorem wholeEncode_packet_count_le {X R : Type*} [Fintype X] [Fintype R]

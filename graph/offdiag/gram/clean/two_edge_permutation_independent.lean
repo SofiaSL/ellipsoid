@@ -32,11 +32,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance cleanBoundaryDataQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanBoundaryDataCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 structure GramCleanPivotBoundaryData {k : ℕ} (p : GramWickPattern k)
     (z : GramIntrinsicTaggedCorePort p) where
   retainedBlock : GramIntrinsicCleanBlocks p
@@ -145,9 +140,6 @@ class. No side-alignment or matching-closure premise is supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance cleanTwoEdgeQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 
 theorem gramSampleEndpointClass_mem_active {n : ℕ} (p : GramWickPattern n)
     (F : Finset (Fin n)) (a : GramSampleEndpoint n) (ha : a.1∈F) :
@@ -467,9 +459,6 @@ noncomputable def gramCorePathFreshPermutation : Equiv.Perm (Fin 2) :=
   Equiv.ofBijective (gramCorePathFreshPort L p W B hB S A)
     ⟨gramCorePathFreshPort_injective L p W B hB S A,
       Finite.surjective_of_injective (gramCorePathFreshPort_injective L p W B hB S A)⟩
-
-@[simp] theorem gramCorePathFreshPermutation_apply (u : Fin 2) :
-    gramCorePathFreshPermutation L p W B hB S A u=gramCorePathFreshPort L p W B hB S A u := rfl
 
 theorem gramCorePathFreshPermutation_coordinate (u : Fin 2) :
     Quotient.mk p.coordinate (FiniteDoubleGap.edgeEquiv L (.inr (1 : Fin 2)),

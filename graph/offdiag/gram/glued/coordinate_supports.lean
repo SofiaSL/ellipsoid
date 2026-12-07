@@ -30,10 +30,6 @@ abbrev GramGeneratedCoordinateClassLabels {n : ℕ} (P : GramRawPairing n) (d : 
   {c : Quotient (gramCoordinateSetoid P)→ Fin d //
     ∀i : Fin n,c (Quotient.mk _ (i,0))≠c (Quotient.mk _ (i,1))}
 
-noncomputable instance gramGeneratedCoordinateClassLabelsFintype {n : ℕ}
-    (P : GramRawPairing n) (d : ℕ) : Fintype (GramGeneratedCoordinateClassLabels P d) :=
-  Fintype.ofFinite _
-
 noncomputable def gramCoordinateClassLabels_generatedEquiv {n d : ℕ}
     (p : GramWickPattern n) (P : GramRawPairing n) (hcoord : p.coordinate=gramCoordinateSetoid P) :
     GramCoordinateClassLabels p d ≃ GramGeneratedCoordinateClassLabels P d := by
@@ -175,18 +171,6 @@ noncomputable def gramClosedIntervalGluedPattern {k n : ℕ} (hk : 0 < k)
     (fun i hi => p.coordinate_distinct i (gramCoordinateSetoid_le W hi))
     (fun i hi => q.coordinate_distinct i (gramCoordinateSetoid_le V hi))
 
-@[simp] theorem gramClosedIntervalGluedPattern_sample {k n : ℕ} (hk : 0 < k)
-    (a : Fin k) (hn : n ≤ k) (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q) :
-    (gramClosedIntervalGluedPattern hk a hn p q W V).sample=
-      gramSampleSetoid (gramClosedIntervalGlue hk a hn W.val V.val) := rfl
-
-@[simp] theorem gramClosedIntervalGluedPattern_coordinate {k n : ℕ} (hk : 0 < k)
-    (a : Fin k) (hn : n ≤ k) (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q) :
-    (gramClosedIntervalGluedPattern hk a hn p q W V).coordinate=
-      gramCoordinateSetoid (gramClosedIntervalGlue hk a hn W.val V.val) := rfl
-
 noncomputable def gramClosedIntervalGluedPairing {k n : ℕ} (hk : 0 < k)
     (a : Fin k) (hn : n ≤ k) (p : GramWickPattern n) (q : GramWickPattern (k-n))
     (W : GramPatternPairing p) (V : GramPatternPairing q) :
@@ -196,12 +180,6 @@ noncomputable def gramClosedIntervalGluedPairing {k n : ℕ} (hk : 0 < k)
   apply Prod.ext
   · exact Quotient.sound (Relation.EqvGen.rel _ _ (GramSampleStep.mate x))
   · exact Quotient.sound (Relation.EqvGen.rel _ _ (GramCoordinateStep.mate x))
-
-@[simp] theorem gramClosedIntervalGluedPairing_raw {k n : ℕ} (hk : 0 < k)
-    (a : Fin k) (hn : n ≤ k) (p : GramWickPattern n) (q : GramWickPattern (k-n))
-    (W : GramPatternPairing p) (V : GramPatternPairing q) :
-    (gramClosedIntervalGluedPairing hk a hn p q W V).val=
-      gramClosedIntervalGlue hk a hn W.val V.val := rfl
 
 /-- Both generated kernels are actual definitional fields of this pattern. -/
 theorem gramMinimalPattern_closedIntervalGlue {k n : ℕ} (hk : 0 < k)

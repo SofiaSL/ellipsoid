@@ -61,12 +61,6 @@ abbrev ActualMarkedOriginalExtensionInput
     ActualMarkedOriginalExtensionProperty (d := d) (δ0 := δ0) (e := e) (M := M) (R := R)
       (word := word) marks X}
 
-noncomputable instance actualMarkedOriginalExtensionInputFintype
-    (f : DerivationTree →₀ ℝ) (k d δ0 e M R : ℕ) (word : Fin k → Bool × Bool)
-    {C : Type*} {copy : Fin k → C}
-    (marks : ∀ ts : Fin k → DerivationTree, WithinCopyCollisionMarks (Shapes ts) copy) :
-    Fintype (ActualMarkedOriginalExtensionInput f k d δ0 e M R word marks) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.OriginalEstimatesProof.CorePhysical
 
 end

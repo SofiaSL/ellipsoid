@@ -115,9 +115,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.SourceEnergy.DimensionMass
 open GramRankOne InitialWrapHermite SchurSourcePhysical HorizontalSpaceSupport
 variable {J : Type} [Fintype J] {d m : ℕ}
 
-noncomputable local instance energyDimension80QuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram.SourceEnergy.DimensionMass
 
 end

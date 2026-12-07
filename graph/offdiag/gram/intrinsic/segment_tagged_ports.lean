@@ -17,8 +17,6 @@ noncomputable local instance segmentPortQuotientFintype
     {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentPortCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-noncomputable local instance segmentPortBoundaryFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreBoundaryDart p) := Fintype.ofFinite _
 
 /-- The actual original retained incidence determines its outgoing boundary
 at the given attachment. The auxiliary neighbor is uniquely recoverable. -/

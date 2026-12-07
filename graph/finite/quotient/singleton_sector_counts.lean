@@ -78,7 +78,6 @@ base budget is retained without choosing additional representatives. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.QuotientNormalCut
 variable {A : Type*} [Fintype A]
-noncomputable local instance normalClassCutFintype (r : Setoid A) : Fintype (Quotient r):=Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.QuotientNormalCut
 
@@ -92,8 +91,6 @@ section
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.QuotientNormalCut
 variable {A : Type*} [Fintype A]
-noncomputable local instance nonregularQuotientFintype (r : Setoid A) :
-    Fintype (Quotient r) := Fintype.ofFinite _
 
 noncomputable def singletonRows (r : Setoid A) : Finset A :=
   Finset.univ.filter (fun a => (quotientPhysicalSupport r (Quotient.mk r a)).card=1)
@@ -145,8 +142,6 @@ non-singleton continuation debt stays in the exact counting identity. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph
 variable {I : Type*} [Fintype I]
-noncomputable local instance sectorSingletonQuotientFintype (r : Setoid I) :
-    Fintype (Quotient r):=Fintype.ofFinite _
 
 end EllipsoidFitting.Graph
 

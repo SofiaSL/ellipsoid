@@ -84,8 +84,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance closedSingletonQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 noncomputable def gramLocalClosedSampleClass {k n : ℕ} (p : GramWickPattern k)
     (hk : 0< k) (b : Fin k) (hn : n≤ k) :
@@ -100,11 +98,6 @@ noncomputable def gramLocalClosedSampleClass {k n : ℕ} (p : GramWickPattern k)
     have hij : p.sample.r (gramLocalCyclicEdge hk b hn i) (gramLocalCyclicEdge hk b hn j) :=
       Quotient.exact h
     exact Quotient.sound hij
-
-@[simp] theorem gramLocalClosedSampleClass_mk {k n : ℕ} (p : GramWickPattern k)
-    (hk : 0< k) (b : Fin k) (hn : n≤ k) (i : Fin n) :
-    gramLocalClosedSampleClass p hk b hn (Quotient.mk _ i)=
-      Quotient.mk p.sample (gramLocalCyclicEdge hk b hn i) := rfl
 
 theorem gramLocalClosedSampleDegree {k n : ℕ} (p : GramWickPattern k)
     (hk : 0< k) (b : Fin k) (hn : n≤ k)

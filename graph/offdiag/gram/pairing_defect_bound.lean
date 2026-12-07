@@ -178,8 +178,6 @@ open GramMatchingFibers
 
 noncomputable local instance gramDefectBoundQuotientFintype {A : Type*} [Finite A]
     (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance gramDefectBoundPairingFintype {k : ℕ}
-    (p : GramWickPattern k) : Fintype (GramPatternPairing p) := Fintype.ofFinite _
 
 /-- Ordinary numerical fibers contribute no multiplicity. Every branching
 power is charged to twice the actual nonnegative signed deficit. -/

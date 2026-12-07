@@ -33,15 +33,9 @@ open scoped BigOperators Classical NNReal ENNReal
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance regularContractionsCircleFintype {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) : Fintype (Quotient p.circle) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
-
-noncomputable local instance regularContractionsFinalCircleFintype {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) : Fintype (Quotient p.circle) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 
@@ -157,9 +151,6 @@ namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 abbrev CoordinateSlots {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) (s : Quotient p.square) (C : Quotient p.circle) :=
   Σ a : OverlapIncidence τ, Fin (overlapCoordinateDegree p (s, C) a)
-
-noncomputable local instance regularPairingCircleFintype {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) : Fintype (Quotient p.circle) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 

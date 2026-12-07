@@ -92,14 +92,6 @@ def reindexCircleOccurrence {k : ℕ} (τ : Fin k → BipartiteShape)
     (e : Fin k ≃ Fin k) : CircleOccurrence (fun i => τ (e i)) ≃ CircleOccurrence τ :=
   Equiv.sigmaCongrLeft (β := fun i => Fin (τ i).circles) e
 
-@[simp] theorem reindexSquareOccurrence_apply {k : ℕ} (τ : Fin k → BipartiteShape)
-    (e : Fin k ≃ Fin k) (i : Fin k) (b : Fin (τ (e i)).squares) :
-    reindexSquareOccurrence τ e ⟨i, b⟩ = ⟨e i, b⟩ := rfl
-
-@[simp] theorem reindexCircleOccurrence_apply {k : ℕ} (τ : Fin k → BipartiteShape)
-    (e : Fin k ≃ Fin k) (i : Fin k) (c : Fin (τ (e i)).circles) :
-    reindexCircleOccurrence τ e ⟨i, c⟩ = ⟨e i, c⟩ := rfl
-
 noncomputable local instance {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) : Fintype (Quotient p.square) := Fintype.ofFinite _
 
@@ -153,12 +145,6 @@ end EllipsoidFitting.Graph.Wick
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
 open Quantitative
-
-noncomputable local instance overlap_rough_countFintype0 {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) : Fintype (Quotient p.square) := Fintype.ofFinite _
-
-noncomputable local instance overlap_rough_countFintype1 {k : ℕ} {τ : Fin k → BipartiteShape}
-    (p : TraceOverlapPattern τ) : Fintype (Quotient p.circle) := Fintype.ofFinite _
 
 theorem overlapCoordinateContractions_le_factorial {k : ℕ} {τ : Fin k → BipartiteShape}
     (p : TraceOverlapPattern τ) (q : OverlapCoordinate p) :

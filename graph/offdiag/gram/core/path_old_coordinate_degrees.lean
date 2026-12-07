@@ -233,9 +233,6 @@ noncomputable def gramCorePathInsertedPairing :
   · exact Quotient.sound (Relation.EqvGen.rel _ _ (GramSampleStep.mate x))
   · exact Quotient.sound (Relation.EqvGen.rel _ _ (GramCoordinateStep.mate x))
 
-@[simp] theorem gramCorePathInsertedPairing_val :
-    (gramCorePathInsertedPairing p W B S A π).val=gramCorePathInsert A.layout A.side π W.val := rfl
-
 /-- The two-edge, one-sample, two-coordinate insertion preserves actual deficit. -/
 theorem gramCorePathInsert_deficit :
     gramDimensionDeficit (gramCorePathInsertedPattern p W B S A π)=

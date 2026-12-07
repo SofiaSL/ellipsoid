@@ -445,19 +445,10 @@ namespace EllipsoidFitting.Graph.StationaryGramSource.OpenClean
 variable {F R : Type} {n : ℕ}
 open StationaryGramSource
 
-abbrev RowFiber (r : F→ℕ) (a : F→ R ⊕ Fin 2) (P : RawPairing r n)
-    (v : PhysicalRow R n) := {w : PhysicalRow R n // (rowSetoid r a n P).r w v}
-
 section Fibers
 variable (r : F→ℕ) (a : F→ R ⊕ Fin 2) (B : Boundary n) (π : Equiv.Perm (Fin 2)) (P : RawPairing r n)
   (hP : CrossMates r B P)
 include hP
-
-noncomputable def oldRowFiberEquiv (v : PhysicalRow R n) :
-    RowFiber r a P v≃RowFiber r a
-      (cleanRawInsert r B.layout B.side π P)
-      (rowEquiv B (.inl v)) :=
-  (isExtension r a B π P hP).oldFiberEquiv v
 
 end Fibers
 

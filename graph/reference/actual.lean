@@ -78,10 +78,6 @@ abbrev ActualReferenceCoreInput (f : DerivationTree →₀ ℝ) (k d δ : ℕ)
       overlapMoment d P.1 ≠ 0 ∧ word = blockFRWord P.1 ∧
         dimensionDeficit (fun i => (ts i).val) P.1 = (δ : ℤ)}
 
-noncomputable instance actualReferenceCoreInputFintype (f : DerivationTree →₀ ℝ)
-    (k d δ : ℕ) (word : Fin k → Bool × Bool) : Fintype (ActualReferenceCoreInput f k d δ word) :=
-  Fintype.ofFinite _
-
 namespace ActualReferenceCoreInput
 abbrev trees {f : DerivationTree →₀ ℝ} {k d δ : ℕ} {word : Fin k → Bool × Bool}
     (X : ActualReferenceCoreInput f k d δ word) : Fin k → DerivationTree := fun i => (X.1 i).val

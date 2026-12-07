@@ -36,9 +36,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance gluedGraphWedgeQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 section
 variable {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
 variable (p : GramWickPattern n) (q : GramWickPattern (k-n))
@@ -284,9 +281,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance gluedCoreQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 section
 variable {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
 variable (p : GramWickPattern n) (q : GramWickPattern (k-n))
@@ -421,11 +415,6 @@ noncomputable def gramGluedExteriorDirtyEdgeEquiv :
       obtain ⟨j,hj,he⟩ := Finset.mem_image.mp hi
       exact ⟨⟨j,hj⟩,Subtype.ext he⟩⟩
 
-@[simp] theorem gramGluedExteriorDirtyEdgeEquiv_val
-    (j : gramIntrinsicDirtyOriginalEdges (gramMinimalPattern V)) :
-    (gramGluedExteriorDirtyEdgeEquiv hk a hn hn0 hq0 p q W V hδ j).val=
-      gramLocalCyclicEdge hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) j.val := rfl
-
 theorem gramGluedExteriorDirtyLoop_iff
     (j : gramIntrinsicDirtyOriginalEdges (gramMinimalPattern V)) :
     GramIntrinsicDirtyLoop (gramClosedIntervalGluedPattern hk a hn p q W V)
@@ -515,27 +504,12 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance gluedEndpointQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def gramLocalCyclicEndpoint {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) :
     GramSampleEndpoint n ↪ GramSampleEndpoint k := gramLocalCyclicCoordinate hk a hn
-
-@[simp] theorem gramLocalCyclicEndpoint_fst {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k)
-    (x : GramSampleEndpoint n) : (gramLocalCyclicEndpoint hk a hn x).1=gramLocalCyclicEdge hk a hn x.1 := rfl
-@[simp] theorem gramLocalCyclicEndpoint_snd {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k)
-    (x : GramSampleEndpoint n) : (gramLocalCyclicEndpoint hk a hn x).2=x.2 := rfl
 
 noncomputable def gramClosedIntervalEndpointEquiv {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) :
     GramSampleEndpoint n ⊕ GramSampleEndpoint (k-n) ≃ GramSampleEndpoint k :=
   gramClosedIntervalCoordinateEquiv hk a hn
-
-@[simp] theorem gramClosedIntervalEndpointEquiv_inl {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k)
-    (x : GramSampleEndpoint n) : gramClosedIntervalEndpointEquiv hk a hn (.inl x)=
-      gramLocalCyclicEndpoint hk a hn x := rfl
-@[simp] theorem gramClosedIntervalEndpointEquiv_inr {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k)
-    (x : GramSampleEndpoint (k-n)) : gramClosedIntervalEndpointEquiv hk a hn (.inr x)=
-      gramLocalCyclicEndpoint hk (gramChronologicalEdgeAt hk a n) (Nat.sub_le k n) x := rfl
 
 section
 variable {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
@@ -621,11 +595,6 @@ supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance gluedTaggedPortQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance gluedTaggedPortCoreFintype {j : ℕ} (r : GramWickPattern j) :
-    Fintype (GramIntrinsicCoreVertex r) := Fintype.ofFinite _
 
 section
 variable {k n : ℕ} (hk : 0 < k) (a : Fin k) (hn : n ≤ k) (hn0 : 0 < n) (hq0 : 0 < k-n)
@@ -725,12 +694,6 @@ noncomputable def gramGluedIntrinsicTaggedCorePort (z : GramIntrinsicTaggedCoreP
   ⟨A z.1,⟨ι z.2.val,
     (gramGluedCoreAttachmentPortsAt_mem_iff hk a hn hn0 hq0 p q W V hδ z.1.val z.2.val).mpr
       z.2.property⟩⟩
-
-@[simp] theorem gramGluedIntrinsicTaggedCorePort_attachment (z : GramIntrinsicTaggedCorePort H) :
-    (gramGluedIntrinsicTaggedCorePort hk a hn hn0 hq0 p q W V hδ z).1=A z.1 := rfl
-@[simp] theorem gramGluedIntrinsicTaggedCorePort_original (z : GramIntrinsicTaggedCorePort H) :
-    gramIntrinsicTaggedCorePort_original (gramGluedIntrinsicTaggedCorePort hk a hn hn0 hq0 p q W V hδ z)=
-      ι (gramIntrinsicTaggedCorePort_original z) := rfl
 
 theorem gramGluedIntrinsicTaggedCorePort_bijective :
     Function.Bijective (gramGluedIntrinsicTaggedCorePort hk a hn hn0 hq0 p q W V hδ) := by

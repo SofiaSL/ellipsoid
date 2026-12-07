@@ -27,11 +27,6 @@ or attachment-stability conclusion.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance dirtySingletonQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance dirtySingletonCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+2)) (W : GramPatternPairing p)
 variable (hsingle : ∀j,p.sample.r (Fin.last (n+1)) j→ j=Fin.last (n+1))
@@ -77,11 +72,6 @@ That traps their literal dart component, contradicting its length >4.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance dirtyPivotNoFoldQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance dirtyPivotNoFoldCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 private theorem dirtyPivot_same_target_component {k : ℕ} (p : GramWickPattern k)
     (d e : GramIntrinsicCoreDart p) (ht : d.snd=e.snd)

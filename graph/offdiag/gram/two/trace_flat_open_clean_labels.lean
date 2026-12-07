@@ -151,12 +151,6 @@ noncomputable def cleanNumericLabelProductEquiv :
     ((cleanChartLabelProductEquiv l b c e f side π P hP).trans
       (Equiv.prodCongr (properNumericalLabelsChart l b c hbc n k P).symm (Equiv.refl _)))
 
-/-- This is a full inverse, so every arbitrary signed old-label kernel is
-reindexed before any absolute value. Zero fresh fibers remain zero. -/
-noncomputable local instance selectedDistinct78ProperFintype
-    (L : Fin 2  →  ℕ) (Q : NativeRaw L) (d m : ℕ) :
-    Fintype (ProperNumericLabels L Q d m) := Fintype.ofFinite _
-
 /-- The primitive used by the actual multi-walk writer, not a supplied
 raw equivalence. Both selected path orientations are retained. -/
 theorem insertedRaw_eq_actualWriter :
@@ -406,9 +400,6 @@ noncomputable def cleanNumericLabelProductEquiv :
     (StationaryGramSource.OpenClean.cleanRawInsert (retainedDegree l b) B.layout B.side π P)).trans
       ((cleanChartLabelProductEquiv l b B π P hP).trans
         (Equiv.prodCongr (properNumericalLabelsChart l b n P).symm (Equiv.refl _)))
-
-noncomputable local instance openClean77ProperFintype (L : Fin 2  →  ℕ) (Q : NativeRaw L) (d m : ℕ) :
-    Fintype (ProperNumericLabels L Q d m) := Fintype.ofFinite _
 
 /-- Every protected original source mate is retained in the old summand.
 In particular the original held crossing cannot disappear at erasure. -/

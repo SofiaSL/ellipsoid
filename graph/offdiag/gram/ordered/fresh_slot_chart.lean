@@ -71,10 +71,6 @@ def gramOrderedFreshRetainedEndpoint {n : ℕ} (i : Fin (n+1)) :
     ((gramFreshOldEndpoint n).trans
       (gramSampleEndpointCyclicEquiv (finCycle (gramOrderedFreshParentStart i)).symm).symm.toEmbedding)
 
-@[simp] theorem gramOrderedFreshRetainedEndpoint_side {n : ℕ} (i : Fin (n+1))
-    (x : GramSampleEndpoint (n+1)) :
-    (gramOrderedFreshRetainedEndpoint i x).2=x.2 := rfl
-
 /-- A genuinely covered fresh split transports every true enriched tag
 through its actual wedge. The whole old word may be marked. -/
 noncomputable def gramOrderedFreshCoreMarkTransport_of_covered {n : ℕ}

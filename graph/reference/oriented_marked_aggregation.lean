@@ -123,20 +123,11 @@ abbrev OrientedReferenceMarkedSurvivorInput (f : DerivationTree →₀ ℝ) (q n
       WithinCopyCollisionMarks (Shapes ts) (referenceRectangularCopy q n)) :=
   {X : SupportedOriginalWickInput f (2*q*(n+2)) // OrientedReferenceMarkedSurvivorProperty (flip := flip) (d := d) (δ := δ) marks X}
 
-noncomputable instance orientedReferenceMarkedSurvivorInputFintype
-    (f : DerivationTree →₀ ℝ) (q n d δ : ℕ) {flip : Fin (2*q) → Bool} {A : Type*}
-    (marks : A → ∀ ts : Fin (2*q*(n+2)) → DerivationTree,
-      WithinCopyCollisionMarks (Shapes ts) (referenceRectangularCopy q n)) :
-    Fintype (OrientedReferenceMarkedSurvivorInput f q n d δ (flip := flip) marks) := Fintype.ofFinite _
-
 abbrev OrientedReferenceMarkedStratumIndex (q n δ : ℕ) {flip : Fin (2*q) → Bool} (A : Type*) :=
   Σ _a : A, Σ δ0 : {r : Fin (δ+1) // q ≤ r.val},
     {mr : Fin (2*δ0.val.val+1) × Fin (8*δ0.val.val+1) //
       2*mr.1.val+mr.2.val ≤ 4*q+8*(δ0.val.val-q)} ×
       {w : Fin (2*q*(n+2)) → Bool × Bool // w ∈ orientedReferenceMarkedFRWords q n δ0.val.val (flip := flip)}
-
-noncomputable instance orientedReferenceMarkedStratumIndexFintype (q n δ : ℕ) {flip : Fin (2*q) → Bool} (A : Type*) [Fintype A] :
-    Fintype (OrientedReferenceMarkedStratumIndex q n δ (flip := flip) A) := Sigma.instFintype
 
 namespace OrientedReferenceMarkedStratumIndex
 abbrev deficit {q n δ : ℕ} {flip : Fin (2*q) → Bool} {A : Type*} (I : OrientedReferenceMarkedStratumIndex q n δ (flip := flip) A) : ℕ := I.2.1.val.val

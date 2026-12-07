@@ -68,10 +68,6 @@ noncomputable def gramCyclicSingletonErasedPairing : GramPatternPairing
     (gramPatternPairingReindex W (gramSingletonRotation i) (gramSingletonRotation_next i))
     (gramSingletonRotation_preserves_singleton p i hsingle)
 
-@[simp] theorem gramCyclicSingletonErasedPairing_minimal :
-    gramMinimalPattern (gramCyclicSingletonErasedPairing p W i hsingle)=
-      gramCyclicSingletonErasedPattern p W i hsingle := rfl
-
 noncomputable def gramCyclicSingletonErasureOrientation : Equiv.Perm (Fin 2) :=
   gramFreshRestrictionOrientation (p.cyclicReindex (gramSingletonRotation i))
     (gramPatternPairingReindex W (gramSingletonRotation i) (gramSingletonRotation_next i))

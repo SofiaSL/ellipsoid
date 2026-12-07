@@ -25,8 +25,6 @@ section
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance cleanBridgeRootQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 private theorem gramFarBlock_adjacent_root_eq {k : ℕ} (p : GramWickPattern k)
     (S : Quotient p.sample) (B : GramIntrinsicCleanBlocks p)
@@ -134,11 +132,6 @@ old-clean hypothesis is supplied to this construction.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanPivotErasureQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanPivotErasureCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 namespace GramCleanLongStripPivot
 variable {k : ℕ} {p : GramWickPattern (k+2)} {C : GramIntrinsicCoreSegmentClass p}

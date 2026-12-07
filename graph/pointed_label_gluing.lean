@@ -107,8 +107,6 @@ sigma equivalence. No number of components or local excess is supplied. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.FinitePartitionLoss
 variable {V : Type*} [Fintype V]
-noncomputable local instance refinementQuotientFintype {A : Type*} [Finite A]
-    (r : Setoid A) : Fintype (Quotient r):=Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.FinitePartitionLoss
 

@@ -57,14 +57,6 @@ noncomputable def pairSplit (f : V→ V) (rank : V↪ℕ) (hf : Function.Involut
         exact not_lt_of_ge (Nat.le_of_lt x.property)
       simp [hf x.val,not_lt.mpr (Nat.le_of_lt x.property)]
 
-@[simp] theorem pairSplit_inverse_zero (f : V→ V) (rank : V↪ℕ) (hf : Function.Involutive f)
-    (hfix : ∀x,f x≠x) (x : Primary f rank) :
-    (pairSplit f rank hf hfix).symm (x,0)=x.val := rfl
-
-@[simp] theorem pairSplit_inverse_one (f : V→ V) (rank : V↪ℕ) (hf : Function.Involutive f)
-    (hfix : ∀x,f x≠x) (x : Primary f rank) :
-    (pairSplit f rank hf hfix).symm (x,1)=f x.val := rfl
-
 @[simp] theorem pairSplit_mate (f : V→ V) (rank : V↪ℕ) (hf : Function.Involutive f)
     (hfix : ∀x,f x≠x) (x : V) :
     pairSplit f rank hf hfix (f x)=
@@ -217,14 +209,6 @@ noncomputable def involutionTagTransportEquiv (f : V→ V) (g : W→ W) (C : V�
     intro w
     change E.val (C (C.symm w))=E.val w
     rw [Equiv.apply_symm_apply]
-
-@[simp] theorem involutionTagTransportEquiv_apply (f : V→ V) (g : W→ W) (C : V≃W)
-    (hC : ∀v,C (f v)=g (C v)) (E : InvolutionTag f S) (w : W) :
-    (involutionTagTransportEquiv f g C hC E).val w=E.val (C.symm w):=rfl
-
-@[simp] theorem involutionTagTransportEquiv_symm_apply (f : V→ V) (g : W→ W) (C : V≃W)
-    (hC : ∀v,C (f v)=g (C v)) (E : InvolutionTag g S) (v : V) :
-    ((involutionTagTransportEquiv f g C hC).symm E).val v=E.val (C v):=rfl
 
 end EllipsoidFitting.Graph.FinitePairedInvolution
 

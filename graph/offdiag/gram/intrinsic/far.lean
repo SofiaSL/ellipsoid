@@ -25,9 +25,6 @@ spanning tree or supplied stability/closure data is used.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance intrinsicFarQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def GramIntrinsicFarComponent {k : ℕ} (p : GramWickPattern k)
     (x y v : GramIntrinsicDamagedVertex p) : Prop :=
   ((gramIntrinsicDamagedGraph p).deleteEdges {s(x,y)}).Reachable y v

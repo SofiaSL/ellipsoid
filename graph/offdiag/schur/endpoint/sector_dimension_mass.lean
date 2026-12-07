@@ -23,9 +23,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical
 open InitialWrapHermite OriginalEstimatesProof
 variable {j : ℕ} {l : Fin j → ℕ} {d m : ℕ}
 
-noncomputable local instance endpointPaletteQuotientFintype {X : Type*} [Finite X]
-    (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-
 structure NumericSectorLabels (P : SchurEndpointRawPairing l) (S : Finset (Fin j))
     (d m : ℕ) where
   samples : SchurCyclicSamples l m

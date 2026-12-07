@@ -278,9 +278,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance intrinsicDamagedQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 noncomputable def gramIntrinsicCoveredEdges {k : ℕ} (p : GramWickPattern k) : Finset (Fin k) :=
   Finset.univ.biUnion (gramIntrinsicCleanBlockEdges p)
 

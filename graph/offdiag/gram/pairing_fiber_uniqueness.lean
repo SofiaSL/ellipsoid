@@ -151,8 +151,6 @@ empty of support. These are literal original edges and sample classes.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance supportCutQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

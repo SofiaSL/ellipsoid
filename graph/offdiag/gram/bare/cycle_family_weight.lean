@@ -31,9 +31,6 @@ abbrev GramBareCycleConfiguration (ell : ℕ) :=
     (∀ v : GramIntrinsicDamagedVertex C.1,GramIntrinsicBridgeCore C.1 v) ∧
       gramIntrinsicCoreAttachments C.1=∅}
 
-noncomputable instance gramBareCycleConfigurationFintype (ell : ℕ) :
-    Fintype (GramBareCycleConfiguration ell) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

@@ -88,7 +88,6 @@ variable {A : Type u} {V : Type v} {C : Type w}
 
 section Sums
 variable [Finite A] [Fintype C]
-noncomputable local instance quotientFintype (r : Setoid A) : Fintype (Quotient r):=Fintype.ofFinite _
 
 end Sums
 end EllipsoidFitting.Graph.FiniteCollision

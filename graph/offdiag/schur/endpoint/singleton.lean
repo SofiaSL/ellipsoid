@@ -184,9 +184,6 @@ variable {j n d m : ℕ}
 noncomputable local instance selectedEndpointRawFintype (L : Fin j→ℕ) :
     Fintype (SchurEndpointRawPairing L) := Fintype.ofFinite _
 
-noncomputable local instance selectedEndpointWordFintype (L : Fin j→ℕ)
-    (S : Finset (Fin j)) : Fintype (EndpointNumericWord L S d m) := Fintype.ofFinite _
-
 private def endpointWordPredicateEquiv (L : Fin j→ℕ) (S : Finset (Fin j))
     (p : SchurEndpointRawPairing L→ Prop) :
     {X : EndpointNumericWord L S d m //p X.1}≃

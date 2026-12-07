@@ -46,13 +46,6 @@ theorem nativeWordNormalizer_add (n t : ℕ) :
     2*((∑a,setLength l b n a)+j)+2*t by omega,pow_add]
   ring
 
-noncomputable local instance nativeMassWordFintype (n : ℕ) :
-    Fintype (EndpointNumericWord (setLength l b n) S d m) := Fintype.ofFinite _
-noncomputable local instance nativeMassGapLabelsFintype (g total : ℕ)
-    (A : IndependentLeadingGapArray g total) :
-    Fintype (IndependentLeadingGapLabels d m g total A) :=
-  VerticalRootPairGramWick.FreeInterval.independentLeadingGapLabelsFintype d m g total A
-
 end NativeMass
 end EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointSelected
 
@@ -79,8 +72,6 @@ abbrev NativePartialWord (S R : Finset (Fin j)) (L : Fin j→ℕ) :=
   {X : EndpointNumericWord L S d m //EverySchurEndpointGroupCrosses X.1 ∧
     ∀c∈R,NativeNoLeadingAt L X c}
 
-noncomputable local instance nativePartialWordFintype (S R : Finset (Fin j)) (L : Fin j→ℕ) :
-    Fintype (NativePartialWord (d:=d) (m:=m) S R L) := Fintype.ofFinite _
 noncomputable local instance nativePartialGapLabelsFintype (g total : ℕ)
     (A : IndependentLeadingGapArray g total) :
     Fintype (IndependentLeadingGapLabels d m g total A) :=

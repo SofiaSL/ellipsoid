@@ -13,8 +13,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance boundaryCleanQuotientFintype
     {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance boundaryCleanCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 private noncomputable def cleanPivotAtChain {k : ℕ} (p : GramWickPattern k)
     (W : GramPatternPairing p)

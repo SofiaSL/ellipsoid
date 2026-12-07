@@ -89,10 +89,6 @@ def factorEquiv : Factor (Factor F I L0) J n ≃ Factor F I L where
   left_inv := factorBackward_forward h
   right_inv := factorForward_backward h
 
-theorem factorEquiv_degree (r : F → ℕ) (x : Factor (Factor F I L0) J n) :
-    degree r L (factorEquiv h x) = degree (degree r L0) n x := by
-  rcases x with (f | ⟨i, e, u⟩) | ⟨j, e, u⟩ <;> rfl
-
 /-- Rows of the kept walks, and the original rows. -/
 abbrev RetainedRow (R : Type) (M : K → ℕ) := R ⊕ Σ k : K, Fin (M k + 1)
 

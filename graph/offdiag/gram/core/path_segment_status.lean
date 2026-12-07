@@ -91,8 +91,6 @@ introduced by this transport.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance corePathMassFiniteFintype {T : Type*} [Finite T] : Fintype T:=Fintype.ofFinite T
-
 section
 variable {k : ℕ} (p : GramWickPattern k) (W : GramPatternPairing p)
 variable (B : GramIntrinsicCleanBlocks (gramMinimalPattern W))
@@ -172,11 +170,6 @@ No independent scheme labels or endpoint deduplication are introduced.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance taggedSegmentQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance taggedSegmentCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- The physical edge is the true outgoing boundary dart's incidence.
 Both tagged copies of one endpoint are retained as separate inputs. -/

@@ -103,10 +103,6 @@ noncomputable def edgeEquiv (p : Fin (n+1)) (q : Fin (m+1)) :
     Edge n m ⊕ Fin 2 ≃ Edge (n+1) (m+1) :=
   Equiv.ofBijective (edgeForward p q) ⟨edgeForward_injective p q,edgeForward_surjective p q⟩
 
-@[simp] theorem edgeEquiv_old_left (p : Fin (n+1)) (q : Fin (m+1)) (e : Fin n) :
-    edgeEquiv p q (.inl (.inl e))=.inl (p.succAbove e) := rfl
-@[simp] theorem edgeEquiv_old_right (p : Fin (n+1)) (q : Fin (m+1)) (e : Fin m) :
-    edgeEquiv p q (.inl (.inr e))=.inr (q.succAbove e) := rfl
 @[simp] theorem edgeEquiv_new_zero (p : Fin (n+1)) (q : Fin (m+1)) :
     edgeEquiv p q (.inr 0)=.inl p := rfl
 @[simp] theorem edgeEquiv_new_one (p : Fin (n+1)) (q : Fin (m+1)) :
@@ -120,8 +116,6 @@ noncomputable def factorEquiv (p : Fin (n+1)) (q : Fin (m+1)) :
 
 @[simp] theorem factorEquiv_source (p : Fin (n+1)) (q : Fin (m+1)) (f : F) :
     factorEquiv p q (.inl (.inl f))=.inl f := rfl
-@[simp] theorem factorEquiv_old (p : Fin (n+1)) (q : Fin (m+1)) (e : Edge n m) (u : Fin 4) :
-    factorEquiv (F:=F) p q (.inl (.inr (e,u)))=.inr (edgeEquiv p q (.inl e),u) := rfl
 @[simp] theorem factorEquiv_new (p : Fin (n+1)) (q : Fin (m+1)) (j : Fin 2) (u : Fin 4) :
     factorEquiv (F:=F) p q (.inr (j,u))=.inr (edgeEquiv p q (.inr j),u) := rfl
 
@@ -216,13 +210,6 @@ noncomputable def circleEquiv (p : Fin (n+1)) (q : Fin (m+1)) :
     ((Equiv.sumCongr (Equiv.refl C) (Equiv.sumProdDistrib (Edge n m) (Fin 2) (Fin 2)).symm).trans
       (Equiv.sumCongr (Equiv.refl C) (Equiv.prodCongr (edgeEquiv p q) (Equiv.refl _))))
 
-@[simp] theorem circleEquiv_source (p : Fin (n+1)) (q : Fin (m+1)) (c : C) :
-    circleEquiv p q (.inl (.inl c))=.inl c := rfl
-@[simp] theorem circleEquiv_old (p : Fin (n+1)) (q : Fin (m+1)) (e : Edge n m) (u : Fin 2) :
-    circleEquiv (C:=C) p q (.inl (.inr (e,u)))=.inr (edgeEquiv p q (.inl e),u) := rfl
-@[simp] theorem circleEquiv_new (p : Fin (n+1)) (q : Fin (m+1)) (j u : Fin 2) :
-    circleEquiv (C:=C) p q (.inr (j,u))=.inr (edgeEquiv p q (.inr j),u) := rfl
-
 theorem slotCircle_old (r : F → ℕ) (fc : F → C) (p : Fin (n+1)) (q : Fin (m+1))
     (z : GlobalSlots (degree r n m)) :
     factorCircle fc (n+1) (m+1) (slotEquiv r p q (.inl z)).1=
@@ -311,18 +298,6 @@ variable (r : F → ℕ) (fc : F → C) (U : Setoid C)
   (p : Fin (n+1)) (q : Fin (m+1)) (side : Fin 2 → Fin 2)
   (π : Equiv.Perm (Fin 2)) (P : RawPairing r n m)
 
-noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+1) (m+1)) :
-    Quotient (circleSetoid r fc n m U P) ⊕ Fin 2 :=
-  FreshClass.labelBy (circleSetoid r fc n m U P) (circleEquiv p q) (gramCorePathNewCoordinateLabel π) c
-
-@[simp] theorem quotientCircleLabel_old (c : PhysicalCircle C n m) :
-    quotientCircleLabel r fc U p q π P (circleEquiv p q (.inl c))=.inl (Quotient.mk _ c) :=
-  FreshClass.labelBy_old ..
-@[simp] theorem quotientCircleLabel_new (c : GramCoordinateOccurrence 2) :
-    quotientCircleLabel r fc U p q π P (circleEquiv p q (.inr c))=
-      .inr (gramCorePathNewCoordinateLabel π c) :=
-  FreshClass.labelBy_fresh ..
-
 /-- The insertion adds the two fresh coordinate classes, labeled by their colors. -/
 theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n m U P)
     (circleSetoid r fc (n+1) (m+1) U (rawInsert r p q side π P)) (circleEquiv p q)
@@ -388,13 +363,6 @@ noncomputable def rawEraseClean (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
     (hnew : CleanFreshMates r p q side π U) : RawPairing r n m:=
   Wick.Pairing.unglue (slot_old_color r p q) hnew
-
-theorem rawEraseClean_old (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
-    (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))
-    (hnew : CleanFreshMates r p q side π U) (z : GlobalSlots (degree r n m)) :
-    U.val (slotEquiv r p q (.inl z))=
-      slotEquiv r p q (.inl ((rawEraseClean r p q side π U hnew).val z)):=
-  Wick.Pairing.unglue_old _ hnew z
 
 theorem rawEraseClean_rebuild (r : F → ℕ) (p : Fin (n+1)) (q : Fin (m+1))
     (side : Fin 2 → Fin 2) (π : Equiv.Perm (Fin 2)) (U : RawPairing r (n+1) (m+1))

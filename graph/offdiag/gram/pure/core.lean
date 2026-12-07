@@ -131,11 +131,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance pureCleanQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance pureCleanCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 /-- A dirty coordinate support has actual sample degree zero or two.
 Its two endpoint occurrences come from the original raw mate permutation. -/
 theorem gramPureCore_dirty_class_degree_zero_or_two {k : ℕ} (p : GramWickPattern k)

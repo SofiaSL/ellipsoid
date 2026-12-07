@@ -31,11 +31,6 @@ open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance cleanJointRecoveryQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanJointRecoveryCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 namespace GramCleanLongStripPivot
 section
 variable {n : ℕ} {p : GramWickPattern ((n+1)+2)} {C : GramIntrinsicCoreSegmentClass p}
@@ -107,8 +102,6 @@ local notation "hz" => gramCanonicalCleanLastReader_pivot_root_test p W z hfull 
 
 local notation "R" => P.rootChart (X).1.2.val (X).1.2.property hf (X).2.val hz
 local notation "Y" => P.lastRootLowerState (X).1.2.val (X).1.2.property hf (X).2.val hz
-local notation "hfy" => P.erased_all_core_at (X).1.2.val (X).1.2.property R hf
-local notation "hcy" => (P.lastRootPort (X).1.2.val (X).1.2.property hf (X).2.val hz).property
 
 /-- The orientation is read from actual mates after the whole genuine
 lower state has been recovered. -/
@@ -151,11 +144,6 @@ local primitive map, not a multi-segment family equivalence.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanStateTagsQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanStateTagsCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section Root
 variable {n : ℕ} (X : GramActualTaggedLastRootConfiguration n)
@@ -251,11 +239,6 @@ on the enabled domain both actual constructions are inverse.
 open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanWriterQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanWriterCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 section ReaderClean
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
@@ -419,11 +402,6 @@ open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance cleanPrimitiveQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanPrimitiveCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 noncomputable abbrev gramCleanPrimitiveRootLength {n : ℕ}
     (X : GramActualTaggedLastRootConfiguration n) : ℕ :=
   Nat.card (GramIntrinsicSegmentPhysicalEdge X.1.1
@@ -569,11 +547,6 @@ unproved equality between independently chosen pivot charts.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance cleanWriterTagsQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance cleanWriterTagsCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

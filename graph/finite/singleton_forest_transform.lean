@@ -97,14 +97,6 @@ noncomputable def carrierAllLabelsEquiv {S : Type*}
   (FinitePairedInvolution.involutionTagTransportEquiv M₁ M₀
     (carrierClassEquiv rel anchor s E hrel) hM).symm
 
-@[simp] theorem carrierAllLabelsEquiv_apply {S : Type*}
-    (M₀ : Quotient (baseSetoid rel)→ Quotient (baseSetoid rel))
-    (M₁ : Quotient s→ Quotient s)
-    (hM : ∀q,carrierClassEquiv rel anchor s E hrel (M₁ q)=
-      M₀ (carrierClassEquiv rel anchor s E hrel q))
-    (A : FinitePairedInvolution.InvolutionTag M₀ S) (q : Quotient s) :
-    (carrierAllLabelsEquiv rel anchor s E hrel M₀ M₁ hM A).val q=
-      A.val (carrierClassEquiv rel anchor s E hrel q):=rfl
 end Carrier
 end EllipsoidFitting.Graph.PendantComponent
 

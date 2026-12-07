@@ -128,8 +128,6 @@ long-path endpoints, mates, or sample-class identifications are introduced.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance dartComponentQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance dartComponentCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -257,8 +255,6 @@ components. The attachment-free pure cycle is handled separately.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance segmentCoverageQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentCoverageCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -640,11 +636,6 @@ unbounded component address. No compressed signed length fiber is claimed.
 
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance segmentCoordinateQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance segmentCoordinateCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 noncomputable def gramIntrinsicWholeSegmentPath {k : ℕ} (p : GramWickPattern k)
     (b : GramIntrinsicCoreBoundaryDart p) :

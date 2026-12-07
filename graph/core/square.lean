@@ -31,9 +31,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof.CorePhysical
 
-noncomputable local instance coreSquareMateQuotientFintype {ι : Type*}
-    [Finite ι] (r : Setoid ι) : Fintype (Quotient r) := Fintype.ofFinite _
-
 def slotSquare {k : ℕ} (ts : Fin k → Quantitative.DerivationTree)
     (s : FourierSlotOccurrence (Shapes ts)) : SquareOccurrence (Shapes ts) :=
   ⟨s.1.1,s.1.2.1⟩

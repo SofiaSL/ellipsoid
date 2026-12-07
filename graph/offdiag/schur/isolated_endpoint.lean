@@ -95,14 +95,6 @@ noncomputable def endpointOfPermutation (root : Fin 2 → Fin m × Fin d)
     · change root (f ⟨1,v⟩).1 = root 1
       simpa only [f,ite_eq_right (show (1 : Fin 2) ≠ 0 by decide)] using hroot
 
-@[simp] theorem endpointOfPermutation_zero (root : Fin 2 → Fin m × Fin d)
-    (hroot : root 0 = root 1) (π : Equiv.Perm (Fin 2)) (v : Fin 2) :
-    (endpointOfPermutation root hroot π).val.val ⟨0,v⟩ = ⟨1,π v⟩ := rfl
-
-@[simp] theorem endpointOfPermutation_one (root : Fin 2 → Fin m × Fin d)
-    (hroot : root 0 = root 1) (π : Equiv.Perm (Fin 2)) (v : Fin 2) :
-    (endpointOfPermutation root hroot π).val.val ⟨1,v⟩ = ⟨0,π.symm v⟩ := rfl
-
 /-- Both original endpoint factors and every port orientation are recovered. -/
 noncomputable def endpointPermutationEquiv (root : Fin 2 → Fin m × Fin d)
     (hroot : root 0 = root 1) :

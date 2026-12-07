@@ -38,8 +38,6 @@ noncomputable def cleanFactorEquiv (L : FiniteOpenDoubleGap.Layout n) :
     ((Equiv.sumCongr (Equiv.refl F) (Equiv.sumProdDistrib (Fin n) (Fin 2) (Fin 4)).symm).trans
       (Equiv.sumCongr (Equiv.refl F) (Equiv.prodCongr (FiniteOpenDoubleGap.edgeEquiv L) (Equiv.refl _))))
 
-@[simp] theorem cleanFactorEquiv_source (L : FiniteOpenDoubleGap.Layout n) (f : F) :
-    cleanFactorEquiv L (.inl (.inl f))=.inl f := rfl
 @[simp] theorem cleanFactorEquiv_old (L : FiniteOpenDoubleGap.Layout n) (e : Fin n) (u : Fin 4) :
     cleanFactorEquiv (F:=F) L (.inl (.inr (e,u)))=.inr (FiniteOpenDoubleGap.edgeEquiv L (.inl e),u) := rfl
 @[simp] theorem cleanFactorEquiv_new (L : FiniteOpenDoubleGap.Layout n) (j : Fin 2) (u : Fin 4) :
@@ -114,13 +112,6 @@ noncomputable def circleEquiv (L : FiniteOpenDoubleGap.Layout n) :
     ((Equiv.sumCongr (Equiv.refl C) (Equiv.sumProdDistrib (Fin n) (Fin 2) (Fin 2)).symm).trans
       (Equiv.sumCongr (Equiv.refl C) (Equiv.prodCongr (FiniteOpenDoubleGap.edgeEquiv L) (Equiv.refl _))))
 
-@[simp] theorem circleEquiv_source (L : FiniteOpenDoubleGap.Layout n) (c : C) :
-    circleEquiv L (.inl (.inl c))=.inl c := rfl
-@[simp] theorem circleEquiv_old (L : FiniteOpenDoubleGap.Layout n) (e : Fin n) (u : Fin 2) :
-    circleEquiv (C:=C) L (.inl (.inr (e,u)))=.inr (FiniteOpenDoubleGap.edgeEquiv L (.inl e),u) := rfl
-@[simp] theorem circleEquiv_new (L : FiniteOpenDoubleGap.Layout n) (j u : Fin 2) :
-    circleEquiv (C:=C) L (.inr (j,u))=.inr (FiniteOpenDoubleGap.edgeEquiv L (.inr j),u) := rfl
-
 theorem slotCircle_old (r : F → ℕ) (fc : F → C) (L : FiniteOpenDoubleGap.Layout n)
     (z : GlobalSlots (degree r n)) :
     factorCircle fc (n+2) (cleanSlotEquiv r L (.inl z)).1=
@@ -141,18 +132,6 @@ section Kernel
 variable (r : F → ℕ) (fc : F → C) (U : Setoid C)
   (L : FiniteOpenDoubleGap.Layout n) (side : Fin 2 → Fin 2)
   (π : Equiv.Perm (Fin 2)) (P : RawPairing r n)
-
-noncomputable def quotientCircleLabel (c : PhysicalCircle C (n+2)) :
-    Quotient (circleSetoid r fc n U P) ⊕ Fin 2 :=
-  FreshClass.labelBy (circleSetoid r fc n U P) (circleEquiv L) (gramCorePathNewCoordinateLabel π) c
-
-@[simp] theorem quotientCircleLabel_old (c : PhysicalCircle C n) :
-    quotientCircleLabel r fc U L π P (circleEquiv L (.inl c))=.inl (Quotient.mk _ c) :=
-  FreshClass.labelBy_old ..
-@[simp] theorem quotientCircleLabel_new (c : GramCoordinateOccurrence 2) :
-    quotientCircleLabel r fc U L π P (circleEquiv L (.inr c))=
-      .inr (gramCorePathNewCoordinateLabel π c) :=
-  FreshClass.labelBy_fresh ..
 
 /-- The insertion adds the two fresh coordinate classes, labeled by their colors. -/
 theorem circleIsLabeled : FreshClass.IsLabeled (circleSetoid r fc n U P)

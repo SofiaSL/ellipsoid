@@ -347,10 +347,6 @@ noncomputable def transposedOriginalLabelEquiv {K d m : ℕ} (τ : Fin K → Bip
   (Equiv.piCongrRight (fun i => graphLabelTransposeEquiv (τ i) d m)).trans
     (Equiv.piCongrLeft (fun i => EllipsoidFitting.Graph.BipartiteShape.Labeling (τ i).transpose d m) Fin.revPerm).symm
 
-@[simp] theorem transposedOriginalLabelEquiv_apply {K d m : ℕ} (τ : Fin K → BipartiteShape)
-    (L : OriginalFactorLabels τ d m) :
-    (transposedOriginalLabelEquiv τ) L=transposedOriginalLabels τ L := rfl
-
 /-- The complete actual local scalar/filter is retained when a collision
 copy is transposed. Every reversed original factor labeling occurs once. -/
 theorem transpose_sum_original_units {K d m : ℕ} (τ : Fin K → BipartiteShape)

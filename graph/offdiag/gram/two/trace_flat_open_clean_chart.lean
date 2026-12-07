@@ -27,9 +27,6 @@ variable {n k d m : ℕ}
 section Primitive
 variable (e : Fin n) (f : Fin k) (side : Fin 2  →  Fin 2) (π : Equiv.Perm (Fin 2))
 
-noncomputable local instance distinctClean77ProperFintype (L : Fin 2  →  ℕ) (Q : NativeRaw L) (d m : ℕ) :
-    Fintype (ProperNumericLabels L Q d m) := Fintype.ofFinite _
-
 end Primitive
 end EllipsoidFitting.Graph.CompressedLiftGram.TwoTraceLeading.FlatTwoPath.DistinctClean
 
@@ -190,9 +187,6 @@ noncomputable def circleQuotientChart :
         ((circleChart l b c hbc n k).symm (circleChart l b c hbc n k y)) at hh
       simpa only [Equiv.symm_apply_apply] using hh)
 
-@[simp] theorem circleQuotientChart_mk (x : StationaryTwoWalkSource.PhysicalCircle (RetainedCircle l b c) n k) :
-    circleQuotientChart l b c hbc n k P (Quotient.mk _ x)=Quotient.mk _ (circleChart l b c hbc n k x) := rfl
-
 abbrev ChartLabels (d m : ℕ) := StationaryTwoWalkSource.NumericalLabels (retainedDegree l b c)
   (retainedAttachment l b c) (retainedFactorCircle l b c) ⊥ n k P d m
 
@@ -333,9 +327,6 @@ noncomputable def circleChart (l : Fin 2  →  ℕ) (b : Fin 2) (n : ℕ) :
   left_inv := circleBackward_forward l b n
   right_inv := circleForward_backward l b n
 
-@[simp] theorem circleChart_source (l : Fin 2  →  ℕ) (b : Fin 2) (n : ℕ) (a : SourceCircle) :
-    circleChart l b n (.inl (.inl a))=.inl a := rfl
-
 theorem factorCircle_chart (l : Fin 2  →  ℕ) (b : Fin 2) (n : ℕ)
     (f : StationaryGramSource.Factor (RetainedFactor l b) n) :
     circleChart l b n (StationaryGramSource.factorCircle (retainedFactorCircle l b) n f)=
@@ -417,9 +408,6 @@ noncomputable def circleQuotientChart :
     Quotient (StationaryGramSource.circleSetoid (retainedDegree l b) (retainedFactorCircle l b) n ⊥ P) ≃
       Quotient (fullCircleSetoid (setLength l b n) (rawChart l b n P)) :=
   Quotient.congr (circleChart l b n) (circleSetoid_chart_iff l b n P)
-
-@[simp] theorem circleQuotientChart_mk (x : StationaryGramSource.PhysicalCircle (RetainedCircle l b) n) :
-    circleQuotientChart l b n P (Quotient.mk _ x)=Quotient.mk _ (circleChart l b n x) := rfl
 
 abbrev ChartLabels (d m : ℕ) := StationaryGramSource.NumericalLabels (retainedDegree l b)
   (retainedAttachment l b) (retainedFactorCircle l b) ⊥ n P d m

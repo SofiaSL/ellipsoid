@@ -81,8 +81,6 @@ use actual physical-edge components, with no independently supplied labels.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance freshDirtyMassFiniteFintype {T : Type*} [Finite T] : Fintype T:=Fintype.ofFinite T
-
 section
 variable {n : ℕ} (p : GramWickPattern (n+1)) (W : GramPatternPairing p)
 variable (π : Equiv.Perm (Fin 2))

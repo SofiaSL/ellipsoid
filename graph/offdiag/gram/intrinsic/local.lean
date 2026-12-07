@@ -176,9 +176,6 @@ open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance intrinsicLocalSampleQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- The actual finite quotient of a pulled-back kernel is precisely its
 finite original class image. -/
 private noncomputable def localQuotientImageEquiv {A B : Type*} [Fintype A]
@@ -309,9 +306,6 @@ blocks, giving precisely two classes per block without choosing an anchor.
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance intrinsicLocalCoordinateQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 noncomputable def gramIntrinsicFarCleanBlocks {k : ℕ} (p : GramWickPattern k)
     (x y : GramIntrinsicDamagedVertex p) : Finset (GramIntrinsicCleanBlocks p) :=

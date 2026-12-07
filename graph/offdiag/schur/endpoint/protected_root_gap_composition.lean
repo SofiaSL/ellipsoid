@@ -26,8 +26,6 @@ open InitialWrapHermite
 open SchurSourcePhysical.Stationary (setLength)
 variable {j d m : ℕ}
 
-noncomputable local instance allOriginalProtectedWordFintype (S : Finset (Fin j)) (L : Fin j→ℕ) :
-    Fintype {X : EndpointNumericWord L S d m //LeadingFreeCentered L X.1} := Fintype.ofFinite _
 end EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical.EndpointSelected
 
 end

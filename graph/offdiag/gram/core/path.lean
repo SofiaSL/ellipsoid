@@ -125,10 +125,6 @@ noncomputable def gramCorePathNewStateSlot {k : ℕ} (L : FiniteDoubleGap.Layout
     (s : Fin 2→ Fin 2) : GramCorePathNewCoordinates↪GramWickSlot (k+2) :=
   (gramCorePathNewSlotEquiv s).toEmbedding.trans (gramCorePathNewSlot L)
 
-@[simp] theorem gramCorePathOldSlot_apply {k : ℕ} (L : FiniteDoubleGap.Layout k) (x : GramWickSlot k) :
-    gramCorePathOldSlot L x=gramCorePathSlotEquiv L (.inl x) := rfl
-@[simp] theorem gramCorePathNewSlot_apply {k : ℕ} (L : FiniteDoubleGap.Layout k) (x : GramWickSlot 2) :
-    gramCorePathNewSlot L x=gramCorePathSlotEquiv L (.inr x) := rfl
 @[simp] theorem gramCorePathNewStateSlot_apply {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (z : GramCorePathNewCoordinates) :
     gramCorePathNewStateSlot L s z=gramCorePathNewSlot L (gramCorePathNewSlotEquiv s z) := rfl
@@ -193,9 +189,6 @@ vector; no endpoint cover, sample kernel or core premise is supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance corePathBoundaryQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 def gramCorePathSideCode (s : Fin 2) : ℕ := if s=1 then 0 else 1
 
@@ -417,13 +410,6 @@ noncomputable def gramCorePathNewCoordinate {k : ℕ} (L : FiniteDoubleGap.Layou
     (c : GramCoordinateOccurrence 2) : GramCoordinateOccurrence (k+2) :=
   (FiniteDoubleGap.edgeEquiv L (.inr c.1),c.2)
 
-@[simp] theorem gramCorePathCoordinateEquiv_old {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (c : GramCoordinateOccurrence k) :
-    gramCorePathCoordinateEquiv L (.inl c)=gramCorePathOldCoordinate L c := rfl
-@[simp] theorem gramCorePathCoordinateEquiv_new {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (c : GramCoordinateOccurrence 2) :
-    gramCorePathCoordinateEquiv L (.inr c)=gramCorePathNewCoordinate L c := rfl
-
 def gramCorePathNewCoordinateLabel (π : Equiv.Perm (Fin 2)) (c : GramCoordinateOccurrence 2) :
     Fin 2 := if c.1=0 then c.2 else π.symm c.2
 
@@ -596,11 +582,6 @@ noncomputable def gramCorePathCoordinateQuotientEquiv {k : ℕ} (L : FiniteDoubl
       change gramCorePathCoordinateLabel L π P (gramCorePathNewCoordinate L (0,u))=.inr u
       rw [gramCorePathCoordinateLabel_new]
       rfl
-
-@[simp] theorem gramCorePathCoordinateQuotientEquiv_mk {k : ℕ} (L : FiniteDoubleGap.Layout k)
-    (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k)
-    (c : GramCoordinateOccurrence (k+2)) :
-    gramCorePathCoordinateQuotientEquiv L s π P (Quotient.mk _ c)=gramCorePathCoordinateLabel L π P c := rfl
 
 @[simp] theorem gramCorePathCoordinateQuotientEquiv_old {k : ℕ} (L : FiniteDoubleGap.Layout k)
     (s : Fin 2→ Fin 2) (π : Equiv.Perm (Fin 2)) (P : GramRawPairing k)

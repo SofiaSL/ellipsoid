@@ -112,9 +112,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.InitialRootedWick
 open OriginalEstimatesProof
 
-noncomputable local instance rootedExtensionQuotientFintype
-    {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.InitialRootedWick
 
 end

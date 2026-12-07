@@ -29,8 +29,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram
 
 noncomputable local instance segmentLocalPairQuotientFintype
     {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance segmentLocalPairCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -52,8 +50,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance segmentDirtyNeighborQuotientFintype
-    {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance segmentDirtyNeighborCoreFintype {k : ℕ} (p : GramWickPattern k) :
     Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
@@ -143,8 +139,6 @@ open OriginalEstimatesProof
 
 noncomputable local instance dirtyStripSingletonQuotientFintype
     {X : Type*} [Finite X] (r : Setoid X) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance dirtyStripSingletonCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 private theorem dirtyStrip_nonloop_degree_one {k : ℕ} (p : GramWickPattern k)
     (e : gramIntrinsicDirtyOriginalEdges p) (S : Quotient p.sample)

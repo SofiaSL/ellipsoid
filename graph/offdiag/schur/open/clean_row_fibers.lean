@@ -212,15 +212,6 @@ noncomputable def openCleanOriginalEdgeEquiv (l : I → ℕ) (b : I)
   Equiv.ofBijective (Sum.elim (openCleanOldEdge l b L) (openCleanFreshEdge l b L))
     ⟨openCleanEdgeSum_injective l b L,openCleanEdgeSum_surjective l b L⟩
 
-omit [Fintype I] in
-@[simp] theorem openCleanOriginalEdgeEquiv_old (l : I → ℕ) (b : I)
-    (L : FiniteOpenDoubleGap.Layout n) (a : OriginalGramEdge (setLength l b n)) :
-    openCleanOriginalEdgeEquiv l b L (.inl a)=openCleanOldEdge l b L a := rfl
-omit [Fintype I] in
-@[simp] theorem openCleanOriginalEdgeEquiv_new (l : I → ℕ) (b : I)
-    (L : FiniteOpenDoubleGap.Layout n) (j : Fin 2) :
-    openCleanOriginalEdgeEquiv l b L (.inr j)=openCleanFreshEdge l b L j := rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram.SchurSourcePhysical.Stationary
 
 end

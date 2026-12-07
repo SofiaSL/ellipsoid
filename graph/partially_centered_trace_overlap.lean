@@ -16,14 +16,6 @@ open scoped BigOperators Classical NNReal ENNReal
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance partialTraceOverlapSquareFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.square) := Fintype.ofFinite _
-
-noncomputable local instance partialTraceOverlapCircleFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (Quotient p.circle) := Fintype.ofFinite _
-
 noncomputable local instance partialTraceOverlapWitnessFintype
     {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
     Fintype (OverlapWickWitness p) := Fintype.ofFinite _

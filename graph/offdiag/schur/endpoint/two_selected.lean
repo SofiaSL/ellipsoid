@@ -177,9 +177,6 @@ noncomputable def circleEquiv (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n
   left_inv := circleBackward_forward l b c hbc n k
   right_inv := circleForward_backward l b c hbc n k
 
-@[simp] theorem circleEquiv_root (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ)
-    (a : SchurCyclicRoot j) : circleEquiv l b c hbc n k (.inl (.inr a))=.inr a := rfl
-
 theorem factorCircle_chart (l : Fin j → ℕ) (b c : Fin j) (hbc : b≠c) (n k : ℕ)
     (f : StationaryTwoWalkSource.Factor (RetainedFactor l b c) n k) :
     circleEquiv l b c hbc n k (StationaryTwoWalkSource.factorCircle (retainedFactorCircle l b c) n k f)=
@@ -251,9 +248,6 @@ noncomputable def rowQuotientChartEquiv :
     Quotient (StationaryTwoWalkSource.rowSetoid (retainedDegree l b c) (retainedAttachment l b c) n k P) ≃
       Quotient (rowSetoid (rawChart l b c hbc n k P)) :=
   Quotient.congr (rowEquiv l b c hbc n k) (rowSetoid_chart_iff l b c hbc n k P)
-@[simp] theorem rowQuotientChartEquiv_mk
-    (x : StationaryTwoWalkSource.PhysicalRow (RetainedRow l b c) n k) :
-    rowQuotientChartEquiv l b c hbc n k P (Quotient.mk _ x)=Quotient.mk _ (rowEquiv l b c hbc n k x) := rfl
 
 private theorem retainedProjector_le_sector : retainedProjector l b c S ≤
     Setoid.comap (fun q => circleEquiv l b c hbc n k (.inl q))

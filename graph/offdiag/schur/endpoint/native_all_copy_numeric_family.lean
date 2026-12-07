@@ -16,10 +16,6 @@ open VerticalRootPairGramWick.FreeInterval
   (IndependentLeadingGapArray IndependentLeadingGapLabels)
 variable {j d m : ℕ}
 
-noncomputable local instance nativeAllCopyEndpointWordFintype
-    (L : Fin j→ℕ) (S : Finset (Fin j)) :
-    Fintype (EndpointNumericWord L S d m) := Fintype.ofFinite _
-
 /-- The existing exact original per-walk predicate, without replacement. -/
 def NativeNoLeadingAt {S : Finset (Fin j)} (L : Fin j→ℕ) (X : EndpointNumericWord L S d m) (b : Fin j) : Prop :=
   MultiWalkSource.NoLeadingWalk (endpointSourceDegree j) L (multiWalkRawEquiv L X.1) b

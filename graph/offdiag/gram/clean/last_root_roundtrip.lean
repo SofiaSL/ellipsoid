@@ -89,11 +89,6 @@ address, old-clean premise or root-fiber oracle is supplied.
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 
-noncomputable local instance rootedRechartQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance rootedRechartCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
-
 namespace GramCleanLongStripPivot
 variable {k : ℕ} {p : GramWickPattern (k+2)} {C : GramIntrinsicCoreSegmentClass p}
   (P : GramCleanLongStripPivot p C) (W : GramPatternPairing p)
@@ -253,11 +248,6 @@ family equivalence or coefficient identity is asserted here.
 open scoped Classical
 set_option quotPrecheck false
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance lastCleanRootQuotientFintype
-    {Y : Type*} [Finite Y] (r : Setoid Y) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance lastCleanRootCoreFintype {k : ℕ} (p : GramWickPattern k) :
-    Fintype (GramIntrinsicCoreVertex p) := Fintype.ofFinite _
 
 /-- The reader computes the new original root endpoint using only the
 proper old word, its genuine root attachment and retained root port. -/

@@ -28,9 +28,6 @@ namespace EllipsoidFitting.Graph.CompressedLiftGram.SchurEndpointPhysical
 open InitialWrapHermite
 variable {j : ℕ}
 
-noncomputable local instance round63EndpointCopyQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 /-- Walk copies related through the mates of `P`. -/
 def endpointCopySetoid (l : Fin j → ℕ) (P : SchurEndpointRawPairing l) :
     Setoid (Fin j) := MateSetoid.setoid (slotCopy l) P.val

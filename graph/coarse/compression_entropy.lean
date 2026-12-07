@@ -70,9 +70,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance coarseCompressionEntropyQuotientFintype
-    {ι : Type*} [Finite ι] (r : Setoid ι) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.OriginalEstimatesProof
 
 end

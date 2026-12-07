@@ -43,11 +43,6 @@ def restrictPartition {α ι J : Type*} {color : α → ι}
     right_inv := fun a => Subtype.ext (P.property.1 a.val) }
   exact ⟨e,(fun a => Subtype.ext (P.property.1 a.val)),fun a => P.property.2 a.val⟩
 
-@[simp] theorem restrictPartition_apply_val {α ι J : Type*} {color : α → ι}
-    (part : α → J) (P : Pairing color) (hP : PreservesPartition part P) (j : J)
-    (a : PartitionFiber part j) :
-    ((restrictPartition part P hP j).val a).val = P.val a.val := rfl
-
 private def partitionSlotEquiv {α J : Type*} (part : α → J) :
     (Σ j : J, PartitionFiber part j) ≃ α := Equiv.sigmaFiberEquiv part
 

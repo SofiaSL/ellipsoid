@@ -47,10 +47,6 @@ noncomputable def labeling {K d m : ℕ} (ts : Fin K → Quantitative.Derivation
     rw [nextIndex_rev_nextIndex] at h
     exact h.symm
 
-@[simp] theorem labeling_pattern {K d m : ℕ} (ts : Fin K → Quantitative.DerivationTree)
-    (l : TraceOccurrenceLabeling (CorePhysical.Shapes ts) d m) :
-    (labeling ts l).pattern=reflected ts l.pattern := rfl
-
 @[simp] theorem slotEquiv_symm_block {K : ℕ} (ts : Fin K → Quantitative.DerivationTree)
     (a : FourierSlotOccurrence (CorePhysical.Shapes ts)) :
     ((slotEquiv ts).symm a).1.1=a.1.1.rev := by

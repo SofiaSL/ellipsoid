@@ -135,12 +135,6 @@ noncomputable def circleEquiv (p : Fin (n+1)) :
     (Equiv.sumCongr (Equiv.refl _) ((Equiv.sumProdDistrib (Fin n) (Fin t) (Fin 2)).symm.trans
       (Equiv.prodCongr (edgeEquiv (t:=t) p) (Equiv.refl _))))
 
-theorem circleEquiv_source (p : Fin (n+1)) (c : C) :
-    circleEquiv (t:=t) p (.inl (.inl c))=.inl c:=rfl
-
-theorem circleEquiv_old (p : Fin (n+1)) (e : Fin n) (u : Fin 2) :
-    circleEquiv (C:=C) (t:=t) p (.inl (.inr (e,u)))=.inr (oldEdge (t:=t) p e,u):=rfl
-
 theorem circleEquiv_new (p : Fin (n+1)) (e : Fin t) (u : Fin 2) :
     circleEquiv (C:=C) (t:=t) p (.inr (e,u))=.inr (newEdge (t:=t) p e,u):=rfl
 

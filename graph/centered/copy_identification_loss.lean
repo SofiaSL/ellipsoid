@@ -30,10 +30,6 @@ open scoped BigOperators Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance centeredCopyWickWitnessFintype
-    {k : ℕ} {τ : Fin k → BipartiteShape} (p : TraceOverlapPattern τ) :
-    Fintype (OverlapWickWitness p) := Fintype.ofFinite _
-
 /-- Isolation concerns actual Wick mates, rather than shared numeric labels.
 Every original Fourier slot belonging to this copy has its mate in the copy. -/
 def WickCopyIsolated {k : ℕ} {τ : Fin k → BipartiteShape}

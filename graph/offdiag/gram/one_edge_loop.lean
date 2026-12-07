@@ -30,8 +30,6 @@ false even degree in the simple damaged tree.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance enrichedQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 
@@ -50,9 +48,6 @@ This is a genuine local unit, not a general block-closure assertion.
 
 open scoped Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
-
-noncomputable local instance oneLoopQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 theorem gramOnePattern_coordinate_eq (p : GramWickPattern 1) :
     p.coordinate=Setoid.ker (fun c : GramCoordinateOccurrence 1 => c.2) := by
@@ -73,9 +68,6 @@ noncomputable def gramOneCoordinateQuotientEquiv (p : GramWickPattern 1) :
   (Quotient.congrRight (Setoid.ext_iff.mp (gramOnePattern_coordinate_eq p))).trans
     (Setoid.quotientKerEquivOfSurjective (fun c : GramCoordinateOccurrence 1 => c.2)
       (fun u => ⟨((0 : Fin 1),u),rfl⟩))
-
-@[simp] theorem gramOneCoordinateQuotientEquiv_mk (p : GramWickPattern 1)
-    (c : GramCoordinateOccurrence 1) : gramOneCoordinateQuotientEquiv p (Quotient.mk _ c)=c.2 := rfl
 
 theorem gramOnePattern_sample_card (p : GramWickPattern 1) : Nat.card (Quotient p.sample)=1 := by
   apply Nat.card_eq_one_iff_exists.mpr

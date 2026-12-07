@@ -237,11 +237,6 @@ noncomputable def gramOpenedGeneratedSampleQuotientEquiv
         change Quotient.mk (gramSampleSetoid P) (openedIndexFold hk i.castSucc)=Quotient.mk _ i
         rw [openedIndexFold_castSucc])
 
-@[simp] theorem gramOpenedGeneratedSampleQuotientEquiv_mk
-    (hr : (gramOpenedSampleSetoid P).r 0 (Fin.last k)) (x : Fin (k+1)) :
-    gramOpenedGeneratedSampleQuotientEquiv P hk hr (Quotient.mk _ x)=
-      Quotient.mk (gramSampleSetoid P) (openedIndexFold hk x) := rfl
-
 end EllipsoidFitting.Graph.CompressedLiftGram
 
 end

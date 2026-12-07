@@ -48,7 +48,6 @@ open EllipsoidFitting.Graph ProperRecursion OriginalEstimatesProof VerticalLongN
   HorizontalMPEvolution CompressedLiftGram PolynomialDiagonal MPInverse MPForcedRecurrence
   WrapTelescope VerticalLongFiniteCoefficients FreshBoundaryCovariance HorizontalSourceMoments
   RemainingScaffold.VerticalLong.SingleHitDefect ProjectedIdentityRotation
-local notation "T" => (fun d : ℕ => ⌈1280*Real.log (d:ℝ)⌉₊)
 
 noncomputable def directTrialPin {d m : ℕ} (H : FramedCombination) (γ : ℝ) (v : Fin m → Fin d → ℝ) : Fin d → ℝ :=
   (traceFreeDiagonalCoordinates v)ᵀ *ᵥ directSourceWeight H (verticalDiagonalPolynomial (d:=d) γ) v

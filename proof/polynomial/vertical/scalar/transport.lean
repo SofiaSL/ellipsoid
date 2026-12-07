@@ -173,7 +173,6 @@ open EllipsoidFitting.Graph ProperRecursion OriginalEstimatesProof VerticalLongN
   GaussianPolynomialEnergy MPInsertion.GaussianIBP RemainingScaffold.VerticalLong.SingleHitDefect
   FreshBoundaryCovariance HorizontalMPEvolution HorizontalSpaceSupport
 
-local notation "Horizon" => (fun d : ℕ => ⌈1280*Real.log (d:ℝ)⌉₊)
 
 theorem measuredTerminal_eval {d m : ℕ} (H : FramedCombination) (v : Fin m → Fin d → ℝ) :
     MvPolynomial.eval (fun rc => v rc.1 rc.2) (measuredTerminal H)=

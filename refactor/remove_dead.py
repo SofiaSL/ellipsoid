@@ -3,7 +3,10 @@
 
 Usage (from the repository root, with fresh `refactor/decls.jsonl` and `refactor/dead_code.txt`):
 
-    python3 refactor/remove_dead.py [--dry-run] [--kinds theorem,def]
+    python3 refactor/remove_dead.py [--dry-run] [--kinds theorem,def] [--aggressive]
+
+`--aggressive` also deletes instances, `@[simp]` lemmas and textually referenced declarations; some
+of those are used invisibly, so follow it with a build and restore the files that fail.
 
 Deletes the source range of every unreachable declaration that `catalog.jsonl` knows about, except
 notation (used at parse time, so invisible to term reachability), theorems proved by `rfl`
@@ -61,6 +64,7 @@ def textually_unused(dead):
 
 def main():
     dry = "--dry-run" in sys.argv
+    aggressive = "--aggressive" in sys.argv
     kinds = None
     if "--kinds" in sys.argv:
         kinds = set(sys.argv[sys.argv.index("--kinds") + 1].split(","))
@@ -74,13 +78,15 @@ def main():
         if len(p) < 3:
             continue
         r = cat.get((p[0], p[1]))
-        if not r or r["role"] in ("notation", "field", "instance") or r["file"].startswith(PROTECTED):
+        skip = ("notation", "field") if aggressive else ("notation", "field", "instance")
+        if not r or r["role"] in skip or r["file"].startswith(PROTECTED):
             continue
         if kinds and r["kind"] not in kinds:
             continue
         dead.append(r)
 
-    dead = textually_unused(dead)
+    if not aggressive:
+        dead = textually_unused(dead)
     by_file = defaultdict(list)
     for r in dead:
         by_file[r["file"]].append(r)

@@ -63,11 +63,6 @@ theorem protectedNoneCount_le {N : ℕ} (f : Fin N→ ProtectedSingletonProfileT
 section Fibers
 variable (l : Fin j→ℕ) (b : Fin j) (S : Finset (Fin j))
 
-noncomputable local instance protectedUpperFintype (k : ℕ) :
-    Fintype (ProtectedEndpointWord l b S k d m) := Fintype.ofFinite _
-noncomputable local instance protectedReducedFintype (k : ℕ) :
-    Fintype (ReducedProtectedEndpointWord l b S (d:=d) (m:=m) k) := Fintype.ofFinite _
-
 /-- Includes the original SIGNED projector sector multiplier. -/
 noncomputable def protectedWordNormalizer (k : ℕ) : ℝ :=
   (-(d : ℝ)⁻¹)^(j-S.card)*(d : ℝ)⁻¹^(2*((∑a,setLength l b k a)+j))
@@ -143,9 +138,6 @@ theorem protectedWeightedWord_group (w : ProtectedSingletonToken m→ℝ)
   apply Finset.sum_congr rfl
   intro f _
   split_ifs <;> simp_all
-
-noncomputable local instance protectedRawFintype (k : ℕ) :
-    Fintype (SchurEndpointRawPairing (setLength l b k)) := Fintype.ofFinite _
 
 /-- The raw selector still names only actual strict interior rows. -/
 def StrictInteriorReducedRaw (k : ℕ) (P : SchurEndpointRawPairing (setLength l b k)) : Prop :=

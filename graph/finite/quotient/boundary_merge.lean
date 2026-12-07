@@ -179,7 +179,6 @@ fixed root set. Added rows and anchored classes are both computed. -/
 open scoped Classical BigOperators
 namespace EllipsoidFitting.Graph.QuotientAnchorLedger
 variable {R : Type*} [Fintype R]
-noncomputable local instance anchoredQuotientFintype (s : Setoid R) : Fintype (Quotient s):=Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.QuotientAnchorLedger
 

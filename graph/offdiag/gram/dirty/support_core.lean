@@ -147,10 +147,6 @@ included without assigning those simple leaf blocks false even degree.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-noncomputable local instance dirtyCoreQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-noncomputable local instance dirtyCoreEdgeFintype
-    {A : Type*} [Finite A] (G : SimpleGraph A) : Fintype G.edgeSet := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram
 

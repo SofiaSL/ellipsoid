@@ -29,9 +29,6 @@ namespace EllipsoidFitting.Graph.HomogeneousSourceSlices
 open Quantitative ProperRecursion HorizontalSpaceSupport GaussianGraphChaos GaussianMehler
 open OriginalEstimatesProof
 
-@[simp] theorem framedSquareSlice_support (H : FramedCombination) (n : ℕ) :
-    (framedSquareSlice H n).support=H.support.filter (fun τ=>τ.squares=n) := rfl
-
 theorem framedSquareSlice_support_subset (H : FramedCombination) (n : ℕ) :
     (framedSquareSlice H n).support⊆H.support := Finset.filter_subset _ _
 

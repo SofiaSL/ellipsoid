@@ -29,9 +29,6 @@ open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
 
-noncomputable local instance intrinsicReflectionQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
-
 noncomputable def gramIntrinsicCleanBlock_reflectedPullback {k : ℕ} (p : GramWickPattern k)
     (B : GramIntrinsicCleanBlocks p) : GramIntrinsicCleanBlocks p.reflected := by
   refine ⟨B.val.map p.reflectionCoordinateEquiv.symm.toEmbedding,?_,?_⟩
@@ -143,9 +140,6 @@ The graph isomorphism reverses literal sample incidences.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram
 open OriginalEstimatesProof
-
-noncomputable local instance intrinsicGraphReflectionQuotientFintype
-    {A : Type*} [Finite A] (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 
 theorem gramIntrinsicCoveredEdges_reflected_mem {k : ℕ} (p : GramWickPattern k)
     (i : Fin k) :

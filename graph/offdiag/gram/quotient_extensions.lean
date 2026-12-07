@@ -181,8 +181,6 @@ noncomputable local instance gramMatchingQuotientFintype {A : Type*} [Finite A]
     (r : Setoid A) : Fintype (Quotient r) := Fintype.ofFinite _
 noncomputable local instance matchingFintype {A : Type*} [Finite A] :
     Fintype (Matching A) := Fintype.ofFinite _
-noncomputable local instance gramMatchingPatternPairingFintype {k : ℕ}
-    (p : GramWickPattern k) : Fintype (GramPatternPairing p) := Fintype.ofFinite _
 
 abbrev FiberIndex {k : ℕ} (p : GramWickPattern k) :=
   Quotient p.sample × Quotient p.coordinate
@@ -201,10 +199,6 @@ noncomputable def fiberMatching {k : ℕ} {p : GramWickPattern k}
   intro x hx
   have hh : W.val.val x.val=x.val := congrArg Subtype.val hx
   exact W.val.property.2 x.val (congrArg (fun y : GramWickSlot k => y.1) hh)
-
-@[simp] theorem fiberMatching_apply_val {k : ℕ} {p : GramWickPattern k}
-    (W : GramPatternPairing p) (z : FiberIndex p) (x : SlotFiber p z) :
-    ((fiberMatching W z).val x).val=W.val.val x.val := rfl
 
 noncomputable def matchingFiberCode {k : ℕ} {p : GramWickPattern k}
     (W : GramPatternPairing p) : ∀ z : FiberIndex p,Matching (SlotFiber p z) :=
@@ -284,9 +278,6 @@ are counted; no factor exponential in the original trace length is introduced.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.CompressedLiftGram.GramExtensions
 open OriginalEstimatesProof
-
-noncomputable local instance gramExtensionQuotientFintype
-    {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
 
 end EllipsoidFitting.Graph.CompressedLiftGram.GramExtensions
 

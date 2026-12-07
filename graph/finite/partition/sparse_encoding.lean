@@ -114,9 +114,6 @@ data per lost class and has a singleton alphabet when e=0.
 open scoped BigOperators Classical
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof.ExcessPartitions
 
-noncomputable local instance partitionQuotientFintype
-    {α : Type*} [Finite α] (r : Setoid α) : Fintype (Quotient r) := Fintype.ofFinite _
-
 end EllipsoidFitting.Graph.OriginalEstimatesProof.ExcessPartitions
 
 end

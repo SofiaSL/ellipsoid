@@ -26,9 +26,6 @@ open scoped Classical
 
 namespace EllipsoidFitting.Graph.OriginalEstimatesProof
 
-noncomputable local instance wickReconstructionQuotientFintype
-    {ι : Type*} [Finite ι] (r : Setoid ι) : Fintype (Quotient r) := Fintype.ofFinite _
-
 abbrev PatternWickWitness {k : ℕ} (τ : Fin k → BipartiteShape) :=
   Σ p : TraceOverlapPattern τ, OverlapWickWitness p
 
