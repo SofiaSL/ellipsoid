@@ -17,10 +17,16 @@ holds for every fixed half-width exponent strictly greater than `29/15`. This is
 the vanishing relative slack `o(d²)` of the original theorem.
 [Lean theorems](challenge.lean)
 
+A second, independent proof in [`tighter/`](tighter/main.lean) (Lake library `TighterWindow`)
+narrows the window further, to relative width `K'·d^(−1/8)` around `d(d+1)/4` for some constant
+`K' > 0`, which is a half-width of order `d^(15/8)`. It follows a different route, the Lindeberg comparison
+of Koehler and Sohn, and is described in [The tighter window](#the-tighter-window).
+
 The proof is complete and machine-checked: Lean `v4.36.0`, Mathlib `v4.36.0`, no `sorry`, no
 `native_decide`, and the main theorems depend only on the axioms `propext`, `Classical.choice` and
-`Quot.sound`. The repository contains only what this proof uses, and it builds without warnings
-apart from the two `sorry` placeholders of the challenge statement.
+`Quot.sound`. The main library contains only what this proof uses, and it builds without warnings
+apart from the two `sorry` placeholders of the challenge statement. The tighter window is checked
+the same way, by its own axiom audit.
 
 An informal account of the result and how it was formalized is in the
 [accompanying blog post](https://sofia.lc/blog/ellipsoid_sharpened). The
@@ -41,6 +47,7 @@ The rest of this file explains the result and its proof:
   estimates.
 - [The 31/16 window](#the-3116-window): the schedule and estimates of the `d^(31/16)` proof.
 - [Relation to the paper](#relation-to-the-paper): where each source statement enters.
+- [The tighter window](#the-tighter-window): the `d^(−1/8)` relative window and its proof.
 - [Repository layout and building](#repository-layout-and-building).
 
 ## The theorem
@@ -365,6 +372,92 @@ These parts of the construction are not in the paper. They are all proved.
 | Auxiliary parameters | `quantitative/scalars:sharpenedSlack`, `tendsto_sharpenedSlack`, `degreeScale`, `activationDegree` | PROVED. Auxiliary parameter lemmas: a slack `sharpenedSlack`, the degree scale `degreeScale` and its rounding `activationDegree`, and the nonideal envelope. In this repository they supply margins inside the trace-moment and envelope estimates; the window of the main theorems is fixed separately in `window/critical_thirty_one_sixteenths.lean`. |
 | Calibration and rounding | `quantitative/calibration:calibratedSampleSize`, `calibratedSampleSize_subcritical`, `quantitative/rounding_asymptotics:dualCalibratedSampleSize`, `dualCalibratedSampleSize_gap`, `graph/truncation_variance:primal_retained_mass_rounding_defect` | PROVED. Integer sample sizes, exactly subcritical on the fitting side and with an explicit dual margin `c_R ≥ ρ(1 + ε/400)` on the refutation side, collected in the predicate . The rounding loss stays negligible after the `(D+1)⁴` normalization loss. No intermediate-value calibration is used. |
 
+## The tighter window
+
+[`tighter/main.lean`](tighter/main.lean) proves, with no hypotheses,
+
+```lean
+theorem EllipsoidFitting.TighterWindow.relativeWindow_one_eighth :
+    ∃ K' > 0, RelativeWindow fun d => K' * (d : ℝ) ^ (-(1 / 8 : ℝ))
+```
+
+`RelativeWindow` is about the same `fitProb` as the main theorems
+([`tighter/window_predicate.lean`](tighter/window_predicate.lean),
+[`tighter/rounding.lean`](tighter/rounding.lean)):
+
+```lean
+def center (d : ℕ) : ℝ := d * (d + 1) / 4
+def CenteredWindow (c f : ℕ → ℝ) : Prop :=
+  ∀ m : ℕ → ℕ,
+    ((∀ᶠ d in atTop, (m d : ℝ) ≤ (1 - f d) * c d) → Tendsto (fun d => fitProb d (m d)) atTop (𝓝 1)) ∧
+    ((∀ᶠ d in atTop, (1 + f d) * c d ≤ (m d : ℝ)) → Tendsto (fun d => fitProb d (m d)) atTop (𝓝 0))
+def RelativeWindow (f : ℕ → ℝ) : Prop := CenteredWindow center f
+```
+
+The center `d(d+1)/4` differs from `d²/4` by `d/4`, which is negligible against this
+window. The window is narrower than the main theorems' `d^(29/15+ε)`, but its constant is
+existential, and only the two limits are formalized, not the rates.
+
+### How the proof works
+
+The proof follows F. Koehler and Y. Sohn, *Universality and sharp thresholds for ellipsoid
+fitting*, [arXiv:2608.27372](https://arxiv.org/abs/2608.27372). The fitting problem is relaxed to a
+regularized least-squares value over trace-`d` matrices, with a ridge `β` and a log-barrier of weight
+`γ`, and the rank-one features `(g gᵀ − I)/√d` are compared with Gaussian features by Lindeberg
+replacement, one row at a time.
+
+- **Gaussian side.** Above the threshold the Gaussian value has a gap `f²/98`, by Gordon's escape
+  through a mesh for the PSD cone. Below it there is a Gaussian fit with spectrum in `[f/49, 1225/f]`,
+  by Gordon's min-max theorem and convex separation. Gordon's comparison, Stein's identity,
+  Kahane's smooth comparison and Lipschitz Gaussian concentration are proved from scratch
+  (`gordon_*.lean`, `gaussian_concentration*.lean`, `gaussian_*.lean`).
+- **Comparison.** Koehler–Sohn's Theorem 2.9: the mean of the comparison is bounded row by row
+  through the leave-one-out minimizer (their Propositions 2.6, 2.14 and 2.16;
+  `ks_prop_2_14*.lean`, `ks_prop_2_16*.lean`, `ks_mean_*.lean`, `ks_row_input_*.lean`), the variance by
+  Efron–Stein (`efron_stein.lean`, `comparison_variance.lean`), and the ridge is removed with a
+  small-ball estimate (`small_ball*.lean`).
+- **Exactification.** On the fitting side an approximate fit is made exact. This uses Koehler–Sohn's
+  Propositions 3.1, 3.3 and 3.4 (`exact_*.lean`). Proposition 3.1 rests on the restricted-isometry
+  estimate of Adamczak, Litvak, Pajor and Tomczak-Jaegermann,
+  [arXiv:0904.4723](https://arxiv.org/abs/0904.4723), Theorem 5.1, proved in `alptj_*.lean`.
+- **Parameters.** The leave-one-out scale has second moment `O(1 + (βd)⁻²)` instead of Koehler–Sohn's ridge bound,
+  which allows `β = d^(−1/4)` (`stretch_*.lean`).
+
+Where the proof departs from the sources:
+
+- Koehler–Sohn's estimate (44) is used with the column bound `C²·d·log² d`. The form `C²·d·log d` fails
+  with high probability.
+- Proposition 3.1 is derived from Theorem 5.1 of Adamczak et al., with a centering hypothesis on the
+  rows, rather than from their Theorem 3.3, whose statement does not hold at every rate. The proof
+  of Theorem 5.1 uses different absolute constants and applies their one-sided net lemmas to
+  sign-closed nets.
+- Koehler–Sohn's Lemma 3.10 (a covering of the nuclear-norm ball) is proved by iterated dual Sudakov
+  instead of Urysohn's inequality, and their anticoncentration step (Proposition 2.4) by a direct
+  Gaussian small-ball bound.
+
+The blueprint's [chapter on the tighter window](https://sofia.lc/blog/ellipsoid_blueprint/) gives the
+main steps with their dependencies, computed from the Lean proof terms.
+
+### Building and checking
+
+```bash
+lake build TighterWindow                         # all of tighter/; or lake build tighter.main
+lake env lean scripts/check_axioms_tighter.lean  # axiom audit
+```
+
+`scripts/check_axioms_tighter.lean` fails unless the theorem and every project declaration it
+imports use only `propext`, `Classical.choice` and `Quot.sound`. `TighterWindow` is not a
+default target, so `lake build` alone does not build it, and it is not part of the `lake comparator`
+pair. Unlike the main library, it builds with linter warnings (unused variables and simp arguments,
+deprecations).
+
+`tighter/` also contains intermediate versions that the final theorems do not use. Some of their
+hypotheses turned out to be false: `ALPTJ33` (Theorem 3.3 of Adamczak et al. at every rate), and
+`KS44Good`, `KS44Hyp` and `KS44Uniform` (estimate (44) with the column bound `C²·d·log d`). The
+theorems that assume them remain valid implications but cannot be applied.
+[`round_parallel_lean/`](round_parallel_lean) holds the prose proofs, the ledgers of the individual
+proof components, and the independent audits made while the proof was written.
+
 ## Repository layout and building
 
 | Path | Contents |
@@ -378,8 +471,10 @@ These parts of the construction are not in the paper. They are all proved.
 | `graph/` | Hermite graph matrices and their combinatorics, truncated witnesses, moment bounds for the actual construction; the construction's parameters (trace order, horizontal inputs, raw vertex budget) are in `graph/construction_parameters.lean` |
 | `proof/` | horizontal and vertical estimates for the actual witnesses |
 | `window/` | the estimates and assembly at half-width `d^(31/16)` ([The 31/16 window](#the-3116-window)) |
+| `tighter/` | the tighter window, a separate Lake library `TighterWindow` ([The tighter window](#the-tighter-window)) |
+| `round_parallel_lean/` | prose proofs, component ledgers and audits for `tighter/` |
 | `scripts/` | build, axiom audit, Lake setup-file pruner |
-| `blueprint/` | the [blueprint](https://sofia.lc/blog/ellipsoid_blueprint/): LaTeX source in `blueprint/src/`, built site in `blueprint/web/`. Rebuild with `blueprint/build.sh` (after `lake build`), which also links each declaration to its source on GitHub |
+| `blueprint/` | the [blueprint](https://sofia.lc/blog/ellipsoid_blueprint/): LaTeX source in `blueprint/src/`, built site in `blueprint/web/`. Rebuild with `blueprint/build.sh` (after `lake build` and `lake build TighterWindow`), which also links each declaration to its source on GitHub |
 
 `graph/` and `proof/` are organized by topic directories (`graph/offdiag/` off-diagonal Gram and
 Schur estimates, `graph/vertical/` vertical-correction walks, `graph/polynomial/` horizontal and
@@ -413,9 +508,10 @@ Some parallel structures (square and circle vertices, the actual clean and dirty
 two-walk insertion layouts) still carry parallel proofs: what remains in them is layout geometry
 that a common abstraction would not shorten.
 
-There is one Lake library, `EllipsoidFitting`, with roots `challenge` and `solution`. Every other
-module is in the import closure of `solution`: the repository contains only what the proof of the
-main theorems uses.
+The main Lake library is `EllipsoidFitting`, with roots `challenge` and `solution`. Every module of
+it is in the import closure of `solution`: it contains only what the proof of the main theorems
+uses. Two further libraries are not default targets: `TighterWindow` (`tighter/`, the tighter
+window) and `GraphMatrices` (`refactor/graph_matrices/`).
 
 ### Requirements
 
@@ -478,7 +574,8 @@ while a build or a `lake env lean` check runs.
   sandbox, so `bwrap` must be installed and unprivileged user namespaces enabled. The export
   covers all of Mathlib and the project; if `/tmp` is small, point `TMPDIR` at a larger disk.
 
-`scripts/build.py` runs both after the build (`--no-comparator` skips the second).
+`scripts/build.py` runs both after the build (`--no-comparator` skips the second). The tighter window
+has its own audit, `scripts/check_axioms_tighter.lean` ([Building and checking](#building-and-checking)).
 
 ### Module names
 

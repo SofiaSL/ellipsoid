@@ -1,10 +1,26 @@
 import solution
+import tighter.main
+import tighter.ks_row_input_final
+import tighter.ks_row_input_stretch
+import tighter.small_ball_hybrid
+import tighter.small_ball_assembly
+import tighter.exact_covering_final
+import tighter.exact_tower_conditional
+import tighter.efron_stein
+import tighter.gaussian_concentration_lipschitz
+import tighter.gaussian_unconditional
+import tighter.gordon_minmax_matE
+import tighter.exact_ks44fix_conditional
+import tighter.alptj_w2_colbound
+import tighter.ks_prop_2_14_box
+import tighter.model_bridge
 open Lean Elab Command
 
 /-! Writes `blueprint/decl_locations.json`: for every declaration named in `blueprint/lean_decls`
 (written by `leanblueprint`/plasTeX), its source file and line range. `link_sources.py` uses it to
 point the blueprint's declaration links at the GitHub sources. Run from the repository root:
-`lake env lean blueprint/decl_locations.lean`. -/
+`lake env lean blueprint/decl_locations.lean`. The `tighter` imports cover the declarations of the
+chapter on the tighter window; they need `lake build TighterWindow`. -/
 
 elab "#write_decl_locations" : command => do
   let env ← getEnv

@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A tighter relative window</title>
+<link rel="next" href="chap-supporting.html" title="Supporting material" />
+<link rel="prev" href="chap-truncation.html" title="Truncation of the graph expansion" />
+<link rel="up" href="index.html" title="ellipsoid" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">ellipsoid</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="chap-overview.html"><span class="toc_ref">1</span> <span class="toc_entry">The theorem and the shape of its proof</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-overview.html#a0000000002"><span class="toc_ref">1.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000005"><span class="toc_ref">1.2</span> <span class="toc_entry">Outline of the proof</span></a>
+ </li>
+<li class="">
+  <a href="chap-overview.html#a0000000006"><span class="toc_ref">1.3</span> <span class="toc_entry">Assembly</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-estimates.html"><span class="toc_ref">2</span> <span class="toc_entry">The two analytic estimates</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-estimates.html#a0000000009"><span class="toc_ref">2.1</span> <span class="toc_entry">The horizontal estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-estimates.html#a0000000010"><span class="toc_ref">2.2</span> <span class="toc_entry">The vertical estimate</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="chap-estimates.html#a0000000011"><span class="toc_ref">2.2.1</span> <span class="toc_entry">Ingredients of the vertical estimate</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-projected-identity.html"><span class="toc_ref">3</span> <span class="toc_entry">The projected identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-projected-identity.html#a0000000012"><span class="toc_ref">3.1</span> <span class="toc_entry">Proof of the operator bound</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-activation.html"><span class="toc_ref">4</span> <span class="toc_entry">The activation gap</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html"><span class="toc_ref">5</span> <span class="toc_entry">Certificates and the witness split</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-certificates.html#a0000000013"><span class="toc_ref">5.1</span> <span class="toc_entry">Certificates</span></a>
+ </li>
+<li class="">
+  <a href="chap-certificates.html#a0000000014"><span class="toc_ref">5.2</span> <span class="toc_entry">Constructions at the calibrated sample sizes</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-truncation.html"><span class="toc_ref">6</span> <span class="toc_entry">Truncation of the graph expansion</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-truncation.html#a0000000015"><span class="toc_ref">6.1</span> <span class="toc_entry">From graphs to scalars</span></a>
+ </li>
+<li class="">
+  <a href="chap-truncation.html#a0000000016"><span class="toc_ref">6.2</span> <span class="toc_entry">Branching bounds</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="chap-tighter.html"><span class="toc_ref">7</span> <span class="toc_entry">A tighter relative window</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="chap-tighter.html#a0000000017"><span class="toc_ref">7.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000018"><span class="toc_ref">7.2</span> <span class="toc_entry">Reduction to the restricted-isometry estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000019"><span class="toc_ref">7.3</span> <span class="toc_entry">The window from the comparison inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000020"><span class="toc_ref">7.4</span> <span class="toc_entry">Components</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000023"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000024"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000025"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
+ </li>
+<li class="">
+  <a href="chap-supporting.html#a0000000026"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:tighter">7 A tighter relative window</h1>
+
+<p>This chapter describes a second, independent proof, in the directory <span class="ttfamily">tighter/</span> (Lake library <span class="ttfamily">TighterWindow</span>, built separately from the main proof). It gives a two-sided window of relative width \(K' d^{-1/8}\) around \(d(d+1)/4\), narrower than the window of Theorem&#160;<a href="chap-overview.html#thm:window">3</a>. The route is different: it follows the Lindeberg comparison of F.&#160;Koehler and Y.&#160;Sohn, <em>Universality and sharp thresholds for ellipsoid fitting</em> (arXiv:2608.27372), and the restricted-isometry estimate of R.&#160;Adamczak, A.&#160;Litvak, A.&#160;Pajor and N.&#160;Tomczak-Jaegermann (arXiv:0904.4723, Theorem&#160;5.1). Every input of both papers that the proof uses is proved in Lean here; nothing is assumed. The dependency edges of this chapter were computed from the Lean proof terms in the same way as for the other chapters. </p>
+<h1 id="a0000000017">7.1 The result</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:tw-window">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">51</span>
+    <span class="definition_thmtitle">Relative window</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#def:tw-window">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/window_predicate.lean#L37-L40" class="lean_decl">EllipsoidFitting.TighterWindow.RelativeWindow</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/window_predicate.lean#L29-L35" class="lean_decl">EllipsoidFitting.TighterWindow.CenteredWindow</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/rounding.lean#L22-L23" class="lean_decl">EllipsoidFitting.TighterWindow.center</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(f : \mathbb {N} \to \mathbb {R}\), \(\operatorname {RelativeWindow}(f)\) states: for every \(m : \mathbb {N} \to \mathbb {N}\), if \(m(d) \le (1 - f(d))\, \mu _d\) for all large \(d\) then \(\operatorname {fitProb}(d, m(d)) \to 1\), and if \(m(d) \ge (1 + f(d))\, \mu _d\) for all large \(d\) then \(\operatorname {fitProb}(d, m(d)) \to 0\). Here \(\mu _d = d(d+1)/4\) and \(\operatorname {fitProb}\) is the model of Definition&#160;<a href="chap-supporting.html#def:model">71</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-main">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">52</span>
+    <span class="theorem_thmtitle">Tighter window</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-main">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-window">Definition 51</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-windows-alptj">Theorem 58</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-alptj">Theorem 54</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/main.lean#L28-L31" class="lean_decl">EllipsoidFitting.TighterWindow.relativeWindow_one_eighth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    There is \(K' {\gt} 0\) such that \(\operatorname {RelativeWindow}\) holds for \(f(d) = K' d^{-1/8}\). In absolute terms the window has half-width of order \(d^{15/8}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply Theorem&#160;<a href="chap-tighter.html#thm:tw-windows-alptj">58</a> to Theorem&#160;<a href="chap-tighter.html#thm:tw-alptj">54</a>. </p>
+
+  </div>
+</div>
+<h1 id="a0000000018">7.2 Reduction to the restricted-isometry estimate</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:tw-alptj">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">53</span>
+    <span class="definition_thmtitle">Restricted-isometry estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#def:tw-alptj">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers.lean#L18-L29" class="lean_decl">EllipsoidFitting.TighterWindow.ALPTJ51c</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   \(\operatorname {ALPTJ51c}\) is inequality&#160;(5.1) of Adamczak, Litvak, Pajor and Tomczak-Jaegermann for \(r = 1\): for independent centered rows with uniformly bounded \(\psi _1\) norm in every direction, a bound with absolute constant \(C_0\) on the largest restricted Gram deviation over \(m\)-sparse vectors, failing with probability at most \((1 + 3\log m)\exp (-2K\sqrt{m}\log (2N/(\theta m)))\), for all \(1 \le m \le N\), \(0 {\lt} \theta {\lt} 1/4\) and \(K \ge 1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-alptj">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">54</span>
+    <span class="theorem_thmtitle">The estimate holds</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-alptj">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-alptj">Definition 53</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj_w3_final.lean#L17-L18" class="lean_decl">EllipsoidFitting.TighterWindow.alptj51c</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    \(\operatorname {ALPTJ51c}\) holds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The paper’s proof of Theorem&#160;5.1, with absolute constants that differ from the paper’s (sup-norm levels \(\sqrt{2^{k+1}/m}\), final constant \(36\gamma ^2\)), and with its one-sided net lemmas applied to sign-closed nets: dyadic net approximation, a decoupling lemma, its Lemmas&#160;5.2–5.3 by conditioning and a union bound, and a bootstrap. The centering hypothesis is not needed by this proof. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:tw-ks-hyps">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">55</span>
+    <span class="definition_thmtitle">Comparison inputs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#def:tw-ks-hyps">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:operators">Definition 74</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_upper_uniform_conditional.lean#L76-L79" class="lean_decl">EllipsoidFitting.TighterWindow.KSFrobUpperHyp</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_ks44fix_conditional.lean#L224-L227" class="lean_decl">EllipsoidFitting.TighterWindow.KS44UniformLog2Hyp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(\operatorname {KSFrobUpperHyp}\) is Koehler–Sohn’s estimate&#160;(45) of Proposition&#160;3.1 in Frobenius form, in every dimension \(p\) and for all sample sizes \(n \le A_0 p^2\). \(\operatorname {KS44UniformLog2Hyp}\) is their estimate&#160;(44), uniformly in \(m \le 3d^2/10\), with the column bound \(C^2 d \log ^2 d\) (the form \(C^2 d \log d\) fails with high probability). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-colbound">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">56</span>
+    <span class="lemma_thmtitle">Gaussian column bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-colbound">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L18-L18" class="lean_decl">EllipsoidFitting.TighterWindow.colBoundGaussianHyp_holds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For Gaussian points, with probability tending to one, every set \(I\) of at most \(C_0 d \log d\) rows has column bound \(C^2 d \log ^2 d\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>An exponential-moment tail for each pair of directions, \(1/4\)-nets of both unit balls, and a union bound over the sets \(I\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-alptj-consumers">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">57</span>
+    <span class="theorem_thmtitle">The comparison inputs from the estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-alptj-consumers">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-alptj">Definition 53</a></li>
+          
+          <li><a href="chap-tighter.html#def:tw-ks-hyps">Definition 55</a></li>
+          
+          <li><a href="chap-tighter.html#lem:tw-colbound">Lemma 56</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_frob_conditional.lean#L146-L244" class="lean_decl">EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L20-L21" class="lean_decl">EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    \(\operatorname {ALPTJ51c}\) implies \(\operatorname {KSFrobUpperHyp}\) and \(\operatorname {KS44UniformLog2Hyp}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The feature rows are centered with bounded \(\psi _1\) norm. Estimate&#160;(45) follows at \(\theta = 1/8\), the Gram part of&#160;(44) at \(\theta = \log d \sqrt{\log d / d}\), and the column part is Lemma&#160;<a href="chap-tighter.html#lem:tw-colbound">56</a>. The theorem is applied only at the largest sample size; smaller ones follow by restricting to a subsample. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-windows-alptj">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">58</span>
+    <span class="theorem_thmtitle">Window from the estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-windows-alptj">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-alptj">Definition 53</a></li>
+          
+          <li><a href="chap-tighter.html#def:tw-window">Definition 51</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-alptj-consumers">Theorem 57</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-windows-frob">Theorem 59</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L31-L34" class="lean_decl">EllipsoidFitting.TighterWindow.stretch_window_of_alptj51c</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    \(\operatorname {ALPTJ51c}\) implies the window of Theorem&#160;<a href="chap-tighter.html#thm:tw-main">52</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Theorem&#160;<a href="chap-tighter.html#thm:tw-alptj-consumers">57</a> supplies the hypotheses of Theorem&#160;<a href="chap-tighter.html#thm:tw-windows-frob">59</a>. </p>
+
+  </div>
+</div>
+<h1 id="a0000000019">7.3 The window from the comparison inputs</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-windows-frob">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">59</span>
+    <span class="theorem_thmtitle">Window from the comparison inputs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-windows-frob">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-ks-hyps">Definition 55</a></li>
+          
+          <li><a href="chap-tighter.html#def:tw-window">Definition 51</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-gaussian">Theorem 63</a></li>
+          
+          <li><a href="chap-tighter.html#lem:tw-hybrid-small-ball">Lemma 67</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-row-input">Theorem 66</a></li>
+          
+          <li><a href="chap-tighter.html#lem:tw-covering">Lemma 68</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-tower">Theorem 69</a></li>
+          
+          <li><a href="chap-tighter.html#lem:tw-model-bridge">Lemma 70</a></li>
+          
+          <li><a href="chap-supporting.html#lem:monotone">Lemma 73</a></li>
+          
+          <li><a href="chap-supporting.html#lem:spectral">Lemma 77</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_ks44fix_conditional.lean#L261-L266" class="lean_decl">EllipsoidFitting.TighterWindow.stretch_window_of_frob</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    \(\operatorname {KSFrobUpperHyp}\) and \(\operatorname {KS44UniformLog2Hyp}\) imply the window of Theorem&#160;<a href="chap-tighter.html#thm:tw-main">52</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Following Koehler–Sohn. The fitting value of the actual features is compared with that of Gaussian features by Lindeberg replacement of one row at a time, on the trace-\(d\) domain with a \(-\log \det \) barrier (refutation) and on a spectral box with a two-sided barrier (fitting), with a ridge of size \(\beta \) and barrier weight \(\gamma \). </p>
+<ul class="itemize">
+  <li><p>The Gaussian side has a quadratic gap above the threshold and a well-conditioned fit below it (Theorem&#160;<a href="chap-tighter.html#thm:tw-gaussian">63</a>). </p>
+</li>
+  <li><p>The mean of the comparison is controlled row by row (Theorem&#160;<a href="chap-tighter.html#thm:tw-row-input">66</a>), its variance by Efron–Stein, and the ridge is removed with the small-ball estimate for mixed rows (Lemma&#160;<a href="chap-tighter.html#lem:tw-hybrid-small-ball">67</a>). </p>
+</li>
+  <li><p>On the fitting side an approximate fit is made exact. This needs Koehler–Sohn’s Propositions&#160;3.1, 3.3 and&#160;3.4: (45) and&#160;(44) are the hypotheses, and Proposition&#160;3.4 comes from the covering bound (Lemma&#160;<a href="chap-tighter.html#lem:tw-covering">68</a>) and the sequential-block estimate (Theorem&#160;<a href="chap-tighter.html#thm:tw-tower">69</a>). </p>
+</li>
+  <li><p>The leave-one-out scale has second moment \(O(1 + (\beta d)^{-2})\) in place of Koehler–Sohn’s ridge bound, which allows \(\beta = d^{-1/4}\) and \(\gamma = d^{-4/3} L^{-2/3}\) with \(L = \log (ed)\). </p>
+</li>
+  <li><p>Spectral facts (Lemma&#160;<a href="chap-supporting.html#lem:spectral">77</a>) turn the exactified matrix into a fit. The scaling of the model (Lemma&#160;<a href="chap-tighter.html#lem:tw-model-bridge">70</a>) and monotonicity in \(m\) (Lemma&#160;<a href="chap-supporting.html#lem:monotone">73</a>) give the statement for every sequence. </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<h1 id="a0000000020">7.4 Components</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-gordon">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">60</span>
+    <span class="theorem_thmtitle">Gordon’s comparison</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-gordon">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax.lean#L530-L572" class="lean_decl">EllipsoidFitting.TighterWindow.gordon_comparison</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For centered Gaussian processes on a finite index set \(I \times J\) with equal variances, in-row covariances of the first at most those of the second and cross-row covariances at least those of the second, \(\Pr (\forall i\  \exists j\  Y_{ij} \ge c_{ij}) \le \Pr (\forall i\  \exists j\  X_{ij} \ge c_{ij})\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000073">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Gaussian integration by parts, the interpolation \(\sin \theta \,  X + \cos \theta \,  Y\) (Kahane’s smooth comparison), and dominated convergence. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-gordon-escape">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">61</span>
+    <span class="theorem_thmtitle">Escape and min-max forms</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-gordon-escape">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_escape.lean#L78-L147" class="lean_decl">EllipsoidFitting.TighterWindow.gordonEscapeStatement</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax_matE.lean#L40-L102" class="lean_decl">EllipsoidFitting.TighterWindow.gordonMinMax_holds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Gordon’s escape through a mesh for compact subsets of the unit sphere of a finite-dimensional inner product space, with tail \(\exp (-t^2/2)\), and the min-max form used for the Gaussian fit. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Theorem&#160;<a href="chap-tighter.html#thm:tw-gordon">60</a> on finite nets, a sharp Gaussian concentration bound, and a limit from nets to compact sets. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-concentration">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">62</span>
+    <span class="lemma_thmtitle">Lipschitz Gaussian concentration</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-concentration">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_concentration_lipschitz.lean#L151-L194" class="lean_decl">EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_lipschitz</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(f\) Lipschitz with constant \(L\) in the Euclidean norm and a standard Gaussian vector \(x\), \(\Pr (|f(x) - \mathbb {E}f| \ge t) \le 2\exp (-2t^2/(\pi ^2 L^2))\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000075">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Maurey–Pisier’s rotation argument for smooth \(f\), then smoothing by convolution. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-gaussian">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">63</span>
+    <span class="theorem_thmtitle">The Gaussian side</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-gaussian">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:operators">Definition 74</a></li>
+          
+          <li><a href="chap-tighter.html#thm:tw-gordon-escape">Theorem 61</a></li>
+          
+          <li><a href="chap-tighter.html#lem:tw-concentration">Lemma 62</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_unconditional.lean#L19-L27" class="lean_decl">EllipsoidFitting.TighterWindow.gap_final_unconditional</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_unconditional.lean#L29-L39" class="lean_decl">EllipsoidFitting.TighterWindow.gap_barrier_expectation_unconditional</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax_matE.lean#L106-L111" class="lean_decl">EllipsoidFitting.TighterWindow.fit_final_unconditional</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For Gaussian features: above \((1+f)\mu _d\) the regularized objective is at least \(f^2/98\) except with probability \(\exp (-f^2 d^2/392)\), also in expectation with the barrier; below \((1-f)\mu _d\) there is a fit with spectrum in \([f/49, 1225/f]\) except with probability \(2\exp (-f^2 d^2/1024)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Theorem&#160;<a href="chap-tighter.html#thm:tw-gordon-escape">61</a> for the PSD cone, whose Gaussian width is at most \(\sqrt{\mu _d}\), an operator-norm tail \(\| G\| _{\mathrm{op}} \le 3\sqrt d\), convex separation, and Lemma&#160;<a href="chap-tighter.html#lem:tw-concentration">62</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-efron-stein">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmtitle">Efron–Stein</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-efron-stein">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/efron_stein.lean#L281-L291" class="lean_decl">EllipsoidFitting.TighterWindow.efronStein_pi</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Under a product probability measure, \(\operatorname {Var} f \le \sum _i \mathbb {E}(f - g_i)^2\) for square-integrable \(f\) and any square-integrable \(g_i\) that does not depend on coordinate \(i\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induction on the number of coordinates. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-row-local">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">65</span>
+    <span class="lemma_thmtitle">Per-row local expansion</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-row-local">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/ks_prop_2_14_actual.lean#L126-L169" class="lean_decl">EllipsoidFitting.TighterWindow.KS214.ks_row_local_actual</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/ks_prop_2_14_box.lean#L146-L172" class="lean_decl">EllipsoidFitting.TighterWindow.KS214.ks_row_local_box</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   On the trace-\(d\) domain and on every spectral box, the leave-one-out minimizer exists, and inserting one row changes the minimum by \(r^2/(2(n + \ell ))\) up to an error \(2|r|^3/(\sqrt{\gamma }\,  n\sqrt n)\), where \(r\) is the row’s residual and \(\ell \) its leverage. This is Koehler–Sohn’s Proposition&#160;2.14. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Self-concordance of the barrier along lines, a Hessian lower bound from the ridge, and existence of minimizers from compact sublevel sets. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-row-input">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">66</span>
+    <span class="theorem_thmtitle">Per-row comparison input</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-row-input">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000079"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/stretch_row_input.lean#L118-L136" class="lean_decl">EllipsoidFitting.TighterWindow.Stretch.ksRowInputS_holds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The per-row input of the comparison holds on both domains, with the true leave-one-out scale, fourth-moment constant \(120\), and the leverage variance bound of Koehler–Sohn’s Proposition&#160;2.16 for both feature laws. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000079">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Lemma&#160;<a href="chap-tighter.html#lem:tw-row-local">65</a> for each row, hypercontractive fourth moments, Proposition&#160;2.16 for the actual and the Gaussian features (with the feature regularity of Proposition&#160;2.6), and Lemma&#160;<a href="chap-tighter.html#lem:tw-efron-stein">64</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-hybrid-small-ball">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">67</span>
+    <span class="lemma_thmtitle">Small ball for mixed rows</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-hybrid-small-ball">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000080"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
+          
+          <li><a href="chap-supporting.html#lem:model-facts">Lemma 72</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/small_ball_hybrid.lean#L18-L20" class="lean_decl">EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For every mixture of actual and Gaussian rows and every deleted row, the small-ball event holds at a constant threshold, failing with probability at most \(2\exp (-d/(3\cdot 10^7))\) for \(d \ge 10^4\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000080">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Symmetrization for independent rows with different laws, operator-norm bounds for both row types, and Gaussian concentration on a ball where the supremum is Lipschitz. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-covering">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">68</span>
+    <span class="lemma_thmtitle">Nuclear-ball covering</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-covering">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000081"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_covering_final.lean#L16-L46" class="lean_decl">EllipsoidFitting.TighterWindow.nucCoveringHyp_holds</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Koehler–Sohn’s Lemma&#160;3.10: the nuclear-norm ball of radius \(\gamma d\) in \(p \times q\) matrices, \(p, q \asymp d\), is covered by \(C^{pq}\) sets of column-norm radius \(\gamma \), with \(C\) independent of \(\gamma \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000081">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Iterated dual Sudakov with operator-norm cells, using \(\| X\| _F^2 \le \| X\| _*\| X\| _{\mathrm{op}}\), the Gaussian shift inequality, and a median bound for the operator norm of a rectangular Gaussian matrix. This replaces the paper’s use of Urysohn’s inequality. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:tw-tower">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">69</span>
+    <span class="theorem_thmtitle">Sequential-block estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#thm:tw-tower">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000082"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-tighter.html#def:tw-ks-hyps">Definition 55</a></li>
+          
+          <li><a href="chap-supporting.html#def:operators">Definition 74</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_tower_conditional.lean#L545-L593" class="lean_decl">EllipsoidFitting.TighterWindow.ksFixedPairUniform_of_hyps</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Given \(\operatorname {KSFrobUpperHyp}\) and the covering bound, Koehler–Sohn’s estimate&#160;(61) holds uniformly in \(m \le 3d^2/10\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000082">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Six contiguous row blocks; in each, a row selection from Corollary&#160;3.13 and a Gaussian column small-ball bound, which replaces the paper’s anticoncentration step (Proposition&#160;2.4) for Gaussian data. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:tw-model-bridge">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">70</span>
+    <span class="lemma_thmtitle">Scaling of the model</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-tighter.html#lem:tw-model-bridge">#</a>
+    
+    <a class="icon proof" href="chap-tighter.html#a0000000083"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
+          
+          <li><a href="chap-supporting.html#lem:model-facts">Lemma 72</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/model_bridge.lean#L65-L73" class="lean_decl">EllipsoidFitting.TighterWindow.hasEllipsoidFit_smul_iff</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/model_bridge.lean#L109-L114" class="lean_decl">EllipsoidFitting.TighterWindow.fitProb_eq_stdFitProb</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Fitting is invariant under scaling all points by \(c \ne 0\), so \(\operatorname {fitProb}\) equals the fitting probability of standard Gaussian points. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000083">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Replace \(\Lambda \) by \(c^{-2}\Lambda \), and push the model forward along \(v \mapsto \sqrt d\,  v\). </p>
+
+  </div>
+</div>
+
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-truncation.html" title="Truncation of the graph expansion"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-supporting.html" title="Supporting material"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

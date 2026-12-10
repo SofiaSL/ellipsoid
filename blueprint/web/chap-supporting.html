@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Supporting material</title>
-<link rel="prev" href="chap-truncation.html" title="Truncation of the graph expansion" />
+<link rel="prev" href="chap-tighter.html" title="A tighter relative window" />
 <link rel="up" href="index.html" title="ellipsoid" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
@@ -106,27 +106,46 @@
 
   </ul>
  </li>
+<li class="">
+  <a href="chap-tighter.html"><span class="toc_ref">7</span> <span class="toc_entry">A tighter relative window</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-tighter.html#a0000000017"><span class="toc_ref">7.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000018"><span class="toc_ref">7.2</span> <span class="toc_entry">Reduction to the restricted-isometry estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000019"><span class="toc_ref">7.3</span> <span class="toc_entry">The window from the comparison inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000020"><span class="toc_ref">7.4</span> <span class="toc_entry">Components</span></a>
+ </li>
+
+  </ul>
+ </li>
 <li class=" active current">
   <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
   <span class="expand-toc">▼</span>
   <ul class="sub-toc-1 active">
      <li class="">
-  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+  <a href="chap-supporting.html#a0000000023"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+  <a href="chap-supporting.html#a0000000024"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
+  <a href="chap-supporting.html#a0000000025"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
+  <a href="chap-supporting.html#a0000000026"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
  </li>
 
   </ul>
@@ -143,13 +162,13 @@
 <h1 id="chap:supporting">A Supporting material</h1>
 
 <p>This appendix collects the definitions and routine facts that the main chapters use. These include the model, linear algebra, semicircle analysis, graph-matrix bookkeeping, the constructions shared by the insertion and selection steps, and the parameter schedule. </p>
-<h1 id="a0000000017">A.1 The model</h1>
+<h1 id="a0000000021">A.1 The model</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:model">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">51</span>
+    <span class="definition_thmlabel">71</span>
     <span class="definition_thmtitle">Fit and Gaussian model</span>
     <div class="thm_header_extras">
 
@@ -201,7 +220,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">52</span>
+    <span class="lemma_thmlabel">72</span>
     <span class="lemma_thmtitle">Basic facts about the model</span>
     <div class="thm_header_extras">
 
@@ -212,7 +231,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:model-facts">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000084"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -228,7 +247,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
           
         </ul>
     
@@ -277,7 +296,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000063">
+<div class="proof_wrapper" id="a0000000084">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -294,7 +313,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">53</span>
+    <span class="lemma_thmlabel">73</span>
     <span class="lemma_thmtitle">Monotonicity in \(m\)</span>
     <div class="thm_header_extras">
 
@@ -305,7 +324,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:monotone">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000085"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -331,7 +350,7 @@
           
           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/model/monotone.lean#L33-L47" class="lean_decl">EllipsoidFitting.tendsto_one_of_antitone_single</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2605-L2614" class="lean_decl">EllipsoidFitting.Window.negative_of_calibrated</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2276-L2285" class="lean_decl">EllipsoidFitting.Window.negative_of_calibrated</a></li>
           
         </ul>
     
@@ -346,7 +365,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000064">
+<div class="proof_wrapper" id="a0000000085">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -358,13 +377,13 @@
 
   </div>
 </div>
-<h1 id="a0000000018">A.2 Linear algebra</h1>
+<h1 id="a0000000022">A.2 Linear algebra</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:operators">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">54</span>
+    <span class="definition_thmlabel">74</span>
     <span class="definition_thmtitle">SDP operators</span>
     <div class="thm_header_extras">
 
@@ -431,7 +450,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">55</span>
+    <span class="lemma_thmlabel">75</span>
     <span class="lemma_thmtitle">Operator and projection identities</span>
     <div class="thm_header_extras">
 
@@ -442,7 +461,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:linear-algebra">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -458,7 +477,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:operators">Definition 54</a></li>
+          <li><a href="chap-supporting.html#def:operators">Definition 74</a></li>
           
         </ul>
     
@@ -515,7 +534,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000065">
+<div class="proof_wrapper" id="a0000000086">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -532,7 +551,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">56</span>
+    <span class="lemma_thmlabel">76</span>
     <span class="lemma_thmtitle">\(M\) is invertible; Lemma 2.18, Corollary 4.15</span>
     <div class="thm_header_extras">
 
@@ -543,7 +562,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:gram-invertible">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000087"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -559,9 +578,9 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
           
-          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 75</a></li>
           
         </ul>
     
@@ -600,7 +619,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000066">
+<div class="proof_wrapper" id="a0000000087">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -617,7 +636,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">57</span>
+    <span class="lemma_thmlabel">77</span>
     <span class="lemma_thmtitle">Spectral facts; Claim B.10</span>
     <div class="thm_header_extras">
 
@@ -628,7 +647,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:spectral">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -675,7 +694,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000067">
+<div class="proof_wrapper" id="a0000000088">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -687,13 +706,13 @@
 
   </div>
 </div>
-<h1 id="a0000000019">A.3 Semicircle and Chebyshev analysis</h1>
+<h1 id="a0000000023">A.3 Semicircle and Chebyshev analysis</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:semicircle">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">58</span>
+    <span class="definition_thmlabel">78</span>
     <span class="definition_thmtitle">Semicircle functionals; Definition 2.1</span>
     <div class="thm_header_extras">
 
@@ -755,7 +774,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">59</span>
+    <span class="lemma_thmlabel">79</span>
     <span class="lemma_thmtitle">Semicircle identities</span>
     <div class="thm_header_extras">
 
@@ -766,7 +785,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:semicircle">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000089"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -782,7 +801,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:semicircle">Definition 58</a></li>
+          <li><a href="chap-supporting.html#def:semicircle">Definition 78</a></li>
           
         </ul>
     
@@ -839,7 +858,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000068">
+<div class="proof_wrapper" id="a0000000089">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -856,7 +875,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">60</span>
+    <span class="lemma_thmlabel">80</span>
     <span class="lemma_thmtitle">Three-term propagation; Lemma 2.21, Theorem 5.21</span>
     <div class="thm_header_extras">
 
@@ -867,7 +886,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:variance-chebyshev">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000090"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -900,7 +919,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000069">
+<div class="proof_wrapper" id="a0000000090">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -917,7 +936,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">61</span>
+    <span class="lemma_thmlabel">81</span>
     <span class="lemma_thmtitle">Chebyshev growth</span>
     <div class="thm_header_extras">
 
@@ -928,7 +947,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:outer-floor">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000091"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -961,7 +980,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000070">
+<div class="proof_wrapper" id="a0000000091">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -978,7 +997,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">62</span>
+    <span class="lemma_thmlabel">82</span>
     <span class="lemma_thmtitle">Uniform MP inverse tails</span>
     <div class="thm_header_extras">
 
@@ -989,7 +1008,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:mp-inverse">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000092"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1026,7 +1045,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000071">
+<div class="proof_wrapper" id="a0000000092">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1038,13 +1057,13 @@
 
   </div>
 </div>
-<h1 id="a0000000020">A.4 Graph matrices</h1>
+<h1 id="a0000000024">A.4 Graph matrices</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:graph-matrix">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">63</span>
+    <span class="definition_thmlabel">83</span>
     <span class="definition_thmtitle">Graph matrices and the cactus encoding; Definitions 2.4–2.6</span>
     <div class="thm_header_extras">
 
@@ -1094,7 +1113,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmlabel">84</span>
     <span class="lemma_thmtitle">Encoding facts</span>
     <div class="thm_header_extras">
 
@@ -1105,7 +1124,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:encoding">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000093"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1121,7 +1140,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 83</a></li>
           
         </ul>
     
@@ -1184,7 +1203,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000072">
+<div class="proof_wrapper" id="a0000000093">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1201,7 +1220,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">65</span>
+    <span class="definition_thmlabel">85</span>
     <span class="definition_thmtitle">Vertical records and step errors</span>
     <div class="thm_header_extras">
 
@@ -1225,7 +1244,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:graph-matrix">Definition 63</a></li>
+          <li><a href="chap-supporting.html#def:graph-matrix">Definition 83</a></li>
           
           <li><a href="chap-certificates.html#def:witnesses">Definition 34</a></li>
           
@@ -1281,7 +1300,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">66</span>
+    <span class="lemma_thmlabel">86</span>
     <span class="lemma_thmtitle">Record identities</span>
     <div class="thm_header_extras">
 
@@ -1292,7 +1311,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:vertical-records">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000094"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1310,7 +1329,7 @@
           
           <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
           
-          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 85</a></li>
           
           <li><a href="chap-certificates.html#prop:invariants">Proposition 35</a></li>
           
@@ -1357,7 +1376,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000073">
+<div class="proof_wrapper" id="a0000000094">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1369,14 +1388,14 @@
 
   </div>
 </div>
-<h1 id="a0000000021">A.5 Shared constructions</h1>
+<h1 id="a0000000025">A.5 Shared constructions</h1>
 <p>The insertion and selection steps of the one-walk and two-walk analyses use the same four constructions, each proved once. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:glue">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">67</span>
+    <span class="definition_thmlabel">87</span>
     <span class="definition_thmtitle">Gluing pairings</span>
     <div class="thm_header_extras">
 
@@ -1426,7 +1445,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">68</span>
+    <span class="lemma_thmlabel">88</span>
     <span class="lemma_thmtitle">Gluing and ungluing</span>
     <div class="thm_header_extras">
 
@@ -1437,7 +1456,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:glue">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000095"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1453,7 +1472,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:glue">Definition 67</a></li>
+          <li><a href="chap-supporting.html#def:glue">Definition 87</a></li>
           
         </ul>
     
@@ -1496,7 +1515,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000074">
+<div class="proof_wrapper" id="a0000000095">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1513,7 +1532,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">69</span>
+    <span class="definition_thmlabel">89</span>
     <span class="definition_thmtitle">Mate setoid</span>
     <div class="thm_header_extras">
 
@@ -1557,7 +1576,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">70</span>
+    <span class="lemma_thmlabel">90</span>
     <span class="lemma_thmtitle">Mate setoids: order and charts</span>
     <div class="thm_header_extras">
 
@@ -1568,7 +1587,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:mate-setoid">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000096"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1584,9 +1603,9 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:mate-setoid">Definition 69</a></li>
+          <li><a href="chap-supporting.html#def:mate-setoid">Definition 89</a></li>
           
-          <li><a href="chap-supporting.html#lem:glue">Lemma 68</a></li>
+          <li><a href="chap-supporting.html#lem:glue">Lemma 88</a></li>
           
         </ul>
     
@@ -1629,7 +1648,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000075">
+<div class="proof_wrapper" id="a0000000096">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1646,7 +1665,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">71</span>
+    <span class="definition_thmlabel">91</span>
     <span class="definition_thmtitle">Fresh-class extension</span>
     <div class="thm_header_extras">
 
@@ -1694,7 +1713,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">72</span>
+    <span class="theorem_thmlabel">92</span>
     <span class="theorem_thmtitle">Fresh-class extension</span>
     <div class="thm_header_extras">
 
@@ -1705,7 +1724,7 @@
 
     <a class="icon proof" href="chap-supporting.html#thm:fresh-class">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000097"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1721,7 +1740,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:fresh-class">Definition 71</a></li>
+          <li><a href="chap-supporting.html#def:fresh-class">Definition 91</a></li>
           
         </ul>
     
@@ -1764,7 +1783,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000076">
+<div class="proof_wrapper" id="a0000000097">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1781,7 +1800,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">73</span>
+    <span class="definition_thmlabel">93</span>
     <span class="definition_thmtitle">Selecting walks</span>
     <div class="thm_header_extras">
 
@@ -1827,7 +1846,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">74</span>
+    <span class="theorem_thmlabel">94</span>
     <span class="theorem_thmtitle">Selection chart</span>
     <div class="thm_header_extras">
 
@@ -1838,7 +1857,7 @@
 
     <a class="icon proof" href="chap-supporting.html#thm:selection">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000098"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1854,7 +1873,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:selection">Definition 73</a></li>
+          <li><a href="chap-supporting.html#def:selection">Definition 93</a></li>
           
         </ul>
     
@@ -1893,7 +1912,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000077">
+<div class="proof_wrapper" id="a0000000098">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1905,13 +1924,13 @@
 
   </div>
 </div>
-<h1 id="a0000000022">A.6 Parameters</h1>
+<h1 id="a0000000026">A.6 Parameters</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:parameters">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">75</span>
+    <span class="definition_thmlabel">95</span>
     <span class="definition_thmtitle">Schedule and trace order</span>
     <div class="thm_header_extras">
 
@@ -1963,11 +1982,11 @@
           
           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/graph/construction_parameters.lean#L27-L32" class="lean_decl">EllipsoidFitting.sharpenedTraceOrder</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L512-L521" class="lean_decl">EllipsoidFitting.Window.witness</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L508-L517" class="lean_decl">EllipsoidFitting.Window.witness</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L446-L449" class="lean_decl">EllipsoidFitting.Window.witnessCutoff</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L442-L445" class="lean_decl">EllipsoidFitting.Window.witnessCutoff</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1892-L1896" class="lean_decl">EllipsoidFitting.Window.IsCalibratedHorizontalFamily</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1578-L1582" class="lean_decl">EllipsoidFitting.Window.IsCalibratedHorizontalFamily</a></li>
           
         </ul>
     
@@ -1996,7 +2015,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">76</span>
+    <span class="lemma_thmlabel">96</span>
     <span class="lemma_thmtitle">Parameter bounds</span>
     <div class="thm_header_extras">
 
@@ -2007,7 +2026,7 @@
 
     <a class="icon proof" href="chap-supporting.html#lem:parameters">#</a>
     
-    <a class="icon proof" href="chap-supporting.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-supporting.html#a0000000099"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -2023,9 +2042,9 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
           
-          <li><a href="chap-supporting.html#def:parameters">Definition 75</a></li>
+          <li><a href="chap-supporting.html#def:parameters">Definition 95</a></li>
           
           <li><a href="chap-activation.html#def:activation">Definition 27</a></li>
           
@@ -2033,7 +2052,7 @@
           
           <li><a href="chap-truncation.html#def:first-exit">Definition 41</a></li>
           
-          <li><a href="chap-supporting.html#def:semicircle">Definition 58</a></li>
+          <li><a href="chap-supporting.html#def:semicircle">Definition 78</a></li>
           
         </ul>
     
@@ -2057,13 +2076,13 @@
           
           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/random_matrix/gaussian.lean#L217-L231" class="lean_decl">EllipsoidFitting.IsPolyFn.integrable</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L371-L387" class="lean_decl">EllipsoidFitting.Window.slack_theta</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L367-L383" class="lean_decl">EllipsoidFitting.Window.slack_theta</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L349-L369" class="lean_decl">EllipsoidFitting.Window.slack_bounds</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L345-L365" class="lean_decl">EllipsoidFitting.Window.slack_bounds</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2588-L2603" class="lean_decl">EllipsoidFitting.Window.samplePlus_le</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2259-L2274" class="lean_decl">EllipsoidFitting.Window.samplePlus_le</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2101-L2105" class="lean_decl">EllipsoidFitting.Window.witness_width</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1787-L1791" class="lean_decl">EllipsoidFitting.Window.witness_width</a></li>
           
         </ul>
     
@@ -2086,7 +2105,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000078">
+<div class="proof_wrapper" id="a0000000099">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -2109,7 +2128,7 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="chap-truncation.html" title="Truncation of the graph expansion"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="chap-tighter.html" title="A tighter relative window"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="ellipsoid"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>

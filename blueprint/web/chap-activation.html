@@ -108,26 +108,45 @@
   </ul>
  </li>
 <li class="">
+  <a href="chap-tighter.html"><span class="toc_ref">7</span> <span class="toc_entry">A tighter relative window</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-tighter.html#a0000000017"><span class="toc_ref">7.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000018"><span class="toc_ref">7.2</span> <span class="toc_entry">Reduction to the restricted-isometry estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000019"><span class="toc_ref">7.3</span> <span class="toc_entry">The window from the comparison inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000020"><span class="toc_ref">7.4</span> <span class="toc_entry">Components</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
   <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+  <a href="chap-supporting.html#a0000000023"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+  <a href="chap-supporting.html#a0000000024"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
+  <a href="chap-supporting.html#a0000000025"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
+  <a href="chap-supporting.html#a0000000026"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
  </li>
 
   </ul>
@@ -220,7 +239,7 @@
 
     <a class="icon proof" href="chap-activation.html#thm:activation">#</a>
     
-    <a class="icon proof" href="chap-activation.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-activation.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -238,7 +257,7 @@
           
           <li><a href="chap-activation.html#def:activation">Definition 27</a></li>
           
-          <li><a href="chap-supporting.html#lem:semicircle">Lemma 59</a></li>
+          <li><a href="chap-supporting.html#lem:semicircle">Lemma 79</a></li>
           
         </ul>
     
@@ -292,14 +311,14 @@
   </div>
   <div class="theorem_thmcontent">
   <p>    The positive activation has degree at most \(12K + 2\) and Chebyshev coefficient exactly \(1\) on \(U_1\). It is at least \((2K+1)^{-3}\) on \([-2, \infty )\), and its derivative is in \([0, 2]\) on \([-2, 2]\). Its gap satisfies </p>
-<div class="displaymath" id="a0000000044">
+<div class="displaymath" id="a0000000048">
   \[  A - 1 \le \frac{4c_0^2 + 8c_0 + 9}{(2K+1)^3}, \qquad c_0 = 16386 .  \]
 </div>
 <p> So the gap and the positivity floor are both of order \(K^{-3}\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000043">
+<div class="proof_wrapper" id="a0000000047">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -307,7 +326,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> By the gap identity (Lemma&#160;<a href="chap-supporting.html#lem:semicircle">59</a>), \(A - 1\) is the squared error \(\mathbb {E}_{\mathrm{sc}}[(p-F)^2]\) against \(F(x) = 2\max (x,0)\), plus four times the leakage \(\mathbb {E}_{\mathrm{sc}}[\max (-x,0)\, p]\). </p>
+  <p> By the gap identity (Lemma&#160;<a href="chap-supporting.html#lem:semicircle">79</a>), \(A - 1\) is the squared error \(\mathbb {E}_{\mathrm{sc}}[(p-F)^2]\) against \(F(x) = 2\max (x,0)\), plus four times the leakage \(\mathbb {E}_{\mathrm{sc}}[\max (-x,0)\, p]\). </p>
 <ul class="itemize">
   <li><p>Estimates for the Dirichlet kernel bound the squared error by \(4c_0^2/(2K+1)^3\) and the leakage by \(2c_0/(2K+1)^3\). </p>
 </li>
@@ -379,7 +398,7 @@
 
     <a class="icon proof" href="chap-activation.html#lem:cR">#</a>
     
-    <a class="icon proof" href="chap-activation.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-activation.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -436,7 +455,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000045">
+<div class="proof_wrapper" id="a0000000049">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -510,7 +529,7 @@
 
     <a class="icon proof" href="chap-activation.html#lem:calibration">#</a>
     
-    <a class="icon proof" href="chap-activation.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-activation.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -563,7 +582,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000046">
+<div class="proof_wrapper" id="a0000000050">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof

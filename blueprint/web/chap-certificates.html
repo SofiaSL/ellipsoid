@@ -108,26 +108,45 @@
   </ul>
  </li>
 <li class="">
+  <a href="chap-tighter.html"><span class="toc_ref">7</span> <span class="toc_entry">A tighter relative window</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="chap-tighter.html#a0000000017"><span class="toc_ref">7.1</span> <span class="toc_entry">The result</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000018"><span class="toc_ref">7.2</span> <span class="toc_entry">Reduction to the restricted-isometry estimate</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000019"><span class="toc_ref">7.3</span> <span class="toc_entry">The window from the comparison inputs</span></a>
+ </li>
+<li class="">
+  <a href="chap-tighter.html#a0000000020"><span class="toc_ref">7.4</span> <span class="toc_entry">Components</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
   <a href="chap-supporting.html"><span class="toc_ref">A</span> <span class="toc_entry">Supporting material</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="chap-supporting.html#a0000000017"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
+  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.1</span> <span class="toc_entry">The model</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000018"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
+  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.2</span> <span class="toc_entry">Linear algebra</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000019"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
+  <a href="chap-supporting.html#a0000000023"><span class="toc_ref">A.3</span> <span class="toc_entry">Semicircle and Chebyshev analysis</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000020"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
+  <a href="chap-supporting.html#a0000000024"><span class="toc_ref">A.4</span> <span class="toc_entry">Graph matrices</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000021"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
+  <a href="chap-supporting.html#a0000000025"><span class="toc_ref">A.5</span> <span class="toc_entry">Shared constructions</span></a>
  </li>
 <li class="">
-  <a href="chap-supporting.html#a0000000022"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
+  <a href="chap-supporting.html#a0000000026"><span class="toc_ref">A.6</span> <span class="toc_entry">Parameters</span></a>
  </li>
 
   </ul>
@@ -143,7 +162,7 @@
 <div class="main-text">
 <h1 id="chap:certificates">5 Certificates and the witness split</h1>
 
-<p>This chapter covers the framework of the paper (Sections&#160;1–3 and Appendix&#160;A), in the form the proof uses. The notation is the following (Definition&#160;<a href="chap-supporting.html#def:operators">54</a>): </p>
+<p>This chapter covers the framework of the paper (Sections&#160;1–3 and Appendix&#160;A), in the form the proof uses. The notation is the following (Definition&#160;<a href="chap-supporting.html#def:operators">74</a>): </p>
 <ul class="itemize">
   <li><p>\(\mathcal{L}(X) = (v_i^\top X v_i)_i\) is the constraint map, and \(\mathcal{L}^*\) its adjoint; </p>
 </li>
@@ -171,7 +190,7 @@
 
     <a class="icon proof" href="chap-certificates.html#prop:weak-duality">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -187,9 +206,9 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
           
-          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 75</a></li>
           
         </ul>
     
@@ -226,7 +245,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000047">
+<div class="proof_wrapper" id="a0000000051">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -267,7 +286,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:operators">Definition 54</a></li>
+          <li><a href="chap-supporting.html#def:operators">Definition 74</a></li>
           
         </ul>
     
@@ -305,7 +324,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    The corrections are \(\operatorname {corr}(H) = (1-\gamma )^{-1}(\gamma H - \Pi H)\) and \(\operatorname {corr}_{\mathrm{dual}}(H) = \gamma ^{-1}(\Pi H - \gamma H)\). For a polynomial \(p\), a scale \(C\), a matrix \(Q\) and a Chebyshev part \(A\), let \(\operatorname {Hor} = p(Q) - CI - Q - A\). The witnesses are </p>
-<div class="displaymath" id="a0000000048">
+<div class="displaymath" id="a0000000052">
   \begin{align*}  \Lambda & = C^{-1}\bigl(p(Q) - \operatorname {Hor} - (Q + C\mathcal{R}) + \operatorname {corr}(A)\bigr), \\ \Lambda _R & = C^{-1}\bigl(p(W) - \operatorname {Hor} - (W - Cc\mathcal{R}) + \operatorname {corr}_{\mathrm{dual}}(A)\bigr) - \Pi ^\perp I . \end{align*}
 </div>
 <p> In the construction \(Q\) and \(W\) are the retained graph expansion itself, so the paper’s accumulated update errors never occur. </p>
@@ -328,7 +347,7 @@
 
     <a class="icon proof" href="chap-certificates.html#prop:invariants">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -346,7 +365,7 @@
           
           <li><a href="chap-certificates.html#def:witnesses">Definition 34</a></li>
           
-          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 55</a></li>
+          <li><a href="chap-supporting.html#lem:linear-algebra">Lemma 75</a></li>
           
         </ul>
     
@@ -393,7 +412,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000049">
+<div class="proof_wrapper" id="a0000000053">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -401,7 +420,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Linear algebra in \(\Pi \) (Lemma&#160;<a href="chap-supporting.html#lem:linear-algebra">55</a>). </p>
+  <p> Linear algebra in \(\Pi \) (Lemma&#160;<a href="chap-supporting.html#lem:linear-algebra">75</a>). </p>
 
   </div>
 </div>
@@ -421,7 +440,7 @@
 
     <a class="icon proof" href="chap-certificates.html#thm:witness-split">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -437,11 +456,11 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:model">Definition 51</a></li>
+          <li><a href="chap-supporting.html#def:model">Definition 71</a></li>
           
           <li><a href="chap-truncation.html#lem:first-exit">Lemma 43</a></li>
           
-          <li><a href="chap-supporting.html#lem:spectral">Lemma 57</a></li>
+          <li><a href="chap-supporting.html#lem:spectral">Lemma 77</a></li>
           
           <li><a href="chap-certificates.html#prop:invariants">Proposition 35</a></li>
           
@@ -484,7 +503,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000050">
+<div class="proof_wrapper" id="a0000000054">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -492,7 +511,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Proposition&#160;<a href="chap-certificates.html#prop:invariants">35</a> gives the constraints. Positivity follows from the floor of \(p\) on the spectrum by the Weyl step (Lemma&#160;<a href="chap-supporting.html#lem:spectral">57</a>), with the first-exit identity (Lemma&#160;<a href="chap-truncation.html#lem:first-exit">43</a>). </p>
+  <p> Proposition&#160;<a href="chap-certificates.html#prop:invariants">35</a> gives the constraints. Positivity follows from the floor of \(p\) on the spectrum by the Weyl step (Lemma&#160;<a href="chap-supporting.html#lem:spectral">77</a>), with the first-exit identity (Lemma&#160;<a href="chap-truncation.html#lem:first-exit">43</a>). </p>
 
   </div>
 </div>
@@ -513,7 +532,7 @@
 
     <a class="icon proof" href="chap-certificates.html#thm:constructions">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -531,7 +550,7 @@
           
           <li><a href="chap-estimates.html#def:controls">Definition 6</a></li>
           
-          <li><a href="chap-supporting.html#lem:vertical-records">Lemma 66</a></li>
+          <li><a href="chap-supporting.html#lem:vertical-records">Lemma 86</a></li>
           
           <li><a href="chap-projected-identity.html#thm:projected-identity">Theorem 21</a></li>
           
@@ -555,9 +574,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2144-L2191" class="lean_decl">EllipsoidFitting.Window.primal_construction_of_controls_at_degree</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1830-L1879" class="lean_decl">EllipsoidFitting.Window.construction_of_controls_at_degree</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2320-L2367" class="lean_decl">EllipsoidFitting.Window.dual_construction_of_controls_at_degree</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1881-L1895" class="lean_decl">EllipsoidFitting.Window.primal_construction_of_controls_at_degree</a></li>
+          
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2024-L2038" class="lean_decl">EllipsoidFitting.Window.dual_construction_of_controls_at_degree</a></li>
           
         </ul>
     
@@ -572,7 +593,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000051">
+<div class="proof_wrapper" id="a0000000055">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -580,7 +601,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> The seed radius comes from the step-error identities and the projected identity. The boundary radius comes from the common truncation (Theorem&#160;<a href="chap-truncation.html#thm:sharpened-truncation">42</a>). </p>
+  <p> Both are one argument, stated once for a general calibrated family and applied to the lower and the upper one. The seed radius comes from the step-error identities and the projected identity. The boundary radius comes from the common truncation (Theorem&#160;<a href="chap-truncation.html#thm:sharpened-truncation">42</a>). </p>
 
   </div>
 </div>
@@ -600,7 +621,7 @@
 
     <a class="icon proof" href="chap-certificates.html#thm:dual-refutation">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -622,11 +643,11 @@
           
           <li><a href="chap-projected-identity.html#cor:projection-gap">Corollary 22</a></li>
           
-          <li><a href="chap-supporting.html#lem:gram-invertible">Lemma 56</a></li>
+          <li><a href="chap-supporting.html#lem:gram-invertible">Lemma 76</a></li>
           
           <li><a href="chap-truncation.html#lem:quadratic-coefficients">Lemma 49</a></li>
           
-          <li><a href="chap-supporting.html#lem:vertical-records">Lemma 66</a></li>
+          <li><a href="chap-supporting.html#lem:vertical-records">Lemma 86</a></li>
           
           <li><a href="chap-certificates.html#prop:weak-duality">Proposition 33</a></li>
           
@@ -652,7 +673,7 @@
           
           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/proof/polynomial/dual/objective.lean#L79-L133" class="lean_decl">EllipsoidFitting.Graph.RemainingScaffold.dual_refutes_of_energy</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2501-L2586" class="lean_decl">EllipsoidFitting.Window.dual_refutation_of_control_and_energies_at_slack</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2172-L2257" class="lean_decl">EllipsoidFitting.Window.dual_refutation_of_control_and_energies_at_slack</a></li>
           
         </ul>
     
@@ -667,7 +688,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000052">
+<div class="proof_wrapper" id="a0000000056">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -695,7 +716,7 @@
 
     <a class="icon proof" href="chap-certificates.html#lem:dual-energies">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -711,7 +732,7 @@
         
         <ul class="uses">
           
-          <li><a href="chap-supporting.html#def:vertical-records">Definition 65</a></li>
+          <li><a href="chap-supporting.html#def:vertical-records">Definition 85</a></li>
           
           <li><a href="chap-truncation.html#lem:leading-variance">Lemma 45</a></li>
           
@@ -733,13 +754,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2266-L2277" class="lean_decl">EllipsoidFitting.Window.DualEmpiricalEnergies</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1970-L1981" class="lean_decl">EllipsoidFitting.Window.DualEmpiricalEnergies</a></li>
           
           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_horizontal_pair.lean#L416-L448" class="lean_decl">EllipsoidFitting.Window.CriticalGram.scores_of_collision_energy</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2279-L2310" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_score_radius</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1983-L2014" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_score_radius</a></li>
           
-          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L216-L297" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_collision_power</a></li>
+          <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L217-L298" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_collision_power</a></li>
           
         </ul>
     
@@ -754,7 +775,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000053">
+<div class="proof_wrapper" id="a0000000057">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -782,7 +803,7 @@
 
     <a class="icon proof" href="chap-certificates.html#prop:objective">#</a>
     
-    <a class="icon proof" href="chap-certificates.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-certificates.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -814,13 +835,13 @@
   </div>
   <div class="proposition_thmcontent">
   <p>   If \(M\) is invertible, then for every \(c\) and \(Z\), </p>
-<div class="displaymath" id="a0000000055">
+<div class="displaymath" id="a0000000059">
   \[  \langle \Pi I + c\mathcal{R} + Z,\;  I - \mathcal{R}\rangle = d - \| \Pi ^\perp I\| _F^2 + (c-1)\operatorname {Tr}\mathcal{R} + \operatorname {Tr} Z - c\| \mathcal{R}\| _F^2 - \langle Z, \mathcal{R}\rangle .  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000054">
+<div class="proof_wrapper" id="a0000000058">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof

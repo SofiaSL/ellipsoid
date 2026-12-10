@@ -81,7 +81,7 @@
     <a class="latex_link" href="chap-projected-identity.html#cor:projection-gap">LaTeX</a>
     
     
-  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2369-L2383">Lean</a>
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2040-L2054">Lean</a>
     
     
   
@@ -214,7 +214,7 @@
       <span class="lean_link">Lean</span>
       <ul class="tooltip_list">
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2107-L2117" class="lean_decl">EllipsoidFitting.Window.HorizontalWitnessControl</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1793-L1803" class="lean_decl">EllipsoidFitting.Window.HorizontalWitnessControl</a></li>
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/graph/construction/limits.lean#L29-L60" class="lean_decl">EllipsoidFitting.Graph.ProperRecursion.ConstructionControl</a></li>
         
@@ -273,13 +273,13 @@
       Definition
       </span>
       <span class="definition_thmlabel">2</span><span class="definition_thmtitle">Unit-prefactor window</span></div>
-    <div class="thm_thmcontent"><p>    \(\operatorname {CriticalWindow}(\varepsilon )\) states the two limits of Theorem&#160;<a href="chap-overview.html#thm:main">1</a> with half-width \(d^{3/2+\varepsilon }\) in place of \(d^{31/16}\). </p>
+    <div class="thm_thmcontent"><p>    \(\operatorname {CriticalWindow}(\varepsilon )\) states the two limits of Theorem&#160;<a href="chap-overview.html#thm:main">1</a> with half-width \(d^{3/2+\varepsilon }\); Theorem&#160;<a href="chap-overview.html#thm:main">1</a> is \(\operatorname {CriticalWindow}(7/16)\), the half-width \(d^{31/16}\). </p>
 </div>
 
     <a class="latex_link" href="chap-overview.html#def:critical-window">LaTeX</a>
     
     
-  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L90-L96">Lean</a>
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L90-L97">Lean</a>
     
     
   
@@ -345,7 +345,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">71</span><span class="definition_thmtitle">Fresh-class extension</span></div>
+      <span class="definition_thmlabel">91</span><span class="definition_thmtitle">Fresh-class extension</span></div>
     <div class="thm_thmcontent"><p>   An insertion adds fresh elements \(K\) to the old ones \(V\) through \(\rho : V \oplus K \simeq W\). The new relation \(t\) extends the old relation \(s\) by fresh classes labeled by \(\kappa : K \to C\) if: \(t\) respects the label (old class or fresh label); related old elements stay related; and fresh elements with the same label are related. A single fresh class is the case \(C = 1\). </p>
 </div>
 
@@ -386,7 +386,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">67</span><span class="definition_thmtitle">Gluing pairings</span></div>
+      <span class="definition_thmlabel">87</span><span class="definition_thmtitle">Gluing pairings</span></div>
     <div class="thm_thmcontent"><p>   For a slot equivalence \(e : \alpha \oplus \beta \simeq \gamma \) that separates colors, the glued pairing \(\operatorname {glue}(P, Q)\) acts as \(P\) on the old slots and as \(Q\) on the fresh ones. A pairing \(R\) on \(\gamma \) that acts on the fresh slots as \(Q\) has an old part \(\operatorname {unglue}(R)\). </p>
 </div>
 
@@ -429,7 +429,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">63</span><span class="definition_thmtitle">Graph matrices and the cactus encoding; Definitions 2.4–2.6</span></div>
+      <span class="definition_thmlabel">83</span><span class="definition_thmtitle">Graph matrices and the cactus encoding; Definitions 2.4–2.6</span></div>
     <div class="thm_thmcontent"><p>   A bipartite shape has square vertices (samples) and circle vertices (coordinates), with a Hermite index on each incidence. Its graph matrix sums products of Hermite polynomials over vertex-injective labelings. A derivation tree is encoded as the graph built by the proper recursive rules. It is <em>proper</em> if it has no unary terminal attachments. </p>
 </div>
 
@@ -511,7 +511,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">69</span><span class="definition_thmtitle">Mate setoid</span></div>
+      <span class="definition_thmlabel">89</span><span class="definition_thmtitle">Mate setoid</span></div>
     <div class="thm_thmcontent"><p>   For a pairing \(\sigma \) of slots and a map \(\varphi \) from slots to rows, circles, samples or coordinates, the equivalence generated by \(\varphi (\sigma z) \sim \varphi (z)\). </p>
 </div>
 
@@ -541,7 +541,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">51</span><span class="definition_thmtitle">Fit and Gaussian model</span></div>
+      <span class="definition_thmlabel">71</span><span class="definition_thmtitle">Fit and Gaussian model</span></div>
     <div class="thm_thmcontent"><p>   A matrix \(\Lambda \) fits \(v_1, \dots , v_m\) if \(\Lambda \succeq 0\), possibly singular, and \(v_i^\top \Lambda v_i = 1\) for all \(i\). The sample consists of \(m\) independent points with law \(\mathcal{N}(0, I_d/d)\), each a product of \(d\) centered Gaussians of variance \(1/d\). \(\operatorname {fitProb}(d, m)\) is the probability that some \(\Lambda \) fits the sample. </p>
 </div>
 
@@ -625,7 +625,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">54</span><span class="definition_thmtitle">SDP operators</span></div>
+      <span class="definition_thmlabel">74</span><span class="definition_thmtitle">SDP operators</span></div>
     <div class="thm_thmcontent"><p>   The operators are: </p>
 <ul class="itemize">
   <li><p>\(\mathcal{L}(X) = (v_i^\top X v_i)_i\) and \(\mathcal{L}^*(w) = \sum _i w_i v_i v_i^\top \); </p>
@@ -685,7 +685,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">75</span><span class="definition_thmtitle">Schedule and trace order</span></div>
+      <span class="definition_thmlabel">95</span><span class="definition_thmtitle">Schedule and trace order</span></div>
     <div class="thm_thmcontent"><p>    At internal slack \(\varepsilon \): </p>
 <ul class="itemize">
   <li><p>the degree is \(K = \lceil d^{1/6 - \varepsilon /3}\rceil \) and the slack is \(K^{-3}\); </p>
@@ -713,11 +713,11 @@
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/graph/construction_parameters.lean#L27-L32" class="lean_decl">EllipsoidFitting.sharpenedTraceOrder</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L512-L521" class="lean_decl">EllipsoidFitting.Window.witness</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L508-L517" class="lean_decl">EllipsoidFitting.Window.witness</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L446-L449" class="lean_decl">EllipsoidFitting.Window.witnessCutoff</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L442-L445" class="lean_decl">EllipsoidFitting.Window.witnessCutoff</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1892-L1896" class="lean_decl">EllipsoidFitting.Window.IsCalibratedHorizontalFamily</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1578-L1582" class="lean_decl">EllipsoidFitting.Window.IsCalibratedHorizontalFamily</a></li>
         
       </ul>
   </div>
@@ -782,7 +782,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">73</span><span class="definition_thmtitle">Selecting walks</span></div>
+      <span class="definition_thmlabel">93</span><span class="definition_thmtitle">Selecting walks</span></div>
     <div class="thm_thmcontent"><p>   A decomposition \(K \oplus J \simeq I\) of the walks of a multi-walk source into kept and selected walks, with the selected walks reset to lengths \(n\). Factors and attachments of the kept walks are retained. </p>
 </div>
 
@@ -821,7 +821,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">58</span><span class="definition_thmtitle">Semicircle functionals; Definition 2.1</span></div>
+      <span class="definition_thmlabel">78</span><span class="definition_thmtitle">Semicircle functionals; Definition 2.1</span></div>
     <div class="thm_thmcontent"><p>   The semicircle density is \((2\pi )^{-1}\sqrt{4 - x^2}\) on \([-2, 2]\), and \(F(x) = 2\max (x, 0)\). The Chebyshev coefficients are \(b_j(f) = \mathbb {E}_{\mathrm{sc}}[f(x)U_j(x/2)]\). For an activation \(p\): </p>
 <ul class="itemize">
   <li><p>the coefficient mass is \(A(p) = \mathbb {E}_{\mathrm{sc}}[p^2] - 1\); </p>
@@ -865,6 +865,116 @@
 
 
     
+    <div class="dep-modal-container" id="def:tw-alptj_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tw-alptj" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">53</span><span class="definition_thmtitle">Restricted-isometry estimate</span></div>
+    <div class="thm_thmcontent"><p>   \(\operatorname {ALPTJ51c}\) is inequality&#160;(5.1) of Adamczak, Litvak, Pajor and Tomczak-Jaegermann for \(r = 1\): for independent centered rows with uniformly bounded \(\psi _1\) norm in every direction, a bound with absolute constant \(C_0\) on the largest restricted Gram deviation over \(m\)-sparse vectors, failing with probability at most \((1 + 3\log m)\exp (-2K\sqrt{m}\log (2N/(\theta m)))\), for all \(1 \le m \le N\), \(0 {\lt} \theta {\lt} 1/4\) and \(K \ge 1\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#def:tw-alptj">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers.lean#L18-L29">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tw-ks-hyps_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tw-ks-hyps" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">55</span><span class="definition_thmtitle">Comparison inputs</span></div>
+    <div class="thm_thmcontent"><p>    \(\operatorname {KSFrobUpperHyp}\) is Koehler–Sohn’s estimate&#160;(45) of Proposition&#160;3.1 in Frobenius form, in every dimension \(p\) and for all sample sizes \(n \le A_0 p^2\). \(\operatorname {KS44UniformLog2Hyp}\) is their estimate&#160;(44), uniformly in \(m \le 3d^2/10\), with the column bound \(C^2 d \log ^2 d\) (the form \(C^2 d \log d\) fails with high probability). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#def:tw-ks-hyps">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_upper_uniform_conditional.lean#L76-L79" class="lean_decl">EllipsoidFitting.TighterWindow.KSFrobUpperHyp</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_ks44fix_conditional.lean#L224-L227" class="lean_decl">EllipsoidFitting.TighterWindow.KS44UniformLog2Hyp</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tw-window_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tw-window" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">51</span><span class="definition_thmtitle">Relative window</span></div>
+    <div class="thm_thmcontent"><p>    For \(f : \mathbb {N} \to \mathbb {R}\), \(\operatorname {RelativeWindow}(f)\) states: for every \(m : \mathbb {N} \to \mathbb {N}\), if \(m(d) \le (1 - f(d))\, \mu _d\) for all large \(d\) then \(\operatorname {fitProb}(d, m(d)) \to 1\), and if \(m(d) \ge (1 + f(d))\, \mu _d\) for all large \(d\) then \(\operatorname {fitProb}(d, m(d)) \to 0\). Here \(\mu _d = d(d+1)/4\) and \(\operatorname {fitProb}\) is the model of Definition&#160;<a href="chap-supporting.html#def:model">71</a>. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#def:tw-window">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/window_predicate.lean#L37-L40" class="lean_decl">EllipsoidFitting.TighterWindow.RelativeWindow</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/window_predicate.lean#L29-L35" class="lean_decl">EllipsoidFitting.TighterWindow.CenteredWindow</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/rounding.lean#L22-L23" class="lean_decl">EllipsoidFitting.TighterWindow.center</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
     <div class="dep-modal-container" id="def:vertical-records_modal">
       <div class="dep-modal-content">
           <button class="dep-closebtn">
@@ -876,7 +986,7 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">65</span><span class="definition_thmtitle">Vertical records and step errors</span></div>
+      <span class="definition_thmlabel">85</span><span class="definition_thmtitle">Vertical records and step errors</span></div>
     <div class="thm_thmcontent"><p>    The proper horizontal polynomial combines concatenated copies of the expansion with the activation coefficients. The vertical lift adds the terminal square and the alternating MP stems. The seed and vertical errors measure how far the proper seed and the proper vertical map are from the affine base and the exact correction. </p>
 </div>
 
@@ -929,7 +1039,7 @@
       </span>
       <span class="definition_thmlabel">34</span><span class="definition_thmtitle">Primal and dual witnesses; Appendices A.1, A.2</span></div>
     <div class="thm_thmcontent"><p>    The corrections are \(\operatorname {corr}(H) = (1-\gamma )^{-1}(\gamma H - \Pi H)\) and \(\operatorname {corr}_{\mathrm{dual}}(H) = \gamma ^{-1}(\Pi H - \gamma H)\). For a polynomial \(p\), a scale \(C\), a matrix \(Q\) and a Chebyshev part \(A\), let \(\operatorname {Hor} = p(Q) - CI - Q - A\). The witnesses are </p>
-<div class="displaymath" id="a0000000048">
+<div class="displaymath" id="a0000000052">
   \begin{align*}  \Lambda & = C^{-1}\bigl(p(Q) - \operatorname {Hor} - (Q + C\mathcal{R}) + \operatorname {corr}(A)\bigr), \\ \Lambda _R & = C^{-1}\bigl(p(W) - \operatorname {Hor} - (W - Cc\mathcal{R}) + \operatorname {corr}_{\mathrm{dual}}(A)\bigr) - \Pi ^\perp I . \end{align*}
 </div>
 <p> In the construction \(Q\) and \(W\) are the retained graph expansion itself, so the paper’s accumulated update errors never occur. </p>
@@ -1262,13 +1372,13 @@
       <span class="lean_link">Lean</span>
       <ul class="tooltip_list">
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2266-L2277" class="lean_decl">EllipsoidFitting.Window.DualEmpiricalEnergies</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1970-L1981" class="lean_decl">EllipsoidFitting.Window.DualEmpiricalEnergies</a></li>
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_horizontal_pair.lean#L416-L448" class="lean_decl">EllipsoidFitting.Window.CriticalGram.scores_of_collision_energy</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2279-L2310" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_score_radius</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1983-L2014" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_score_radius</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L216-L297" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_collision_power</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L217-L298" class="lean_decl">EllipsoidFitting.Window.dual_empirical_energies_of_collision_power</a></li>
         
       </ul>
   </div>
@@ -1337,7 +1447,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">64</span><span class="lemma_thmtitle">Encoding facts</span></div>
+      <span class="lemma_thmlabel">84</span><span class="lemma_thmtitle">Encoding facts</span></div>
     <div class="thm_thmcontent">
 <ul class="itemize">
   <li><p>Graph matrices are isomorphism invariant, with polynomial entries. </p>
@@ -1443,7 +1553,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">68</span><span class="lemma_thmtitle">Gluing and ungluing</span></div>
+      <span class="lemma_thmlabel">88</span><span class="lemma_thmtitle">Gluing and ungluing</span></div>
     <div class="thm_thmcontent"><p>    A glued pairing determines both of its parts, and \(\operatorname {glue}(\operatorname {unglue}(R), Q) = R\). </p>
 </div>
 
@@ -1488,7 +1598,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">56</span><span class="lemma_thmtitle">\(M\) is invertible; Lemma 2.18, Corollary 4.15</span></div>
+      <span class="lemma_thmlabel">76</span><span class="lemma_thmtitle">\(M\) is invertible; Lemma 2.18, Corollary 4.15</span></div>
     <div class="thm_thmcontent"><p>    For \(m \le d(d+1)/2\), \(M\) is invertible almost surely. </p>
 </div>
 
@@ -1649,7 +1759,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">55</span><span class="lemma_thmtitle">Operator and projection identities</span></div>
+      <span class="lemma_thmlabel">75</span><span class="lemma_thmtitle">Operator and projection identities</span></div>
     <div class="thm_thmcontent"><p>    \(\mathcal{L}^*\) is the Frobenius adjoint of \(\mathcal{L}\), with range \(\mathcal{S}\). If \(M\) is invertible, \(\Pi \) is the orthogonal projection onto \(\mathcal{S}\), \(\mathcal{L}\Pi ^\perp = 0\), and \(\mathcal{L}(I - \mathcal{R}) = \mathbb {1}\). </p>
 </div>
 
@@ -1738,7 +1848,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">70</span><span class="lemma_thmtitle">Mate setoids: order and charts</span></div>
+      <span class="lemma_thmlabel">90</span><span class="lemma_thmtitle">Mate setoids: order and charts</span></div>
     <div class="thm_thmcontent"><p>    A mate setoid lies below \(s\) exactly when every mate pair is related in \(s\); for a glued pairing, when the old and the fresh mates are. Mate setoids correspond under any chart: a slot equivalence and a row equivalence that commute with the mates and the row maps. </p>
 </div>
 
@@ -1783,7 +1893,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">52</span><span class="lemma_thmtitle">Basic facts about the model</span></div>
+      <span class="lemma_thmlabel">72</span><span class="lemma_thmtitle">Basic facts about the model</span></div>
     <div class="thm_thmcontent">
 <ul class="itemize">
   <li><p>\(\mathcal{N}(0, I_d/d)\) is the image of \(\mathcal{N}(0, I_d)\) under \(x \mapsto x/\sqrt{d}\). </p>
@@ -1834,7 +1944,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">53</span><span class="lemma_thmtitle">Monotonicity in \(m\)</span></div>
+      <span class="lemma_thmlabel">73</span><span class="lemma_thmtitle">Monotonicity in \(m\)</span></div>
     <div class="thm_thmcontent"><p>   \(m \mapsto \operatorname {fitProb}(d, m)\) is non-increasing. Hence a limit \(1\) at one calibrated sequence below \(d^2/4\) transfers to every smaller sequence, and a limit \(0\) at one calibrated sequence above it transfers to every larger sequence. The paper does not state this step, and the refutation side needs it. </p>
 </div>
 
@@ -1855,7 +1965,7 @@
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/model/monotone.lean#L33-L47" class="lean_decl">EllipsoidFitting.tendsto_one_of_antitone_single</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2605-L2614" class="lean_decl">EllipsoidFitting.Window.negative_of_calibrated</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2276-L2285" class="lean_decl">EllipsoidFitting.Window.negative_of_calibrated</a></li>
         
       </ul>
   </div>
@@ -1881,7 +1991,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">62</span><span class="lemma_thmtitle">Uniform MP inverse tails</span></div>
+      <span class="lemma_thmlabel">82</span><span class="lemma_thmtitle">Uniform MP inverse tails</span></div>
     <div class="thm_thmcontent"><p>   For \(1/4 \le \gamma \le 3/4\), an explicit polynomial of degree \(L\) approximates the inverse on the Marchenko–Pastur window, uniformly in matrix size, with error \(200(L+2)(15/16)^L\). Above a logarithmic cutoff the error is at most \(d^{-10}\). </p>
 </div>
 
@@ -1924,7 +2034,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">61</span><span class="lemma_thmtitle">Chebyshev growth</span></div>
+      <span class="lemma_thmlabel">81</span><span class="lemma_thmtitle">Chebyshev growth</span></div>
     <div class="thm_thmcontent"><p>   If \(R \ge 1\) and \(|\xi | \le R\), then \(|U_t(\xi )| \le (t+1)\, (R + \sqrt{R^2 - 1})^t\). This extends the positivity floor slightly beyond \([-2, 2]\). </p>
 </div>
 
@@ -1963,7 +2073,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">76</span><span class="lemma_thmtitle">Parameter bounds</span></div>
+      <span class="lemma_thmlabel">96</span><span class="lemma_thmtitle">Parameter bounds</span></div>
     <div class="thm_thmcontent">
 <ul class="itemize">
   <li><p>\(d^{-(1/2-\varepsilon )}/8 \le K^{-3} \le d^{-(1/2-\varepsilon )}\), and \(m_+ \le d^2/4 + Cd^{3/2+\varepsilon }\). </p>
@@ -1986,13 +2096,13 @@
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/random_matrix/gaussian.lean#L217-L231" class="lean_decl">EllipsoidFitting.IsPolyFn.integrable</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L371-L387" class="lean_decl">EllipsoidFitting.Window.slack_theta</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L367-L383" class="lean_decl">EllipsoidFitting.Window.slack_theta</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L349-L369" class="lean_decl">EllipsoidFitting.Window.slack_bounds</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L345-L365" class="lean_decl">EllipsoidFitting.Window.slack_bounds</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2588-L2603" class="lean_decl">EllipsoidFitting.Window.samplePlus_le</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2259-L2274" class="lean_decl">EllipsoidFitting.Window.samplePlus_le</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2101-L2105" class="lean_decl">EllipsoidFitting.Window.witness_width</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1787-L1791" class="lean_decl">EllipsoidFitting.Window.witness_width</a></li>
         
       </ul>
   </div>
@@ -2130,7 +2240,7 @@
       </span>
       <span class="lemma_thmlabel">23</span><span class="lemma_thmtitle">Rank-one identity</span></div>
     <div class="thm_thmcontent"><p>   If \(d \ne 0\) and \(T\) is invertible, then </p>
-<div class="displaymath" id="a0000000039">
+<div class="displaymath" id="a0000000043">
   \[  \Pi ^\perp I = \frac{I - Z}{1 + u^\top T^{-1} u / d}.  \]
 </div>
 <p> On the Wishart event, where the Wishart statistic is at most \(4096\), a bound \(Z \in \operatorname {QF}(R)\) with \(R \ge 0\) gives \(\Pi ^\perp I \in \operatorname {QF}(4096(1 + R)/d)\). </p>
@@ -2251,7 +2361,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">59</span><span class="lemma_thmtitle">Semicircle identities</span></div>
+      <span class="lemma_thmlabel">79</span><span class="lemma_thmtitle">Semicircle identities</span></div>
     <div class="thm_thmcontent">
 <ul class="itemize">
   <li><p>The polynomials \(U_j(x/2)\) are orthonormal. </p>
@@ -2310,7 +2420,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">57</span><span class="lemma_thmtitle">Spectral facts; Claim B.10</span></div>
+      <span class="lemma_thmlabel">77</span><span class="lemma_thmtitle">Spectral facts; Claim B.10</span></div>
     <div class="thm_thmcontent">
 <ul class="itemize">
   <li><p><em>Weyl step:</em> if \(Q \in \operatorname {QF}(r)\) and \(p \ge \kappa \) on \([-r, r]\), then \(p(Q) \succeq \kappa \). </p>
@@ -2352,6 +2462,234 @@
 
 
     
+    <div class="dep-modal-container" id="lem:tw-colbound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-colbound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">56</span><span class="lemma_thmtitle">Gaussian column bound</span></div>
+    <div class="thm_thmcontent"><p>   For Gaussian points, with probability tending to one, every set \(I\) of at most \(C_0 d \log d\) rows has column bound \(C^2 d \log ^2 d\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-colbound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L18-L18">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-concentration_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-concentration" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">62</span><span class="lemma_thmtitle">Lipschitz Gaussian concentration</span></div>
+    <div class="thm_thmcontent"><p>   For \(f\) Lipschitz with constant \(L\) in the Euclidean norm and a standard Gaussian vector \(x\), \(\Pr (|f(x) - \mathbb {E}f| \ge t) \le 2\exp (-2t^2/(\pi ^2 L^2))\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-concentration">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_concentration_lipschitz.lean#L151-L194">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-covering_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-covering" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">68</span><span class="lemma_thmtitle">Nuclear-ball covering</span></div>
+    <div class="thm_thmcontent"><p>   Koehler–Sohn’s Lemma&#160;3.10: the nuclear-norm ball of radius \(\gamma d\) in \(p \times q\) matrices, \(p, q \asymp d\), is covered by \(C^{pq}\) sets of column-norm radius \(\gamma \), with \(C\) independent of \(\gamma \). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-covering">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_covering_final.lean#L16-L46">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-efron-stein_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-efron-stein" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">64</span><span class="lemma_thmtitle">Efron–Stein</span></div>
+    <div class="thm_thmcontent"><p>   Under a product probability measure, \(\operatorname {Var} f \le \sum _i \mathbb {E}(f - g_i)^2\) for square-integrable \(f\) and any square-integrable \(g_i\) that does not depend on coordinate \(i\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-efron-stein">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/efron_stein.lean#L281-L291">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-hybrid-small-ball_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-hybrid-small-ball" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">67</span><span class="lemma_thmtitle">Small ball for mixed rows</span></div>
+    <div class="thm_thmcontent"><p>    For every mixture of actual and Gaussian rows and every deleted row, the small-ball event holds at a constant threshold, failing with probability at most \(2\exp (-d/(3\cdot 10^7))\) for \(d \ge 10^4\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-hybrid-small-ball">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/small_ball_hybrid.lean#L18-L20">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-model-bridge_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-model-bridge" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">70</span><span class="lemma_thmtitle">Scaling of the model</span></div>
+    <div class="thm_thmcontent"><p>    Fitting is invariant under scaling all points by \(c \ne 0\), so \(\operatorname {fitProb}\) equals the fitting probability of standard Gaussian points. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-model-bridge">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/model_bridge.lean#L65-L73" class="lean_decl">EllipsoidFitting.TighterWindow.hasEllipsoidFit_smul_iff</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/model_bridge.lean#L109-L114" class="lean_decl">EllipsoidFitting.TighterWindow.fitProb_eq_stdFitProb</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tw-row-local_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tw-row-local" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">65</span><span class="lemma_thmtitle">Per-row local expansion</span></div>
+    <div class="thm_thmcontent"><p>   On the trace-\(d\) domain and on every spectral box, the leave-one-out minimizer exists, and inserting one row changes the minimum by \(r^2/(2(n + \ell ))\) up to an error \(2|r|^3/(\sqrt{\gamma }\,  n\sqrt n)\), where \(r\) is the row’s residual and \(\ell \) its leverage. This is Koehler–Sohn’s Proposition&#160;2.14. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#lem:tw-row-local">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/ks_prop_2_14_actual.lean#L126-L169" class="lean_decl">EllipsoidFitting.TighterWindow.KS214.ks_row_local_actual</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/ks_prop_2_14_box.lean#L146-L172" class="lean_decl">EllipsoidFitting.TighterWindow.KS214.ks_row_local_box</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
     <div class="dep-modal-container" id="lem:variance-chebyshev_modal">
       <div class="dep-modal-content">
           <button class="dep-closebtn">
@@ -2363,7 +2701,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">60</span><span class="lemma_thmtitle">Three-term propagation; Lemma 2.21, Theorem 5.21</span></div>
+      <span class="lemma_thmlabel">80</span><span class="lemma_thmtitle">Three-term propagation; Lemma 2.21, Theorem 5.21</span></div>
     <div class="thm_thmcontent"><p>   Let \(P_0 = 1\), \(P_1 = X\) and \(P_{t+2} = XP_{t+1} - P_t\). If \(X_0 = 1\), \(X_1 = K\) and \(KX_{t+1} = X_{t+2} + X_t + E_{t+1}\) in any real algebra, then \(X_t = P_t(K) - \sum _{1 \le s {\lt} t} P_{t-1-s}(K)E_s\). </p>
 </div>
 
@@ -2402,7 +2740,7 @@
       <span class="lemma_thmcaption">
       Lemma
       </span>
-      <span class="lemma_thmlabel">66</span><span class="lemma_thmtitle">Record identities</span></div>
+      <span class="lemma_thmlabel">86</span><span class="lemma_thmtitle">Record identities</span></div>
     <div class="thm_thmcontent"><p>    A raw path cap \(L + 2\) recovers the proper cap \(L\) up to two explicit boundary outputs. The primal and dual step errors are exactly the seed error plus one application of the vertical error. </p>
 </div>
 
@@ -2500,7 +2838,7 @@
       </span>
       <span class="proposition_thmlabel">40</span><span class="proposition_thmtitle">Dual objective; Definition 3.3, Proposition 3.4</span></div>
     <div class="thm_thmcontent"><p>   If \(M\) is invertible, then for every \(c\) and \(Z\), </p>
-<div class="displaymath" id="a0000000055">
+<div class="displaymath" id="a0000000059">
   \[  \langle \Pi I + c\mathcal{R} + Z,\;  I - \mathcal{R}\rangle = d - \| \Pi ^\perp I\| _F^2 + (c-1)\operatorname {Tr}\mathcal{R} + \operatorname {Tr} Z - c\| \mathcal{R}\| _F^2 - \langle Z, \mathcal{R}\rangle .  \]
 </div>
 </div>
@@ -2583,7 +2921,7 @@
       </span>
       <span class="theorem_thmlabel">28</span><span class="theorem_thmtitle">Activation gap</span></div>
     <div class="thm_thmcontent"><p>    The positive activation has degree at most \(12K + 2\) and Chebyshev coefficient exactly \(1\) on \(U_1\). It is at least \((2K+1)^{-3}\) on \([-2, \infty )\), and its derivative is in \([0, 2]\) on \([-2, 2]\). Its gap satisfies </p>
-<div class="displaymath" id="a0000000044">
+<div class="displaymath" id="a0000000048">
   \[  A - 1 \le \frac{4c_0^2 + 8c_0 + 9}{(2K+1)^3}, \qquad c_0 = 16386 .  \]
 </div>
 <p> So the gap and the positivity floor are both of order \(K^{-3}\). </p>
@@ -2715,9 +3053,11 @@
       <span class="lean_link">Lean</span>
       <ul class="tooltip_list">
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2144-L2191" class="lean_decl">EllipsoidFitting.Window.primal_construction_of_controls_at_degree</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1830-L1879" class="lean_decl">EllipsoidFitting.Window.construction_of_controls_at_degree</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2320-L2367" class="lean_decl">EllipsoidFitting.Window.dual_construction_of_controls_at_degree</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L1881-L1895" class="lean_decl">EllipsoidFitting.Window.primal_construction_of_controls_at_degree</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2024-L2038" class="lean_decl">EllipsoidFitting.Window.dual_construction_of_controls_at_degree</a></li>
         
       </ul>
   </div>
@@ -2795,7 +3135,7 @@
         
            <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/proof/polynomial/dual/objective.lean#L79-L133" class="lean_decl">EllipsoidFitting.Graph.RemainingScaffold.dual_refutes_of_energy</a></li>
         
-           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2501-L2586" class="lean_decl">EllipsoidFitting.Window.dual_refutation_of_control_and_energies_at_slack</a></li>
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/window/near_optimal_window.lean#L2172-L2257" class="lean_decl">EllipsoidFitting.Window.dual_refutation_of_control_and_energies_at_slack</a></li>
         
       </ul>
   </div>
@@ -2828,7 +3168,7 @@
     <a class="latex_link" href="chap-overview.html#thm:fixed-certificates">LaTeX</a>
     
     
-  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L98-L139">Lean</a>
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/window/critical_window_tasks.lean#L99-L140">Lean</a>
     
     
   
@@ -2851,7 +3191,7 @@
       <span class="theorem_thmcaption">
       Theorem
       </span>
-      <span class="theorem_thmlabel">72</span><span class="theorem_thmtitle">Fresh-class extension</span></div>
+      <span class="theorem_thmlabel">92</span><span class="theorem_thmtitle">Fresh-class extension</span></div>
     <div class="thm_thmcontent"><p>    For surjective \(\kappa \), \(W/t \simeq V/s \oplus C\). Old fibers are unchanged, and the fiber of a fresh class consists of the fresh elements with its label. Extensions transport along charts. A collapse onto old elements with a section gives \(W/t \simeq V/s\). </p>
 </div>
 
@@ -3134,7 +3474,7 @@
       <span class="theorem_thmcaption">
       Theorem
       </span>
-      <span class="theorem_thmlabel">74</span><span class="theorem_thmtitle">Selection chart</span></div>
+      <span class="theorem_thmlabel">94</span><span class="theorem_thmtitle">Selection chart</span></div>
     <div class="thm_thmcontent"><p>    Selection identifies the multi-walk source over \(I\) with a multi-walk source over \(J\) whose retained source contains all kept walks, compatibly with degrees and the row map. The one-walk and two-walk charts are the cases \(J = \mathrm{Unit}\) and \(J = \mathrm{Fin}\, 2\). </p>
 </div>
 
@@ -3194,6 +3534,335 @@
         
       </ul>
   </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-alptj_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-alptj" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">54</span><span class="theorem_thmtitle">The estimate holds</span></div>
+    <div class="thm_thmcontent"><p>    \(\operatorname {ALPTJ51c}\) holds. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-alptj">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj_w3_final.lean#L17-L18">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-alptj-consumers_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-alptj-consumers" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">57</span><span class="theorem_thmtitle">The comparison inputs from the estimate</span></div>
+    <div class="thm_thmcontent"><p>    \(\operatorname {ALPTJ51c}\) implies \(\operatorname {KSFrobUpperHyp}\) and \(\operatorname {KS44UniformLog2Hyp}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-alptj-consumers">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_frob_conditional.lean#L146-L244" class="lean_decl">EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L20-L21" class="lean_decl">EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-gaussian_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-gaussian" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">63</span><span class="theorem_thmtitle">The Gaussian side</span></div>
+    <div class="thm_thmcontent"><p>    For Gaussian features: above \((1+f)\mu _d\) the regularized objective is at least \(f^2/98\) except with probability \(\exp (-f^2 d^2/392)\), also in expectation with the barrier; below \((1-f)\mu _d\) there is a fit with spectrum in \([f/49, 1225/f]\) except with probability \(2\exp (-f^2 d^2/1024)\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-gaussian">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_unconditional.lean#L19-L27" class="lean_decl">EllipsoidFitting.TighterWindow.gap_final_unconditional</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gaussian_unconditional.lean#L29-L39" class="lean_decl">EllipsoidFitting.TighterWindow.gap_barrier_expectation_unconditional</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax_matE.lean#L106-L111" class="lean_decl">EllipsoidFitting.TighterWindow.fit_final_unconditional</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-gordon_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-gordon" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">60</span><span class="theorem_thmtitle">Gordon’s comparison</span></div>
+    <div class="thm_thmcontent"><p>   For centered Gaussian processes on a finite index set \(I \times J\) with equal variances, in-row covariances of the first at most those of the second and cross-row covariances at least those of the second, \(\Pr (\forall i\  \exists j\  Y_{ij} \ge c_{ij}) \le \Pr (\forall i\  \exists j\  X_{ij} \ge c_{ij})\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-gordon">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax.lean#L530-L572">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-gordon-escape_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-gordon-escape" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">61</span><span class="theorem_thmtitle">Escape and min-max forms</span></div>
+    <div class="thm_thmcontent"><p>   Gordon’s escape through a mesh for compact subsets of the unit sphere of a finite-dimensional inner product space, with tail \(\exp (-t^2/2)\), and the min-max form used for the Gaussian fit. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-gordon-escape">LaTeX</a>
+    
+    
+  <div class="tooltip">
+      <span class="lean_link">Lean</span>
+      <ul class="tooltip_list">
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_escape.lean#L78-L147" class="lean_decl">EllipsoidFitting.TighterWindow.gordonEscapeStatement</a></li>
+        
+           <li><a href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/gordon_minmax_matE.lean#L40-L102" class="lean_decl">EllipsoidFitting.TighterWindow.gordonMinMax_holds</a></li>
+        
+      </ul>
+  </div>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-main_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-main" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">52</span><span class="theorem_thmtitle">Tighter window</span></div>
+    <div class="thm_thmcontent"><p>    There is \(K' {\gt} 0\) such that \(\operatorname {RelativeWindow}\) holds for \(f(d) = K' d^{-1/8}\). In absolute terms the window has half-width of order \(d^{15/8}\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-main">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/main.lean#L28-L31">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-row-input_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-row-input" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">66</span><span class="theorem_thmtitle">Per-row comparison input</span></div>
+    <div class="thm_thmcontent"><p>   The per-row input of the comparison holds on both domains, with the true leave-one-out scale, fourth-moment constant \(120\), and the leverage variance bound of Koehler–Sohn’s Proposition&#160;2.16 for both feature laws. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-row-input">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/stretch_row_input.lean#L118-L136">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-tower_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-tower" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">69</span><span class="theorem_thmtitle">Sequential-block estimate</span></div>
+    <div class="thm_thmcontent"><p>    Given \(\operatorname {KSFrobUpperHyp}\) and the covering bound, Koehler–Sohn’s estimate&#160;(61) holds uniformly in \(m \le 3d^2/10\). </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-tower">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_tower_conditional.lean#L545-L593">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-windows-alptj_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-windows-alptj" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">58</span><span class="theorem_thmtitle">Window from the estimate</span></div>
+    <div class="thm_thmcontent"><p>    \(\operatorname {ALPTJ51c}\) implies the window of Theorem&#160;<a href="chap-tighter.html#thm:tw-main">52</a>. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-windows-alptj">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/alptj51_consumers_windows_conditional.lean#L31-L34">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tw-windows-frob_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tw-windows-frob" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">59</span><span class="theorem_thmtitle">Window from the comparison inputs</span></div>
+    <div class="thm_thmcontent"><p>    \(\operatorname {KSFrobUpperHyp}\) and \(\operatorname {KS44UniformLog2Hyp}\) imply the window of Theorem&#160;<a href="chap-tighter.html#thm:tw-main">52</a>. </p>
+</div>
+
+    <a class="latex_link" href="chap-tighter.html#thm:tw-windows-frob">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://github.com/SofiaSL/ellipsoid/blob/main/tighter/exact_ks44fix_conditional.lean#L261-L266">Lean</a>
     
     
   
@@ -3333,7 +4002,7 @@ graphContainer.graphviz({useWorker: true})
     .width(width)
     .height(height)
     .fit(true)
-    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:operators"	[color=green,		fillcolor="#B0ECA3",		label=operators,		shape=box,		style=filled];	"lem:linear-algebra"	[color=green,		fillcolor="#1CAC78",		label="linear-algebra",		shape=ellipse,		style=filled];	"def:operators" -> "lem:linear-algebra"	[style=dashed];	"def:witnesses"	[color=green,		fillcolor="#B0ECA3",		label=witnesses,		shape=box,		style=filled];	"def:operators" -> "def:witnesses"	[style=dashed];	"lem:ridge-extrapolation"	[color=green,		fillcolor="#1CAC78",		label="ridge-extrapolation",		shape=ellipse,		style=filled];	"def:operators" -> "lem:ridge-extrapolation"	[style=dashed];	"lem:masked-wrap"	[color=green,		fillcolor="#1CAC78",		label="masked-wrap",		shape=ellipse,		style=filled];	"def:operators" -> "lem:masked-wrap"	[style=dashed];	"lem:direct-pin"	[color=green,		fillcolor="#1CAC78",		label="direct-pin",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:direct-pin";	"lem:projected-creation"	[color=green,		fillcolor="#1CAC78",		label="projected-creation",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:projected-creation";	"lem:jacobi"	[color=green,		fillcolor="#1CAC78",		label=jacobi,		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:jacobi";	"prop:invariants"	[color=green,		fillcolor="#1CAC78",		label=invariants,		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "prop:invariants";	"prop:objective"	[color=green,		fillcolor="#1CAC78",		label=objective,		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "prop:objective";	"lem:gram-invertible"	[color=green,		fillcolor="#1CAC78",		label="gram-invertible",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:gram-invertible";	"prop:weak-duality"	[color=green,		fillcolor="#1CAC78",		label="weak-duality",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "prop:weak-duality";	"lem:ridge-moments"	[color=green,		fillcolor="#1CAC78",		label="ridge-moments",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:ridge-moments";	"def:vertical-records"	[color=green,		fillcolor="#B0ECA3",		label="vertical-records",		shape=box,		style=filled];	"def:witnesses" -> "def:vertical-records"	[style=dashed];	"def:witnesses" -> "prop:invariants"	[style=dashed];	"lem:angular-moments"	[color=green,		fillcolor="#1CAC78",		label="angular-moments",		shape=ellipse,		style=filled];	"lem:ridge-extrapolation" -> "lem:angular-moments";	"thm:positive-stems"	[color=green,		fillcolor="#1CAC78",		label="positive-stems",		shape=ellipse,		style=filled];	"lem:masked-wrap" -> "thm:positive-stems";	"def:graph-matrix"	[color=green,		fillcolor="#B0ECA3",		label="graph-matrix",		shape=box,		style=filled];	"def:leading-variance"	[color=green,		fillcolor="#B0ECA3",		label="leading-variance",		shape=box,		style=filled];	"def:graph-matrix" -> "def:leading-variance"	[style=dashed];	"lem:encoding"	[color=green,		fillcolor="#1CAC78",		label=encoding,		shape=ellipse,		style=filled];	"def:graph-matrix" -> "lem:encoding"	[style=dashed];	"lem:first-exit"	[color=green,		fillcolor="#1CAC78",		label="first-exit",		shape=ellipse,		style=filled];	"def:graph-matrix" -> "lem:first-exit"	[style=dashed];	"def:graph-matrix" -> "def:vertical-records"	[style=dashed];	"lem:leading-variance"	[color=green,		fillcolor="#1CAC78",		label="leading-variance",		shape=ellipse,		style=filled];	"def:leading-variance" -> "lem:leading-variance"	[style=dashed];	"lem:encoding" -> "lem:masked-wrap";	"thm:orbits"	[color=green,		fillcolor="#1CAC78",		label=orbits,		shape=ellipse,		style=filled];	"lem:encoding" -> "thm:orbits";	"lem:pinned-counts"	[color=green,		fillcolor="#1CAC78",		label="pinned-counts",		shape=ellipse,		style=filled];	"lem:encoding" -> "lem:pinned-counts";	"thm:witness-split"	[color=green,		fillcolor="#1CAC78",		label="witness-split",		shape=ellipse,		style=filled];	"lem:first-exit" -> "thm:witness-split";	"lem:first-exit" -> "lem:leading-variance";	"lem:cost-split"	[color=green,		fillcolor="#1CAC78",		label="cost-split",		shape=ellipse,		style=filled];	"def:vertical-records" -> "lem:cost-split"	[style=dashed];	"lem:dual-energies"	[color=green,		fillcolor="#1CAC78",		label="dual-energies",		shape=ellipse,		style=filled];	"def:vertical-records" -> "lem:dual-energies"	[style=dashed];	"thm:creation"	[color=green,		fillcolor="#1CAC78",		label=creation,		shape=ellipse,		style=filled];	"def:vertical-records" -> "thm:creation"	[style=dashed];	"def:controls"	[color=green,		fillcolor="#B0ECA3",		label=controls,		shape=box,		style=filled];	"def:vertical-records" -> "def:controls"	[style=dashed];	"def:vertical-records" -> "lem:direct-pin"	[style=dashed];	"lem:vertical-records"	[color=green,		fillcolor="#1CAC78",		label="vertical-records",		shape=ellipse,		style=filled];	"def:vertical-records" -> "lem:vertical-records"	[style=dashed];	"def:receiver-tasks"	[color=green,		fillcolor="#B0ECA3",		label="receiver-tasks",		shape=box,		style=filled];	"def:vertical-records" -> "def:receiver-tasks"	[style=dashed];	"lem:cost-split" -> "thm:positive-stems";	"thm:window"	[color=green,		fillcolor="#1CAC78",		label=window,		shape=ellipse,		style=filled];	"thm:positive-stems" -> "thm:window";	"thm:dual-refutation"	[color=green,		fillcolor="#1CAC78",		label="dual-refutation",		shape=ellipse,		style=filled];	"lem:dual-energies" -> "thm:dual-refutation"	[style=dashed];	"thm:assembly"	[color=green,		fillcolor="#1CAC78",		label=assembly,		shape=ellipse,		style=filled];	"thm:dual-refutation" -> "thm:assembly";	"lem:spectral"	[color=green,		fillcolor="#1CAC78",		label=spectral,		shape=ellipse,		style=filled];	"lem:spectral" -> "lem:masked-wrap";	"lem:mp-inverse"	[color=green,		fillcolor="#1CAC78",		label="mp-inverse",		shape=ellipse,		style=filled];	"lem:spectral" -> "lem:mp-inverse";	"thm:horizontal"	[color=green,		fillcolor="#1CAC78",		label=horizontal,		shape=ellipse,		style=filled];	"lem:spectral" -> "thm:horizontal";	"lem:spectral" -> "thm:witness-split";	"lem:spectral" -> "thm:creation";	"lem:collision-components"	[color=green,		fillcolor="#1CAC78",		label="collision-components",		shape=ellipse,		style=filled];	"lem:mp-inverse" -> "lem:collision-components";	"lem:mp-inverse" -> "lem:direct-pin";	"lem:mp-inverse" -> "lem:angular-moments";	"lem:mp-inverse" -> "lem:projected-creation";	"lem:mp-inverse" -> "lem:jacobi";	"thm:gram"	[color=green,		fillcolor="#1CAC78",		label=gram,		shape=ellipse,		style=filled];	"thm:horizontal" -> "thm:gram";	"thm:witness-split" -> "thm:dual-refutation";	"thm:fixed-certificates"	[color=green,		fillcolor="#1CAC78",		label="fixed-certificates",		shape=ellipse,		style=filled];	"thm:witness-split" -> "thm:fixed-certificates";	"thm:creation" -> "thm:positive-stems";	"thm:creation" -> "lem:projected-creation";	"thm:creation" -> "lem:jacobi";	"thm:assembly" -> "thm:window";	"thm:main"	[color=green,		fillcolor="#1CAC78",		label=main,		shape=ellipse,		style=filled];	"thm:window" -> "thm:main";	"thm:gram" -> "thm:assembly";	"thm:sharpened-truncation"	[color=green,		fillcolor="#1CAC78",		label="sharpened-truncation",		shape=ellipse,		style=filled];	"thm:sharpened-truncation" -> "thm:horizontal";	"thm:constructions"	[color=green,		fillcolor="#1CAC78",		label=constructions,		shape=ellipse,		style=filled];	"thm:sharpened-truncation" -> "thm:constructions";	"thm:constructions" -> "thm:assembly";	"thm:orbits" -> "lem:leading-variance";	"lem:leading-variance" -> "lem:cost-split";	"lem:leading-variance" -> "lem:dual-energies";	"lem:leading-variance" -> "thm:creation";	"lem:leading-variance" -> "thm:sharpened-truncation";	"lem:leading-variance" -> "lem:collision-components";	"lem:leading-variance" -> "lem:direct-pin";	"def:controls" -> "thm:dual-refutation"	[style=dashed];	"def:controls" -> "thm:horizontal"	[style=dashed];	"def:controls" -> "thm:constructions"	[style=dashed];	"def:controls" -> "thm:fixed-certificates"	[style=dashed];	"thm:fixed-certificates" -> "thm:assembly";	"def:fresh-class"	[color=green,		fillcolor="#B0ECA3",		label="fresh-class",		shape=box,		style=filled];	"thm:fresh-class"	[color=green,		fillcolor="#1CAC78",		label="fresh-class",		shape=ellipse,		style=filled];	"def:fresh-class" -> "thm:fresh-class"	[style=dashed];	"thm:fresh-class" -> "lem:collision-components";	"thm:fresh-class" -> "lem:direct-pin";	"thm:fresh-class" -> "lem:projected-creation";	"thm:fresh-class" -> "lem:jacobi";	"thm:centered-collision"	[color=green,		fillcolor="#1CAC78",		label="centered-collision",		shape=ellipse,		style=filled];	"lem:collision-components" -> "thm:centered-collision";	"thm:vertical"	[color=green,		fillcolor="#1CAC78",		label=vertical,		shape=ellipse,		style=filled];	"thm:centered-collision" -> "thm:vertical";	"lem:quadratic-coefficients"	[color=green,		fillcolor="#1CAC78",		label="quadratic-coefficients",		shape=ellipse,		style=filled];	"lem:quadratic-coefficients" -> "lem:cost-split";	"lem:quadratic-coefficients" -> "thm:dual-refutation";	"lem:quadratic-coefficients" -> "thm:creation";	"lem:quadratic-coefficients" -> "thm:sharpened-truncation";	"lem:quadratic-coefficients" -> "lem:collision-components";	"lem:quadratic-coefficients" -> "lem:direct-pin";	"lem:direct-pin" -> "thm:vertical";	"thm:projected-identity"	[color=green,		fillcolor="#1CAC78",		label="projected-identity",		shape=ellipse,		style=filled];	"lem:angular-moments" -> "thm:projected-identity"	[style=dashed];	"lem:projected-creation" -> "thm:vertical";	"lem:jacobi" -> "thm:assembly";	"prop:invariants" -> "thm:witness-split";	"prop:invariants" -> "lem:vertical-records";	"lem:vertical-records" -> "thm:dual-refutation";	"lem:vertical-records" -> "thm:constructions";	"lem:vertical-records" -> "thm:fixed-certificates";	"lem:vertical-records" -> "lem:collision-components";	"thm:projected-identity" -> "thm:constructions";	"cor:projection-gap"	[color=green,		fillcolor="#1CAC78",		label="projection-gap",		shape=ellipse,		style=filled];	"thm:projected-identity" -> "cor:projection-gap";	"thm:projected-identity" -> "thm:vertical";	"cor:projection-gap" -> "thm:dual-refutation";	"thm:vertical" -> "thm:assembly";	"def:critical-window"	[color=green,		fillcolor="#B0ECA3",		label="critical-window",		shape=box,		style=filled];	"def:critical-window" -> "thm:fixed-certificates"	[style=dashed];	"def:calibration"	[color=green,		fillcolor="#B0ECA3",		label=calibration,		shape=box,		style=filled];	"lem:calibration"	[color=green,		fillcolor="#1CAC78",		label=calibration,		shape=ellipse,		style=filled];	"def:calibration" -> "lem:calibration"	[style=dashed];	"def:parameters"	[color=green,		fillcolor="#B0ECA3",		label=parameters,		shape=box,		style=filled];	"def:calibration" -> "def:parameters"	[style=dashed];	"lem:calibration" -> "lem:leading-variance";	"lem:calibration" -> "thm:fixed-certificates";	"lem:calibration" -> "cor:projection-gap";	"def:parameters" -> "def:controls"	[style=dashed];	"lem:parameters"	[color=green,		fillcolor="#1CAC78",		label=parameters,		shape=ellipse,		style=filled];	"def:parameters" -> "lem:parameters"	[style=dashed];	"lem:branching-tail"	[color=green,		fillcolor="#1CAC78",		label="branching-tail",		shape=ellipse,		style=filled];	"lem:branching-tail" -> "lem:leading-variance"	[style=dashed];	"lem:rank-one"	[color=green,		fillcolor="#1CAC78",		label="rank-one",		shape=ellipse,		style=filled];	"prop:objective" -> "lem:rank-one";	"lem:gram-invertible" -> "thm:dual-refutation";	"lem:gram-invertible" -> "thm:fixed-certificates";	"prop:weak-duality" -> "thm:dual-refutation";	"lem:ridge-moments" -> "lem:angular-moments";	"lem:pinned-counts" -> "lem:cost-split";	"lem:pinned-counts" -> "thm:creation";	"def:selection"	[color=green,		fillcolor="#B0ECA3",		label=selection,		shape=box,		style=filled];	"thm:selection"	[color=green,		fillcolor="#1CAC78",		label=selection,		shape=ellipse,		style=filled];	"def:selection" -> "thm:selection"	[style=dashed];	"thm:selection" -> "lem:collision-components";	"thm:selection" -> "lem:direct-pin";	"thm:selection" -> "lem:projected-creation";	"thm:selection" -> "lem:jacobi";	"lem:model-facts"	[color=green,		fillcolor="#1CAC78",		label="model-facts",		shape=ellipse,		style=filled];	"lem:model-facts" -> "lem:masked-wrap";	"lem:model-facts" -> "lem:collision-components";	"lem:model-facts" -> "lem:projected-creation";	"lem:model-facts" -> "lem:ridge-moments";	"lem:monotone"	[color=green,		fillcolor="#1CAC78",		label=monotone,		shape=ellipse,		style=filled];	"lem:model-facts" -> "lem:monotone";	"lem:monotone" -> "thm:fixed-certificates";	"lem:mate-setoid"	[color=green,		fillcolor="#1CAC78",		label="mate-setoid",		shape=ellipse,		style=filled];	"lem:mate-setoid" -> "lem:collision-components";	"lem:mate-setoid" -> "lem:direct-pin";	"lem:mate-setoid" -> "lem:projected-creation";	"lem:mate-setoid" -> "lem:jacobi";	"def:receiver-tasks" -> "lem:jacobi"	[style=dashed];	"def:receiver-tasks" -> "thm:vertical"	[style=dashed];	"def:first-exit"	[color=green,		fillcolor="#B0ECA3",		label="first-exit",		shape=box,		style=filled];	"def:first-exit" -> "lem:first-exit"	[style=dashed];	"def:first-exit" -> "def:controls"	[style=dashed];	"def:first-exit" -> "lem:vertical-records"	[style=dashed];	"def:first-exit" -> "lem:parameters";	"lem:parameters" -> "lem:masked-wrap";	"lem:parameters" -> "lem:leading-variance";	"lem:parameters" -> "thm:fixed-certificates";	"lem:parameters" -> "lem:angular-moments";	"def:offspring"	[color=green,		fillcolor="#B0ECA3",		label=offspring,		shape=box,		style=filled];	"def:offspring" -> "lem:branching-tail"	[style=dashed];	"lem:dual-laws"	[color=green,		fillcolor="#1CAC78",		label="dual-laws",		shape=ellipse,		style=filled];	"def:offspring" -> "lem:dual-laws"	[style=dashed];	"lem:dual-laws" -> "lem:leading-variance";	"lem:dual-laws" -> "thm:fixed-certificates";	"lem:dual-laws" -> "cor:projection-gap";	"lem:rank-one" -> "lem:angular-moments";	"def:cR"	[color=green,		fillcolor="#B0ECA3",		label=cR,		shape=box,		style=filled];	"def:cR" -> "lem:parameters";	"def:cR" -> "lem:dual-laws";	"lem:cR"	[color=green,		fillcolor="#1CAC78",		label=cR,		shape=ellipse,		style=filled];	"def:cR" -> "lem:cR"	[style=dashed];	"def:model"	[color=green,		fillcolor="#B0ECA3",		label=model,		shape=box,		style=filled];	"def:model" -> "thm:witness-split"	[style=dashed];	"def:model" -> "def:controls"	[style=dashed];	"def:model" -> "def:critical-window"	[style=dashed];	"def:model" -> "lem:gram-invertible"	[style=dashed];	"def:model" -> "prop:weak-duality"	[style=dashed];	"def:model" -> "lem:model-facts"	[style=dashed];	"def:model" -> "def:receiver-tasks"	[style=dashed];	"def:model" -> "lem:parameters"	[style=dashed];	"def:semicircle"	[color=green,		fillcolor="#B0ECA3",		label=semicircle,		shape=box,		style=filled];	"def:semicircle" -> "def:controls"	[style=dashed];	"def:semicircle" -> "lem:parameters";	"lem:semicircle"	[color=green,		fillcolor="#1CAC78",		label=semicircle,		shape=ellipse,		style=filled];	"def:semicircle" -> "lem:semicircle"	[style=dashed];	"thm:activation"	[color=green,		fillcolor="#1CAC78",		label=activation,		shape=ellipse,		style=filled];	"lem:semicircle" -> "thm:activation";	"thm:activation" -> "lem:leading-variance";	"thm:activation" -> "thm:fixed-certificates";	"thm:activation" -> "lem:quadratic-coefficients";	"thm:activation" -> "cor:projection-gap";	"lem:variance-chebyshev"	[color=green,		fillcolor="#1CAC78",		label="variance-chebyshev",		shape=ellipse,		style=filled];	"lem:variance-chebyshev" -> "lem:mp-inverse";	"lem:variance-chebyshev" -> "thm:horizontal";	"lem:outer-floor"	[color=green,		fillcolor="#1CAC78",		label="outer-floor",		shape=ellipse,		style=filled];	"lem:outer-floor" -> "lem:mp-inverse";	"lem:outer-floor" -> "thm:horizontal";	"def:activation"	[color=green,		fillcolor="#B0ECA3",		label=activation,		shape=box,		style=filled];	"def:activation" -> "def:controls"	[style=dashed];	"def:activation" -> "lem:parameters";	"def:activation" -> "thm:activation"	[style=dashed];	"def:glue"	[color=green,		fillcolor="#B0ECA3",		label=glue,		shape=box,		style=filled];	"lem:glue"	[color=green,		fillcolor="#1CAC78",		label=glue,		shape=ellipse,		style=filled];	"def:glue" -> "lem:glue"	[style=dashed];	"lem:glue" -> "thm:projected-identity";	"lem:glue" -> "lem:mate-setoid";	"def:mate-setoid"	[color=green,		fillcolor="#B0ECA3",		label="mate-setoid",		shape=box,		style=filled];	"def:mate-setoid" -> "thm:projected-identity";	"def:mate-setoid" -> "lem:mate-setoid"	[style=dashed];}`)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:first-exit"	[color=green,		fillcolor="#B0ECA3",		label="first-exit",		shape=box,		style=filled];	"lem:parameters"	[color=green,		fillcolor="#1CAC78",		label=parameters,		shape=ellipse,		style=filled];	"def:first-exit" -> "lem:parameters";	"lem:first-exit"	[color=green,		fillcolor="#1CAC78",		label="first-exit",		shape=ellipse,		style=filled];	"def:first-exit" -> "lem:first-exit"	[style=dashed];	"def:controls"	[color=green,		fillcolor="#B0ECA3",		label=controls,		shape=box,		style=filled];	"def:first-exit" -> "def:controls"	[style=dashed];	"lem:vertical-records"	[color=green,		fillcolor="#1CAC78",		label="vertical-records",		shape=ellipse,		style=filled];	"def:first-exit" -> "lem:vertical-records"	[style=dashed];	"lem:masked-wrap"	[color=green,		fillcolor="#1CAC78",		label="masked-wrap",		shape=ellipse,		style=filled];	"lem:parameters" -> "lem:masked-wrap";	"lem:angular-moments"	[color=green,		fillcolor="#1CAC78",		label="angular-moments",		shape=ellipse,		style=filled];	"lem:parameters" -> "lem:angular-moments";	"thm:fixed-certificates"	[color=green,		fillcolor="#1CAC78",		label="fixed-certificates",		shape=ellipse,		style=filled];	"lem:parameters" -> "thm:fixed-certificates";	"lem:leading-variance"	[color=green,		fillcolor="#1CAC78",		label="leading-variance",		shape=ellipse,		style=filled];	"lem:parameters" -> "lem:leading-variance";	"lem:first-exit" -> "lem:leading-variance";	"thm:witness-split"	[color=green,		fillcolor="#1CAC78",		label="witness-split",		shape=ellipse,		style=filled];	"lem:first-exit" -> "thm:witness-split";	"def:controls" -> "thm:fixed-certificates"	[style=dashed];	"thm:horizontal"	[color=green,		fillcolor="#1CAC78",		label=horizontal,		shape=ellipse,		style=filled];	"def:controls" -> "thm:horizontal"	[style=dashed];	"thm:dual-refutation"	[color=green,		fillcolor="#1CAC78",		label="dual-refutation",		shape=ellipse,		style=filled];	"def:controls" -> "thm:dual-refutation"	[style=dashed];	"thm:constructions"	[color=green,		fillcolor="#1CAC78",		label=constructions,		shape=ellipse,		style=filled];	"def:controls" -> "thm:constructions"	[style=dashed];	"lem:vertical-records" -> "thm:fixed-certificates";	"lem:collision-components"	[color=green,		fillcolor="#1CAC78",		label="collision-components",		shape=ellipse,		style=filled];	"lem:vertical-records" -> "lem:collision-components";	"lem:vertical-records" -> "thm:dual-refutation";	"lem:vertical-records" -> "thm:constructions";	"thm:positive-stems"	[color=green,		fillcolor="#1CAC78",		label="positive-stems",		shape=ellipse,		style=filled];	"lem:masked-wrap" -> "thm:positive-stems";	"thm:window"	[color=green,		fillcolor="#1CAC78",		label=window,		shape=ellipse,		style=filled];	"thm:positive-stems" -> "thm:window";	"thm:projected-identity"	[color=green,		fillcolor="#1CAC78",		label="projected-identity",		shape=ellipse,		style=filled];	"lem:angular-moments" -> "thm:projected-identity"	[style=dashed];	"thm:assembly"	[color=green,		fillcolor="#1CAC78",		label=assembly,		shape=ellipse,		style=filled];	"thm:fixed-certificates" -> "thm:assembly";	"lem:direct-pin"	[color=green,		fillcolor="#1CAC78",		label="direct-pin",		shape=ellipse,		style=filled];	"lem:leading-variance" -> "lem:direct-pin";	"lem:leading-variance" -> "lem:collision-components";	"lem:dual-energies"	[color=green,		fillcolor="#1CAC78",		label="dual-energies",		shape=ellipse,		style=filled];	"lem:leading-variance" -> "lem:dual-energies";	"thm:creation"	[color=green,		fillcolor="#1CAC78",		label=creation,		shape=ellipse,		style=filled];	"lem:leading-variance" -> "thm:creation";	"lem:cost-split"	[color=green,		fillcolor="#1CAC78",		label="cost-split",		shape=ellipse,		style=filled];	"lem:leading-variance" -> "lem:cost-split";	"thm:sharpened-truncation"	[color=green,		fillcolor="#1CAC78",		label="sharpened-truncation",		shape=ellipse,		style=filled];	"lem:leading-variance" -> "thm:sharpened-truncation";	"thm:assembly" -> "thm:window";	"thm:main"	[color=green,		fillcolor="#1CAC78",		label=main,		shape=ellipse,		style=filled];	"thm:window" -> "thm:main";	"thm:tw-main"	[color=green,		fillcolor="#1CAC78",		label="tw-main",		shape=ellipse,		style=filled];	"def:offspring"	[color=green,		fillcolor="#B0ECA3",		label=offspring,		shape=box,		style=filled];	"lem:branching-tail"	[color=green,		fillcolor="#1CAC78",		label="branching-tail",		shape=ellipse,		style=filled];	"def:offspring" -> "lem:branching-tail"	[style=dashed];	"lem:dual-laws"	[color=green,		fillcolor="#1CAC78",		label="dual-laws",		shape=ellipse,		style=filled];	"def:offspring" -> "lem:dual-laws"	[style=dashed];	"lem:branching-tail" -> "lem:leading-variance"	[style=dashed];	"lem:dual-laws" -> "thm:fixed-certificates";	"lem:dual-laws" -> "lem:leading-variance";	"cor:projection-gap"	[color=green,		fillcolor="#1CAC78",		label="projection-gap",		shape=ellipse,		style=filled];	"lem:dual-laws" -> "cor:projection-gap";	"thm:tw-windows-frob"	[color=green,		fillcolor="#1CAC78",		label="tw-windows-frob",		shape=ellipse,		style=filled];	"thm:tw-windows-alptj"	[color=green,		fillcolor="#1CAC78",		label="tw-windows-alptj",		shape=ellipse,		style=filled];	"thm:tw-windows-frob" -> "thm:tw-windows-alptj";	"thm:tw-windows-alptj" -> "thm:tw-main";	"def:critical-window"	[color=green,		fillcolor="#B0ECA3",		label="critical-window",		shape=box,		style=filled];	"def:critical-window" -> "thm:fixed-certificates"	[style=dashed];	"thm:vertical"	[color=green,		fillcolor="#1CAC78",		label=vertical,		shape=ellipse,		style=filled];	"thm:projected-identity" -> "thm:vertical";	"thm:projected-identity" -> "cor:projection-gap";	"thm:projected-identity" -> "thm:constructions";	"lem:tw-concentration"	[color=green,		fillcolor="#1CAC78",		label="tw-concentration",		shape=ellipse,		style=filled];	"thm:tw-gaussian"	[color=green,		fillcolor="#1CAC78",		label="tw-gaussian",		shape=ellipse,		style=filled];	"lem:tw-concentration" -> "thm:tw-gaussian";	"thm:tw-gaussian" -> "thm:tw-windows-frob";	"thm:tw-alptj"	[color=green,		fillcolor="#1CAC78",		label="tw-alptj",		shape=ellipse,		style=filled];	"thm:tw-alptj" -> "thm:tw-main";	"def:fresh-class"	[color=green,		fillcolor="#B0ECA3",		label="fresh-class",		shape=box,		style=filled];	"thm:fresh-class"	[color=green,		fillcolor="#1CAC78",		label="fresh-class",		shape=ellipse,		style=filled];	"def:fresh-class" -> "thm:fresh-class"	[style=dashed];	"thm:fresh-class" -> "lem:direct-pin";	"lem:jacobi"	[color=green,		fillcolor="#1CAC78",		label=jacobi,		shape=ellipse,		style=filled];	"thm:fresh-class" -> "lem:jacobi";	"thm:fresh-class" -> "lem:collision-components";	"lem:projected-creation"	[color=green,		fillcolor="#1CAC78",		label="projected-creation",		shape=ellipse,		style=filled];	"thm:fresh-class" -> "lem:projected-creation";	"lem:direct-pin" -> "thm:vertical";	"lem:jacobi" -> "thm:assembly";	"thm:centered-collision"	[color=green,		fillcolor="#1CAC78",		label="centered-collision",		shape=ellipse,		style=filled];	"lem:collision-components" -> "thm:centered-collision";	"lem:projected-creation" -> "thm:vertical";	"thm:tw-alptj-consumers"	[color=green,		fillcolor="#1CAC78",		label="tw-alptj-consumers",		shape=ellipse,		style=filled];	"thm:tw-alptj-consumers" -> "thm:tw-windows-alptj";	"thm:gram"	[color=green,		fillcolor="#1CAC78",		label=gram,		shape=ellipse,		style=filled];	"thm:horizontal" -> "thm:gram";	"thm:gram" -> "thm:assembly";	"thm:vertical" -> "thm:assembly";	"lem:dual-energies" -> "thm:dual-refutation"	[style=dashed];	"thm:dual-refutation" -> "thm:assembly";	"lem:quadratic-coefficients"	[color=green,		fillcolor="#1CAC78",		label="quadratic-coefficients",		shape=ellipse,		style=filled];	"lem:quadratic-coefficients" -> "lem:direct-pin";	"lem:quadratic-coefficients" -> "lem:collision-components";	"lem:quadratic-coefficients" -> "thm:dual-refutation";	"lem:quadratic-coefficients" -> "thm:creation";	"lem:quadratic-coefficients" -> "lem:cost-split";	"lem:quadratic-coefficients" -> "thm:sharpened-truncation";	"thm:creation" -> "thm:positive-stems";	"thm:creation" -> "lem:jacobi";	"thm:creation" -> "lem:projected-creation";	"lem:cost-split" -> "thm:positive-stems";	"thm:sharpened-truncation" -> "thm:horizontal";	"thm:sharpened-truncation" -> "thm:constructions";	"prop:weak-duality"	[color=green,		fillcolor="#1CAC78",		label="weak-duality",		shape=ellipse,		style=filled];	"prop:weak-duality" -> "thm:dual-refutation";	"prop:invariants"	[color=green,		fillcolor="#1CAC78",		label=invariants,		shape=ellipse,		style=filled];	"prop:invariants" -> "lem:vertical-records";	"prop:invariants" -> "thm:witness-split";	"thm:witness-split" -> "thm:fixed-certificates";	"thm:witness-split" -> "thm:dual-refutation";	"cor:projection-gap" -> "thm:dual-refutation";	"def:graph-matrix"	[color=green,		fillcolor="#B0ECA3",		label="graph-matrix",		shape=box,		style=filled];	"def:graph-matrix" -> "lem:first-exit"	[style=dashed];	"def:leading-variance"	[color=green,		fillcolor="#B0ECA3",		label="leading-variance",		shape=box,		style=filled];	"def:graph-matrix" -> "def:leading-variance"	[style=dashed];	"lem:encoding"	[color=green,		fillcolor="#1CAC78",		label=encoding,		shape=ellipse,		style=filled];	"def:graph-matrix" -> "lem:encoding"	[style=dashed];	"def:vertical-records"	[color=green,		fillcolor="#B0ECA3",		label="vertical-records",		shape=box,		style=filled];	"def:graph-matrix" -> "def:vertical-records"	[style=dashed];	"def:leading-variance" -> "lem:leading-variance"	[style=dashed];	"lem:encoding" -> "lem:masked-wrap";	"lem:pinned-counts"	[color=green,		fillcolor="#1CAC78",		label="pinned-counts",		shape=ellipse,		style=filled];	"lem:encoding" -> "lem:pinned-counts";	"thm:orbits"	[color=green,		fillcolor="#1CAC78",		label=orbits,		shape=ellipse,		style=filled];	"lem:encoding" -> "thm:orbits";	"def:vertical-records" -> "def:controls"	[style=dashed];	"def:vertical-records" -> "lem:vertical-records"	[style=dashed];	"def:vertical-records" -> "lem:direct-pin"	[style=dashed];	"def:vertical-records" -> "lem:dual-energies"	[style=dashed];	"def:vertical-records" -> "thm:creation"	[style=dashed];	"def:vertical-records" -> "lem:cost-split"	[style=dashed];	"def:receiver-tasks"	[color=green,		fillcolor="#B0ECA3",		label="receiver-tasks",		shape=box,		style=filled];	"def:vertical-records" -> "def:receiver-tasks"	[style=dashed];	"def:tw-window"	[color=green,		fillcolor="#B0ECA3",		label="tw-window",		shape=box,		style=filled];	"def:tw-window" -> "thm:tw-main"	[style=dashed];	"def:tw-window" -> "thm:tw-windows-frob"	[style=dashed];	"def:tw-window" -> "thm:tw-windows-alptj"	[style=dashed];	"def:operators"	[color=green,		fillcolor="#B0ECA3",		label=operators,		shape=box,		style=filled];	"def:operators" -> "lem:masked-wrap"	[style=dashed];	"def:operators" -> "thm:tw-gaussian"	[style=dashed];	"lem:linear-algebra"	[color=green,		fillcolor="#1CAC78",		label="linear-algebra",		shape=ellipse,		style=filled];	"def:operators" -> "lem:linear-algebra"	[style=dashed];	"def:witnesses"	[color=green,		fillcolor="#B0ECA3",		label=witnesses,		shape=box,		style=filled];	"def:operators" -> "def:witnesses"	[style=dashed];	"lem:ridge-extrapolation"	[color=green,		fillcolor="#1CAC78",		label="ridge-extrapolation",		shape=ellipse,		style=filled];	"def:operators" -> "lem:ridge-extrapolation"	[style=dashed];	"def:tw-ks-hyps"	[color=green,		fillcolor="#B0ECA3",		label="tw-ks-hyps",		shape=box,		style=filled];	"def:operators" -> "def:tw-ks-hyps"	[style=dashed];	"thm:tw-tower"	[color=green,		fillcolor="#1CAC78",		label="tw-tower",		shape=ellipse,		style=filled];	"def:operators" -> "thm:tw-tower"	[style=dashed];	"lem:linear-algebra" -> "lem:direct-pin";	"lem:linear-algebra" -> "lem:jacobi";	"lem:linear-algebra" -> "lem:projected-creation";	"lem:linear-algebra" -> "prop:weak-duality";	"lem:linear-algebra" -> "prop:invariants";	"prop:objective"	[color=green,		fillcolor="#1CAC78",		label=objective,		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "prop:objective";	"lem:gram-invertible"	[color=green,		fillcolor="#1CAC78",		label="gram-invertible",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:gram-invertible";	"lem:ridge-moments"	[color=green,		fillcolor="#1CAC78",		label="ridge-moments",		shape=ellipse,		style=filled];	"lem:linear-algebra" -> "lem:ridge-moments";	"def:witnesses" -> "prop:invariants"	[style=dashed];	"def:witnesses" -> "def:vertical-records"	[style=dashed];	"lem:ridge-extrapolation" -> "lem:angular-moments";	"def:tw-ks-hyps" -> "thm:tw-windows-frob"	[style=dashed];	"def:tw-ks-hyps" -> "thm:tw-alptj-consumers"	[style=dashed];	"def:tw-ks-hyps" -> "thm:tw-tower"	[style=dashed];	"thm:tw-tower" -> "thm:tw-windows-frob";	"lem:tw-colbound"	[color=green,		fillcolor="#1CAC78",		label="tw-colbound",		shape=ellipse,		style=filled];	"lem:tw-colbound" -> "thm:tw-alptj-consumers";	"thm:constructions" -> "thm:assembly";	"def:mate-setoid"	[color=green,		fillcolor="#B0ECA3",		label="mate-setoid",		shape=box,		style=filled];	"def:mate-setoid" -> "thm:projected-identity";	"lem:mate-setoid"	[color=green,		fillcolor="#1CAC78",		label="mate-setoid",		shape=ellipse,		style=filled];	"def:mate-setoid" -> "lem:mate-setoid"	[style=dashed];	"lem:mate-setoid" -> "lem:direct-pin";	"lem:mate-setoid" -> "lem:jacobi";	"lem:mate-setoid" -> "lem:collision-components";	"lem:mate-setoid" -> "lem:projected-creation";	"lem:pinned-counts" -> "thm:creation";	"lem:pinned-counts" -> "lem:cost-split";	"lem:rank-one"	[color=green,		fillcolor="#1CAC78",		label="rank-one",		shape=ellipse,		style=filled];	"lem:rank-one" -> "lem:angular-moments";	"lem:tw-covering"	[color=green,		fillcolor="#1CAC78",		label="tw-covering",		shape=ellipse,		style=filled];	"lem:tw-covering" -> "thm:tw-windows-frob";	"lem:variance-chebyshev"	[color=green,		fillcolor="#1CAC78",		label="variance-chebyshev",		shape=ellipse,		style=filled];	"lem:variance-chebyshev" -> "thm:horizontal";	"lem:mp-inverse"	[color=green,		fillcolor="#1CAC78",		label="mp-inverse",		shape=ellipse,		style=filled];	"lem:variance-chebyshev" -> "lem:mp-inverse";	"lem:mp-inverse" -> "lem:angular-moments";	"lem:mp-inverse" -> "lem:direct-pin";	"lem:mp-inverse" -> "lem:jacobi";	"lem:mp-inverse" -> "lem:collision-components";	"lem:mp-inverse" -> "lem:projected-creation";	"thm:activation"	[color=green,		fillcolor="#1CAC78",		label=activation,		shape=ellipse,		style=filled];	"thm:activation" -> "thm:fixed-certificates";	"thm:activation" -> "lem:leading-variance";	"thm:activation" -> "lem:quadratic-coefficients";	"thm:activation" -> "cor:projection-gap";	"lem:monotone"	[color=green,		fillcolor="#1CAC78",		label=monotone,		shape=ellipse,		style=filled];	"lem:monotone" -> "thm:fixed-certificates";	"lem:monotone" -> "thm:tw-windows-frob";	"lem:tw-hybrid-small-ball"	[color=green,		fillcolor="#1CAC78",		label="tw-hybrid-small-ball",		shape=ellipse,		style=filled];	"lem:tw-hybrid-small-ball" -> "thm:tw-windows-frob";	"prop:objective" -> "lem:rank-one";	"lem:gram-invertible" -> "thm:fixed-certificates";	"lem:gram-invertible" -> "thm:dual-refutation";	"lem:ridge-moments" -> "lem:angular-moments";	"lem:model-facts"	[color=green,		fillcolor="#1CAC78",		label="model-facts",		shape=ellipse,		style=filled];	"lem:model-facts" -> "lem:masked-wrap";	"lem:model-facts" -> "lem:collision-components";	"lem:model-facts" -> "lem:projected-creation";	"lem:model-facts" -> "lem:monotone";	"lem:model-facts" -> "lem:tw-hybrid-small-ball";	"lem:model-facts" -> "lem:ridge-moments";	"lem:tw-model-bridge"	[color=green,		fillcolor="#1CAC78",		label="tw-model-bridge",		shape=ellipse,		style=filled];	"lem:model-facts" -> "lem:tw-model-bridge";	"lem:tw-model-bridge" -> "thm:tw-windows-frob";	"lem:spectral"	[color=green,		fillcolor="#1CAC78",		label=spectral,		shape=ellipse,		style=filled];	"lem:spectral" -> "lem:masked-wrap";	"lem:spectral" -> "thm:tw-windows-frob";	"lem:spectral" -> "thm:horizontal";	"lem:spectral" -> "thm:creation";	"lem:spectral" -> "thm:witness-split";	"lem:spectral" -> "lem:mp-inverse";	"lem:outer-floor"	[color=green,		fillcolor="#1CAC78",		label="outer-floor",		shape=ellipse,		style=filled];	"lem:outer-floor" -> "thm:horizontal";	"lem:outer-floor" -> "lem:mp-inverse";	"thm:orbits" -> "lem:leading-variance";	"thm:tw-gordon"	[color=green,		fillcolor="#1CAC78",		label="tw-gordon",		shape=ellipse,		style=filled];	"thm:tw-gordon-escape"	[color=green,		fillcolor="#1CAC78",		label="tw-gordon-escape",		shape=ellipse,		style=filled];	"thm:tw-gordon" -> "thm:tw-gordon-escape";	"thm:tw-gordon-escape" -> "thm:tw-gaussian";	"thm:tw-row-input"	[color=green,		fillcolor="#1CAC78",		label="tw-row-input",		shape=ellipse,		style=filled];	"thm:tw-row-input" -> "thm:tw-windows-frob";	"def:calibration"	[color=green,		fillcolor="#B0ECA3",		label=calibration,		shape=box,		style=filled];	"lem:calibration"	[color=green,		fillcolor="#1CAC78",		label=calibration,		shape=ellipse,		style=filled];	"def:calibration" -> "lem:calibration"	[style=dashed];	"def:parameters"	[color=green,		fillcolor="#B0ECA3",		label=parameters,		shape=box,		style=filled];	"def:calibration" -> "def:parameters"	[style=dashed];	"lem:calibration" -> "thm:fixed-certificates";	"lem:calibration" -> "lem:leading-variance";	"lem:calibration" -> "cor:projection-gap";	"def:parameters" -> "lem:parameters"	[style=dashed];	"def:parameters" -> "def:controls"	[style=dashed];	"lem:cR"	[color=green,		fillcolor="#1CAC78",		label=cR,		shape=ellipse,		style=filled];	"thm:centered-collision" -> "thm:vertical";	"def:glue"	[color=green,		fillcolor="#B0ECA3",		label=glue,		shape=box,		style=filled];	"lem:glue"	[color=green,		fillcolor="#1CAC78",		label=glue,		shape=ellipse,		style=filled];	"def:glue" -> "lem:glue"	[style=dashed];	"lem:glue" -> "thm:projected-identity";	"lem:glue" -> "lem:mate-setoid";	"def:selection"	[color=green,		fillcolor="#B0ECA3",		label=selection,		shape=box,		style=filled];	"thm:selection"	[color=green,		fillcolor="#1CAC78",		label=selection,		shape=ellipse,		style=filled];	"def:selection" -> "thm:selection"	[style=dashed];	"thm:selection" -> "lem:direct-pin";	"thm:selection" -> "lem:jacobi";	"thm:selection" -> "lem:collision-components";	"thm:selection" -> "lem:projected-creation";	"lem:tw-efron-stein"	[color=green,		fillcolor="#1CAC78",		label="tw-efron-stein",		shape=ellipse,		style=filled];	"lem:tw-efron-stein" -> "thm:tw-row-input";	"def:receiver-tasks" -> "lem:jacobi"	[style=dashed];	"def:receiver-tasks" -> "thm:vertical"	[style=dashed];	"def:semicircle"	[color=green,		fillcolor="#B0ECA3",		label=semicircle,		shape=box,		style=filled];	"def:semicircle" -> "lem:parameters";	"def:semicircle" -> "def:controls"	[style=dashed];	"lem:semicircle"	[color=green,		fillcolor="#1CAC78",		label=semicircle,		shape=ellipse,		style=filled];	"def:semicircle" -> "lem:semicircle"	[style=dashed];	"lem:semicircle" -> "thm:activation";	"def:cR"	[color=green,		fillcolor="#B0ECA3",		label=cR,		shape=box,		style=filled];	"def:cR" -> "lem:parameters";	"def:cR" -> "lem:dual-laws";	"def:cR" -> "lem:cR"	[style=dashed];	"def:model"	[color=green,		fillcolor="#B0ECA3",		label=model,		shape=box,		style=filled];	"def:model" -> "lem:parameters"	[style=dashed];	"def:model" -> "def:controls"	[style=dashed];	"def:model" -> "def:critical-window"	[style=dashed];	"def:model" -> "prop:weak-duality"	[style=dashed];	"def:model" -> "thm:witness-split"	[style=dashed];	"def:model" -> "def:tw-window"	[style=dashed];	"def:model" -> "lem:tw-hybrid-small-ball"	[style=dashed];	"def:model" -> "lem:gram-invertible"	[style=dashed];	"def:model" -> "lem:model-facts"	[style=dashed];	"def:model" -> "lem:tw-model-bridge"	[style=dashed];	"def:model" -> "def:receiver-tasks"	[style=dashed];	"lem:tw-row-local"	[color=green,		fillcolor="#1CAC78",		label="tw-row-local",		shape=ellipse,		style=filled];	"lem:tw-row-local" -> "thm:tw-row-input";	"def:activation"	[color=green,		fillcolor="#B0ECA3",		label=activation,		shape=box,		style=filled];	"def:activation" -> "lem:parameters";	"def:activation" -> "def:controls"	[style=dashed];	"def:activation" -> "thm:activation"	[style=dashed];	"def:tw-alptj"	[color=green,		fillcolor="#B0ECA3",		label="tw-alptj",		shape=box,		style=filled];	"def:tw-alptj" -> "thm:tw-windows-alptj"	[style=dashed];	"def:tw-alptj" -> "thm:tw-alptj"	[style=dashed];	"def:tw-alptj" -> "thm:tw-alptj-consumers"	[style=dashed];}`)
     .on("end", interactive);
 
 latexLabelEscaper = function(label) {

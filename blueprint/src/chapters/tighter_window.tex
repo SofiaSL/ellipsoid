@@ -1,0 +1,379 @@
+\chapter{A tighter relative window}
+\label{chap:tighter}
+
+This chapter describes a second, independent proof, in the directory
+\texttt{tighter/} (Lake library \texttt{TighterWindow}, built separately from
+the main proof). It gives a two-sided window of relative width $K' d^{-1/8}$
+around $d(d+1)/4$, narrower than the window of Theorem~\ref{thm:window}. The
+route is different: it follows the Lindeberg
+comparison of F.~Koehler and Y.~Sohn, \emph{Universality and sharp thresholds
+for ellipsoid fitting} (arXiv:2608.27372), and the restricted-isometry
+estimate of R.~Adamczak, A.~Litvak, A.~Pajor and N.~Tomczak-Jaegermann
+(arXiv:0904.4723, Theorem~5.1). Every input of both papers that the proof uses
+is proved in Lean here; nothing is assumed. The dependency edges of this
+chapter were computed from the Lean proof terms in the same way as for the
+other chapters.
+
+\section{The result}
+
+\begin{definition}[Relative window]
+  \label{def:tw-window}
+  \lean{EllipsoidFitting.TighterWindow.RelativeWindow,
+    EllipsoidFitting.TighterWindow.CenteredWindow,
+    EllipsoidFitting.TighterWindow.center}
+  \leanok
+  \uses{def:model}
+  For $f : \mathbb{N} \to \mathbb{R}$, $\operatorname{RelativeWindow}(f)$
+  states: for every $m : \mathbb{N} \to \mathbb{N}$, if
+  $m(d) \le (1 - f(d))\,\mu_d$ for all large $d$ then
+  $\operatorname{fitProb}(d, m(d)) \to 1$, and if
+  $m(d) \ge (1 + f(d))\,\mu_d$ for all large $d$ then
+  $\operatorname{fitProb}(d, m(d)) \to 0$. Here $\mu_d = d(d+1)/4$ and
+  $\operatorname{fitProb}$ is the model of Definition~\ref{def:model}.
+\end{definition}
+
+\begin{theorem}[Tighter window]
+  \label{thm:tw-main}
+  \lean{EllipsoidFitting.TighterWindow.relativeWindow_one_eighth}
+  \leanok
+  \uses{def:tw-window}
+  There is $K' > 0$ such that $\operatorname{RelativeWindow}$ holds for
+  $f(d) = K' d^{-1/8}$. In absolute terms the window has half-width of order
+  $d^{15/8}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tw-windows-alptj, thm:tw-alptj}
+  Apply Theorem~\ref{thm:tw-windows-alptj} to Theorem~\ref{thm:tw-alptj}.
+\end{proof}
+
+\section{Reduction to the restricted-isometry estimate}
+
+\begin{definition}[Restricted-isometry estimate]
+  \label{def:tw-alptj}
+  \lean{EllipsoidFitting.TighterWindow.ALPTJ51c}
+  \leanok
+  $\operatorname{ALPTJ51c}$ is inequality~(5.1) of Adamczak, Litvak, Pajor and
+  Tomczak-Jaegermann for $r = 1$: for independent centered rows with uniformly
+  bounded $\psi_1$ norm in every direction, a bound with absolute constant
+  $C_0$ on the largest restricted Gram deviation over $m$-sparse vectors,
+  failing with probability at most
+  $(1 + 3\log m)\exp(-2K\sqrt{m}\log(2N/(\theta m)))$, for all
+  $1 \le m \le N$, $0 < \theta < 1/4$ and $K \ge 1$.
+\end{definition}
+
+\begin{theorem}[The estimate holds]
+  \label{thm:tw-alptj}
+  \lean{EllipsoidFitting.TighterWindow.alptj51c}
+  \leanok
+  \uses{def:tw-alptj}
+  $\operatorname{ALPTJ51c}$ holds.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The paper's proof of Theorem~5.1, with absolute constants that differ from
+  the paper's (sup-norm levels $\sqrt{2^{k+1}/m}$, final constant $36\gamma^2$),
+  and with its one-sided net lemmas applied to sign-closed nets: dyadic net
+  approximation, a decoupling lemma, its Lemmas~5.2--5.3 by conditioning and a
+  union bound, and a bootstrap. The centering hypothesis is not needed by this
+  proof.
+\end{proof}
+
+\begin{definition}[Comparison inputs]
+  \label{def:tw-ks-hyps}
+  \lean{EllipsoidFitting.TighterWindow.KSFrobUpperHyp,
+    EllipsoidFitting.TighterWindow.KS44UniformLog2Hyp}
+  \leanok
+  \uses{def:operators}
+  $\operatorname{KSFrobUpperHyp}$ is Koehler--Sohn's estimate~(45) of
+  Proposition~3.1 in Frobenius form, in every dimension $p$ and for all sample
+  sizes $n \le A_0 p^2$. $\operatorname{KS44UniformLog2Hyp}$ is their
+  estimate~(44), uniformly in $m \le 3d^2/10$, with the column bound
+  $C^2 d \log^2 d$ (the form $C^2 d \log d$ fails with high probability).
+\end{definition}
+
+\begin{lemma}[Gaussian column bound]
+  \label{lem:tw-colbound}
+  \lean{EllipsoidFitting.TighterWindow.colBoundGaussianHyp_holds}
+  \leanok
+  For Gaussian points, with probability tending to one, every set $I$ of at
+  most $C_0 d \log d$ rows has column bound $C^2 d \log^2 d$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  An exponential-moment tail for each pair of directions, $1/4$-nets of both
+  unit balls, and a union bound over the sets $I$.
+\end{proof}
+
+\begin{theorem}[The comparison inputs from the estimate]
+  \label{thm:tw-alptj-consumers}
+  \lean{EllipsoidFitting.TighterWindow.ksFrobUpperHyp_of_alptj51c,
+    EllipsoidFitting.TighterWindow.ks44UniformLog2Hyp_of_alptj51c}
+  \leanok
+  \uses{def:tw-alptj, def:tw-ks-hyps}
+  $\operatorname{ALPTJ51c}$ implies $\operatorname{KSFrobUpperHyp}$ and
+  $\operatorname{KS44UniformLog2Hyp}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:tw-colbound}
+  The feature rows are centered with bounded $\psi_1$ norm. Estimate~(45)
+  follows at $\theta = 1/8$, the Gram part of~(44) at
+  $\theta = \log d \sqrt{\log d / d}$, and the column part is
+  Lemma~\ref{lem:tw-colbound}. The theorem is applied only at the largest
+  sample size; smaller ones follow by restricting to a subsample.
+\end{proof}
+
+\begin{theorem}[Window from the estimate]
+  \label{thm:tw-windows-alptj}
+  \lean{EllipsoidFitting.TighterWindow.stretch_window_of_alptj51c}
+  \leanok
+  \uses{def:tw-alptj, def:tw-window}
+  $\operatorname{ALPTJ51c}$ implies the window of
+  Theorem~\ref{thm:tw-main}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tw-alptj-consumers, thm:tw-windows-frob}
+  Theorem~\ref{thm:tw-alptj-consumers} supplies the hypotheses of
+  Theorem~\ref{thm:tw-windows-frob}.
+\end{proof}
+
+\section{The window from the comparison inputs}
+
+\begin{theorem}[Window from the comparison inputs]
+  \label{thm:tw-windows-frob}
+  \lean{EllipsoidFitting.TighterWindow.stretch_window_of_frob}
+  \leanok
+  \uses{def:tw-ks-hyps, def:tw-window}
+  $\operatorname{KSFrobUpperHyp}$ and $\operatorname{KS44UniformLog2Hyp}$
+  imply the window of Theorem~\ref{thm:tw-main}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tw-gaussian, lem:tw-hybrid-small-ball, thm:tw-row-input, lem:tw-covering, thm:tw-tower, lem:tw-model-bridge, lem:monotone, lem:spectral}
+  Following Koehler--Sohn. The fitting value of the actual features is
+  compared with that of Gaussian features by Lindeberg replacement of one row
+  at a time, on the trace-$d$ domain with a $-\log\det$ barrier (refutation)
+  and on a spectral box with a two-sided barrier (fitting), with a ridge of
+  size $\beta$ and barrier weight $\gamma$.
+  \begin{itemize}
+    \item The Gaussian side has a quadratic gap above the threshold and a
+      well-conditioned fit below it (Theorem~\ref{thm:tw-gaussian}).
+    \item The mean of the comparison is controlled row by row
+      (Theorem~\ref{thm:tw-row-input}), its variance by Efron--Stein, and the
+      ridge is removed with the small-ball estimate for mixed rows
+      (Lemma~\ref{lem:tw-hybrid-small-ball}).
+    \item On the fitting side an approximate fit is made exact. This needs
+      Koehler--Sohn's Propositions~3.1, 3.3 and~3.4: (45) and~(44) are the
+      hypotheses, and Proposition~3.4 comes from the covering bound
+      (Lemma~\ref{lem:tw-covering}) and the sequential-block estimate
+      (Theorem~\ref{thm:tw-tower}).
+    \item The leave-one-out scale has second moment
+      $O(1 + (\beta d)^{-2})$ in place of Koehler--Sohn's ridge bound, which
+      allows $\beta = d^{-1/4}$ and $\gamma = d^{-4/3} L^{-2/3}$ with
+      $L = \log(ed)$.
+    \item Spectral facts (Lemma~\ref{lem:spectral}) turn the exactified
+      matrix into a fit. The scaling of the model
+      (Lemma~\ref{lem:tw-model-bridge}) and monotonicity in $m$
+      (Lemma~\ref{lem:monotone}) give the statement for every sequence.
+  \end{itemize}
+\end{proof}
+
+\section{Components}
+
+\begin{theorem}[Gordon's comparison]
+  \label{thm:tw-gordon}
+  \lean{EllipsoidFitting.TighterWindow.gordon_comparison}
+  \leanok
+  For centered Gaussian processes on a finite index set $I \times J$ with
+  equal variances, in-row covariances of the first at most those of the
+  second and cross-row covariances at least those of the second,
+  $\Pr(\forall i\ \exists j\ Y_{ij} \ge c_{ij}) \le
+  \Pr(\forall i\ \exists j\ X_{ij} \ge c_{ij})$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Gaussian integration by parts, the interpolation
+  $\sin\theta\, X + \cos\theta\, Y$ (Kahane's smooth comparison), and dominated
+  convergence.
+\end{proof}
+
+\begin{theorem}[Escape and min-max forms]
+  \label{thm:tw-gordon-escape}
+  \lean{EllipsoidFitting.TighterWindow.gordonEscapeStatement,
+    EllipsoidFitting.TighterWindow.gordonMinMax_holds}
+  \leanok
+  Gordon's escape through a mesh for compact subsets of the unit sphere of a
+  finite-dimensional inner product space, with tail $\exp(-t^2/2)$, and the
+  min-max form used for the Gaussian fit.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tw-gordon}
+  Theorem~\ref{thm:tw-gordon} on finite nets, a sharp Gaussian concentration
+  bound, and a limit from nets to compact sets.
+\end{proof}
+
+\begin{lemma}[Lipschitz Gaussian concentration]
+  \label{lem:tw-concentration}
+  \lean{EllipsoidFitting.TighterWindow.Concentration.gaussian_concentration_lipschitz}
+  \leanok
+  For $f$ Lipschitz with constant $L$ in the Euclidean norm and a standard
+  Gaussian vector $x$,
+  $\Pr(|f(x) - \mathbb{E}f| \ge t) \le 2\exp(-2t^2/(\pi^2 L^2))$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Maurey--Pisier's rotation argument for smooth $f$, then smoothing by
+  convolution.
+\end{proof}
+
+\begin{theorem}[The Gaussian side]
+  \label{thm:tw-gaussian}
+  \lean{EllipsoidFitting.TighterWindow.gap_final_unconditional,
+    EllipsoidFitting.TighterWindow.gap_barrier_expectation_unconditional,
+    EllipsoidFitting.TighterWindow.fit_final_unconditional}
+  \leanok
+  \uses{def:operators}
+  For Gaussian features: above $(1+f)\mu_d$ the regularized objective is at
+  least $f^2/98$ except with probability $\exp(-f^2 d^2/392)$, also in
+  expectation with the barrier; below $(1-f)\mu_d$ there is a fit with
+  spectrum in $[f/49, 1225/f]$ except with probability
+  $2\exp(-f^2 d^2/1024)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tw-gordon-escape, lem:tw-concentration}
+  Theorem~\ref{thm:tw-gordon-escape} for the PSD cone, whose Gaussian width is
+  at most $\sqrt{\mu_d}$, an operator-norm tail $\|G\|_{\mathrm{op}} \le 3\sqrt d$,
+  convex separation, and Lemma~\ref{lem:tw-concentration}.
+\end{proof}
+
+\begin{lemma}[Efron--Stein]
+  \label{lem:tw-efron-stein}
+  \lean{EllipsoidFitting.TighterWindow.efronStein_pi}
+  \leanok
+  Under a product probability measure, $\operatorname{Var} f \le
+  \sum_i \mathbb{E}(f - g_i)^2$ for square-integrable $f$ and any
+  square-integrable $g_i$ that does not depend on coordinate $i$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Induction on the number of coordinates.
+\end{proof}
+
+\begin{lemma}[Per-row local expansion]
+  \label{lem:tw-row-local}
+  \lean{EllipsoidFitting.TighterWindow.KS214.ks_row_local_actual,
+    EllipsoidFitting.TighterWindow.KS214.ks_row_local_box}
+  \leanok
+  On the trace-$d$ domain and on every spectral box, the leave-one-out
+  minimizer exists, and inserting one row changes the minimum by
+  $r^2/(2(n + \ell))$ up to an error $2|r|^3/(\sqrt{\gamma}\, n\sqrt n)$, where
+  $r$ is the row's residual and $\ell$ its leverage. This is Koehler--Sohn's
+  Proposition~2.14.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Self-concordance of the barrier along lines, a Hessian lower bound from the
+  ridge, and existence of minimizers from compact sublevel sets.
+\end{proof}
+
+\begin{theorem}[Per-row comparison input]
+  \label{thm:tw-row-input}
+  \lean{EllipsoidFitting.TighterWindow.Stretch.ksRowInputS_holds}
+  \leanok
+  The per-row input of the comparison holds on both domains, with the true
+  leave-one-out scale, fourth-moment constant $120$, and the leverage variance
+  bound of Koehler--Sohn's Proposition~2.16 for both feature laws.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:tw-row-local, lem:tw-efron-stein}
+  Lemma~\ref{lem:tw-row-local} for each row, hypercontractive fourth moments,
+  Proposition~2.16 for the actual and the Gaussian features (with the feature
+  regularity of Proposition~2.6), and Lemma~\ref{lem:tw-efron-stein}.
+\end{proof}
+
+\begin{lemma}[Small ball for mixed rows]
+  \label{lem:tw-hybrid-small-ball}
+  \lean{EllipsoidFitting.TighterWindow.Hybrid.hybridSmallBallHyp}
+  \leanok
+  \uses{def:model}
+  For every mixture of actual and Gaussian rows and every deleted row, the
+  small-ball event holds at a constant threshold, failing with probability at
+  most $2\exp(-d/(3\cdot 10^7))$ for $d \ge 10^4$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:model-facts}
+  Symmetrization for independent rows with different laws, operator-norm bounds
+  for both row types, and Gaussian concentration on a ball where the supremum
+  is Lipschitz.
+\end{proof}
+
+\begin{lemma}[Nuclear-ball covering]
+  \label{lem:tw-covering}
+  \lean{EllipsoidFitting.TighterWindow.nucCoveringHyp_holds}
+  \leanok
+  Koehler--Sohn's Lemma~3.10: the nuclear-norm ball of radius $\gamma d$ in
+  $p \times q$ matrices, $p, q \asymp d$, is covered by $C^{pq}$ sets of
+  column-norm radius $\gamma$, with $C$ independent of $\gamma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Iterated dual Sudakov with operator-norm cells, using
+  $\|X\|_F^2 \le \|X\|_*\|X\|_{\mathrm{op}}$, the Gaussian shift inequality,
+  and a median bound for the operator norm of a rectangular Gaussian matrix.
+  This replaces the paper's use of Urysohn's inequality.
+\end{proof}
+
+\begin{theorem}[Sequential-block estimate]
+  \label{thm:tw-tower}
+  \lean{EllipsoidFitting.TighterWindow.ksFixedPairUniform_of_hyps}
+  \leanok
+  \uses{def:tw-ks-hyps, def:operators}
+  Given $\operatorname{KSFrobUpperHyp}$ and the covering bound, Koehler--Sohn's
+  estimate~(61) holds uniformly in $m \le 3d^2/10$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Six contiguous row blocks; in each, a row selection from Corollary~3.13 and a
+  Gaussian column small-ball bound, which replaces the paper's
+  anticoncentration step (Proposition~2.4) for Gaussian data.
+\end{proof}
+
+\begin{lemma}[Scaling of the model]
+  \label{lem:tw-model-bridge}
+  \lean{EllipsoidFitting.TighterWindow.hasEllipsoidFit_smul_iff,
+    EllipsoidFitting.TighterWindow.fitProb_eq_stdFitProb}
+  \leanok
+  \uses{def:model}
+  Fitting is invariant under scaling all points by $c \ne 0$, so
+  $\operatorname{fitProb}$ equals the fitting probability of standard Gaussian
+  points.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:model-facts}
+  Replace $\Lambda$ by $c^{-2}\Lambda$, and push the model forward along
+  $v \mapsto \sqrt d\, v$.
+\end{proof}
