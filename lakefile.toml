@@ -32,3 +32,9 @@ globs = ["challenge", "solution", "graph.+", "linalg.+", "model.+", "proof.+",
 [[lean_lib]]
 name = "GraphMatrices"
 globs = ["refactor.graph_matrices.+"]
+
+# Work in progress for the tighter relative window (round_parallel_lean). Not a default target, so a
+# broken work file cannot affect `lake build` of the main proof: build it with `lake build TighterWindow`.
+[[lean_lib]]
+name = "TighterWindow"
+globs = ["tighter.+"]
