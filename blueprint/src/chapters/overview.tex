@@ -1,21 +1,25 @@
 \chapter{The theorem and the shape of its proof}
 \label{chap:overview}
 
-This blueprint maps the Lean proof in this repository onto the paper
-S.~de la Cerda, A.~Potechin, M.~Tulsiani, J.~Xu, \emph{Sharp Phase Transition
-for Ellipsoid Fitting} (STOC~2027, paper \#193; arXiv:2608.12415). Theorem,
-section and equation numbers refer to the STOC~2027 version. Every node is
-fully formalized, with no \texttt{sorry} and only the axioms \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The dependency edges were
-computed from the Lean proof terms.
+This blueprint maps the Lean proof in this repository onto its sources. The
+main theorems are proved by the comparison route of F.~Koehler and Y.~Sohn,
+\emph{Universality and sharp thresholds for ellipsoid fitting}
+(arXiv:2608.27372), described in Chapter~\ref{chap:tighter}. The repository also
+contains an earlier, independent proof of a wider window by the semidefinite
+certificates of S.~de la Cerda, A.~Potechin, M.~Tulsiani, J.~Xu, \emph{Sharp
+Phase Transition for Ellipsoid Fitting} (STOC~2027, paper \#193;
+arXiv:2608.12415); for it, theorem, section and equation numbers refer to the
+STOC~2027 version. Every node is fully formalized, with no \texttt{sorry} and
+only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The dependency edges were computed from the Lean proof
+terms.
 
-The chapters are ordered by importance. This chapter states the result and
-outlines the proof. Chapters~\ref{chap:estimates}--\ref{chap:activation} contain
-the new mathematics. Chapters~\ref{chap:certificates}
-and~\ref{chap:truncation} contain the framework from the paper in the form the
-proof uses it. Chapter~\ref{chap:tighter} describes a second, independent
-proof of a narrower window, of relative width $K' d^{-1/8}$, by a different
-route. Routine facts are collected in the appendix.
+This chapter states the result and outlines the earlier proof.
+Chapter~\ref{chap:tighter} contains the proof of the main theorems.
+Chapters~\ref{chap:estimates}--\ref{chap:activation} contain the new
+mathematics of the earlier proof, and Chapters~\ref{chap:certificates}
+and~\ref{chap:truncation} the framework of de la Cerda et al.\ in the form it
+uses. Routine facts are collected in the appendix.
 
 \section{The result}
 
@@ -25,46 +29,55 @@ some $\Lambda \succeq 0$ satisfies $v_i^\top \Lambda v_i = 1$ for all $i$, that
 is, that an origin-centered ellipsoid passes through all the points
 (Definition~\ref{def:model}). De la Cerda, Potechin, Tulsiani and Xu showed
 that the answer changes at $m = d^2/4$, with a window of relative width $o(1)$.
-The theorem below has a window of half-width $d^{31/16}$ with prefactor one, a
-power saving over $o(d^2)$.
-Chapter~\ref{chap:tighter} narrows this to relative width $K d^{-1/8}$ around
-$d(d+1)/4$ (Theorem~\ref{thm:tw-main}).
+The theorem below has a window of half-width $K d^{15/8}$, that is, of
+relative width $O(d^{-1/8})$.
 
 \begin{theorem}[Main theorem]
   \label{thm:main}
   \lean{EllipsoidFittingChallenge.threshold_positive,
     EllipsoidFittingChallenge.threshold_negative}
   \leanok
-  For every $m : \mathbb{N} \to \mathbb{N}$:
+  \uses{def:model}
+  There is $K > 0$ such that for every $m : \mathbb{N} \to \mathbb{N}$:
   \begin{itemize}
-    \item if $m(d) \le d^2/4 - d^{31/16}$ for all large $d$, then
+    \item if $m(d) \le d^2/4 - K d^{15/8}$ for all large $d$, then
       $\operatorname{fitProb}(d, m(d)) \to 1$;
-    \item if $m(d) \ge d^2/4 + d^{31/16}$ for all large $d$, then
+    \item if $m(d) \ge d^2/4 + K d^{15/8}$ for all large $d$, then
       $\operatorname{fitProb}(d, m(d)) \to 0$.
   \end{itemize}
 \end{theorem}
 
 \begin{proof}
   \leanok
-  \uses{thm:window}
-  This is Theorem~\ref{thm:window} at $\varepsilon = 7/16$, since
-  $3/2 + 7/16 = 31/16$.
+  \uses{thm:tw-main}
+  Theorem~\ref{thm:tw-main} gives the two limits outside
+  $(1 \mp K' d^{-1/8})\, d(d+1)/4$. Since
+  $K' d^{-1/8} \cdot d(d+1)/4 = K'(d^{15/8} + d^{7/8})/4$ and
+  $d, d^{7/8} \le d^{15/8}$ for $d \ge 1$, the constant $K = K' + 1$ works on
+  both sides.
 \end{proof}
+
+\section{The earlier certificate proof}
+
+The rest of this chapter, and
+Chapters~\ref{chap:estimates}--\ref{chap:truncation}, describe the earlier
+proof. Its window is wider than the one of Theorem~\ref{thm:main}.
 
 \begin{definition}[Unit-prefactor window]
   \label{def:critical-window}
   \lean{EllipsoidFitting.Window.CriticalWindow}
   \leanok
   \uses{def:model}
-  $\operatorname{CriticalWindow}(\varepsilon)$ states the two limits of
-  Theorem~\ref{thm:main} with half-width $d^{3/2+\varepsilon}$; Theorem~\ref{thm:main}
-  is $\operatorname{CriticalWindow}(7/16)$, the half-width $d^{31/16}$.
+  $\operatorname{CriticalWindow}(\varepsilon)$ states, for every
+  $m : \mathbb{N} \to \mathbb{N}$, that $\operatorname{fitProb}(d, m(d)) \to 1$
+  if $m(d) \le d^2/4 - d^{3/2+\varepsilon}$ for all large $d$, and
+  $\operatorname{fitProb}(d, m(d)) \to 0$ if
+  $m(d) \ge d^2/4 + d^{3/2+\varepsilon}$ for all large $d$.
 \end{definition}
 
-\begin{theorem}[Every window exponent above $29/15$]
+\begin{theorem}[The earlier window]
   \label{thm:window}
-  \lean{EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths,
-    EllipsoidFitting.Window.thirty_one_sixteenths}
+  \lean{EllipsoidFitting.Window.criticalWindow_above_twenty_nine_fifteenths}
   \leanok
   $\operatorname{CriticalWindow}(\varepsilon)$ holds for every
   $\varepsilon > 13/30$, that is, for every half-width exponent above $29/15$.
@@ -79,7 +92,7 @@ $d(d+1)/4$ (Theorem~\ref{thm:tw-main}).
   (Theorem~\ref{thm:positive-stems}), and $2a = 60/440 < 61/440$.
 \end{proof}
 
-\section{Outline of the proof}
+\section{Outline of the earlier proof}
 
 \textbf{Certificates.} Fitting is shown by an explicit primal witness
 $\Lambda \succeq 0$ with $\mathcal{L}(\Lambda) = \mathbb{1}$. A fit is refuted
@@ -94,8 +107,9 @@ the ideal primal and dual sample sizes are $d^2/[2(1+A)]$ and
 $Ad^2/[2(1+A)]$. Both are at distance $d^2(A-1)/[4(1+A)]$ from $d^2/4$, so the
 window is the activation gap $A - 1$ times $d^2$. An explicit activation of
 degree $12K + 2$ has gap $O(K^{-3})$ (Theorem~\ref{thm:activation}). With
-$K = \lceil d^{1/45}\rceil$ the half-width is $O(d^{29/15})$, and the gap
-$31/16 - 29/15 = 1/240$ absorbs the constant.
+$K = \lceil d^{1/45}\rceil$ the half-width is $O(d^{29/15})$, which
+Theorem~\ref{thm:window} turns into a window with prefactor one for every
+larger exponent.
 
 \textbf{What has to be proved.} $Q$ is a truncated expansion in Hermite
 graph matrices. Its first-exit truncation writes each witness as a retained

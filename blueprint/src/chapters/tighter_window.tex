@@ -1,18 +1,16 @@
-\chapter{A tighter relative window}
+\chapter{The proof of the main theorem}
 \label{chap:tighter}
 
-This chapter describes a second, independent proof, in the directory
-\texttt{tighter/} (Lake library \texttt{TighterWindow}, built separately from
-the main proof). It gives a two-sided window of relative width $K' d^{-1/8}$
-around $d(d+1)/4$, narrower than the window of Theorem~\ref{thm:window}. The
-route is different: it follows the Lindeberg
-comparison of F.~Koehler and Y.~Sohn, \emph{Universality and sharp thresholds
-for ellipsoid fitting} (arXiv:2608.27372), and the restricted-isometry
-estimate of R.~Adamczak, A.~Litvak, A.~Pajor and N.~Tomczak-Jaegermann
-(arXiv:0904.4723, Theorem~5.1). Every input of both papers that the proof uses
-is proved in Lean here; nothing is assumed. The dependency edges of this
-chapter were computed from the Lean proof terms in the same way as for the
-other chapters.
+This chapter describes the proof of Theorem~\ref{thm:main}, in the directory
+\texttt{tighter/} (Lake library \texttt{TighterWindow}). It proves a two-sided
+window of relative width $K' d^{-1/8}$ around $d(d+1)/4$
+(Theorem~\ref{thm:tw-main}), which is narrower than the window of the earlier
+proof (Theorem~\ref{thm:window}). It follows the Lindeberg comparison of
+F.~Koehler and Y.~Sohn, \emph{Universality and sharp thresholds for ellipsoid
+fitting} (arXiv:2608.27372), and the restricted-isometry estimate of
+R.~Adamczak, A.~Litvak, A.~Pajor and N.~Tomczak-Jaegermann (arXiv:0904.4723,
+Theorem~5.1). Every input of both papers that the proof uses is proved in Lean
+here; nothing is assumed.
 
 \section{The result}
 

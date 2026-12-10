@@ -1,12 +1,15 @@
 import solution
+import window.critical_thirty_one_sixteenths
 
 /-!
 # Axiom audit
 
 Checks that the two main theorems (`EllipsoidFittingChallenge.threshold_positive` and
 `threshold_negative`, proved in `solution.lean`), and every project declaration, use no axiom beyond
-`propext`, `Classical.choice` and `Quot.sound`. In particular no `sorry` (`sorryAx`) and no
-`native_decide` (`Lean.ofReduceBool`) is allowed.
+`propext`, `Classical.choice` and `Quot.sound`. Besides `solution`, it imports the earlier certificate
+proof (`window/critical_thirty_one_sixteenths.lean`), which `solution` no longer uses, so that it is
+audited too. In particular no `sorry` (`sorryAx`) and no `native_decide` (`Lean.ofReduceBool`) is
+allowed.
 
 Run with `lake env lean scripts/check_axioms.lean`. The command fails (non-zero exit status) on
 the first violation.

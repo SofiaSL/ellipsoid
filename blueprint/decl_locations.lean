@@ -1,4 +1,5 @@
 import solution
+import window.critical_thirty_one_sixteenths
 import tighter.main
 import tighter.ks_row_input_final
 import tighter.ks_row_input_stretch
